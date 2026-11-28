@@ -2,81 +2,72 @@
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap">
 <style>
-/* Layout: one phone frame, 390 wide, three options behind a switcher. Colors = the app's Blueprint Night look (dark) and its Light look. */
-:root { --bg:#0b0820; --panel:#1a1536; --panel2:#2e265c; --text:#f2f1f7; --muted:#aaa6c6; --line:rgba(255,255,255,.1); --sheet:#16122e;
-  --spot:#f0b64a; --gen:#6fb3ff; --dia:#5fd0de; --pair:#b79cff; --ask:#a5abbd; --green:#6fe39b; --red:#ff8a8a; --accent:#ff4f8b;
+/* Layout: phone frames at 390 wide in the app's Glass on Color look (the owner's look), two tab placements and the screen a row opens. Single dark look on purpose: it is the app's look. */
+:root { --bg:#1a1240; --panel:rgba(255,255,255,.10); --panel2:rgba(255,255,255,.17); --text:#fff; --muted:rgba(255,255,255,.7); --line:rgba(255,255,255,.2); --sheet:#261a5c;
+  --spot:#f0b64a; --gen:#a8dcff; --dia:#7fe6ef; --pair:#c9b5ff; --ask:rgba(255,255,255,.75); --green:#86ffb8; --red:#ffa3a3; --ok-bg:rgba(29,122,67,.35); --bad-bg:rgba(179,38,30,.35);
   --font:'Inter',system-ui,sans-serif; color-scheme:dark; }
-@media (prefers-color-scheme: light) { :root:not([data-theme="dark"]) { --bg:#f6f4fb; --panel:#ffffff; --panel2:#ebe8f4; --text:#17132e; --muted:#605c78; --line:rgba(26,18,64,.12); --sheet:#ffffff;
-  --spot:#a36b00; --gen:#2563c9; --dia:#0f7f80; --pair:#6d45c4; --ask:#5f6475; --green:#2fa64a; --red:#c43c3c; --accent:#1a1240; color-scheme:light; } }
-:root[data-theme="light"] { --bg:#f6f4fb; --panel:#ffffff; --panel2:#ebe8f4; --text:#17132e; --muted:#605c78; --line:rgba(26,18,64,.12); --sheet:#ffffff;
-  --spot:#a36b00; --gen:#2563c9; --dia:#0f7f80; --pair:#6d45c4; --ask:#5f6475; --green:#2fa64a; --red:#c43c3c; --accent:#1a1240; color-scheme:light; }
 * { box-sizing:border-box; }
 body { margin:0; background:var(--bg); color:var(--text); font:16px/1.45 var(--font); padding-block:12px 40px; padding-left:max(16px,env(safe-area-inset-left,0px)); padding-right:max(16px,env(safe-area-inset-right,0px)); }
 .wrap { max-width:390px; margin:0 auto; display:flex; flex-direction:column; gap:12px; }
-h1 { font-size:20px; margin:0; letter-spacing:-.2px; }
-.intro { color:var(--muted); font-size:14px; margin:0; }
+h1 { font-size:20px; margin:0; } .intro { color:var(--muted); font-size:14px; margin:0; }
 .sw { display:grid; grid-template-columns:repeat(3,1fr); gap:6px; }
-.sw a { text-decoration:none; color:var(--text); background:var(--panel); border:1px solid var(--line); border-radius:12px; padding:10px 6px; text-align:center; font-weight:600; font-size:14px; line-height:1.2; }
-.sw a.on { background:var(--accent); color:#fff; border-color:transparent; }
-.opt { display:none; flex-direction:column; gap:10px; }
-.opt.on { display:flex; }
-.why { background:var(--panel2); border-radius:12px; padding:10px 12px; font-size:14px; }
-.why b { display:block; margin-bottom:4px; }
-.why ul { margin:0; padding-left:18px; } .why li { margin:2px 0; }
-/* the phone */
-.phone { background:var(--bg); border:1px solid var(--line); border-radius:22px; overflow:hidden; }
-.band { display:flex; align-items:center; gap:10px; padding:12px 12px 10px; background:var(--sheet); border-bottom:1px solid var(--line); }
+.sw a { text-decoration:none; color:var(--text); background:var(--panel); border-radius:12px; padding:10px 6px; text-align:center; font-weight:600; font-size:14px; line-height:1.2; }
+.sw a.on { background:#fff; color:#1a1240; }
+.opt { display:none; flex-direction:column; gap:10px; } .opt.on { display:flex; }
+.why { background:var(--panel2); border-radius:12px; padding:10px 12px; font-size:14px; } .why b { display:block; margin-bottom:4px; } .why ul { margin:0; padding-left:18px; } .why li { margin:2px 0; }
+/* the phone, with the Glass backdrop */
+.phone { position:relative; height:780px; overflow:hidden; border-radius:24px; border:1px solid var(--line); display:flex; flex-direction:column;
+  background: linear-gradient(rgba(11,8,32,.36), rgba(11,8,32,.36)), repeating-linear-gradient(0deg, rgba(255,255,255,.06) 0 1px, transparent 1px 22px), repeating-linear-gradient(90deg, rgba(255,255,255,.06) 0 1px, transparent 1px 22px),
+  radial-gradient(ellipse 70% 40% at 10% 0%, rgba(255,138,92,.55), transparent), radial-gradient(ellipse 60% 40% at 95% 5%, rgba(138,77,255,.65), transparent), radial-gradient(ellipse 70% 40% at 50% 110%, rgba(47,184,255,.35), transparent), #1a1240; }
+.band { display:flex; align-items:center; gap:10px; padding:12px 12px 10px; background:var(--sheet); flex:none; }
 .back { width:36px; height:36px; border-radius:10px; background:var(--panel2); display:grid; place-items:center; font-size:20px; flex:none; }
 .num { background:var(--spot); color:#1a1200; font-weight:800; font-size:20px; padding:6px 10px; border-radius:10px; flex:none; }
 .bt { min-width:0; } .bt b { display:block; font-size:18px; line-height:1.2; } .bt small { color:var(--muted); font-size:13px; }
-.scr { padding:10px; display:flex; flex-direction:column; gap:10px; }
-.card { background:var(--panel); border-radius:14px; overflow:hidden; }
+.tabs { display:grid; grid-template-columns:repeat(4,1fr); gap:4px; padding:4px; margin:8px 10px 0; border-radius:13px; background:var(--panel2); flex:none; }
+.tabs span { text-align:center; padding:9px 2px; border-radius:10px; font-weight:600; font-size:13px; color:var(--muted); }
+.tabs span.on { background:#fff; color:#1a1240; }
+.tabs.bottom { margin:0; border-radius:0; padding:8px 10px 14px; background:var(--sheet); }
+.scr { padding:10px; display:flex; flex-direction:column; gap:10px; overflow:hidden; flex:1; }
+.card { background:var(--panel); border-radius:14px; overflow:hidden; box-shadow:inset 0 1px 0 rgba(255,255,255,.2); }
 .lab { display:flex; align-items:center; gap:8px; padding:12px 14px 4px; font-size:11px; letter-spacing:.09em; text-transform:uppercase; font-weight:800; color:var(--pc,var(--muted)); }
 .lab i { width:8px; height:8px; border-radius:50%; background:var(--pc,var(--muted)); }
 .c-spot{--pc:var(--spot)} .c-gen{--pc:var(--gen)} .c-dia{--pc:var(--dia)} .c-pair{--pc:var(--pair)} .c-ask{--pc:var(--ask)}
-/* the gist */
-.gist { padding:14px; display:flex; flex-direction:column; gap:10px; border-top:3px solid var(--spot); }
-.kw { display:flex; flex-wrap:wrap; gap:6px; }
-.kw span { background:var(--panel2); border-radius:999px; padding:6px 11px; font-weight:600; font-size:14px; }
-.lesson { font-size:15px; } .lesson b { color:var(--spot); }
-.what { color:var(--muted); font-size:13px; }
-.gr { display:flex; gap:8px; flex-wrap:wrap; }
-.pill { font-size:13px; padding:6px 10px; border-radius:999px; background:var(--panel2); } .pill.ok { color:var(--green); } .pill.go { color:var(--text); }
-/* points */
-.pts { padding:4px 14px 12px; display:flex; flex-direction:column; }
+.what { color:var(--muted); font-size:13px; padding:0 4px; }
+.pts { padding:4px 14px 10px; display:flex; flex-direction:column; }
 .pt { display:flex; gap:10px; padding:9px 0; border-bottom:1px solid var(--line); font-size:15px; }
 .pt:last-child { border-bottom:0; } .pt i { flex:none; width:7px; height:7px; border-radius:50%; background:var(--spot); margin-top:8px; }
-.btn { display:block; margin:0 14px 12px; padding:11px; border-radius:11px; background:var(--panel2); text-align:center; font-weight:600; font-size:15px; }
-.btn.pri { background:var(--accent); color:#fff; }
-/* rows */
+.strip { margin:0 10px 10px; border-radius:10px; } .strip.ok { background:var(--ok-bg); } .strip.bad { background:var(--bad-bg); }
+.strip .lab { padding:10px 10px 0; } .strip.ok .lab { color:var(--green); } .strip.ok .lab i, .strip.ok .pt i { background:var(--green); } .strip.bad .lab { color:var(--red); } .strip.bad .lab i, .strip.bad .pt i { background:var(--red); }
+.strip .pts { padding:0 10px 6px; }
+.btns { display:grid; grid-template-columns:1fr 1fr; gap:8px; padding:0 14px 14px; }
+.btn { padding:11px 8px; border-radius:11px; background:var(--panel2); text-align:center; font-weight:600; font-size:14px; }
+.btn.pri { background:#fff; color:#1a1240; }
 .row { display:flex; align-items:center; gap:10px; padding:11px 14px; border-top:1px solid var(--line); font-size:15px; }
+.row:first-child { border-top:0; }
 .row .t { flex:1; min-width:0; } .row .t small { display:block; color:var(--muted); font-size:13px; } .row .t b { font-weight:600; }
 .row .ch { color:var(--muted); font-size:20px; } .row .n { color:var(--muted); font-size:13px; }
-/* tabs */
-.tabs { display:grid; grid-template-columns:repeat(3,1fr); background:var(--panel); border-radius:14px; padding:4px; gap:4px; }
-.tabs span { text-align:center; padding:9px 4px; border-radius:10px; font-weight:600; font-size:14px; color:var(--muted); }
-.tabs span.on { background:var(--panel2); color:var(--text); }
-/* formula tiles */
-.tiles { display:grid; grid-template-columns:1fr 1fr; gap:8px; padding:4px 14px 14px; }
-.tile { background:var(--panel2); border-radius:12px; padding:10px 10px 8px; display:flex; flex-direction:column; gap:2px; }
-.tile .f { font-size:13px; color:var(--muted); } .tile .f b { color:var(--text); }
-.tile .r { font-size:22px; font-weight:800; color:var(--dia); line-height:1.1; }
-.tile .nm { font-size:12px; color:var(--muted); line-height:1.2; }
-.tile.pair .r { color:var(--pair); font-size:15px; font-weight:600; }
+.pill { font-size:13px; padding:5px 10px; border-radius:999px; background:var(--panel2); margin-left:auto; text-transform:none; letter-spacing:0; } .pill.ok { color:var(--green); }
+.gtxt { padding:4px 14px 12px; font-size:15px; } .gtxt p { margin:0 0 8px; }
 .ask { padding:4px 14px 14px; display:flex; flex-direction:column; gap:8px; }
-.ask .q { border:1px solid var(--line); border-radius:11px; padding:11px; color:var(--muted); font-size:14px; min-height:52px; }
-.note { font-size:13px; color:var(--muted); padding:0 2px; }
+.ask .q { border:1px solid var(--line); border-radius:11px; padding:11px; color:var(--muted); font-size:14px; min-height:60px; }
+.nc { padding:4px 14px 14px; display:flex; flex-direction:column; gap:8px; font-size:15px; }
+.nc .ph { font-size:18px; font-weight:800; } .nc .pl { font-size:11px; letter-spacing:.09em; text-transform:uppercase; font-weight:800; color:var(--pair); margin-top:4px; }
+.note { font-size:13px; color:var(--muted); }
 </style>
 <div class="wrap">
   <h1>Number Screen Redesign</h1>
-  <p class="intro">12/3 as the Day Vibration, Elvis's chart, real words. No gist. Path to Integration gone. One short page; everything long sits behind a row.</p>
-  <section class="opt on" id="one">
-    <div class="why"><b>The page, closed (what you land on)</b><ul><li>The course's points first, one per line, nothing else above them.</li><li>Under them: Course Words and the charts that share it, as rows.</li><li>Then three rows: About 12/3 in General · Connections · Ask About This.</li><li>Fits in one and a half screens.</li></ul></div>
+  <p class="intro">Glass on Color, 12/3 as Elvis's Day Vibration, real words. Four tabs, the same four on every spot: <b>Here · In General · Connections · Ask</b>. One tab on screen at a time, so nothing is ever long. A row inside opens its own screen with Back, never unfolds in place.</p>
+  <nav class="sw"><a href="#top" id="s1">A · Tabs on Top</a><a href="#bottom" id="s2">B · Tabs at the Bottom</a><a href="#inside" id="s3">The Other Tabs</a></nav>
+
+  <section class="opt" id="top">
+    <div class="why"><b>A · Tabs on top</b><ul><li>Same place as the chart sheet's tabs. They stay stuck under the band while you scroll.</li><li>You land on Here.</li></ul></div>
     <div class="phone">
       <div class="band"><div class="back">‹</div><div class="num">12/3</div><div class="bt"><b>Day Vibration</b><small>Essence Chart · The Expansive Dynamo</small></div></div>
+      <div class="tabs"><span class="on">Here</span><span>In General</span><span>Connections</span><span>Ask</span></div>
       <div class="scr">
+        <div class="what">The base archetype of the personality, 30 to 50% of visible traits; the karmic lesson chosen.</div>
         <div class="card">
-          <div class="lab c-spot"><i></i>In This Spot</div>
+          <div class="lab c-spot"><i></i>12/3 as the Day Vibration</div>
           <div class="pts">
             <div class="pt"><i></i><span><b>Power of thought, rapid expansion</b>, knowledge, physical strength, nourishment.</span></div>
             <div class="pt"><i></i><span>Optimism, learning, <b>strategic vision</b>: sees the bigger picture; humor and lightness.</span></div>
@@ -84,49 +75,96 @@ h1 { font-size:20px; margin:0; letter-spacing:-.2px; }
             <div class="pt"><i></i><span>Needs to express itself and fill the space; <b>"rock star confidence"</b>.</span></div>
             <div class="pt"><i></i><span>Life lesson: <b>let go of mental illusions</b>; live your desires, free of others' opinions.</span></div>
           </div>
-          <div class="row"><div class="t"><b>Course Words</b><small>Day Vibrations book · Statistics book p. 127</small></div><span class="ch">›</span></div>
-          <div class="row"><div class="t"><b>44 Charts With 12/3 Here</b></div><span class="ch">›</span></div>
+          <div class="btns"><div class="btn">Course Words</div><div class="btn">44 Charts With It Here</div></div>
         </div>
-        <div class="card">
-          <div class="row" style="border-top:0"><div class="lab c-gen" style="padding:0"><i></i></div><div class="t"><b>About 12/3 in General</b><small>The Expansive Dynamo · The Hanged Man</small></div><span class="ch">›</span></div>
-          <div class="row"><div class="lab c-dia" style="padding:0"><i></i></div><div class="t"><b>Connections</b><small>6 diamonds it helps make · 2 more pairs</small></div><span class="ch">›</span></div>
-          <div class="row"><div class="lab c-ask" style="padding:0"><i></i></div><div class="t"><b>Ask About This</b><small>About 2 to 3 cents</small></div><span class="ch">›</span></div>
-        </div>
-        <div class="what" style="padding:0 6px">This spot: the base archetype of the personality, 30 to 50% of visible traits; the karmic lesson chosen.</div>
       </div>
     </div>
+  </section>
 
-    <div class="why"><b>Connections, opened</b><ul><li>One row per partner number. The diamond they make is the title.</li><li>A row opens the diamond's words and, under them, the pair card (or Not Written Yet with Write It).</li><li>Today's two lists (Connected Diamonds, With Its Neighbors) named the same partners twice; this is one list.</li></ul></div>
-    <div class="phone"><div class="scr">
+  <section class="opt" id="bottom">
+    <div class="why"><b>B · Tabs at the bottom</b><ul><li>Under your thumb. Switch tabs without reaching up, however far you scrolled.</li><li>Shown on a center, so you see the In Balance / Out of Balance strips too.</li></ul></div>
+    <div class="phone">
+      <div class="band"><div class="back">‹</div><div class="num">6/6</div><div class="bt"><b>Mind Center</b><small>Name Chart · The Nurturer</small></div></div>
+      <div class="scr">
+        <div class="what">How the mind works and decides; the main vibration with its extra vibration 13/4.</div>
         <div class="card">
-          <div class="lab c-dia"><i></i>Connections</div>
+          <div class="lab c-spot"><i></i>6 in the Mind Center <span class="pill ok">Balanced Here</span></div>
+          <div class="strip ok"><div class="lab"><i></i>In Balance</div><div class="pts">
+            <div class="pt"><i></i><span>Example words: the course's own In Balance points go here.</span></div>
+            <div class="pt"><i></i><span>Example words: a second point.</span></div></div></div>
+          <div class="strip bad"><div class="lab"><i></i>Out of Balance</div><div class="pts">
+            <div class="pt"><i></i><span>Example words: the course's Out of Balance points go here.</span></div></div></div>
+          <div class="btns"><div class="btn">Course Words</div><div class="btn">31 Charts With It Here</div></div>
+        </div>
+        <div class="card"><div class="row"><div class="lab c-pair" style="padding:0"><i></i></div><div class="t"><small>In the same center</small><b>With 13/4 · Extra Vibration</b></div><span class="ch">›</span></div></div>
+      </div>
+      <div class="tabs bottom"><span class="on">Here</span><span>In General</span><span>Connections</span><span>Ask</span></div>
+    </div>
+    <div class="note">The strip words are placeholders; the real screen shows the course's points for 6 in the mind center.</div>
+  </section>
+
+  <section class="opt" id="inside">
+    <div class="why"><b>The other three tabs, and what a row opens</b><ul><li>Connections: one list, one row per partner. Tap = its own screen (below), Back returns to the list.</li><li>In General: the guide's text, read like a page.</li><li>Ask: the box, nothing else.</li></ul></div>
+    <div class="phone" style="height:520px">
+      <div class="band"><div class="back">‹</div><div class="num">12/3</div><div class="bt"><b>Day Vibration</b><small>Essence Chart · The Expansive Dynamo</small></div></div>
+      <div class="tabs"><span>Here</span><span>In General</span><span class="on">Connections</span><span>Ask</span></div>
+      <div class="scr">
+        <div class="card">
+          <div class="lab c-dia"><i></i>Diamonds It Helps Make</div>
           <div class="row"><div class="t"><small>With Month 1</small><b>Outer Diamond 31/4 · The Unorthodox Genius</b></div><span class="ch">›</span></div>
           <div class="row"><div class="t"><small>With Year 18/9</small><b>Inner Diamond 39/3 · The Tenacious Boss</b></div><span class="ch">›</span></div>
           <div class="row"><div class="t"><small>With Little Life Path 13/4</small><b>Nexus 34/7 · The Spiritual King</b></div><span class="ch">›</span></div>
-          <div class="row"><div class="t"><small>With Dharma Line 10/1</small><b>Target Number 31/4 · The Unorthodox Genius</b></div><span class="ch">›</span></div>
-          <div class="row"><div class="t"><small>With First Name 18/9 · Name Chart</small><b>Public Diamond 39/3 · The Tenacious Boss</b></div><span class="ch">›</span></div>
-          <div class="row"><div class="t"><small>With Life Expression 25/7 · Name Chart</small><b>Spine Diamond 37/1 · The Royal Star of Taurus</b></div><span class="ch">›</span></div>
-          <div class="row"><div class="t"><small>With Middle Name 16/7</small><b>Pair Card</b></div><span class="n">Not Written Yet</span></div>
-          <div class="row"><div class="t"><small>With Last Name 27/9</small><b>Pair Card</b></div><span class="n">Not Written Yet</span></div>
+          <div class="row"><div class="t"><small>With Dharma Line 10/1</small><b>Target Number 31/4</b></div><span class="ch">›</span></div>
+          <div class="row"><div class="t"><small>With First Name 18/9 · Name Chart</small><b>Public Diamond 39/3</b></div><span class="ch">›</span></div>
+          <div class="row"><div class="t"><small>With Life Expression 25/7 · Name Chart</small><b>Spine Diamond 37/1</b></div><span class="ch">›</span></div>
         </div>
-    </div></div>
-
-    <div class="why"><b>A spot with a balance verdict (a center, an aura)</b><ul><li>Same page. The points card splits into a green In Balance strip and a red Out of Balance strip, as today.</li><li>"Balanced Here" sits as a pill at the top of the card.</li></ul></div>
-    <div class="phone"><div class="scr">
         <div class="card">
-          <div class="lab c-spot"><i></i>In This Spot <span class="pill ok" style="margin-left:auto;text-transform:none;letter-spacing:0">Balanced Here</span></div>
-          <div class="lab" style="color:var(--green);padding-top:6px"><i style="background:var(--green)"></i>In Balance</div>
-          <div class="pts" style="padding-bottom:4px">
-            <div class="pt"><i style="background:var(--green)"></i><span>Warm, <b>generous</b>, nurturing; the home as a center.</span></div>
-            <div class="pt"><i style="background:var(--green)"></i><span><b>Responsible</b>; carries others with ease.</span></div>
-          </div>
-          <div class="lab" style="color:var(--red);padding-top:6px"><i style="background:var(--red)"></i>Out of Balance</div>
-          <div class="pts">
-            <div class="pt"><i style="background:var(--red)"></i><span><b>Over-responsible</b>, martyrdom; smothering care.</span></div>
-          </div>
-          <div class="row"><div class="t"><b>Course Words</b></div><span class="ch">›</span></div>
+          <div class="lab c-pair"><i></i>Pairs</div>
+          <div class="row"><div class="t"><small>With Middle Name 16/7</small><b>Not Written Yet</b></div><span class="ch">›</span></div>
         </div>
-    </div></div>
-    <div class="note">The verdict example uses placeholder words for a 6; the real screen shows the course's own points.</div>
+      </div>
+    </div>
+    <div class="note">Tapping "Outer Diamond 31/4" opens this screen:</div>
+    <div class="phone" style="height:560px">
+      <div class="band"><div class="back">‹</div><div class="num">31/4</div><div class="bt"><b>Outer Diamond</b><small>Made by Day 12/3 + Month 1 · The Unorthodox Genius</small></div></div>
+      <div class="scr">
+        <div class="card">
+          <div class="lab c-dia"><i></i>31/4 as the Outer Diamond</div>
+          <div class="pts"><div class="pt"><i style="background:var(--dia)"></i><span>The course's points for 31/4 here; when it has none, the 31/4 guide shows instead.</span></div></div>
+          <div class="btns"><div class="btn">Course Words</div><div class="btn">Open 31/4's Own Screen</div></div>
+        </div>
+        <div class="card">
+          <div class="lab c-pair"><i></i>Day 12/3 + Month 1 Together</div>
+          <div class="nc"><div class="ph">The pair's phrase goes here</div><div class="pl">By Position</div><div>The card's parts follow in their fixed order.</div></div>
+        </div>
+      </div>
+    </div>
+    <div class="phone" style="height:360px">
+      <div class="band"><div class="back">‹</div><div class="num">12/3</div><div class="bt"><b>Day Vibration</b><small>Essence Chart · The Expansive Dynamo</small></div></div>
+      <div class="tabs"><span>Here</span><span class="on">In General</span><span>Connections</span><span>Ask</span></div>
+      <div class="scr">
+        <div class="card">
+          <div class="lab c-gen"><i></i>The Expansive Dynamo · The Hanged Man</div>
+          <div class="gtxt"><p>This energy feels like a coiled spring of potential, forever seeking growth, wisdom, and the perfect conditions to thrive. It is the archetype of the visionary who must learn to suspend their ego and view the world from a completely inverted perspective to find the truth.</p></div>
+          <div class="strip ok"><div class="lab"><i></i>Balanced</div><div class="pts"><div class="pt"><i></i><span>The guide's Balanced points, as written.</span></div></div></div>
+        </div>
+      </div>
+    </div>
+    <div class="phone" style="height:300px">
+      <div class="band"><div class="back">‹</div><div class="num">12/3</div><div class="bt"><b>Day Vibration</b><small>Essence Chart · The Expansive Dynamo</small></div></div>
+      <div class="tabs"><span>Here</span><span>In General</span><span>Connections</span><span class="on">Ask</span></div>
+      <div class="scr">
+        <div class="card"><div class="lab c-ask"><i></i>Ask About This</div>
+          <div class="ask"><div class="q">Ask about 12/3 here, like "what does it do in love?"</div><div class="btn pri">Ask · About 2 to 3 Cents</div></div></div>
+      </div>
+    </div>
   </section>
 </div>
+<script>
+(function () {
+  var ids = ['top', 'bottom', 'inside'];
+  function show() { var h = (location.hash || '#top').slice(1); if (ids.indexOf(h) < 0) h = 'top';
+    ids.forEach(function (id, i) { document.getElementById(id).classList.toggle('on', id === h); document.getElementById('s' + (i + 1)).classList.toggle('on', id === h); }); }
+  window.addEventListener('hashchange', show); show();
+})();
+</script>
