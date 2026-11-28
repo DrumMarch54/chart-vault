@@ -10,7 +10,7 @@ import { similarCharts } from './similar.js';
 import { groupShares } from './group.js';
 import { listImages, getImage, personCharts, imageContext, suggestTags, allTags, tagNames, statusReport, exportTags, bumpUsage, usageReport } from './queries.js';
 import { runBackup, streamZip, isBackupRunning } from './backup.js';
-import { setTitle, acceptTitle, titlesToCheck, titleStats, suggestNames, MAX_TITLE } from './titles.js';
+import { setTitle, acceptTitle, titlesToCheck, titleStats, suggestNames, tagCoverage, MAX_TITLE } from './titles.js';
 import { snapshot } from './snapshot.js';
 import { getMyChart, setMyChart } from './mychart.js';
 import { deployGuard } from './deployguard.js';
@@ -31,7 +31,7 @@ import { cardFor } from './neighbors.js';
 import { findInDoc, docWindow, findNumberSection, findPhrase } from './doc.js';
 import { askAboutSpot, spotContext } from './spot-ask.js';
 import { wordsFor, wordInfo } from './words.js';
-import { personFor, peopleKinds, parseWho, peopleToCheck } from './people.js';
+import { personFor, peopleKinds, parseWho, peopleToCheck, suggestKinds } from './people.js';
 import { photoFor, photoFile } from './photos.js';
 
 const MAX_IMPORT = 50 * 1024 * 1024;
@@ -220,6 +220,11 @@ export function createApp(db, { log = console.log } = {}) {
     res.json({ ok: true, image: getImage(db, img.id) });
   });
   app.get('/api/titles/check', (req, res) => res.json({ items: titlesToCheck(db), ...titleStats(db) }));
+  // The search box's extras: whole kinds of people ("YouTubers") and which tags the names and kinds already cover.
+  app.get('/api/search/extra', (req, res) => {
+    const q = String(req.query.q || '');
+    res.json({ kinds: suggestKinds(db, q), tags: tagCoverage(db, q, asList(req.query.tag)) });
+  });
   app.get('/api/names', (req, res) => res.json(suggestNames(db, String(req.query.q || ''), { kind: req.query.kind === 'archetype' ? 'archetype' : 'chart' })));
 
   // Search by chart position: the catalog of positions, how many charts hold a number in each,

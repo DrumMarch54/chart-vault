@@ -484,6 +484,9 @@ Who they are: `.brain/USER.md`. Why a rule exists: grep `.brain/HISTORY.md`.
   or the chrome-devtools MCP (`.mcp.json`). Screen rules: `public/CLAUDE.md`.
 - No build step: public/ is served as is. Bump `version` in package.json for
   user-visible releases.
+- Search box shows a person ONCE (owner 2026-11-28): a tag all of whose charts the typed name already finds is hidden;
+  a bigger one reads "X's Circle"; a nickname tag shows whose it is; "All YouTubers" etc. = kind + the owner's group tags
+  (`FIELD_TAGS` in people.js, used by `whoSql` everywhere). `/api/search/extra`. Tags are never changed.
 - One tag per search, never two: picking a tag replaces the search. The search
   box shows the tag's screen name; × goes home. A number typed in the box lists the
   position search first (`positionSpots`) and drops that number's position-code tags.

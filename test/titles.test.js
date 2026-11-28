@@ -171,3 +171,22 @@ test('Charts of This Person: every chart with the same name, any case, this one 
   assert.deepEqual((await (await api(`/api/images/${d}/charts`)).json()).charts.map((x) => x.id), [d]);
   assert.equal((await api('/api/images/999999/charts')).status, 404);
 });
+
+// Owner 2026-11-28: the search box shows a person once. A tag whose charts are all found by the name is covered; a
+// circle tag (more charts) and a nickname tag (other words) stay, and a nickname says whose it is.
+test('search extras: tag coverage and whole kinds with the owner\'s group tags', async () => {
+  const a = addChart(db, 'cov_moist.png', ['Moist Critical', 'Penguinz0', 'youtube']);
+  const b = addChart(db, 'cov_jake.png', ['Jake Paul', 'youtube']);
+  const c = addChart(db, 'cov_nick.png', ['Jake Paul']);
+  T.setTitle(db, a, 'Moist Critikal'); T.setTitle(db, b, 'Jake Paul'); T.setTitle(db, c, 'Nick Crompton');
+  const moist = T.tagCoverage(db, 'moist', ['Moist Critical']);
+  assert.deepEqual(moist['Moist Critical'], { count: 1, named: 1, title: 'Moist Critikal' });
+  assert.equal(T.tagCoverage(db, 'jake paul', ['Jake Paul'])['Jake Paul'].named, 1);
+  assert.equal(T.tagCoverage(db, 'jake paul', ['Jake Paul'])['Jake Paul'].count, 2);
+  assert.equal(T.tagCoverage(db, 'penguinz0', ['Penguinz0'])['Penguinz0'].named, 0);
+  const r = await (await api('/api/search/extra?q=youtub&tag=youtube')).json();
+  const yt = r.kinds.find((k) => k.who === 'field:youtube');
+  assert.ok(yt && yt.charts === 2 && yt.covers.includes('youtube'), JSON.stringify(r));
+  const list = listImages(db, { who: [{ type: 'field', value: 'youtube', label: 'YouTubers' }], limit: 50 });
+  assert.equal(list.total, 2);
+});

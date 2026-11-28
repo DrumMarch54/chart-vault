@@ -55,7 +55,7 @@
     'grid.size': 'Chart size on the grid (− / +)', 'similar.size': 'Chart size on Similar Charts (− / +)', 'duplicates.size': 'Chart size on Possible Duplicates (− / +)',
     'viewer.similar': 'Similar Charts from a chart', 'viewer.quick': 'Open a chart in the Quick Chart', 'viewer.google': 'Search Google from a chart', 'viewer.more': 'Chart sheet: More', 'viewer.person_chart': 'Chart sheet: open another chart of the person', 'viewer.tab_overview': 'Chart sheet: Overview tab', 'viewer.tab_archetypes': 'Chart sheet: Archetypes tab', 'viewer.tab_reading': 'Chart sheet: Reading tab', 'viewer.tab_ai': 'Chart sheet: Ask AI tab', 'screen.group': 'What This Group Shares', 'grid.group': 'Tag results → What This Group Shares', 'group.open_search': 'What This Group Shares: open a find', 'group.open_chart': 'What This Group Shares: open a chart', 'group.show_weak': 'What This Group Shares: show the weaker finds', 'screen.similar': 'Similar Charts', 'similar.by': 'Similar Charts: rank by one chart', 'similar.compare': 'Similar Charts → Compare',
     'viewer.delete': 'Delete a chart from the chart page', 'duplicates.delete': 'Delete a chart from Possible Duplicates', 'duplicates.keep': 'Keep a duplicate group', 'deleted.restore': 'Put a deleted chart back',
-    'screen.duplicates': 'Possible Duplicates', 'screen.deleted': 'Deleted Charts', 'search.position': 'Search box → a position',
+    'screen.duplicates': 'Possible Duplicates', 'screen.deleted': 'Deleted Charts', 'search.position': 'Search box → a position', 'search.name': 'Search box → a name', 'search.kind': 'Search box → a whole kind of person',
     'viewer.meaning': 'Tap a number on a chart for its meaning', 'quick.meaning': 'Tap a number on the Quick Chart for its meaning', 'meaning.diamond': 'Meaning → open a connected diamond', 'meaning.combo': 'Meaning → open a combination card (With Its Neighbors)', 'meaning.combo_off': 'Meaning → This Is Off on a combination card', 'meaning.combo_write': 'Meaning → Write It (a paid combination card)', 'meaning.show_charts': 'Meaning → show the charts with that number there', 'meaning.course_words': 'Meaning → open the full course words', 'meaning.number_guide': 'Meaning → Show More About a number (your guide)', 'meaning.open_doc': 'Meaning → Open the Document', 'meaning.ask': 'Meaning → Ask About This (paid)',
   };
   const count = (name) => { try { fetch('/api/usage', { method: 'POST', credentials: 'same-origin', keepalive: true, headers: { 'content-type': 'application/json' }, body: JSON.stringify({ name }) }).catch(() => {}); } catch { /* counting never breaks a tap */ } };
@@ -471,7 +471,7 @@
     const $list = h('div', { class: 'suggest hidden' });
     let timer, seq = 0;
     const hide = () => $list.classList.add('hidden');
-    const show = (items, q, who = null, spots = []) => {
+    const show = (items, q, who = null, spots = [], extra = null) => {
       fill($list);
       if (!q && empty) { $list.append(...empty()); $list.classList.toggle('hidden', !$list.children.length); return; }
       learnTags(items);
@@ -485,11 +485,23 @@
         if (!one) $list.append(h('button', { type: 'button', onclick: () => { count('search.name'); onPickName(q); hide(); } }, h('span', { class: 'chip who', style: 'min-height:32px;font-size:15px;pointer-events:none' }, `Everyone named ${q}`), h('span', { class: 'count' }, `${fmtN(who.count)} chart${who.count === 1 ? '' : 's'}`)));
         for (const n of who.names) $list.append(h('button', { type: 'button', onclick: () => { count('search.name'); onPickName(n.name); hide(); } }, h('span', { class: 'chip who', style: 'min-height:32px;font-size:15px;pointer-events:none' }, n.name), h('span', { class: 'count' }, `${fmtN(n.count)} chart${n.count === 1 ? '' : 's'}`)));
       }
+      // A whole kind of person ("YouTubers"): the researched people and the owner's group tag together.
+      for (const k of (extra && extra.kinds) || []) $list.append(h('button', { type: 'button', onclick: () => { count('search.kind'); hide(); go('#/?' + new URLSearchParams({ who: k.who })); } },
+        h('span', { class: 'chip who', style: 'min-height:32px;font-size:15px;pointer-events:none' }, `All ${k.label}`),
+        h('span', { class: 'count' }, `${fmtN(k.charts)} chart${k.charts === 1 ? '' : 's'}`)));
+      const nameRows = new Set(((who && who.names) || []).map((n) => n.name.toLowerCase()));
       const exact = items.some((t) => t.name === q || (t.display || '').toLowerCase() === q.toLowerCase());
       if (allowNew && q && !exact) $list.append(h('button', { type: 'button', onclick: () => { onPick(q); hide(); } }, h('span', {}, `Add new tag “${q}”`), h('span', { class: 'count' }, 'new')));
-      for (const t of items) $list.append(h('button', { type: 'button', onclick: () => { onPick(t.name, t.pickKind); hide(); } },
-        h('span', { class: `chip ${t.kind}`, style: 'min-height:32px;font-size:15px;pointer-events:none' }, pretty(t.name)),
-        h('span', { class: 'count' }, t.pickKind === 'archetype' ? `${fmtN(t.count)} archetype pic${t.count === 1 ? '' : 's'}` : `${fmtN(t.count)} chart${t.count === 1 ? '' : 's'}`)));
+      for (const t of items) {
+        // A tag that reads like a name row but holds more charts is that person's circle (owner 2026-11-28); a
+        // nickname or stage-name tag whose charts are all one person says whose it is ("Penguinz0" -> Moist Critikal).
+        const cov = extra && extra.tags && t.pickKind !== 'archetype' ? extra.tags[t.name] : null;
+        const label = nameRows.has(pretty(t.name).toLowerCase()) ? `${pretty(t.name)}'s Circle` : pretty(t.name);
+        const whose = cov && cov.title && cov.title.toLowerCase() !== pretty(t.name).toLowerCase() ? cov.title : null;
+        $list.append(h('button', { type: 'button', onclick: () => { onPick(t.name, t.pickKind); hide(); } },
+          h('span', { class: `chip ${t.kind}`, style: 'min-height:32px;font-size:15px;pointer-events:none' }, label),
+          h('span', { class: 'count' }, t.pickKind === 'archetype' ? `${fmtN(t.count)} archetype pic${t.count === 1 ? '' : 's'}` : whose || `${fmtN(t.count)} chart${t.count === 1 ? '' : 's'}`)));
+      }
       $list.classList.toggle('hidden', !$list.children.length);
     };
     const refresh = async () => {
@@ -511,9 +523,20 @@
         if (names) items = items.filter((t) => t.kind !== 'position');
         // A tag that reads the same as a chart name listed above it, on as many charts, is the same person twice
         // (owner 2026-11-25, "always two of the same person"): keep only the name row. The tag stays on the chart's page.
-        if (who && who.names) { const seen = new Map(who.names.map((n) => [n.name.toLowerCase(), n.count])); items = items.filter((t) => seen.get(pretty(t.name).toLowerCase()) !== t.count); }
+        // Owner 2026-11-28 ("we just need the name"): a tag whose every chart is already listed under the name typed,
+        // or inside a whole kind offered ("All YouTubers" holds the youtube tag), is left out. A tag that adds charts
+        // (a circle, a nickname, a group) stays. The tag itself stays on every chart's page.
+        let extra = null;
+        if (names && q) {
+          const ep = new URLSearchParams({ q }); for (const t of items) if (t.pickKind !== 'archetype') ep.append('tag', t.name);
+          extra = await api('/api/search/extra?' + ep).catch(() => null);
+          if (extra) {
+            const covered = new Set(extra.kinds.flatMap((k) => k.covers));
+            items = items.filter((t) => { if (t.pickKind === 'archetype') return true; const c = extra.tags[t.name]; return !(covered.has(t.name.toLowerCase()) || (who && who.count && c && c.named === c.count)); });
+          }
+        }
         const spots = names ? await positionSpots(q, items).catch(() => []) : [];
-        if (my === seq) show(items, q, who, spots);
+        if (my === seq) show(items, q, who, spots, extra);
       } catch {}
     };
     $input.addEventListener('input', () => { clearTimeout(timer); timer = setTimeout(refresh, 120); });
