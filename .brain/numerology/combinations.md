@@ -356,3 +356,39 @@ The owner then asked how this gets built; the design talk follows in the chat, n
 mean? By circle, do you mean center? ... please fix that and remember that." A center's main + sub vibration are "in the
 center" (the mind center, the emotion center), never "in the circle", on a card or on the screen. Same day the owner judged
 the Opus-written test cards weaker than Fable's ("this is not as good as it was with Fable"): cards are written by Fable.
+
+## v1.1: how a reading is WORDED (owner 2026-11-27 to 29, the clarity work; v1 stays in .brain/combo-versions/v1/)
+The owner's complaint: "The combination cards are good but often unclear: I have to read lines several times, and
+sometimes I still don't get them." Four ways were shown on one card; the owner picked "one number at a time, then
+both" and then passed four cards written that way ("this is really good", "ok its good").
+- THE SHAPE: short plain paragraphs that read like someone talking. First the one number in its spot, in one or two
+  sentences. Then the other number in its spot. Then the two together: what the person actually does because both
+  are there. Every claim still carries its number in brackets.
+- NO SCAFFOLDING: no bold labels, no bullets inside the reading, no "So:" line ("I don't get ... the way the bullet
+  points are"). The chat's reply rules (bullets, 120 words) are for talking to the owner, NEVER for the card's words.
+- NEVER TELL THE OWNER WHAT THEY KNOW: no "which is stronger", no "the 11/2 is the main one, the 3 only tints it"
+  ("I obviously know which one's the primary vibration ... You don't need to fucking tell me that"). The weighting
+  shows in the wording ("a quieter wish to win"), never as a statement.
+- NO IDIOMS OR LOOSE PHRASES: "afraid of being caught out" was not understood ("What the fuck does that even mean?").
+  Passed instead: "scared of people looking closely at them and finding something wrong". Say the concrete thing.
+  "You need to make sure things make sense": read each line as a stranger would, once; if it needs a second read, rewrite.
+- THE FOUR MODELS, word for word as passed:
+  - Emotion center 11/2 with 3: "Inside, they have a soft heart (11/2). They feel other people's moods and can't say
+    no. / There is also a quieter wish to win and get ahead (3). / They want to get ahead (3), but they won't push for
+    it, because someone might get upset (11/2). Other people move past them, and they end up feeling small."
+  - Mental strategies inner 61/7, outer 71/8: "By nature, their thinking is strict and honest (61/7). They work out
+    what is true and stick to it. / Once their personality gets involved, the same mind starts caring how things come
+    across (71/8). They prepare, polish and rehearse until it looks easy. / The honest side decides what gets said
+    (61/7). The polishing side decides how it is said (71/8). When the polish works really well, the honest side can
+    feel like a fake. / Both sides are scared of people looking closely at them and finding something wrong (61/7,
+    71/8). That is why they hold work back until it is perfect."
+  - Emotion center 15/6 + love life aura 9: "Inside, they run on attraction (15/6). They want to charm people and to
+    be wanted. / With a partner and family, what shows is someone strong, direct and quick to anger (9). / A partner
+    feels very wanted by them (15/6) and also pushed around by them (9). Winning someone over is the exciting part
+    (9). Once they have that person, the wish to be wanted by someone new comes back (15/6)."
+  - Day 9 + surname 16/7: "By personality they are a fighter (9). They act first and think later. / From their family
+    they carry a fear of losing things (16/7). It sits inside, where other people don't see it. / The fear doesn't
+    stop them (16/7). It turns into action, and they go straight at what scares them (9). / Resting is hard. When they
+    stop moving (9), the fear gets loud (16/7), and that is why they overwork."
+- OPEN (asked 2026-11-29, not answered yet): where this reading sits on the card. Nothing in the card's parts, the
+  batches or the app changes until the owner says.
