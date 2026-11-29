@@ -6,6 +6,11 @@ them to read code or run a command. The reply style is injected on every
 message from `.claude/response-style.txt` (hook in `.claude/settings.json`).
 Who they are: `.brain/USER.md`. Why a rule exists: grep `.brain/HISTORY.md`.
 
+## Commands
+- `npm run verify` before saying done (every test + syntax, spends nothing) · `npm test` tests only
+- `node tools/dev-app.mjs` throwaway app with fake charts on 127.0.0.1:3399 (password `dev`)
+- `node tools/report.mjs short|full|screens <dir>` reads the LIVE app (needs LIVE_APP_TOKEN)
+
 ## Deploy
 - Production follows the `main` branch. Push with `git push origin <branch>:main`,
   then check with `git fetch origin main && git rev-parse origin/main`.
@@ -348,7 +353,7 @@ Who they are: `.brain/USER.md`. Why a rule exists: grep `.brain/HISTORY.md`.
   Never loosen a limit to fill an empty screen. The birth year is a position like any other: never corrected away
   (owner: "maybe a certain type of people were born in a certain year").
 - The screen (owner 2026-11-23): ONE list of findings, Solid first, then Strong Lean, then Lean, by size; no section
-  headings. Each card says it plainly: "76 of the 128 Mass Shooters have this (59%). In everyone else in your vault:
+  headings. Each card says it plainly: "76 of the 128 Mass Shooters have this (59%). In ordinary people:
   45%." and explains itself FOR THE GROUP (`writeSummary`, Claude Opus 5.5 with `coreText()`, tool `give_reading`:
   one note per card, what the number means there and what that says about this group; `v: 4`). No separate Reading
   (it only repeated the cards). The search's housekeeping (What Next?, Change Who Is In, cost) sits at the bottom,
@@ -443,9 +448,9 @@ Who they are: `.brain/USER.md`. Why a rule exists: grep `.brain/HISTORY.md`.
   and "DVLP N" (the course's own per-number texts for the day, life path and nexus; `HOME` in meaning.js).
   `GET /api/meaning?pair=&rel=`; screen `public/meaning.js`; numbers carry `data-pos/num/pair/rel` from `numeroscopeSvg`.
 - The page's look (owner 2026-11-20, round two after "one massive blob"): each part has ITS OWN color (`c-spot/name/pair/dia/sub/ask`):
-  band, outline, jump-chip dot and bullets match. Every point has ONE shape (`point`: dot + the course's words, bold words bold, a line
-  between points); In Balance / Out of Balance are solid green / red strips; Quick Gist chips green / red / plain, side topics left out;
-  jump chips one sideways row with short names; a part with no words is one short row. Title Case labels. Nothing reworded.
+  band, outline and bullets match. Every point has ONE shape (`point`: dot + the course's words, bold words bold, a line
+  between points); In Balance / Out of Balance are solid green / red strips; a part with no words is one short row. Title Case
+  labels. Nothing reworded. Quick Gist and jump chips are GONE (number screen design 2026-11-27, above): never bring them back.
 - A circle's pair points (owner 2026-11-07): the course writes a family ("3 + 6 (and 12/3 + 6, 3 + 15/6)"); a point naming
   a compound this chart does not have goes under "Only With 12/3, 15/6 …" with a note (`pairSplit` in meaning.js), never mixed in.
 - Ask About This (owner 2026-11-07): a question box at the foot of every meaning page; Claude Opus 5.5 answers from the
