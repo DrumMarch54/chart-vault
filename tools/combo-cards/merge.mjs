@@ -13,7 +13,7 @@ const OUT = new URL('../../knowledge/combo-cards.json', import.meta.url);
 const SPOTS = new Set(POSITIONS.filter((p) => !p.hidden).map((p) => `${p.chart}.${p.key}`));
 const pairOk = (a, b) => PAIRS.some(([x, y]) => (x === a && y === b) || (x === b && y === a))
   || (a.split('.')[0] === b.split('.')[0] && ['first', 'middle', 'last'].includes(a.split('.')[1]) && ['first', 'middle', 'last'].includes(b.split('.')[1])); // names next to each other
-const PARTS = ['a', 'b', 'phrases', 'position', 'share', 'course', 'reasoning', 'best', 'worst', 'made', 'graded', 'unreviewed', 'written'];
+const PARTS = ['a', 'b', 'phrases', 'reading', 'position', 'share', 'course', 'reasoning', 'best', 'worst', 'made', 'graded', 'unreviewed', 'written'];
 const str = (x) => typeof x === 'string' && x.trim().length > 0;
 
 const cards = {};
@@ -28,7 +28,7 @@ for (const f of fs.readdirSync(DIR).filter((x) => x.endsWith('.json')).sort()) {
     if (!pairOk(c.a.spot, c.b.spot)) { bad(`${c.a.spot} and ${c.b.spot} are not a combination (server/neighbors.js PAIRS)`); continue; }
     for (const k of Object.keys(c)) if (!PARTS.includes(k)) bad(`unknown part "${k}"`);
     if (!Array.isArray(c.phrases) || !c.phrases.length || !c.phrases.every(str)) bad('needs at least one phrase');
-    if (!str(c.position)) bad('needs By Position');
+    if (!str(c.position) && !(Array.isArray(c.reading) && c.reading.length && c.reading.every(str))) bad('needs The Reading (v1.1) or By Position');
     if (c.share && (!['What They Share', 'What Sets Them Apart'].includes(c.share.title) || !str(c.share.text))) bad('share needs the title What They Share or What Sets Them Apart, and text');
     if (c.course && !str(c.course.text)) bad('course needs text');
     if (c.reasoning && (!Array.isArray(c.reasoning) || !c.reasoning.every(str))) bad('reasoning is a list of points');

@@ -6,7 +6,9 @@
 // graded (combination-cards-graded.md) and the writing brief (tools/combo-cards/BRIEF.md) as a cached system prompt, then
 // the pair: both spots and what they are, the course's short points for each number in its spot, the course's words on
 // the two numbers together, and each number's general guide. A card is written ONCE per pair (spots + numbers, never
-// the person), kept in data/combo-cards-app.json, and free on every chart with that pair after.
+// the person), kept in data/combo-cards-app-v11.json, and free on every chart with that pair after.
+// v1.1 (owner 2026-11-30): the card is written in the plain-talk style, THE READING in place of By Position and My
+// Reasoning (combinations.md "v1.1"); it can be written beside a card a chat wrote, so both can be compared.
 import fs from 'node:fs';
 import { callModel, estimate, textOf, AiError } from './ai.js';
 import { bitsFor, guideFor, shortLabel } from './meaning.js';
@@ -26,8 +28,9 @@ let SYSTEM = null;
 function system() {
   if (SYSTEM) return SYSTEM;
   SYSTEM = [
-    'You write ONE combination card for a numerology app (Chaldean numerology, the Numerologist PRO course). The owner is a trained numerologist reading on a phone. Follow the writing brief, the playbook and every owner correction below to the letter; match the graded model cards in density and tone. Course words come only from the material given; your own reasoning goes in My Reasoning. Every claim carries its number in brackets. Write "they". Never the word "circle": a center\'s two numbers are "in the center". Two numbers a card. American English.',
-    'Return JSON only, in the schema given: phrases (exactly three, Title Case, best first), position (By Position), share ({ title: "What They Share" or "What Sets Them Apart", text }, or an empty title and text when nothing is shared or set apart), course ({ about: who or where the quote is about, text: the quote in double quotes }, or both empty when the material has no words on these two numbers together), reasoning (separate points), best, worst, made (one line when the two make a third number in the chart, else empty), primary ("a" or "b": the more dominant position).',
+    'You write ONE combination card for a numerology app (Chaldean numerology, the Numerologist PRO course). The owner is a trained numerologist reading on a phone. Follow the writing brief, the playbook and every owner correction below to the letter; match the graded model cards in density and tone. Course words come only from the material given; your own reasoning goes in The Reading, built on them. Every claim carries its number in brackets. Write "they". Never the word "circle": a center\'s two numbers are "in the center". Two numbers a card. American English.',
+    'VERSION 1.1 OVERRIDES the older parts below: the card has NO By Position and NO My Reasoning. In their place is THE READING (the playbook\'s section "v1.1: how a reading is WORDED", its four model readings are the model for wording; the graded cards are models for what to say, not for how to word it): 3 or 4 short plain paragraphs that read like someone talking. First the one number in its spot, then the other in its spot, then what the person actually does because both are there. No labels, no bullets, no "So:", no idioms, never "which is stronger" or "the main one": a sub vibration shows only in the wording ("a quieter wish to ..."). Each sentence must make sense to a stranger on one read. Every claim still carries its number in brackets.',
+    'Return JSON only, in the schema given: phrases (exactly three, Title Case, best first), reading (the paragraphs, one string each), share ({ title: "What They Share" or "What Sets Them Apart", text }, or an empty title and text when nothing is shared or set apart), course ({ about: who or where the quote is about, text: the quote in double quotes }, or both empty when the material has no words on these two numbers together), best, worst, made (one line when the two make a third number in the chart, else empty), primary ("a" or "b": the more dominant position).',
     '=== WRITING BRIEF (tools/combo-cards/BRIEF.md) ===', read('tools/combo-cards/BRIEF.md'),
     '=== THE PLAYBOOK (.brain/numerology/combinations.md) ===', read('.brain/numerology/combinations.md'),
     '=== THE CARDS THE OWNER GRADED (.brain/numerology/combination-cards-graded.md) ===', read('.brain/numerology/combination-cards-graded.md'),
@@ -36,13 +39,12 @@ function system() {
 }
 const SCHEMA = {
   type: 'object', additionalProperties: false,
-  required: ['phrases', 'position', 'share', 'course', 'reasoning', 'best', 'worst', 'made', 'primary'],
+  required: ['phrases', 'reading', 'share', 'course', 'best', 'worst', 'made', 'primary'],
   properties: {
     phrases: { type: 'array', items: { type: 'string' } },
-    position: { type: 'string' },
+    reading: { type: 'array', items: { type: 'string' } },
     share: { type: 'object', additionalProperties: false, required: ['title', 'text'], properties: { title: { type: 'string' }, text: { type: 'string' } } },
     course: { type: 'object', additionalProperties: false, required: ['about', 'text'], properties: { about: { type: 'string' }, text: { type: 'string' } } },
-    reasoning: { type: 'array', items: { type: 'string' } },
     best: { type: 'string' }, worst: { type: 'string' }, made: { type: 'string' },
     primary: { type: 'string', enum: ['a', 'b'] },
   },
@@ -106,11 +108,11 @@ async function write(key, { label = '' } = {}) {
   const [first, second] = j.primary === 'b' ? [b, a] : [a, b];
   const card = {
     a: { spot: first.spot, sum: first.sum }, b: { spot: second.spot, sum: second.sum },
-    phrases: (j.phrases || []).filter(Boolean).slice(0, 3), position: j.position,
+    phrases: (j.phrases || []).filter(Boolean).slice(0, 3), reading: (j.reading || []).filter(Boolean),
     ...(j.share && j.share.title && j.share.text ? { share: { title: /Apart/.test(j.share.title) ? 'What Sets Them Apart' : 'What They Share', text: j.share.text } } : {}),
     ...(j.course && j.course.text ? { course: { about: j.course.about || '', text: j.course.text } } : {}),
-    reasoning: (j.reasoning || []).filter(Boolean), best: j.best, worst: j.worst, ...(j.made ? { made: j.made } : {}),
-    by: 'app', model: model.label, usd, seconds, written: new Date().toISOString().slice(0, 10),
+    best: j.best, worst: j.worst, ...(j.made ? { made: j.made } : {}),
+    v: '1.1', by: 'app', model: model.label, usd, seconds, written: new Date().toISOString().slice(0, 10),
   };
   saveAppCard(key, card);
   return card;

@@ -424,6 +424,10 @@ Who they are: `.brain/USER.md`. Why a rule exists: grep `.brain/HISTORY.md`.
   about 35¢" button: Claude Fable 5.2, effort medium (`MODELS.card`), through server/ai.js; the playbook, the graded cards
   and the brief are the cached system prompt (`server/combo-write.js`). Written once per pair, kept in
   data/combo-cards-app.json (`server/combo-store.js`), marked "New · For You to Grade" with its model and cost on the card.
+  v1.1 (owner 2026-11-30): the paid card is written in the plain-talk style, THE READING (paragraphs) in place of By Position
+  and My Reasoning; "Write It in the New Style" sits on every chat-written card too (both kept, the new one first). Paid
+  v1.1 cards live in data/combo-cards-app-v11.json; the v1 paid cards were reset and stay as the backup in combo-cards-app.json.
+  No more chat-written batches: new cards come from the owner's paid tap.
   NEVER say "circle" for a center (owner 2026-11-27): a center's two numbers are "in the center".
 - SPEND BY KIND (owner 2026-11-27: "see how much I've spent on what"): every paid call is booked under an area from its
   `what` label (`AREAS` in ai.js; a new paid feature needs its row there) and the last 200 calls are kept in data/ai.json;

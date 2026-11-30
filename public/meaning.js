@@ -223,10 +223,12 @@
       return h('div', { class: 'nc-card' },
         h('div', { class: 'nc-head' }, chip(c.a), h('span', { class: 'nc-plus' }, '+'), chip(c.b), tag),
         h('div', { class: 'nc-phr' }, h('span', { class: 'main' }, c.phrases[0]), c.phrases.length > 1 ? h('span', { class: 'alt' }, c.phrases.slice(1).join(' · ')) : null),
-        ncPart('By Position', h('p', {}, ...withNums(c.position))),
+        // v1.1 (owner 2026-11-30): The Reading, plain paragraphs, in place of By Position and My Reasoning
+        c.reading && c.reading.length ? ncPart('The Reading', h('div', { class: 'nc-read' }, ...c.reading.map((t) => h('p', {}, ...withNums(t))))) : null,
+        !(c.reading && c.reading.length) && c.position ? ncPart('By Position', h('p', {}, ...withNums(c.position))) : null,
         c.share ? ncPart(c.share.title, h('p', {}, ...withNums(c.share.text))) : null,
         c.course ? ncPart('What the Course Says', h('div', { class: 'nc-quote' }, c.course.about ? h('small', {}, `Of ${c.course.about}:`) : null, h('div', {}, ...withNums(c.course.text)))) : null,
-        c.reasoning && c.reasoning.length ? ncPart('My Reasoning', h('div', { class: 'mblk mpts nc-pts' }, ...c.reasoning.map((t) => h('div', { class: 'mpt' }, h('i', { class: 'mdot', 'aria-hidden': 'true' }), h('div', { class: 'mpt-x' }, ...withNums(t))))),
+        !(c.reading && c.reading.length) && c.reasoning && c.reasoning.length ? ncPart('My Reasoning', h('div', { class: 'mblk mpts nc-pts' }, ...c.reasoning.map((t) => h('div', { class: 'mpt' }, h('i', { class: 'mdot', 'aria-hidden': 'true' }), h('div', { class: 'mpt-x' }, ...withNums(t))))),
           h('div', { class: 'nc-mine' }, 'Past the course: reasoning from the two numbers.')) : null,
         c.best ? ncPart('At Its Best', h('div', { class: 'nc-best' }, ...withNums(c.best))) : null,
         c.worst ? ncPart('At Its Worst', h('div', { class: 'nc-worst' }, ...withNums(c.worst))) : null,
@@ -386,30 +388,39 @@
         const pairLabel = (x) => `${chartName(m)} ${spotName(m)} ${m.text} + ${nbLabel(x)}`;
         const openNb = (x) => () => {
           count('meaning.combo');
-          if (!x.card && !x.asked) { x.asked = true; api('/api/combo/wanted', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ key: x.key, label: pairLabel(x) }) }).catch(() => {}); }
-          const $box = h('div', {}, x.card ? comboCard(x.card, x.key, pairLabel(x)) : missingCard(x));
-          subScreen(`${m.text} + ${x.text}`, `${spotName(m)} and ${spotName(x)}`, x.kind === 'circle' ? 'In the Same Center' : x.chart !== m.chart ? `${chartName(m)} and ${chartName(x)}` : chartName(m), $box);
+          if (!x.card && !x.paid && !x.asked) { x.asked = true; api('/api/combo/wanted', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ key: x.key, label: pairLabel(x) }) }).catch(() => {}); }
+          subScreen(`${m.text} + ${x.text}`, `${spotName(m)} and ${spotName(x)}`, x.kind === 'circle' ? 'In the Same Center' : x.chart !== m.chart ? `${chartName(m)} and ${chartName(x)}` : chartName(m), cardsOf(x));
         };
+        // owner 2026-11-30: the chat-written cards stay; the new style can be written beside any of them (paid)
+        function cardsOf(x) {
+          if (!x.card) return x.paid ? comboCard(x.paid, x.key, pairLabel(x)) : missingCard(x);
+          const old = comboCard(x.card, x.key, pairLabel(x));
+          if (x.paid) return h('div', {}, comboCard(x.paid, x.key, pairLabel(x)), h('div', { class: 'nc-before' }, 'The Card Written Before'), old);
+          return h('div', {}, writeBox(x, { title: 'Write It in the New Style', intro: 'Paid: the AI writes this pair again in the new plain style, beside the card below. About half a minute.' }), old);
+        }
         // Not written yet: noted for the writing chats (free), and Write It (owner 2026-11-27: a paid call, one card,
         // the price on the button before the tap and on the card after it; kept for every chart with this pair).
         function missingCard(x) {
-          const $btn = h('button', { type: 'button', class: 'btn btn-primary btn-block' }, 'Write It');
-          const $note = h('div', { class: 'muted small' }, 'Paid: written by the AI from the course and the card rules. About half a minute.');
-          const $wrap = h('div', { class: 'stack' },
+          return h('div', { class: 'stack' },
             h('div', { class: 'ns-src none' }, h('i', { class: 'ns-src-i', 'aria-hidden': 'true' }), h('div', { class: 'ns-src-t' }, h('b', {}, 'No Card Written Yet'), h('span', {}, 'Opening it put it on the list for the next writing chat (free), or write it now.'))),
-            h('div', { class: 'nc-write' }, $btn, $note),
+            writeBox(x, { title: 'Write It', intro: 'Paid: written by the AI from the course and the card rules. About half a minute.' }),
             x.pairWords ? slab('What the Course Says About the Two in One Center', 'pair') : null,
             x.pairWords ? wordsBody({ bits: pairSplit(x.pairWords.bits, [m.text, x.text]), passages: x.pairWords.passages, empty: '' }) : null);
-          api('/api/combo/estimate?' + new URLSearchParams({ key: x.key })).then((e) => { if (!$btn.disabled) $btn.textContent = `Write It · about ${cents(e.usd)}`; }).catch(() => {});
+        }
+        function writeBox(x, { title, intro }) {
+          const $btn = h('button', { type: 'button', class: 'btn btn-primary btn-block' }, title);
+          const $note = h('div', { class: 'muted small' }, intro);
+          const $wrap = h('div', { class: 'nc-write' }, $btn, $note);
+          api('/api/combo/estimate?' + new URLSearchParams({ key: x.key })).then((e) => { if (!$btn.disabled) $btn.textContent = `${title} · about ${cents(e.usd)}`; }).catch(() => {});
           $btn.onclick = async () => {
             count('meaning.combo_write');
             $btn.disabled = true; $btn.textContent = 'Writing… about half a minute';
             try {
               const r = await api('/api/combo/write', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ key: x.key, label: pairLabel(x) }) });
-              x.card = withLabels(r.card);
-              fill($wrap, comboCard(x.card, x.key, pairLabel(x)));
-              if (connWhich === 'nb' && tab === 'conn') pickTab('conn');
-            } catch (err) { $btn.disabled = false; $btn.textContent = 'Write It'; $note.textContent = err.message; $note.className = 'err small'; }
+              x.paid = withLabels(r.card);
+              $wrap.replaceWith(h('div', {}, comboCard(x.paid, x.key, pairLabel(x)), x.card ? h('div', { class: 'nc-before' }, 'The Card Written Before') : null));
+              if (connWhich === 'nb' && tab === 'conn') pickTab('conn'); // the row under the screen shows the new phrase
+            } catch (err) { $btn.disabled = false; $btn.textContent = title; $note.textContent = err.message; $note.className = 'err small'; }
           };
           return $wrap;
         }
@@ -426,7 +437,7 @@
           const heads = { made: `What Makes This ${num}`, helps: `What This ${num} Helps Make`, any: 'Diamonds' };
           const diaList = () => ['made', 'helps', 'any'].flatMap((k) => { const rs = dias.filter((r) => role(r) === k); return rs.length ? [slab(heads[k], 'dia'), card2(...rs.map((r) => item(r.text, short(r), diaSub(r), null, openDia(r))))] : []; });
           const nbList = () => [h('div', { class: 'ns-what' }, `${m.text} read together with a number beside it. Tap one for its combination card.`),
-            card2(...nbs.map((x) => item(x.text, x.kind === 'circle' ? spotName(x) : `${x.chart !== m.chart ? `${chartName(x)} ` : ''}${spotName(x)}`, x.card ? x.card.phrases[0] : x.kind === 'circle' ? 'In the Same Center · No card yet' : 'No card yet', null, openNb(x))))];
+            card2(...nbs.map((x) => item(x.text, x.kind === 'circle' ? spotName(x) : `${x.chart !== m.chart ? `${chartName(x)} ` : ''}${spotName(x)}`, (x.paid || x.card) ? (x.paid || x.card).phrases[0] : x.kind === 'circle' ? 'In the Same Center · No card yet' : 'No card yet', null, openNb(x))))];
           const show = (w) => { connWhich = w; $d.className = w === 'dia' ? 'on' : ''; $n.className = w === 'nb' ? 'on' : ''; fill($list, ...(w === 'dia' ? (dias.length ? diaList() : [h('div', { class: 'ns-empty' }, `${m.text} here makes no diamond.`)]) : (nbs.length ? nbList() : [h('div', { class: 'ns-empty' }, `${m.text} here has no number beside it.`)]))); };
           $d.onclick = () => show('dia'); $n.onclick = () => show('nb');
           show(connWhich);
