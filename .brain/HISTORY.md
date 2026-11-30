@@ -1140,3 +1140,12 @@ carry the older rule; update them from a chat in those repos (never push to a si
 
 ## 2026-11-27 Charts still showing the screenshot: list emptied
 The 24 charts with no name and date: 18 had no picture at all (tag-file leftovers: two tests, three question tags, first names only), 6 were year-row tables or an unnamed hand-drawn chart. None could be drawn. Owner chose "Delete all 24"; done through DELETE /api/images/:id, all restorable from Settings -> Deleted Charts. Reminder rule in CLAUDE.md retired.
+
+## 2026-11-28 Search box: one chip per person, groups as whole kinds
+Owner: "get rid of the double or triple chips ... we just need the name", but keep nicknames/stage names
+(Penguinz0, Chris Angel), a person's circle (Jake Paul tag on Nick Crompton) and groups (YouTube, Rapper).
+Live count then: 1,048 name tags, 681 exactly the chart's name, 367 not. Fix: `/api/search/extra`
+(`tagCoverage` in titles.js, `suggestKinds` in people.js). A tag whose charts are all found by the typed name,
+or inside a whole kind offered, is hidden; a tag with more charts than the name reads "X's Circle"; a nickname
+tag shows whose it is. `FIELD_TAGS` (people.js) puts the owner's group tags into the matching kind everywhere
+`whoSql` is used (list, What This Group Shares, Research's vault people, Kinds of People counts).

@@ -110,8 +110,40 @@ export function personFor(db, imageId) {
 export function parseWho(list) {
   return (list || []).map((s) => { const i = String(s).indexOf(':'); const type = String(s).slice(0, i), value = String(s).slice(i + 1); return LISTS[type] && LISTS[type][value] ? { type, value, label: LISTS[type][value] } : null; }).filter(Boolean);
 }
+// The owner's own group tags that mean a kind of person (owner 2026-11-28: "mesh it with what you already know"):
+// a chart tagged "youtube" is among the YouTubers even with no researched record. Tags exactly as stored, lower case.
+export const FIELD_TAGS = {
+  youtube: ['youtube', 'youtuber', 'youtubr'], rapper: ['rapper'], influencer: ['influencer'], music: ['music'],
+  comedy: ['comedian', 'comdey', 'comedy'], politics: ['politics'], tech: ['tech'], occult: ['occult'], cult: ['cult'],
+  business: ['business'], spirituality: ['spiritual'],
+};
 export function whoSql(who, params) {
-  return (who || []).map((w) => { params.push(w.type, w.value); return ' AND i.id IN (SELECT c.image_id FROM person_charts c JOIN person_marks m ON m.person_id = c.person_id WHERE m.type = ? AND m.value = ?)'; }).join('');
+  return (who || []).map((w) => {
+    params.push(w.type, w.value);
+    const tags = w.type === 'field' ? FIELD_TAGS[w.value] || [] : [];
+    params.push(...tags);
+    const tagged = tags.length ? ` OR i.id IN (SELECT it.image_id FROM image_tags it JOIN tags t ON t.id = it.tag_id WHERE lower(t.name) IN (${tags.map(() => '?').join(',')}))` : '';
+    return ` AND (i.id IN (SELECT c.image_id FROM person_charts c JOIN person_marks m ON m.person_id = c.person_id WHERE m.type = ? AND m.value = ?)${tagged})`;
+  }).join('');
+}
+
+// The search box (owner 2026-11-28): typing "youtub" or "rapper" offers the whole kind ("YouTubers"), the researched
+// people and the owner's group tag together, and names the tags it already covers so the box shows them once.
+export function suggestKinds(db, q) {
+  const w = String(q || '').trim().toLowerCase().replace(/\s+/g, ' ');
+  if (w.length < 3) return [];
+  const out = [];
+  for (const [type, list] of [['field', FIELDS], ['flag', FLAGS]]) {
+    for (const [value, label] of Object.entries(list)) {
+      if (value === 'other') continue;
+      const words = [label.toLowerCase(), value.replace(/_/g, ' '), ...(type === 'field' ? FIELD_TAGS[value] || [] : [])];
+      if (!words.some((x) => x.startsWith(w) || x.split(/[\s-]+/).some((p) => p.startsWith(w)) || w.startsWith(x))) continue;
+      const params = [], sql = whoSql([{ type, value }], params);
+      const charts = db.prepare(`SELECT count(*) c FROM images i WHERE i.kind = 'chart' ${sql}`).get(...params).c;
+      if (charts) out.push({ who: `${type}:${value}`, label, charts, covers: type === 'field' ? FIELD_TAGS[value] || [] : [] });
+    }
+  }
+  return out.sort((a, b) => b.charts - a.charts).slice(0, 4);
 }
 
 // Every kind of person in the vault with how many people and charts it has, biggest first inside each list.
@@ -119,7 +151,14 @@ export function peopleKinds(db) {
   const rows = db.prepare(`SELECT m.type, m.value, count(DISTINCT m.person_id) people, count(DISTINCT c.image_id) charts
     FROM person_marks m JOIN person_charts c ON c.person_id = m.person_id GROUP BY m.type, m.value`).all();
   const list = (type) => rows.filter((r) => r.type === type && r.charts).map((r) => ({ who: `${type}:${r.value}`, label: markLabel(type, r.value), people: r.people, charts: r.charts })).sort((a, b) => b.people - a.people || a.label.localeCompare(b.label));
-  return { ...peopleStats(db), fields: list('field'), flags: list('flag'), kinds: list('kind'), deaths: list('death') };
+  // A kind's charts include the owner's group tags for it (FIELD_TAGS), counted the same way as its list.
+  const fields = Object.keys(FIELDS).map((value) => {
+    const r = rows.find((x) => x.type === 'field' && x.value === value);
+    const params = [], sql = whoSql([{ type: 'field', value }], params);
+    const charts = db.prepare(`SELECT count(*) c FROM images i WHERE i.kind = 'chart' ${sql}`).get(...params).c;
+    return { who: `field:${value}`, label: FIELDS[value], people: r ? r.people : 0, charts };
+  }).filter((r) => r.charts).sort((a, b) => b.people - a.people || b.charts - a.charts || a.label.localeCompare(b.label));
+  return { ...peopleStats(db), fields, flags: list('flag'), kinds: list('kind'), deaths: list('death') };
 }
 
 // About cards worth the owner's look (owner 2026-11-20: "make it clear what's going on"): the birth date online differs

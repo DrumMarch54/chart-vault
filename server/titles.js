@@ -101,3 +101,21 @@ export function suggestNames(db, q, { kind = 'chart', limit = 12 } = {}) {
 }
 
 function escapeLike(s) { return s.replace(/[\\%_]/g, (c) => '\\' + c); }
+
+// For the search box (owner 2026-11-28, "just the name"): per tag, how many of its charts are already found by the
+// name typed (`named`, the same word-start match as suggestNames) and, when they all share one name, that name
+// (`title`): a nickname tag ("Penguinz0") then says whose it is. A tag whose charts are all `named` is shown once.
+export function tagCoverage(db, q, tags, { kind = 'chart' } = {}) {
+  const w = clean(q).toLowerCase(), out = {};
+  for (const name of (tags || []).slice(0, 60)) {
+    const rows = db.prepare(`SELECT i.id, i.title FROM images i JOIN image_tags it ON it.image_id = i.id JOIN tags t ON t.id = it.tag_id
+      WHERE t.name = ? AND i.kind = ?`).all(String(name), kind);
+    if (!rows.length) continue;
+    let named = 0;
+    if (w) { const params = [String(name), kind]; named = db.prepare(`SELECT count(*) c FROM images i JOIN image_tags it ON it.image_id = i.id JOIN tags t ON t.id = it.tag_id
+      WHERE t.name = ? AND i.kind = ? AND i.title IS NOT NULL AND i.title != '' ${nameSql(w, params)}`).get(...params).c; }
+    const titles = [...new Set(rows.map((r) => r.title).filter(Boolean))];
+    out[name] = { count: rows.length, named, title: titles.length === 1 && rows.every((r) => r.title) ? titles[0] : null };
+  }
+  return out;
+}
