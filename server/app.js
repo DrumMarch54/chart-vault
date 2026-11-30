@@ -27,7 +27,7 @@ import { factsFor } from './facts.js';
 import { meaningFor, countWith } from './meaning.js';
 import { noteWanted, noteOff, validKey } from './combo-notes.js';
 import { writeCard, cardEstimate, cardsWriting } from './combo-write.js';
-import { cardFor } from './neighbors.js';
+import { paidCardFor } from './neighbors.js';
 import { findInDoc, docWindow, findNumberSection, findPhrase } from './doc.js';
 import { askAboutSpot, spotContext } from './spot-ask.js';
 import { wordsFor, wordInfo } from './words.js';
@@ -311,7 +311,7 @@ export function createApp(db, { log = console.log } = {}) {
   app.get('/api/combo/estimate', (req, res) => {
     const key = String(req.query.key || '');
     if (!validKey(key)) return res.status(400).json({ error: 'That pair is not one the app knows.' });
-    res.json({ usd: cardEstimate(key), written: !!cardFor(key) });
+    res.json({ usd: cardEstimate(key), written: !!paidCardFor(key) });
   });
   app.post('/api/combo/write', express.json({ limit: '4kb' }), async (req, res, next) => {
     const b = req.body || {};

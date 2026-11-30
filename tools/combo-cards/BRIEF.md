@@ -1,5 +1,8 @@
 # Writing combination cards (for a Claude session)
 
+**Stopped 2026-11-30 (owner): no more chat-written batches. New cards come from the owner's paid tap in the app
+(server/combo-write.js, the v1.1 style). Keep this brief only as the record of how the 155 cards were made.**
+
 The number screen's "With Its Neighbors" rows open a CARD for two numbers that sit together (server/neighbors.js says
 which pairs count). The owner does not pay for cards in the app: Claude sessions write them here, ahead of time.
 

@@ -397,3 +397,8 @@ both" and then passed four cards written that way ("this is really good", "ok it
   "This way you're interpreting combinations is what we want to do now from this point forward."
 - The owner did not know the names "By Position" and "My Reasoning": say "sections on the combination card screen"
   and list them, never name a part bare.
+- 2026-11-30, HOW v1.1 CARDS ARE MADE: by the owner's PAID TAP in the app, not by chats ("You don't need to rewrite all
+  of those because we're doing paid calls ... It should just all be by selection"). The 155 chat-written cards stay ("You
+  can keep the 155"), and every one of them gets the paid "Write It in the New Style" button "so I can see that reading
+  with it". The paid cards written before v1.1 were reset (kept as a backup on the server). A chat started rewriting all
+  155 in this chat without asking and was stopped: never batch-rewrite cards; the owner chooses which.

@@ -321,7 +321,7 @@ html[data-style="glass"] .pyr .n-blue, html[data-style="blueprint"] .pyr .n-blue
 .yrows .now { box-shadow: inset 0 3px 0 #e0a528, inset 0 -3px 0 #e0a528, inset 0 0 0 100px rgba(240, 182, 74, .42); }
 .yrows .yv.num.now { background: var(--accent); color: #1b1f2a; }
 .yrows .yv.ps.num.now { background: #f6d48e; color: #1b1f2a; }
-.nowtag { display: inline-block; align-self: flex-start; font-style: normal; font-size: 10px; font-weight: 800; letter-spacing: .04em; text-transform: uppercase; padding: 1px 6px; border-radius: 6px; background: #e0a528; color: #1b1f2a; margin-bottom: 2px; }
+.nowtag { display: inline-block; align-self: flex-start; font-style: normal; font-size: 10px; font-weight: 800; padding: 1px 6px; border-radius: 6px; background: #e0a528; color: #1b1f2a; margin-bottom: 2px; }
 .period { position: relative; }
 .period.cur { box-shadow: inset 0 0 0 2px #e0a528; }
 .period .nowtag { align-self: center; margin: 0 0 1px; }
@@ -828,6 +828,9 @@ html[data-theme="dark"]:not(.light) .mpop { --p-spot: #f0b64a; --p-name: #ff8fb8
 .nc-foot { border-top: 1px solid var(--panel2); padding: 10px 12px 12px; display: flex; flex-direction: column; gap: 8px; }
 .nc-offbox[hidden] { display: none; }
 .nc-write { padding: 0 14px 12px; display: flex; flex-direction: column; gap: 6px; }
+.nc-read p { margin: 0 0 10px; line-height: 1.5; }
+.nc-read p:last-child { margin-bottom: 0; }
+.nc-before { margin: 14px 10px 0; font-size: 13px; font-weight: 600; color: var(--muted); }
 .ai-log-row { padding: 8px 0; border-top: 1px solid var(--panel2); }
 .ai-log-row:first-child { border-top: 0; }
 .ai-log-top { display: flex; justify-content: space-between; gap: 10px; }
