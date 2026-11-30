@@ -167,11 +167,7 @@ test('every card from a course PDF says its book and page; a hand-written point 
   assert.equal(pillar.passages[0].book, 'Psyche book'); assert.equal(pillar.passages[0].page, 51);
   const od = meaningFor({ chart: 'essence', position: 'outerDiamond', sum: 14 });
   assert.equal(od.passages[0].book, 'Essence appendix'); assert.equal(od.passages[0].page, 18); assert.ok(od.passages[0].pageEnd >= 18);
-  const day = meaningFor({ chart: 'essence', position: 'day', sum: 14 });
-  const path = day.bits.groups.find((g) => g.title === 'Path to Integration');
-  assert.ok(path && path.points[0].includes('69/6') && path.points[0].includes('36/9'), 'the Diamond Method path for the 14th');
-  assert.deepEqual(path.cites[0], { book: 'Diamond Method book', page: 43 });
-  assert.equal(day.bits.groups.indexOf(path), day.bits.groups.length - 1, 'the path comes after the page\'s own points');
+  // (the Diamond Method's Path to Integration on a day page was taken off, owner 2026-11-28: see the test below)
   const rule = meaningFor({ chart: 'vocation', position: 'heartExtra', sum: 13 }).bits.groups.find((g) => g.title === 'When Choosing a Name');
   assert.ok(rule && /secondary vibration/.test(rule.points[0])); assert.equal(rule.cites[0].page, 4);
   assert.ok(!meaningFor({ chart: 'name', position: 'heartExtra', sum: 13 }).bits?.groups.some((g) => g.title === 'When Choosing a Name'), 'the booklet rules are for the sub-charts only');
@@ -448,4 +444,18 @@ test('psyche spots read the personal reports first: teenage aura, challenge numb
   assert.equal(first('outer', 'lowerLeft', 6).heading, 'THE NUMBER 6 IN THE TWENTIES');
   assert.doesNotMatch(first('outer', 'upperRight', 10).text, /combination of the|heart cent/i, 'only the number in the spot');
   assert.notEqual(first('name', 'upperRight', 10).source, 'psyche-report-teenage-aura', 'never on the name chart');
+});
+
+// The number screen's box (owner 2026-11-28: "I don't know exactly what I'm looking at"): each passage says whether the
+// course wrote it for this exact spot or a similar one; the day page carries no Path to Integration.
+test('each passage says whether it is about this exact spot or a similar one', async () => {
+  const { meaningFor, fitOf } = await import('../server/meaning.js');
+  const love = meaningFor({ chart: 'name', position: 'lowerRight', sum: 11 });
+  assert.ok(love.passages.length && love.passages.every((p) => p.fit === 'kind'), 'the love aura 11/2 has only "AURA 11/2" words: a similar spot');
+  const friends = meaningFor({ chart: 'name', position: 'upperRight', sum: 11 });
+  assert.ok(friends.passages.some((p) => p.fit === 'exact'), '"Number 11 as the friends aura" is this exact spot');
+  assert.equal(fitOf('outer', 'pillar', { source: 'psyche-book', heading: 'Psyche Pillar Digit Sum 1 (the digit sum of 19)' }), 'kind');
+  assert.equal(fitOf('outer', 'upperLeft', { source: 'name-chart-auras', heading: 'Brand Aura: > 9 as brand Aura' }), 'kind', 'the name chart brand aura is not the psyche upper left aura');
+  const day = meaningFor({ chart: 'essence', position: 'day', sum: 12 });
+  assert.ok(!day.bits || !day.bits.groups.some((g) => /integration/i.test(g.title)), 'no Path to Integration on a day page');
 });

@@ -1,9 +1,9 @@
 /* What a number means where it sits. Tap a number on a drawn chart (the viewer, the Quick Chart) once and an
-   outline goes round it; tap it again and this page opens: the course's words for that number in that position,
-   whether it is balanced there, the name chart's words for the same spot on a sub-chart, the number in general,
-   the diamonds it makes or helps make (diamonds are not drawn; server/connections.js), the number it shares a
-   center's circle with ("7 and 13/4 in the mind center"), and buttons to see every vault chart with the same
-   number in the same spot. The server does the lookup (GET /api/meaning, server/meaning.js); nothing here guesses a
+   outline goes round it; tap it again and this page opens, three tabs the same on every spot: This Spot (the
+   course's words for that number in that position, a box saying whether they were written for this exact spot,
+   borrowed from a similar one, or there are none; whether it is balanced there; the charts with it there), The
+   Number (the owner's guide, the number anywhere) and Connections (the diamonds it makes or is made from,
+   server/connections.js, and the numbers beside it with their combination cards). Ask sits at the foot. The server does the lookup (GET /api/meaning, server/meaning.js); nothing here guesses a
    meaning. app.js hands over its plumbing through Meaning.install. */
 (function (root) {
   'use strict';
@@ -90,20 +90,16 @@
     // "Course Words": the card's foot names those books and pages, so every point can be checked in the book.
     // a book page ("Essence book p. 47") or the minute of a lecture ("Sub-chart Rules lecture at 8:07")
     const cite = (c) => (c && c.book ? h('span', { class: 'mcite' }, `${c.book}${c.page ? ` p. ${c.page}` : c.at ? ` at ${c.at.replace(/^0/, '')}` : ''}`) : null);
+    const docTitle = (t) => String(t).replace(/^[A-Z][A-Za-z0-9-]*-v\d+\s*\((.+)\)$/, '$1'); // "NU-Superdates-INT-v1 (Success Codes & Superdates)"
     const bookPages = (passages) => {
       const by = new Map(), docs = [];
       for (const p of passages) {
         if (p.book && p.page) { const r = by.get(p.book) || { a: p.page, b: p.pageEnd || p.page }; r.a = Math.min(r.a, p.page); r.b = Math.max(r.b, p.pageEnd || p.page); by.set(p.book, r); }
-        else if (p.title && !docs.includes(p.title)) docs.push(p.title);
+        else if (p.title && !docs.includes(docTitle(p.title))) docs.push(docTitle(p.title));
       }
       return [...[...by].map(([book, r]) => `${book} ${r.a === r.b ? `p. ${r.a}` : `pp. ${r.a}–${r.b}`}`), ...docs];
     };
-    // The number screen (owner's design 2026-11-27, .brain/PLAN-number-screen.md, mockup .brain/mockups/number-screen.html):
-    // the band once (number, the spot's course name, chart, the number's title), one line on what the spot is, then
-    // labeled parts: 1 the number in this spot (the short points as In Balance / Out of Balance strips, the full
-    // course words behind one button), 2 about the number in general (one folded row), 3 the connected diamonds
-    // (only the ones this number makes or helps make, server/connections.js; each row opens in place), the circle's
-    // pair (until its cards come), 5 Ask About This. Every point has one shape; nothing is reworded.
+    // The pieces the number screen is built from (the screen itself: open() below).
     const kindOf = (title) => (/out of balance|imbalance|unbalanced/i.test(title || '') ? 'err' : /in balance|balanced/i.test(title || '') ? 'ok' : /^Only With/.test(title || '') ? 'other' : title ? 'topic' : '');
     const capFirst = (t) => t.replace(/^([^A-Za-z0-9]*)([a-z])/, (m, pre, c) => pre + c.toUpperCase());
     const point = (t, c) => h('div', { class: 'mpt' }, h('i', { class: 'mdot', 'aria-hidden': 'true' }),
@@ -135,18 +131,6 @@
       } else if (passages.length) foot.push(...passages.map(card));
       return h('div', { class: 'ns-words' }, ...(bits ? bits.groups.map(group) : []), foot.length ? h('div', { class: 'mblk mfoot' }, ...foot) : null);
     };
-    // A row that opens what is under it in place (the connected diamonds, the general guide).
-    const openRow = ({ small, big, tail, body, onOpen }) => { // tail: "Show More" instead of the chevron
-      const $in = h('div', { class: 'ns-open', hidden: true }, body);
-      const $row = h('button', { type: 'button', class: 'ns-row', 'aria-expanded': 'false', onclick: () => {
-        $in.hidden = !$in.hidden; $row.setAttribute('aria-expanded', String(!$in.hidden));
-        if (tail) $tail.textContent = $in.hidden ? 'Show More' : 'Show Less';
-        if (!$in.hidden && onOpen) onOpen();
-      } }, h('div', { class: 'ns-with' }, tail ? null : small ? h('small', {}, small) : null, h('b', {}, big), tail && small ? h('small', {}, small) : null));
-      const $tail = h('span', { class: tail ? 'ns-more' : 'ns-chev', 'aria-hidden': 'true' }, tail ? 'Show More' : '›');
-      $row.append($tail);
-      return [$row, $in];
-    };
     // About the number in general (owner 2026-11-23): the owner's own guide and Number Notes, wherever it sits. One
     // folded row: its title and opening lines; open = the opening lines in full, every section of the guide as
     // written, then the owner's notes. Under the spot's own words, never mixed into them.
@@ -157,7 +141,6 @@
         ...groups.map(group),
         h('div', { class: 'mblk mfoot-from' }, `From ${[g.book ? `your ${g.book}` : null, g.notes ? 'your Number Notes' : null].filter(Boolean).join(' and ')}`));
     };
-    const guideRow = (text, g) => (g ? openRow({ big: g.name || `About ${text}`, small: g.alt || null, tail: true, body: guideBody(g), onOpen: () => count('meaning.number_guide') }) : null);
     // A combination's points (owner 2026-11-07): the course writes "3 + 6 Combinations (and 12/3 + 6, 3 + 15/6, etc.)" as
     // one family, so some points are about one exact compound number. A point that names a compound this chart does NOT
     // have moves to its own group, titled with those numbers, so the family's words never pass for this chart's own.
@@ -255,18 +238,89 @@
     const money = (n) => `$${Number(n || 0).toFixed(2)}`;
     const cents = (n) => (Number(n) < 1 ? `${Math.max(1, Math.round(Number(n) * 100))}¢` : money(n));
     const spotName = (x) => short(x).replace(/ Main Vibration$/, ''); // "Mind Center 16/7", as the mockup and the course say
+    // The number screen (owner's design 2026-11-28, canvas https://claude.ai/artifact/LTtfvpWuqXS1WCnZdsGCJg): the band,
+    // three tabs the same on every spot (This Spot / The Number / Connections) and Ask at the foot. This Spot says in a
+    // box which words you are reading (owner: "I don't know exactly what I'm looking at"): green = written for this exact
+    // spot, amber = borrowed from a similar spot (named), dashed = nothing written. A diamond, a neighbor and Ask open a
+    // screen of their own with Back, never unfolding in place (owner: no scrolling back up to close a fold).
+    const SRC = { exact: 'Written for This Exact Spot', kind: 'Borrowed From a Similar Spot', none: 'Nothing Written for This Spot' };
+    const statusOf = (x) => ((x.passages || []).some((p) => p.fit === 'exact') ? 'exact' : (x.passages || []).length || x.bits ? 'kind' : 'none');
+    const headTail = (p) => { const t = tail(p.heading); return t && t === t.toUpperCase() ? titleCase(t.toLowerCase()) : t; };
+    const fromLine = (p) => [headTail(p), p.book || p.title, pages(p)].filter(Boolean).join(' · ');
+    const citeBooks = (bits) => [...new Set(bits.groups.flatMap((g) => [titleCase(g.title || ''), ...(g.cites || []).filter(Boolean).map((c) => c.book)]).filter(Boolean))].join(' · ');
+    const srcBox = (x, what) => {
+      const st = statusOf(x), ps = x.passages || [];
+      const lines = [];
+      if (st === 'exact') {
+        const other = ps.filter((p) => p.fit !== 'exact');
+        lines.push(bookPages(ps.filter((p) => p.fit === 'exact')).join(' · '));
+        if (other.length) lines.push(`Some points are about ${x.text} in a similar spot: ${other.map(fromLine).join('; ')}.`);
+      } else if (st === 'kind') {
+        lines.push(`Nothing written on ${x.text} as the ${what}. These words are about ${x.text} in a similar spot:`);
+        lines.push(ps.length ? ps.map(fromLine).join('; ') : citeBooks(x.bits));
+      } else lines.push(`The course has no words on ${x.text} as the ${what}, or on a similar spot.`);
+      return h('div', { class: `ns-src ${st}` }, h('i', { class: 'ns-src-i', 'aria-hidden': 'true' }, st === 'exact' ? '✓' : ''),
+        h('div', { class: 'ns-src-t' }, h('b', {}, SRC[st]), ...lines.filter(Boolean).map((t) => h('span', {}, t))));
+    };
+    const slab = (text, cls = '') => h('div', { class: `ns-slab ${cls}` }, text);
+    const card2 = (...kids) => h('div', { class: 'ns-card' }, ...kids.filter(Boolean));
+    // In Balance / Out of Balance: one at a time behind a two-way switch; the strip keeps its green or red.
+    const balance = (ok, err) => {
+      const $g = h('div', {});
+      const $ok = h('button', { type: 'button', class: 'on ok' }, 'In Balance'), $err = h('button', { type: 'button', class: 'err' }, 'Out of Balance');
+      const pick = (g, on) => { fill($g, group(g)); $ok.classList.toggle('on', on === $ok); $err.classList.toggle('on', on === $err); };
+      $ok.onclick = () => pick(ok, $ok); $err.onclick = () => pick(err, $err);
+      pick(ok, $ok);
+      return [h('div', { class: 'ns-seg', role: 'group' }, $ok, $err), h('div', { class: 'ns-card ns-bal' }, $g)];
+    };
+    // The words of one spot: the short points (plain first, then In Balance / Out of Balance, then titled groups), the
+    // full course words behind "Course Words", and the charts with the same number there.
+    const words = (x, { onShow } = {}) => {
+      const out = [], bits = x.bits, ps = x.passages || [];
+      if (bits) {
+        const ok = bits.groups.find((g) => kindOf(g.title) === 'ok'), err = bits.groups.find((g) => kindOf(g.title) === 'err');
+        const rest = bits.groups.filter((g) => g !== ok && g !== err);
+        for (const g of rest.filter((g) => !g.title)) out.push(card2(group(g)));
+        if (ok && err) out.push(...balance(ok, err)); else for (const g of [ok, err].filter(Boolean)) out.push(card2(group(g)));
+        for (const g of rest.filter((g) => g.title)) out.push(card2(group(g)));
+      } else if (ps.length) out.push(...ps.map(card));
+      const pills = [];
+      let $words = null;
+      if (bits && ps.length) {
+        $words = h('div', { class: 'mwords', hidden: true }, ...ps.map(card));
+        const $b = h('button', { type: 'button', class: 'ns-pill', 'aria-expanded': 'false', onclick: () => {
+          $words.hidden = !$words.hidden; $b.setAttribute('aria-expanded', String(!$words.hidden));
+          $b.textContent = $words.hidden ? 'Course Words' : 'Hide the Course Words';
+          if (!$words.hidden) count('meaning.course_words');
+        } }, 'Course Words');
+        pills.push($b);
+      }
+      if (onShow) pills.push(x.count ? h('button', { type: 'button', class: 'ns-pill', onclick: onShow }, `${x.count} Chart${x.count === 1 ? '' : 's'} With ${x.text} Here ›`) : h('span', { class: 'ns-pill muted' }, `No Chart in the Vault Has ${x.text} Here`));
+      return [...out, pills.length ? h('div', { class: 'ns-pills' }, ...pills) : null, $words];
+    };
+    const verdictText = (x) => (VERDICT[x.verdict] ? ` · ${VERDICT[x.verdict][0]}` : '');
+    const band = (num, title, sub) => h('div', { class: 'ns-band' }, h('span', { class: 'ns-num' }, num), h('div', { class: 'ns-t' }, h('h1', { class: 'mtitle' }, title), h('div', { class: 'ns-sub' }, sub)));
+    const chartName = (x) => x.chartLabel.replace(/ chart$/i, ' Chart');
+    // A screen of its own over the number screen (a diamond, a combination, Ask): one step in Back history.
+    function subScreen(num, title, sub, ...body) {
+      const close = () => { $s.remove(); overlayGone($s); };
+      const $s = h('div', { class: 'wordpop mpop nsub' },
+        h('div', { class: 'ns-head' }, h('div', { class: 'pagetop ns-top' }, h('button', { type: 'button', class: 'btn iconbtn', 'aria-label': 'Back', onclick: close }, '‹'), band(num, title, sub))),
+        h('div', { class: 'ns-body' }, ...body.filter(Boolean)));
+      overlay($s, close); document.body.append($s);
+      return close;
+    }
     function open({ chart, position, sum, pair, rel, n, at, inputs }) {
       if (document.querySelector('.mpop')) return; // one at a time
-      const $num = h('span', { class: 'ns-num' }, String(sum));
-      const $title = h('h1', { class: 'mtitle' }, '…');
-      const $sub = h('div', { class: 'ns-sub' }, '');
+      const $band = h('div', { class: 'ns-band' }, h('span', { class: 'ns-num' }, String(sum)), h('div', { class: 'ns-t' }, h('h1', { class: 'mtitle' }, '…')));
+      const $tabs = h('div', { class: 'ns-tabs', role: 'tablist' });
       const $body = h('div', { class: 'ns-body' }, h('p', { class: 'muted' }, 'Reading the course…'));
+      const $ask = h('button', { type: 'button', class: 'btn btn-primary btn-block ns-askbtn', disabled: true }, 'Ask About This · About 2 to 3 Cents');
       const close = () => { $pop.remove(); overlayGone($pop); document.body.classList.remove('noscroll'); window.removeEventListener('keydown', keys); };
-      const keys = (e) => { if (e.key === 'Escape') close(); };
+      const keys = (e) => { if (e.key === 'Escape' && !document.querySelector('.nsub')) close(); };
       const $pop = h('div', { class: 'wordpop mpop' },
-        h('div', { class: 'pagetop ns-top' }, h('button', { type: 'button', class: 'btn iconbtn', 'aria-label': 'Close', onclick: close }, '‹'),
-          h('div', { class: 'ns-band' }, $num, h('div', { class: 'ns-t' }, $title, $sub))),
-        $body);
+        h('div', { class: 'ns-head' }, h('div', { class: 'pagetop ns-top' }, h('button', { type: 'button', class: 'btn iconbtn', 'aria-label': 'Close', onclick: close }, '‹'), $band), $tabs),
+        $body, h('div', { class: 'ns-foot' }, $ask));
       overlay($pop, close); document.body.append($pop); document.body.classList.add('noscroll'); window.addEventListener('keydown', keys);
       const q = new URLSearchParams({ chart, position, sum: String(sum) });
       if (pair && pair.length) q.set('pair', pair.join(','));
@@ -274,70 +328,77 @@
       if (at) q.set('at', at);
       if (inputs) for (const k of ['day', 'month', 'year', 'name']) if (inputs[k] !== undefined && inputs[k] !== null && inputs[k] !== '') q.set(k, String(inputs[k]));
       if (!inputs && rel && rel.length) q.set('rel', rel.map((r) => `${r.position}:${r.sum}`).join(','));
-      const showCharts = (m) => () => { count('meaning.show_charts'); close(); go(positionHash([{ pos: `${m.chart}.${m.position}`, num: String(m.sum) }])); };
-      const top = (m) => {
-        const v = VERDICT[m.verdict];
-        return h('div', { class: 'row mtop' }, v ? h('span', { class: `mverdict ${v[1]}` }, v[0]) : null,
-          m.count ? h('button', { type: 'button', class: 'mshow', onclick: showCharts(m) }, `${m.count} chart${m.count === 1 ? '' : 's'} with ${m.text} here ›`) : h('span', { class: 'muted small' }, `No chart in the vault has ${m.text} here.`));
-      };
+      // the charts with this number here: every screen over the number screen closes first
+      const showCharts = (x, closeSub) => () => { count('meaning.show_charts'); if (closeSub) closeSub(); close(); go(positionHash([{ pos: `${x.chart}.${x.position}`, num: String(x.sum) }])); };
       api('/api/meaning?' + q).then((m) => {
-        $num.textContent = m.text;
-        $title.textContent = short(m);
-        $sub.textContent = [m.chartLabel.replace(/ chart$/i, ' Chart'), m.name].filter(Boolean).join(' · ');
-        const nc = m.nameChart;
-        // 1 the number in this spot
-        const spot = h('section', { class: 'ns-sec ns-first' },
-          m.what ? h('div', { class: 'ns-what' }, `What this spot is: ${m.what.charAt(0).toLowerCase()}${m.what.slice(1)}`) : null,
-          h('div', { class: 'mblk' }, top(m)),
-          label(`${m.text} as the ${short(m)}`, 'spot'),
-          wordsBody({ bits: m.bits, passages: m.passages, empty: `The course has no words yet for ${m.text} as the ${short(m)}.` }),
-          nc ? label(`The Name Chart's Words for ${nc.text} in the ${short(nc)}`, 'name') : null,
-          nc ? wordsBody({ bits: nc.bits, passages: nc.passages, empty: '' }) : null);
-        // 2 the number in general
-        const gen = m.guide ? h('section', { class: 'ns-sec' }, label(`About ${m.text} in General`, 'gen'), ...guideRow(m.text, m.guide)) : null;
-        // 3 the connected diamonds: what makes this number, what it helps make
+        fill($band, h('span', { class: 'ns-num' }, m.text), h('div', { class: 'ns-t' }, h('h1', { class: 'mtitle' }, short(m)), h('div', { class: 'ns-sub' }, [chartName(m), m.name].filter(Boolean).join(' · '))));
         const num = String(m.sum);
-        const partText = (x) => `${short(x)} ${x.text}`;
-        const howOf = (r) => {
-          if (!r.parts) return 'A diamond behind this number';
-          const on = r.chart !== m.chart ? `, on the ${r.chartLabel.replace(/ chart$/i, ' Chart')}` : '';
-          if (r.role === 'made') return `What makes this ${num}: ${r.parts.map(partText).join(' beside ')}`;
-          const other = r.parts.find((x) => !(x.chart === m.chart && x.position === m.position)) || r.parts[1];
-          return `What this ${num} helps make${on}: beside ${partText(other)}`;
+        const dias = m.related || [], nbs = m.neighbors || [];
+        const nc = m.nameChart;
+        // THIS SPOT: what the spot is, then the number's words in it and the box that says where they come from
+        const spotTab = () => [
+          m.what ? slab(`What the ${short(m)} Is`) : null,
+          m.what ? h('div', { class: 'ns-what' }, m.what) : null,
+          slab(`${m.text} in This Spot${verdictText(m)}`, 'spot'),
+          srcBox(m, short(m)),
+          ...(statusOf(m) === 'none' ? [card2(
+            h('button', { type: 'button', class: 'ns-item', onclick: () => pickTab('number') }, h('div', { class: 'ns-it' }, h('b', {}, 'The Number in General'), h('small', {}, m.guide ? [m.guide.name, m.guide.alt].filter(Boolean).join(' · ') : `About ${m.text} anywhere`)), h('span', { class: 'ns-chev', 'aria-hidden': 'true' }, '›')),
+            dias.length || nbs.length ? h('button', { type: 'button', class: 'ns-item', onclick: () => pickTab('conn') }, h('div', { class: 'ns-it' }, h('b', {}, 'Connections'), h('small', {}, [dias.length ? `${dias.length} diamond${dias.length === 1 ? '' : 's'}` : null, nbs.length ? `${nbs.length} number${nbs.length === 1 ? '' : 's'} beside it` : null].filter(Boolean).join(' · '))), h('span', { class: 'ns-chev', 'aria-hidden': 'true' }, '›')) : null),
+          m.count ? h('div', { class: 'ns-pills' }, h('button', { type: 'button', class: 'ns-pill', onclick: showCharts(m) }, `${m.count} Chart${m.count === 1 ? '' : 's'} With ${m.text} Here ›`)) : null] : words(m, { onShow: showCharts(m) })),
+          // a sub-chart center: the name chart's words for the same center, a similar spot, under its own
+          ...(nc ? [slab(`The Name Chart's ${short(nc)}`, 'spot'),
+            h('div', { class: 'ns-src kind' }, h('i', { class: 'ns-src-i', 'aria-hidden': 'true' }), h('div', { class: 'ns-src-t' }, h('b', {}, 'From a Similar Spot'), h('span', {}, `What the course says about ${nc.text} in the Name Chart's ${short(nc)}: ${bookPages(nc.passages).join(' · ')}`))),
+            ...words(nc)] : []),
+        ];
+        // THE NUMBER: the owner's guide and Number Notes, about the number anywhere
+        const numberTab = () => {
+          const g = m.guide;
+          return [slab(`${m.text} Anywhere`, 'gen'),
+            h('div', { class: 'ns-src gen' }, h('i', { class: 'ns-src-i', 'aria-hidden': 'true' }, 'i'), h('div', { class: 'ns-src-t' }, h('b', {}, 'About the Number, Not This Spot'), h('span', {}, `What ${m.text} means wherever it sits.`))),
+            g ? card2(h('div', { class: 'ns-gname' }, h('b', {}, g.name || m.text), g.alt ? h('small', {}, g.alt) : null), guideBody(g)) : h('div', { class: 'ns-empty' }, `Your guide has no entry for ${m.text} yet.`)];
         };
-        const diaRow = (r) => openRow({ small: howOf(r), big: `${short(r)} ${r.text}${r.name ? ` · ${r.name}` : ''}`, onOpen: () => count('meaning.diamond'),
-          body: diaBody(r) });
-        // A diamond opens to the course's words for it in this spot; the course rarely has any (owner 2026-11-27: "there
-        // really isn't any course material on what a certain diamond means in positions like this"), so then it opens
-        // straight to the number's general guide, the same source as About N in General above. With course words, the
-        // guide is one folded row under them.
-        function diaBody(r) {
-          const own = r.bits || r.passages.length;
-          return h('div', {}, h('div', { class: 'mblk' }, top(r)),
-            own ? wordsBody({ bits: r.bits, passages: r.passages }) : null,
-            own && r.guide ? h('div', { class: 'ns-sub2' }, label(`About ${r.text} in General`, 'gen'), ...guideRow(r.text, r.guide)) : null,
-            !own && r.guide ? h('div', { class: 'ns-sub2' }, label(`${r.text} · ${r.name || 'In General'}`, 'gen'), r.guide.alt ? h('div', { class: 'ns-empty ns-alt' }, r.guide.alt) : null, guideBody(r.guide)) : null,
-            !own && !r.guide ? wordsBody({ empty: `The course has no words yet for ${r.text} as the ${short(r)}.` }) : null);
-        }
-        const dias = h('section', { class: 'ns-sec' }, label('Connected Diamonds', 'dia'),
-          ...(m.related.length ? m.related.flatMap(diaRow) : [h('div', { class: 'ns-empty' }, `${m.text} here is not part of a diamond.`)]));
-        // 4 With Its Neighbors (owner 2026-11-27): each number this one makes a combination with, one row each with the
-        // pair's first phrase; a row opens the card (server/neighbors.js, knowledge/combo-cards.json). A pair with no
-        // card yet says Not Written Yet, costs nothing, and is noted for the next writing chat; a circle partner then
-        // shows the course's words on the pair.
-        const nbLabel = (x) => (x.kind === 'circle' ? `${spotName(x)} ${x.text}, in the Same Center` : `${x.chart !== m.chart ? `${x.chartLabel.replace(/ chart$/i, ' Chart')} ` : ''}${spotName(x)} ${x.text}`);
-        const pairLabel = (x) => `${m.chartLabel.replace(/ chart$/i, ' Chart')} ${spotName(m)} ${m.text} + ${nbLabel(x)}`;
-        const nbRow = (x) => openRow({ small: `With ${nbLabel(x)}`, big: x.card ? x.card.phrases[0] : 'Not Written Yet',
-          onOpen: () => { count('meaning.combo'); if (!x.card && !x.asked) { x.asked = true; api('/api/combo/wanted', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ key: x.key, label: pairLabel(x) }) }).catch(() => {}); } },
-          body: x.card ? comboCard(x.card, x.key, pairLabel(x)) : missingCard(x) });
+        // CONNECTIONS: the diamonds this number makes or is made from, and the numbers beside it (each opens its screen)
+        const partText = (x) => `${short(x)} ${x.text}`;
+        const diaSub = (r) => {
+          const on = r.chart !== m.chart ? ` · ${chartName(r)}` : '';
+          if (!r.parts) return `${r.name || ''}${on}`;
+          if (r.role === 'made') return `${r.parts.map(partText).join(' + ')}${on}`;
+          const other = r.parts.find((x) => !(x.chart === m.chart && x.position === m.position)) || r.parts[1];
+          return `${r.name ? `${r.name} · ` : ''}with ${partText(other)}${on}`;
+        };
+        const item = (numText, title, sub, tag, onclick) => h('button', { type: 'button', class: 'ns-item', onclick },
+          h('span', { class: 'ns-n' }, numText), h('div', { class: 'ns-it' }, h('b', {}, title), sub ? h('small', {}, sub) : null), tag ? h('span', { class: 'ns-tag' }, tag) : null, h('span', { class: 'ns-chev', 'aria-hidden': 'true' }, '›'));
+        const openDia = (r) => () => {
+          count('meaning.diamond');
+          const own = statusOf(r) !== 'none';
+          const closeSub = subScreen(r.text, short(r), [chartName(r), r.name].filter(Boolean).join(' · '),
+            r.what ? slab(`What the ${short(r)} Is`) : null, r.what ? h('div', { class: 'ns-what' }, r.what) : null,
+            r.parts ? h('div', { class: 'ns-what' }, r.role === 'made' ? `Made by ${r.parts.map(partText).join(' beside ')}; its digit sum is this ${num}.` : `This ${num} beside ${diaSub(r).replace(/^.*with /, '').replace(/ · .*$/, '')} makes it.`) : null,
+            slab(`${r.text} in This Spot${verdictText(r)}`, 'dia'), srcBox(r, short(r)),
+            ...(own ? words(r, { onShow: () => showCharts(r, closeSub)() }) : []),
+            // a diamond with no words for its spot opens straight to its number's general guide (owner 2026-11-27)
+            !own && r.guide ? slab(`${r.text} Anywhere`, 'gen') : null,
+            !own && r.guide ? card2(h('div', { class: 'ns-gname' }, h('b', {}, r.guide.name || r.text), r.guide.alt ? h('small', {}, r.guide.alt) : null), guideBody(r.guide)) : null,
+            own && r.guide ? slab(`${r.text} Anywhere`, 'gen') : null,
+            own && r.guide ? card2(h('div', { class: 'ns-gname' }, h('b', {}, r.guide.name || r.text), r.guide.alt ? h('small', {}, r.guide.alt) : null), guideBody(r.guide)) : null);
+        };
+        const nbLabel = (x) => (x.kind === 'circle' ? `${spotName(x)} ${x.text}, in the Same Center` : `${x.chart !== m.chart ? `${chartName(x)} ` : ''}${spotName(x)} ${x.text}`);
+        const pairLabel = (x) => `${chartName(m)} ${spotName(m)} ${m.text} + ${nbLabel(x)}`;
+        const openNb = (x) => () => {
+          count('meaning.combo');
+          if (!x.card && !x.asked) { x.asked = true; api('/api/combo/wanted', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ key: x.key, label: pairLabel(x) }) }).catch(() => {}); }
+          const $box = h('div', {}, x.card ? comboCard(x.card, x.key, pairLabel(x)) : missingCard(x));
+          subScreen(`${m.text} + ${x.text}`, `${spotName(m)} and ${spotName(x)}`, x.kind === 'circle' ? 'In the Same Center' : x.chart !== m.chart ? `${chartName(m)} and ${chartName(x)}` : chartName(m), $box);
+        };
         // Not written yet: noted for the writing chats (free), and Write It (owner 2026-11-27: a paid call, one card,
         // the price on the button before the tap and on the card after it; kept for every chart with this pair).
         function missingCard(x) {
           const $btn = h('button', { type: 'button', class: 'btn btn-primary btn-block' }, 'Write It');
           const $note = h('div', { class: 'muted small' }, 'Paid: written by the AI from the course and the card rules. About half a minute.');
-          const $wrap = h('div', {},
-            h('div', { class: 'ns-empty' }, 'No card yet. Opening it put it on the list for the next writing chat (free), or write it now.'),
+          const $wrap = h('div', { class: 'stack' },
+            h('div', { class: 'ns-src none' }, h('i', { class: 'ns-src-i', 'aria-hidden': 'true' }), h('div', { class: 'ns-src-t' }, h('b', {}, 'No Card Written Yet'), h('span', {}, 'Opening it put it on the list for the next writing chat (free), or write it now.'))),
             h('div', { class: 'nc-write' }, $btn, $note),
+            x.pairWords ? slab('What the Course Says About the Two in One Center', 'pair') : null,
             x.pairWords ? wordsBody({ bits: pairSplit(x.pairWords.bits, [m.text, x.text]), passages: x.pairWords.passages, empty: '' }) : null);
           api('/api/combo/estimate?' + new URLSearchParams({ key: x.key })).then((e) => { if (!$btn.disabled) $btn.textContent = `Write It · about ${cents(e.usd)}`; }).catch(() => {});
           $btn.onclick = async () => {
@@ -346,21 +407,46 @@
             try {
               const r = await api('/api/combo/write', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ key: x.key, label: pairLabel(x) }) });
               x.card = withLabels(r.card);
-              const open = $wrap.parentNode;
-              const row = open && open.previousElementSibling;
-              if (row) { const b = row.querySelector('.ns-with b'); if (b) b.textContent = x.card.phrases[0]; }
               fill($wrap, comboCard(x.card, x.key, pairLabel(x)));
+              if (connWhich === 'nb' && tab === 'conn') pickTab('conn');
             } catch (err) { $btn.disabled = false; $btn.textContent = 'Write It'; $note.textContent = err.message; $note.className = 'err small'; }
           };
           return $wrap;
         }
         // a card written now comes back with spots only: give its two sides the names the screen shows
-        const sideOf = (spot, sum) => (spot === `${m.chart}.${m.position}` && sum === m.sum ? m : nbs.find((y) => `${y.chart}.${y.position}` === spot && y.sum === sum)) || {};
+        const sideOf = (spot, s) => (spot === `${m.chart}.${m.position}` && s === m.sum ? m : nbs.find((y) => `${y.chart}.${y.position}` === spot && y.sum === s)) || {};
         const named = (x) => ({ ...x, short: sideOf(x.spot, x.sum).short || x.spot, text: sideOf(x.spot, x.sum).text || String(x.sum) });
         const withLabels = (c) => ({ ...c, a: named(c.a), b: named(c.b) });
-        const nbs = m.neighbors || [];
-        const nbSec = nbs.length ? h('section', { class: 'ns-sec' }, label('With Its Neighbors', 'pair'), ...nbs.flatMap(nbRow)) : null;
-        fill($body, spot, gen, dias, nbSec, askBox(m, { chart, position, sum, pair: pair || [], rel: rel || [], n: n || 0, at: at || 'name', inputs: inputs || null }));
+        let connWhich = dias.length ? 'dia' : 'nb';
+        const connTab = () => {
+          if (!dias.length && !nbs.length) return [h('div', { class: 'ns-empty' }, `${m.text} here makes no diamond and has no number beside it.`)];
+          const $list = h('div', { class: 'ns-conn' });
+          const $d = h('button', { type: 'button' }, `Diamonds · ${dias.length}`), $n = h('button', { type: 'button' }, `Numbers Beside It · ${nbs.length}`);
+          const role = (r) => r.role || 'any';
+          const heads = { made: `What Makes This ${num}`, helps: `What This ${num} Helps Make`, any: 'Diamonds' };
+          const diaList = () => ['made', 'helps', 'any'].flatMap((k) => { const rs = dias.filter((r) => role(r) === k); return rs.length ? [slab(heads[k], 'dia'), card2(...rs.map((r) => item(r.text, short(r), diaSub(r), null, openDia(r))))] : []; });
+          const nbList = () => [h('div', { class: 'ns-what' }, `${m.text} read together with a number beside it. Tap one for its combination card.`),
+            card2(...nbs.map((x) => item(x.text, x.kind === 'circle' ? spotName(x) : `${x.chart !== m.chart ? `${chartName(x)} ` : ''}${spotName(x)}`, x.card ? x.card.phrases[0] : x.kind === 'circle' ? 'In the Same Center · No card yet' : 'No card yet', null, openNb(x))))];
+          const show = (w) => { connWhich = w; $d.className = w === 'dia' ? 'on' : ''; $n.className = w === 'nb' ? 'on' : ''; fill($list, ...(w === 'dia' ? (dias.length ? diaList() : [h('div', { class: 'ns-empty' }, `${m.text} here makes no diamond.`)]) : (nbs.length ? nbList() : [h('div', { class: 'ns-empty' }, `${m.text} here has no number beside it.`)]))); };
+          $d.onclick = () => show('dia'); $n.onclick = () => show('nb');
+          show(connWhich);
+          return [h('div', { class: 'ns-seg conn', role: 'group' }, $d, $n), $list];
+        };
+        const TABS = [['spot', 'This Spot', spotTab], ['number', 'The Number', numberTab], ['conn', 'Connections', connTab]];
+        let tab = 'spot';
+        function pickTab(k) {
+          tab = k;
+          if (k === 'number') count('meaning.number_guide');
+          if (k === 'conn') count('meaning.connections');
+          fill($tabs, ...TABS.map(([key, text]) => h('button', { type: 'button', role: 'tab', class: `ns-tab${key === k ? ' on' : ''}`, 'aria-selected': String(key === k), onclick: () => pickTab(key) }, text)));
+          fill($body, ...TABS.find((t) => t[0] === k)[2]().filter(Boolean));
+          $pop.scrollTop = 0;
+        }
+        pickTab('spot');
+        // Ask About This: its own screen; the answers stay while the number screen is open
+        const $askBox = askBox(m, { chart, position, sum, pair: pair || [], rel: rel || [], n: n || 0, at: at || 'name', inputs: inputs || null });
+        $ask.disabled = false;
+        $ask.onclick = () => subScreen(m.text, `Ask About ${m.text}`, `${short(m)} · ${chartName(m)}`, $askBox);
       }).catch((err) => fill($body, h('p', { class: 'err' }, err.message)));
     }
     // What a tapped number carries (data- attributes set by numeroscopeSvg in app.js; the chart's name and date sit on the drawing).

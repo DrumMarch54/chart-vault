@@ -153,6 +153,20 @@ const HOME = [
 const homeOf = (chart, position, c) => HOME.some((h) => h.keys.includes(`${chart}.${position}`) && h.source.test(c.source) && (!h.heading || String(c.heading).split(' > ').some((seg) => h.heading.test(seg)))); // "Day Vibration 1 > Winner Mentality, Luck, Flow, Shine"
 
 const TWO_FORMS = /^name-numeroscopes-book/;
+
+// Which spot a passage is about (owner 2026-11-28: "I don't know exactly what I'm looking at"): 'exact' = the course
+// wrote it for this number in THIS spot (the spot's home document, or the spot's own word in the heading, on this
+// chart's own documents); 'kind' = a similar spot (any aura, the name line, the digit sum, the name chart's words on a
+// sub-chart or psyche spot). The number screen says which, in a box above the words.
+const NAME_ONLY = /^(name-chart-|name-numeroscope)/;
+export function fitOf(chart, position, c) {
+  const heading = String(c.heading || '');
+  if (/digit sum of/i.test(heading)) return 'kind';
+  if (homeOf(chart, position, c)) return 'exact';
+  if (chart !== 'name' && NAME_ONLY.test(c.source || '')) return 'kind';
+  return wordFit(position, heading) === 0 ? 'exact' : 'kind';
+}
+const withFit = (chart, position, list) => list.map((p) => ({ ...p, fit: fitOf(chart, position, p) }));
 const reduce = (n) => { while (n > 9) n = String(n).split('').reduce((a, d) => a + Number(d), 0); return n; };
 const numRe = (n) => new RegExp(`(?<![\\d/.:])${n}(?![\\d])`);
 // Every number a heading names ("15 and 12 in the mind center" -> 15, 12; "12/3" is one number). Only the heading's
@@ -214,7 +228,7 @@ function loadBits() {
 // A page's points, then the set (or list of sets) "more" names for it (the Diamond Method's path to integration on a day
 // page, the name-change booklet's rules on a sub-chart page): its groups come after the page's own.
 // The Name Cleanse lecture's groups are never shown (owner 2026-11-27: "just remove all of it").
-const CLEANSE = /^hand\/cleanse\//;
+const CLEANSE = /^hand\/(?:cleanse|path)\//; // and the Diamond Method's path to integration on a day page (owner 2026-11-28: leave it out)
 export function bitsFor(key) {
   const { sets, pages, more } = loadBits();
   const list = [pages[key], ...[].concat(more[key] || [])].filter((id) => id && !CLEANSE.test(id)).map((id) => sets[id])
@@ -370,15 +384,15 @@ export function meaningFor({ chart, position, sum, pair = null, rel = null, n: r
     : (Array.isArray(rel) ? rel : []).map((r) => ({ chart, position: String(r.position), sum: Number(r.sum), role: null, parts: null })).filter((r) => known(chart, r.position) && r.position !== position && okNum(r.sum));
   if (k.missing) return { ...base, passages: wordsFor(chart, position, n).map(card), nameChart: null, pair: null, related: [], missing: true };
   const taken = { ids: new Set(), shingles: [] };
-  const passages = forSpot(k, chart, position, n, taken, 4);
+  const passages = withFit(chart, position, forSpot(k, chart, position, n, taken, 4));
   const bits = bitsFor(`${chart}.${position}:${n}`);
   const twin = (chart === 'vocation' || chart === 'personality') && NAME_TWIN.has(position) && known('name', position);
-  const nameChart = twin ? { ...head('name', position, n), bits: bitsFor(`name.${position}:${n}`), passages: forPosition(k, 'name', position, n, taken, { limit: 2 }) } : null;
+  const nameChart = twin ? { ...head('name', position, n), bits: bitsFor(`name.${position}:${n}`), passages: withFit('name', position, forPosition(k, 'name', position, n, taken, { limit: 2 })) } : null;
   // A sub-chart's circle: its own course words first, then the name chart's words on the same pair in the same center.
   const pairWords = partners.length ? [...forPair(k, chart, position, n, partners, taken), ...(twin ? forPair(k, 'name', position, n, partners, taken) : [])].slice(0, 3) : [];
   const pbits = partners.map((p) => pairBits(chart, position, n, p) || (twin ? pairBits('name', position, n, p) : null)).filter(Boolean);
   const pairOut = partners.length ? { with: partners.map((p) => ({ sum: p, text: fmt(p, reduce(p)) })), bits: pbits.length ? { groups: pbits.flatMap((b) => b.groups), sources: pbits.flatMap((b) => b.sources) } : null, passages: pairWords } : null;
-  const related = rels.map((r) => ({ ...head(r.chart, r.position, r.sum), role: r.role, n: r.n || 0, parts: r.parts, bits: bitsFor(`${r.chart}.${r.position}:${r.sum}`), passages: forSpot(k, r.chart, r.position, r.sum, taken, 2) }));
+  const related = rels.map((r) => ({ ...head(r.chart, r.position, r.sum), role: r.role, n: r.n || 0, parts: r.parts, bits: bitsFor(`${r.chart}.${r.position}:${r.sum}`), passages: withFit(r.chart, r.position, forSpot(k, r.chart, r.position, r.sum, taken, 2)) }));
   // With Its Neighbors (owner 2026-11-27): every number this one makes a combination with, and its card when one is
   // written. A circle partner with no card yet carries the course's words on the pair instead.
   const lab = (spot) => { const [c, q] = spot.split('.'); return { short: shortLabel(c, q), chartLabel: chartLabel(c) }; };

@@ -1149,3 +1149,13 @@ Live count then: 1,048 name tags, 681 exactly the chart's name, 367 not. Fix: `/
 or inside a whole kind offered, is hidden; a tag with more charts than the name reads "X's Circle"; a nickname
 tag shows whose it is. `FIELD_TAGS` (people.js) puts the owner's group tags into the matching kind everywhere
 `whoSql` is used (list, What This Group Shares, Research's vault people, Kinds of People counts).
+
+## 2026-11-28 Number screen: tabs, and a box that says whose words you are reading
+Owner: "a lot of different text and I don't know exactly what text is what ... sometimes there will be actual information
+pulled from the source material on that number in that position, and other times there's not." The old one-page screen
+mixed the spot's own words, words about the number in any aura, and the general guide, with nothing saying which. Fix
+(designed on the canvas https://claude.ai/artifact/LTtfvpWuqXS1WCnZdsGCJg, picked "yes"): every passage carries `fit`
+(server/meaning.js `fitOf`: home doc or the spot's own word in the heading = exact; a digit sum, the name chart's words on
+another chart, any other heading = a similar spot); This Spot shows a green / amber / dashed box naming the books. Tabs on
+top, three wide ones (five were scrunched in the mockup); folds replaced by screens of their own (the owner had to scroll
+back up to close a fold). Path to Integration on day pages removed (owner asked another chat; never done).

@@ -803,6 +803,62 @@ html[data-theme="dark"]:not(.light) .mpop { --p-spot: #f0b64a; --p-name: #ff8fb8
 .ns-open .ns-sub2 { border-top: 1px solid var(--panel2); margin-top: 6px; }
 @media (prefers-reduced-motion: reduce) { .ns-chev { transition: none; } }
 .ns-open .ns-empty { padding-top: 12px; }
+/* The number screen, tabs (owner 2026-11-28, canvas LTtfvpWuqXS1WCnZdsGCJg): band + three tabs stuck on top, Ask stuck at
+   the foot, the box that says whose words these are (green exact / amber similar spot / dashed none / blue general). */
+.wordpop.mpop:has(.ns-foot) { display: flex; flex-direction: column; }
+.mpop .ns-body { flex: 1 0 auto; }
+.mpop .ns-head { position: sticky; top: -8px; z-index: 3; background: var(--bg); margin: -8px -12px 0; padding: 8px 12px 0; }
+.mpop .ns-head .pagetop { padding-bottom: 6px; }
+.ns-tabs { display: flex; margin: 2px -12px 0; border-bottom: 1px solid var(--line, var(--panel2)); }
+.ns-tabs .ns-tab { flex: 1 1 0; min-width: 0; min-height: 48px; padding: 0 4px; background: none; border-radius: 0; border-bottom: 3px solid transparent; color: var(--muted); font-size: 15.5px; font-weight: 600; white-space: nowrap; }
+.ns-tabs .ns-tab.on { color: var(--text); border-bottom-color: var(--p-spot); font-weight: 700; }
+.mpop .ns-body { gap: 10px; padding: 14px 0 16px; }
+.ns-slab { font-size: 12px; letter-spacing: .08em; text-transform: uppercase; font-weight: 800; color: var(--muted); margin-top: 4px; }
+.ns-slab.spot { color: var(--p-spot); } .ns-slab.gen { color: var(--p-gen); } .ns-slab.dia { color: var(--p-dia); } .ns-slab.pair { color: var(--p-pair); }
+.mpop .ns-body > .ns-what { padding: 0; border: 0; font-size: 15px; line-height: 1.45; color: var(--text); opacity: .88; }
+.ns-src { display: flex; gap: 12px; align-items: flex-start; border-radius: 14px; padding: 11px 14px; border: 1.5px solid var(--muted); background: var(--panel); }
+.ns-src-t { min-width: 0; display: flex; flex-direction: column; gap: 3px; }
+.ns-src-t b { font-size: 16px; line-height: 1.25; color: var(--text); }
+.ns-src-t span { font-size: 13px; line-height: 1.4; color: var(--text); opacity: .85; }
+.ns-src-i { flex: none; width: 26px; height: 26px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-style: normal; font-weight: 800; font-size: 15px; margin-top: 1px; box-sizing: border-box; }
+.ns-src.exact { background: var(--ok-bg); border-color: var(--ok-ink); }
+.ns-src.exact .ns-src-i { background: var(--ok-ink); color: var(--bg); }
+.ns-src.kind { background: var(--other-bg); border-color: var(--other-ink); }
+.ns-src.kind .ns-src-i { border: 2px solid var(--other-ink); background: linear-gradient(90deg, transparent 50%, var(--other-ink) 50%); }
+.ns-src.none { border-style: dashed; }
+.ns-src.none .ns-src-i { border: 2px dashed var(--muted); }
+.ns-src.gen { border-color: var(--p-gen); }
+.ns-src.gen .ns-src-i { background: var(--p-gen); color: var(--bg); font-family: Georgia, serif; }
+.ns-card { --pc: var(--p-spot); background: var(--panel); border-radius: var(--radius); overflow: hidden; }
+.ns-card .ns-strip { margin: 0; border-radius: 0; }
+.ns-card .ns-strip .mblk { padding: 2px 14px 4px; }
+.ns-card .ns-strip:not(.ok):not(.err):not(.other) { background: none; }
+.ns-bal .mgrp-h { display: none; }
+.ns-seg { display: flex; gap: 4px; padding: 4px; border-radius: 12px; background: var(--panel); }
+.ns-seg button { flex: 1 1 0; min-width: 0; min-height: 42px; padding: 0 6px; border-radius: 9px; background: none; color: var(--muted); font-size: 15px; font-weight: 700; white-space: nowrap; }
+.ns-seg button.on { background: var(--panel2); color: var(--text); }
+.ns-seg button.ok.on { background: var(--ok-solid); color: var(--solid-text); }
+.ns-seg button.err.on { background: var(--bad-solid); color: var(--solid-text); }
+.ns-pills { display: flex; flex-wrap: wrap; gap: 8px; }
+.ns-pill { min-height: 44px; padding: 0 16px; border-radius: 22px; background: var(--panel2); color: var(--text); font-size: 15px; font-weight: 600; }
+span.ns-pill { display: inline-flex; align-items: center; background: none; padding: 0 4px; font-weight: 400; }
+.mpop .mwords:not([hidden]) { display: flex; flex-direction: column; gap: 10px; }
+.ns-item { display: flex; align-items: center; gap: 12px; width: 100%; min-height: 60px; padding: 9px 14px; background: none; border-radius: 0; text-align: left; color: var(--text); }
+.ns-item + .ns-item { border-top: 1px solid var(--panel2); }
+.ns-n { flex: none; min-width: 48px; font-weight: 800; font-size: 17px; color: var(--p-dia); font-variant-numeric: tabular-nums; }
+.ns-it { flex: 1; min-width: 0; }
+.ns-it b { display: block; font-size: 16px; line-height: 1.3; }
+.ns-it small { display: block; font-size: 13px; line-height: 1.35; color: var(--muted); margin-top: 1px; }
+.ns-tag { flex: none; font-size: 12px; font-weight: 600; color: var(--muted); background: var(--panel2); border-radius: 8px; padding: 4px 8px; }
+.ns-conn { display: flex; flex-direction: column; gap: 10px; }
+.ns-gname { padding: 12px 14px 2px; }
+.ns-gname b { display: block; font-size: 18px; line-height: 1.25; }
+.ns-gname small { display: block; font-size: 14px; color: var(--muted); font-style: italic; }
+.ns-card .ns-guide .mguide-i { padding: 8px 14px; }
+.ns-card .ns-guide > .mfoot-from { padding: 6px 14px 12px; }
+.ns-foot { position: sticky; bottom: calc(-24px - env(safe-area-inset-bottom)); z-index: 3; margin: 0 -12px calc(-24px - env(safe-area-inset-bottom)); padding: 10px 12px calc(12px + env(safe-area-inset-bottom)); background: var(--sheet, var(--panel)); border-top: 1px solid var(--line, var(--panel2)); }
+.ns-askbtn { min-height: 48px; }
+.nsub .ns-body .mask { background: none; }
 /* A combination card (owner's parts, 2026-11-27; mockup .brain/mockups/number-screen.html): opened in place under its row. */
 .nc-card { margin: 10px; background: var(--panel); border: 1px solid var(--panel2); border-radius: 14px; overflow: hidden; --pc: var(--p-pair); }
 .nc-head { padding: 12px 12px 0; display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }

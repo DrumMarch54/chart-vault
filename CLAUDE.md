@@ -396,6 +396,10 @@ Who they are: `.brain/USER.md`. Why a rule exists: grep `.brain/HISTORY.md`.
   page opens (owner's ask: never straight to the page). The page: the course's passages for that number IN THAT
   POSITION, the balance verdict, "N charts with 12/3 here ›", the number with the others in its circle ("7 with 13/4
   in the Mind Center"), and its connected diamonds (diamonds are not drawn).
+- The number screen LAYOUT (owner 2026-11-28, canvas https://claude.ai/artifact/LTtfvpWuqXS1WCnZdsGCJg): three tabs the same on
+  every spot (This Spot / The Number / Connections), Ask at the foot; a diamond, a combination and Ask open a screen of their own
+  with Back, never a fold (scrolling back up to close one). This Spot's box says whose words these are: green = written for
+  this exact spot, amber = a similar spot (named), dashed = none (`fitOf` in meaning.js). No Path to Integration on a day page.
 - The number screen (owner's design 2026-11-27, `.brain/PLAN-number-screen.md`, step 1 built): the band once, "What this spot
   is" (`server/spot-what.js`, positions.md words only, no line rather than a guess), the spot's points, About N in General
   (one folded row), Connected Diamonds = ONLY what makes the number and what it helps make (`server/connections.js`: PARTS +
