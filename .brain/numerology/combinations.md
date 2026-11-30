@@ -390,5 +390,10 @@ both" and then passed four cards written that way ("this is really good", "ok it
     they carry a fear of losing things (16/7). It sits inside, where other people don't see it. / The fear doesn't
     stop them (16/7). It turns into action, and they go straight at what scares them (9). / Resting is hard. When they
     stop moving (9), the fear gets loud (16/7), and that is why they overwork."
-- OPEN (asked 2026-11-29, not answered yet): where this reading sits on the card. Nothing in the card's parts, the
-  batches or the app changes until the owner says.
+- THE CARD'S PARTS FROM v1.1 ON (owner 2026-11-30, shown two whole cards: "Good"): The Phrases, THE READING (the
+  plain-talk paragraphs above), What They Share / What Sets Them Apart, What the Course Says, At Its Best, At Its Worst,
+  Made Together. The Reading TAKES THE PLACE of By Position and My Reasoning (it says both, in one piece). In a batch
+  file it is `reading`: a list of paragraphs. `position` and `reasoning` stay in the files as the source, not shown.
+  "This way you're interpreting combinations is what we want to do now from this point forward."
+- The owner did not know the names "By Position" and "My Reasoning": say "sections on the combination card screen"
+  and list them, never name a part bare.
