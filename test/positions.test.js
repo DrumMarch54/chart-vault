@@ -87,6 +87,11 @@ test('store, search by position, tag check, fix and clear', () => {
   assert.deepEqual(ids({ chart: '*', position: '*', number: 41 }), [k]);
   assert.deepEqual(ids({ chart: 'name', position: 'pillar', number: 5, ds: true }), [k]);
   assert.deepEqual(ids({ chart: 'name', position: 'heart', number: 99 }), []);
+  // Any name on the line (owner 2026-12-01): first, a middle name or last, searchable from the picker.
+  assert.ok(P.catalog().positions.some((p) => p.chart === 'name' && p.key === 'anyName'));
+  const kLast = P.computeValues(KATRINE).find((r) => r.chart === 'name' && r.position === 'last').sum;
+  assert.ok(ids({ chart: 'name', position: 'anyName', number: kLast }).includes(k), 'her last name counts as any name');
+  assert.ok(ids({ chart: 'name', position: 'anyName', number: 16 }).includes(other), 'Test test: both names 16/7');
   // Combinations. A center's = the two numbers in its circle (main and extra vibration): Katrine's mind center is
   // 7 with 16/7 under it. A diamond's = its two parts: her upper auras 3 and 4 make the mental diamond 34.
   const combo = (a, b) => ({ combo: [{ number: a, ds: a < 10 }, { number: b, ds: b < 10 }] });

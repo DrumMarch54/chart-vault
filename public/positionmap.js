@@ -298,6 +298,11 @@
         const others = conds.filter((_, i) => i !== editAt);
         const pair0 = /^(!?)(\d+)\+(!?)(\d+)(?:@(\d+))?$/.exec(old), one0 = parseOne(old);
         const canPair = spot.any || spot.made;
+        // A name on the line (owner 2026-12-01): this name only, or any of the names (first, middle or last).
+        const [spotChart, spotKey] = spot.pos.split('.');
+        const anyPos = `${spotChart}.anyName`;
+        const nameScope = ['first', 'middle', 'last'].includes(spotKey) && !!posOf(anyPos);
+        let pos = spot.pos;
         let mode = pair0 ? 'pair' : one0 || !spot.made ? 'one' : 'pair';
         let exact = one0 ? one0.exact : null; // null = not chosen: Exactly for 12, Any for a one-digit number
         let plainA = !!(pair0 && pair0[1]), plainB = !!(pair0 && pair0[3]), oneWay = !!(pair0 && pair0[5]);
@@ -314,13 +319,15 @@
           return `${part(a, plainA)}+${part(b, plainB)}${spot.made && oneWay ? '@' + (dsOf(a) * 10 + dsOf(b)) : ''}`;
         };
         const draw = () => {
-          fill($modes, ...(canPair ? [['one', spot.made ? 'The Diamond Itself' : 'One Number'], ['pair', spot.made ? 'Its Two Numbers' : 'Two Together']]
+          if (nameScope) fill($modes, ...[[spot.pos, `${spot.label} Only`], [anyPos, 'Any of the Names']]
+            .map(([k, label]) => h('button', { type: 'button', class: `chip ${pos === k ? 'active' : 'off'}`, onclick: () => { pos = k; draw(); } }, label)));
+          else fill($modes, ...(canPair ? [['one', spot.made ? 'The Diamond Itself' : 'One Number'], ['pair', spot.made ? 'Its Two Numbers' : 'Two Together']]
             .map(([k, label]) => h('button', { type: 'button', class: `chip ${mode === k ? 'active' : 'off'}`, onclick: () => { mode = k; draw(); } }, label)) : []));
           if (mode === 'one') {
             const v = $n.value.trim();
             fill($body, h('div', { class: 'row pm-numrow' }, $n, $count), kindChips(v, isExact(v), (e) => { exact = e; draw(); }),
               isNum(v) && !isExact(v) ? h('p', { class: 'muted small pm-fam' }, family(dsOf(v))) : null,
-              spot.key === 'middle' ? h('p', { class: 'muted small' }, 'Someone with several middle names is found by any one of them: a second, third or fourth name counts.') : null);
+              pos === anyPos ? h('p', { class: 'muted small' }, 'Found in the first name, a middle name or the last name.') : spot.key === 'middle' ? h('p', { class: 'muted small' }, 'Someone with several middle names is found by any one of them: a second, third or fourth name counts.') : null);
           } else {
             const a = $a.value.trim(), b = $b.value.trim(), ok = isNum(a) && isNum(b);
             const plainChip = (v, on, flip) => (isNum(v) && Number(v) < 10 ? h('button', { type: 'button', class: `chip ${on ? 'active' : 'off'}`, onclick: () => { flip(); draw(); } }, `A Plain ${Number(v)} Only`) : null);
@@ -336,7 +343,7 @@
           }
           const n = numText(); $add.disabled = !n;
           if (!n) $count.textContent = mode === 'one' ? 'Type the number you want here.' : 'Type the two numbers.';
-          recount(n ? [{ pos: spot.pos, num: n }] : null);
+          recount(n ? [{ pos, num: n }] : null);
         };
         onType([$n, $a, $b], draw);
         const close = sheet('', ($s) => $s.append(h('h3', {}, spot.label, h('small', { class: 'muted' }, spot.chart + (spot.parts && spot.made ? ` · ${spot.parts.join(' Beside ')}` : ''))), $modes, $body,
@@ -344,7 +351,7 @@
         $add.onclick = () => {
           const n = numText(); if (!n) { toast('Type a number first', true); return; }
           count('position.add');
-          replaceAt(editAt === null ? [] : [editAt], [{ pos: spot.pos, num: n }]);
+          replaceAt(editAt === null ? [] : [editAt], [{ pos, num: n }]);
           close(); setZoom(null); changed();
         };
         draw();
@@ -399,10 +406,10 @@
       // as a block of buttons, then the chart's spots grouped two to a row, the diamonds last with what makes them.
       const GROUPS = {
         essence: [['Birth Date', ['day', 'month', 'year']], ['Life Path', ['littleLp', 'bigLp']], ['Auras', ['outerAura', 'innerAura', 'topAura']], ['Diamonds', ['outerDiamond', 'innerDiamond', 'dharmaDiamond', 'nexus', 'target', 'challengeDiamond']]],
-        rhombus: [['The Name Line', ['first', 'middle', 'last', 'letters']], ['Centers', ['heart', 'solar']], ['Auras', ['upperLeft', 'upperRight', 'lowerLeft', 'lowerRight']], ['Down the Middle', ['spine', 'le', 'big', 'pillar']],
+        rhombus: [['The Name Line', ['first', 'middle', 'last', 'anyName', 'letters']], ['Centers', ['heart', 'solar']], ['Auras', ['upperLeft', 'upperRight', 'lowerLeft', 'lowerRight']], ['Down the Middle', ['spine', 'le', 'big', 'pillar']],
           ['Diamonds', ['mindDiamond', 'emotionDiamond', 'publicDiamond', 'spineDiamond', 'leDiamond', 'heartSubDiamond', 'solarSubDiamond', 'mentalFlow', 'emotionalFlow']]],
       };
-      GROUPS.rhombusPsyche = GROUPS.rhombus.map(([g, keys]) => [g === 'The Name Line' ? 'Month and Year' : g, keys]);
+      GROUPS.rhombusPsyche = GROUPS.rhombus.map(([g, keys]) => [g === 'The Name Line' ? 'Month and Year' : g, keys.filter((k) => k !== 'anyName')]);
       function openList() {
         let chart = zoom || 'name';
         const $tabs = h('div', { class: 'pm-seg' }), $rows = h('div', { class: 'stack pm-groups' });
@@ -412,7 +419,7 @@
           fill($tabs, ...cat().charts.map((c) => h('button', { type: 'button', class: chart === c.key ? 'on' : '', onclick: () => { chart = c.key; draw(); } }, titleCase(c.label).replace(/ Chart$/, ''))));
           const groups = chart === 'essence' ? GROUPS.essence : chart === 'outer' || chart === 'inner' ? GROUPS.rhombusPsyche : GROUPS.rhombus;
           const item = (p) => h('button', { type: 'button', class: 'pm-item', onclick: () => pick(() => openPos(`${p.chart}.${p.key}`)) },
-            h('span', {}, shortLabel(p)), p.made || (GROUPS.rhombus[4][1].includes(p.key) && tail(p.label)) ? h('small', {}, partsNote(p)) : null);
+            h('span', {}, shortLabel(p)), p.key === 'anyName' ? h('small', {}, 'First, Middle or Last') : p.made || (GROUPS.rhombus[4][1].includes(p.key) && tail(p.label)) ? h('small', {}, partsNote(p)) : null);
           const out = [h('button', { type: 'button', class: 'pm-item pm-wide', onclick: () => pick(() => openPos(`${chart}.*`)) }, h('span', {}, `Anywhere in the ${chartName(chart)}`), h('span', { class: 'muted' }, '›'))];
           for (const [g, keys] of groups) {
             const list = keys.map((k) => posOf(`${chart}.${k}`)).filter(Boolean);

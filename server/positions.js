@@ -42,7 +42,8 @@ function rhombusPositions(chart) {
     { key: 'first', label: line[0], get: (r) => r.first && r.first.value },
     line[1] ? { key: 'middle', label: line[1], get: (r) => r.middle.map((w) => w.value) } : null,
     { key: 'last', label: line[2], get: (r) => r.last && r.last.value },
-    line[1] ? { key: 'anyName', label: 'Any name', get: (r) => r.words.map((w) => w.value), hidden: true } : null,
+    // Any name on the line (owner 2026-12-01): hidden from the chart's own list and the repeats, but searchable (`pick`).
+    line[1] ? { key: 'anyName', label: 'Any name', get: (r) => r.words.map((w) => w.value), hidden: true, pick: true } : null,
     { key: 'le', label: le[0], get: (r) => r.le },
     { key: 'big', label: le[1], get: (r) => r.big },
     { key: 'upperLeft', label: aura[0], get: (r) => r.upperLeft },
@@ -375,7 +376,7 @@ export function positionCounts(db, { number, ds = false, combo = null, made = nu
 }
 // `parts`: the names of the two numbers a center or a diamond is made of (the Search by Position sheet asks for them).
 const partLabel = (chart, part) => { const [c, k] = part.includes('.') ? part.split('.') : [chart, part]; return positionLabel(c, k).replace(/\s*\(.*\)$/, ''); };
-export const catalog = () => ({ charts: CHARTS, positions: POSITIONS.filter((p) => !p.hidden).map((p) => ({ chart: p.chart, key: p.key, label: p.label, combo: !!PARTS[p.key], made: MADE_BESIDE.has(p.key), parts: PARTS[p.key] ? PARTS[p.key].map((x) => partLabel(p.chart, x)) : null })) });
+export const catalog = () => ({ charts: CHARTS, positions: POSITIONS.filter((p) => !p.hidden || p.pick).map((p) => ({ chart: p.chart, key: p.key, label: p.label, combo: !!PARTS[p.key], made: MADE_BESIDE.has(p.key), parts: PARTS[p.key] ? PARTS[p.key].map((x) => partLabel(p.chart, x)) : null })) });
 
 // --- the quality gate: do the owner's position tags agree with the computed charts? ---
 export function tagCheck(db) {

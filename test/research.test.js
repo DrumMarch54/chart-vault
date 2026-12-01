@@ -25,7 +25,7 @@ const { createApp } = await import('../server/app.js');
 const { useClientFactory, setAiSettings } = await import('../server/ai.js');
 const { parseUserTagBackup, importTags } = await import('../server/import.js');
 const { setInputs } = await import('../server/positions.js');
-const { summaryContext, researchShares, getResearch, recoverResearch } = await import('../server/research.js');
+const { summaryContext, researchShares, getResearch, recoverResearch, forgetCounts, countMark } = await import('../server/research.js');
 const { sharesOf } = await import('../server/group.js');
 
 let server, base, cookie, db;
@@ -322,6 +322,27 @@ test('nines in several positions of one center are one theme, the plain 9 and 18
   assert.equal(families.every((i) => /^Any [1-9]$/.test(i.number)), true);
   assert.equal(Array.isArray(s.themes), true);
   for (const t of s.themes) { assert.equal(t.items.length >= 2, true); assert.match(t.title, /^(Ones|Twos|Threes|Fours|Fives|Sixes|Sevens|Eights|Nines) in the /); assert.equal(new Set(t.items.map((i) => i.pos)).size, t.items.length); }
+});
+
+test('a research is counted once and kept: a restart or an edit to another chart never recounts it (owner 2026-12-01)', () => {
+  const first = researchShares(db, id);
+  const row = JSON.parse(db.prepare('SELECT counted FROM research WHERE id = ?').get(id).counted);
+  assert.deepEqual(row.result, first);
+  // Another chart of the vault changes: the group's count stays.
+  const g = getResearch(db, id), ids = g.vault.filter((v) => v.on).map((v) => v.id);
+  const before = countMark(db, first.key, ids);
+  const other = Number(db.prepare("INSERT INTO images (filename, kind) VALUES ('outside-the-group.jpg', 'chart')").run().lastInsertRowid);
+  db.prepare("INSERT INTO chart_inputs (image_id, day, month, year, name, source, updated_at) VALUES (?, 1, 2, 1990, 'Out Side', 'owner', '2099-01-01T00:00:00.000Z')").run(other);
+  assert.equal(countMark(db, first.key, ids), before);
+  // After a restart the kept count is read back, not counted again (a marked copy proves where it came from).
+  db.prepare('UPDATE research SET counted = ? WHERE id = ?').run(JSON.stringify({ mark: row.mark, result: { ...first, kept: true } }), id);
+  forgetCounts();
+  assert.equal(researchShares(db, id).kept, true);
+  // Someone unticked = a different group: counted again.
+  db.prepare('UPDATE research SET counted = ? WHERE id = ?').run(JSON.stringify({ mark: 'stale', result: { ...first, kept: true } }), id);
+  forgetCounts();
+  assert.equal(researchShares(db, id).kept, undefined);
+  db.prepare('DELETE FROM chart_inputs WHERE image_id = ?').run(other); db.prepare('DELETE FROM images WHERE id = ?').run(other);
 });
 
 test('the reading costs nothing when nothing leads, and is not written twice', async () => {

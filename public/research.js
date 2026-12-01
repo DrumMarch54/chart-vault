@@ -229,12 +229,16 @@
 
     // ---------- screen 3: the results ----------
     async function resultsView(id, $old) {
-      const $body = $old || h('div', { class: 'stack' }, h('p', { class: 'muted' }, 'Counting every position…'));
+      // A count already done opens at once; "Counting" shows only when it takes a while (owner 2026-12-01).
+      const $wait = h('p', { class: 'muted' }, 'Opening…');
+      const $body = $old || h('div', { class: 'stack' }, $wait);
+      const slow = setTimeout(() => { $wait.textContent = 'Counting every position…'; }, 1200);
       const $grid = h('div', { class: 'grid rs-grid' });
       const size = sizeControl('researchCols', { min: 1, max: window.innerWidth >= 700 ? 6 : 4, def: window.innerWidth >= 700 ? 5 : 3, countName: 'research.grid_size', apply: (c) => $grid.style.setProperty('--grid-cols', c) });
       if (!$old) render(h('div', { class: 'screen stack rs-screen' }, pageTop('Research a Group', '#/research'), $body));
       let g, s;
-      try { [g, s] = await Promise.all([api(`/api/research/${id}`), api(`/api/research/${id}/shares`)]); } catch (err) { fail($body, err); return; }
+      try { [g, s] = await Promise.all([api(`/api/research/${id}`), api(`/api/research/${id}/shares`)]); } catch (err) { clearTimeout(slow); fail($body, err); return; }
+      clearTimeout(slow);
       const [one, many] = noun(g);
       const on = g.people.filter((p) => p.on), vaultOn = g.vault.filter((v) => v.on);
       const hrefOf = (c) => (c.id ? `#/chart/${c.id}` : `#/research?id=${id}&p=${c.ref}`);

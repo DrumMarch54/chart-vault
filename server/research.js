@@ -14,6 +14,7 @@
 //   today, drawn as a second chart one tap away.
 // - Every paid call goes through server/ai.js (the one door); never called by a test or a tool.
 import crypto from 'node:crypto';
+import fs from 'node:fs';
 import { callModel, AiError, estimate, textOf, WEB_SEARCH_USD } from './ai.js';
 import { chartName } from './lookup.js';
 import { groupInsights } from './insight.js';
@@ -649,8 +650,24 @@ export function fixPerson(db, id, ref, body) {
 }
 
 // ---------- the patterns (free) ----------
-// Everyone ticked, counted against the rest of the vault. People found online whose date is missing cannot be counted.
-const COUNTED = new Map(); // research id -> { key, vault, result }
+// Everyone ticked, counted against ordinary people. People found online whose date is missing cannot be counted.
+// The count takes seconds (hundreds of random groups), so it is KEPT in the research row (`counted`, migration 12) and
+// opening it again is instant, after a restart too (owner 2026-12-01: "why does it recount everything whenever I open
+// ... a research group I already searched?"). It is redone only when what it was counted from changed: who is ticked,
+// the name or date of one of the group's own vault charts, or the code that counts (`COUNT_CODE`). Edits to charts
+// outside the group never matter: the yardstick is ordinary people (server/baseline.js), never the vault.
+const COUNT_FILES = ['insight.js', 'group.js', 'baseline.js', 'positions.js', 'facts.js', 'similar.js', 'archetype-words.js', 'tagnames.js', 'people.js', '../public/numeroscope.js'];
+const COUNT_CODE = (() => {
+  const h = crypto.createHash('sha1');
+  for (const f of COUNT_FILES) { try { h.update(fs.readFileSync(new URL(f, import.meta.url))); } catch { h.update(`missing ${f}`); } }
+  return h.digest('hex').slice(0, 12);
+})();
+const COUNTED = new Map(); // research id -> { mark, result }: saves reading the JSON back on every open
+export const forgetCounts = () => COUNTED.clear(); // a restart, for the tests
+export function countMark(db, key, ids) {
+  const inputs = ids.length ? db.prepare(`SELECT count(*) n, max(updated_at) t FROM chart_inputs WHERE image_id IN (${ids.map(() => '?').join(',')})`).get(...ids) : { n: 0, t: null };
+  return JSON.stringify([key, inputs.n, inputs.t, COUNT_CODE]);
+}
 export function researchShares(db, id) {
   const g = getResearch(db, id);
   if (!g) return null;
@@ -660,15 +677,18 @@ export function researchShares(db, id) {
   const extra = on.filter((p) => p.chart_name).map((p) => ({ name: p.chart_name, ...(dateParts(p.birth_date) || {}), title: p.known_as, ref: p.ref }));
   const ids = g.vault.filter((v) => v.on).map((v) => v.id);
   const key = crypto.createHash('sha1').update(JSON.stringify([extra.map((e) => `${e.name}|${e.day}.${e.month}.${e.year}`).sort(), ids.slice().sort((a, b) => a - b)])).digest('hex').slice(0, 16);
-  // The count takes a second or two (hundreds of random groups): kept per research while the group and the vault's
-  // charts stay the same, so going back to the screen is instant (owner 2026-11-23: "it sits and loads ... Counting").
-  const vaultMark = JSON.stringify(db.prepare('SELECT count(*) n, max(updated_at) t FROM chart_inputs').get());
+  const mark = countMark(db, key, ids);
   const kept = COUNTED.get(id);
-  if (kept && kept.key === key && kept.vault === vaultMark) return kept.result;
+  if (kept && kept.mark === mark) return kept.result;
+  const row = db.prepare('SELECT counted FROM research WHERE id = ?').get(id);
+  const saved = row && parse(row.counted, null);
+  if (saved && saved.mark === mark && saved.result) { COUNTED.set(id, saved); return saved.result; }
   // Measured against ordinary people (server/baseline.js), never the rest of the vault (owner 2026-11-24).
   const insights = groupInsights(db, { ids, extra });
   const result = { size: insights.size, rest: insights.rest, tagged: on.length + ids.length, insights, key, undated: on.filter((p) => !p.drawable).length, online: extra.length, from_vault: ids.length };
-  COUNTED.set(id, { key, vault: vaultMark, result });
+  const keep = { mark, result };
+  COUNTED.set(id, keep);
+  try { db.prepare('UPDATE research SET counted = ? WHERE id = ?').run(JSON.stringify(keep), id); } catch { /* kept in memory still */ }
   return result;
 }
 

@@ -202,6 +202,9 @@ export const MIGRATIONS = [
       created_at TEXT NOT NULL DEFAULT (strftime('%Y-%m-%dT%H:%M:%fZ','now'))
     );
   `),
+  // 12: a research's count, kept (owner 2026-12-01: "why does it recount everything whenever I open ... a research
+  //     group I already searched?"). The whole answer as JSON with what it was counted from; a restart keeps it.
+  (db) => db.exec('ALTER TABLE research ADD COLUMN counted TEXT'),
 ];
 
 export function migrate(db) {
