@@ -149,6 +149,8 @@ Who they are: `.brain/USER.md`. Why a rule exists: grep `.brain/HISTORY.md`.
   both = Exactly Like This (two conditions) or Either Way Round (the combination). Any one of several subs counts.
   "Pick From a List": six chart buttons, spots grouped two to a row, Diamonds last with what makes them, Higher Self
   Diamond under Essence. Settings -> Search by Position Chart: Names on the Spots (default) or Clean Chart.
+- Any Name (owner 2026-12-01): `anyName` (first, a middle or last name) is hidden from a chart's own lists but searchable
+  (`pick`): a name spot's sheet has "First Name Only / Any of the Names"; the list has "Any Name" under The Name Line.
 - Position RESULTS (owner 2026-11-25: the search was said three times): "‹ N Charts", one row per spot (tap = change on
   the search screen, × = drop), "+ Add Another Spot"; no search box, no size buttons, two across on a phone. Numbers read
   "Any 4", "Plain 4", never "digit sum". Back: results -> search screen (spots kept) -> where it was opened from
@@ -308,7 +310,8 @@ Who they are: `.brain/USER.md`. Why a rule exists: grep `.brain/HISTORY.md`.
   the rest 1), quantity adding up ("a mix: the hierarchy, sheer quantity, centers over auras"). Strongly influenced =
   above 7 charts in 10. Said at the most accurate level: "A Strong 4 Influence", or "Specifically 13/4" when one form
   carries it. No digit cards ("numbers with a 1 in them": "way too anal"). Cards are ordered by SIZE (how many more
-  charts than usual), solid first. The count is kept per research (`COUNTED`): going back is instant.
+  charts than usual), solid first. The count is KEPT in the research row (`counted`, migration 12,
+  owner 2026-12-01): redone only when who is ticked, a group chart's inputs or the counting code (`COUNT_CODE`) change.
 - WHERE PEOPLE COME FROM (owner 2026-11-24: "is there a better way to find the date of birth and names?"): a research
   starts with a PLAN (`makePlan`, Haiku, about a cent: category, WHAT COUNTS, a question only when the words could mean
   two groups, and how Wikidata ties people to it), then WIKIDATA (`server/wikidata.js`, free, no key, the only outside
