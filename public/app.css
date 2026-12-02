@@ -1080,6 +1080,9 @@ span.ns-pill { display: inline-flex; align-items: center; background: none; padd
 .reppill b { font-size: 17px; }
 .reppill .times { color: var(--muted); font-size: 14px; }
 .reppill:disabled { opacity: 1; cursor: default; }
+/* A position search's matches on a thumbnail (ringSpots): bold enough to spot while scrolling; dashed = makes a diamond. */
+.nscope .n-spot { fill: rgba(240, 182, 74, .3); stroke: #e09a10; stroke-width: 16; pointer-events: none; }
+.nscope .n-spot.made { fill: rgba(240, 182, 74, .14); stroke-dasharray: 30 16; }
 .nscope .n-hl { fill: rgba(240, 182, 74, .22); stroke: #d99a1e; stroke-width: 3; pointer-events: none; }
 .vhl { position: absolute; left: 50%; transform: translateX(-50%); bottom: calc(18px + env(safe-area-inset-bottom)); display: flex; align-items: center; gap: 10px; background: rgba(40,40,50,.88); color: #fff; border-radius: 22px; padding: 6px 8px 6px 16px; font-size: 15px; max-width: calc(100% - 32px); white-space: nowrap; z-index: 5; }
 .vhl span { overflow: hidden; text-overflow: ellipsis; }

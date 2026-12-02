@@ -425,3 +425,69 @@ export function chartsWithoutInputs(db, limit = 1000) {
   return db.prepare(`SELECT i.id, i.filename, (i.stored_path IS NOT NULL) AS has_file FROM images i WHERE i.kind = 'chart' AND i.id NOT IN (SELECT image_id FROM chart_inputs)
     ORDER BY (i.taken_at IS NULL), i.taken_at DESC, i.id DESC LIMIT ?`).all(limit);
 }
+
+// WHERE a search matched on each chart (owner 2026-12-02: "vaguely highlight where the numbers are in the thumbnails
+// as I scroll"). For every chart id: the drawn spots to ring, [{ pos: 'chart.key', n, at, made }]. A drawn number that
+// holds the searched number is ringed itself; a diamond is never drawn, so the two numbers that MAKE it are ringed
+// instead, marked `made` (the thumbnail draws them dashed). n = which one of several (a middle name, a sub vibration),
+// null = any. at = the chart a copy of the day sits in (the day is drawn on every chart; 'name' is the main one).
+const FLOWS = { mentalFlow: [['outer', 'heart'], ['inner', 'heart']], emotionalFlow: [['outer', 'solar'], ['inner', 'solar']] };
+const NOT_DRAWN = new Set(['anyName', 'letters']);
+function drawnParts(chart, key, n) {
+  if (FLOWS[key]) return FLOWS[key].map(([c, k]) => ({ pos: `${c}.${k}`, n: null }));
+  return (PARTS[key] || []).map((p) => {
+    if (p.includes('.')) { const [c, k] = p.split('.'); return { pos: `${c}.${k}`, n: null, at: c === 'essence' && k === 'day' ? chart : undefined }; }
+    if (chart === 'essence' && p === 'day') return { pos: 'essence.day', n: null, at: 'name' };
+    return { pos: `${chart}.${p}`, n: p === 'middle' && /SubDiamond$/.test(key) ? n : null };
+  });
+}
+export function matchedSpots(db, ids, conditions) {
+  const out = new Map();
+  if (!ids.length || !conditions || !conditions.length) return out;
+  const rows = db.prepare(`SELECT image_id, chart, position, n, sum, ds FROM chart_values WHERE image_id IN (${ids.map(() => '?').join(',')})`).all(...ids);
+  const byId = new Map(ids.map((id) => [id, []]));
+  for (const r of rows) byId.get(r.image_id).push(r);
+  const fits = (v, part) => (part.ds ? v.ds === part.number : v.sum === part.number);
+  for (const id of ids) {
+    const vals = byId.get(id), spots = [], seen = new Set();
+    const add = (s, made) => { const k = `${s.pos}|${s.n ?? ''}|${s.at || ''}|${made ? 1 : 0}`; if (!seen.has(k)) { seen.add(k); spots.push({ pos: s.pos, n: s.n ?? null, at: s.at || (s.pos === 'essence.day' ? 'name' : null), made: !!made }); } };
+    const ring = (v, made) => {
+      if (NOT_DRAWN.has(v.position)) return;
+      if (DIAMONDS.has(v.position)) { for (const s of drawnParts(v.chart, v.position, v.n)) add(s, true); return; }
+      add({ pos: `${v.chart}.${v.position}`, n: v.n }, made);
+    };
+    const at = (c, k) => vals.filter((v) => v.chart === c && v.position === k);
+    for (const c of conditions) {
+      if (c.combo) {
+        let targets = comboPositions(c.chart).filter((p) => !c.position || c.position === '*' || p.key === c.position);
+        if (c.made) targets = targets.filter((p) => MADE_BESIDE.has(p.key));
+        for (const p of targets) {
+          if (c.made && !at(p.chart, p.key).some((v) => v.sum === c.made)) continue;
+          const [pa, pb] = PARTS[p.key].map((x) => (x.includes('.') ? x.split('.') : [p.chart, x]));
+          const A = at(...pa), B = at(...pb);
+          const [a, b] = c.combo;
+          const hitA = A.filter((x) => B.some((y) => (fits(x, a) && fits(y, b)) || (fits(x, b) && fits(y, a))));
+          const hitB = B.filter((y) => A.some((x) => (fits(x, a) && fits(y, b)) || (fits(x, b) && fits(y, a))));
+          // The parts themselves are what was searched: solid rings (a part that is itself a diamond, dashed on its parts).
+          for (const v of [...hitA, ...hitB]) {
+            if (v.chart === 'essence' && v.position === 'day') add({ pos: 'essence.day', n: null, at: p.chart === 'essence' ? 'name' : p.chart }, false);
+            else ring(v, false);
+          }
+        }
+        continue;
+      }
+      if (c.position === 'anyName') {
+        const words = at(c.chart, 'anyName').filter((v) => fits(v, c));
+        for (const k of ['first', 'middle', 'last']) for (const v of at(c.chart, k)) if (words.some((w) => w.sum === v.sum)) ring(v, false);
+        continue;
+      }
+      for (const v of vals) {
+        if (c.chart && c.chart !== '*' && v.chart !== c.chart) continue;
+        if (c.position && c.position !== '*' && v.position !== c.position) continue;
+        if (fits(v, c)) ring(v, false);
+      }
+    }
+    out.set(id, spots);
+  }
+  return out;
+}

@@ -1,6 +1,6 @@
 // Read-only queries used by the browse screens.
 import { TagCodes, displayName } from './tagnames.js';
-import { conditionsSql, hitsSql } from './positions.js';
+import { conditionsSql, hitsSql, matchedSpots } from './positions.js';
 import { nameSql } from './titles.js';
 import { whoSql } from './people.js';
 export { TagCodes };
@@ -59,6 +59,8 @@ export function listImages(db, { tags = [], positions = [], name = '', onlyUploa
     const byImage = new Map(ids.map((id) => [id, []]));
     for (const r of tagRows) byImage.get(r.image_id).push(withDisplay({ name: r.name, kind: r.kind }));
     for (const r of rows) { r.tags = byImage.get(r.id); r.has_file = !!r.has_file; }
+    // A position search: where it matched on each chart, so the thumbnail can ring those numbers.
+    if (positions.length) { const spots = matchedSpots(db, ids, positions); for (const r of rows) r.spots = spots.get(r.id) || []; }
   }
   return { total, items: rows, limit, offset };
 }

@@ -696,7 +696,7 @@
       // times each has it (hits); the count sits on the thumbnail.
       return h('a', { class: 'cell', href: `#/chart/${img.id}${location.hash.includes('?') ? '?' + location.hash.split('?')[1] : ''}` },
         h('div', { class: 'thumbwrap' },
-          img.inputs ? h('div', { class: 'thumb drawn', role: 'img', 'aria-label': label }, drawnChart(img.inputs))
+          img.inputs ? h('div', { class: 'thumb drawn', role: 'img', 'aria-label': label }, ((svg) => { ringSpots(svg, img.spots); return svg; })(drawnChart(img.inputs)))
             : img.has_file ? h('img', { class: 'thumb', src: `/thumb/${img.id}`, loading: 'lazy', alt: label }) : h('div', { class: 'nofile' }, 'no file yet'),
           img.hits !== undefined ? h('span', { class: 'hits', title: `${img.hits} time${img.hits === 1 ? '' : 's'} in the chart` }, `×${img.hits}`) : null),
         h('div', { class: `label ${label ? '' : 'muted'}` }, label || img.filename));
@@ -1885,6 +1885,29 @@
     const b = t.getBBox(), pad = Math.max(6, b.height * 0.28);
     svg.append(sv('rect', { x: b.x - pad, y: b.y - pad * 0.6, width: b.width + pad * 2, height: b.height + pad * 1.2, rx: (b.height + pad * 1.2) / 2, class: 'n-sel' }));
     svg.dataset.sel = key;
+  }
+  // Where a position search matched (owner 2026-12-02), ringed big enough to catch the eye on a small thumbnail while
+  // scrolling: a gold ring round each number the search found; a dashed ring round the two numbers that MAKE a
+  // diamond it found (diamonds are not drawn). spots come from the server ([{ pos, n, at, made }]). No getBBox: the
+  // thumbnail is not on screen yet, so the ring is sized from the number's own place, size and anchor.
+  function ringSpots(svg, spots) {
+    if (!svg || !spots || !spots.length) return;
+    const texts = [...svg.querySelectorAll('text[data-pos]')];
+    const done = new Set();
+    for (const s of spots) {
+      for (const t of texts) {
+        if (t.getAttribute('data-pos') !== s.pos) continue;
+        if (s.n !== null && s.n !== undefined && (t.getAttribute('data-n') || '0') !== String(s.n)) continue;
+        if (s.pos === 'essence.day' && (t.getAttribute('data-at') || 'name') !== (s.at || 'name')) continue;
+        const key = t.getAttribute('x') + ',' + t.getAttribute('y');
+        if (done.has(key) && !s.made) continue; done.add(key);
+        const x = Number(t.getAttribute('x')), y = Number(t.getAttribute('y')), size = Number(t.getAttribute('font-size')) || 30;
+        const w = Math.max(size * 0.62 * t.textContent.length, size * 0.8), anchor = t.getAttribute('text-anchor') || 'middle';
+        const x0 = anchor === 'start' ? x : anchor === 'end' ? x - w : x - w / 2;
+        const pad = Math.max(24, size * 0.45), hgt = Math.max(size * 1.05 + pad, 64);
+        t.parentNode.insertBefore(sv('rect', { x: x0 - pad, y: y - size * 0.35 - hgt / 2, width: w + pad * 2, height: hgt, rx: hgt / 2, class: 'n-spot' + (s.made ? ' made' : '') }), t);
+      }
+    }
   }
   function drawnChart(inp) { return numeroscopeSvg(Numeroscope.numeroscope({ day: inp.day ?? '', month: inp.month ?? '', year: inp.year ?? '', name: inp.name || '' })); }
 

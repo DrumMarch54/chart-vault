@@ -300,3 +300,18 @@ test('Higher Self Diamond: the day and the dharma diamond share a digit sum (?pa
   assert.equal(imageContext(db, yes, { pattern: 'hsd' }).total, 2);
   void none;
 });
+
+// Thumbnail rings (owner 2026-12-02): where a position search matched; a diamond rings the two numbers that make it.
+test('matchedSpots: drawn numbers ringed, diamonds ring their parts', () => {
+  const db = openDb(':memory:');
+  const k = addImage(db, 'ks.jpg');
+  P.setInputs(db, k, KATRINE, { source: 'read' });
+  const spots = (c) => P.matchedSpots(db, [k], [c]).get(k);
+  const heart = spots({ chart: 'name', position: 'heart', number: 7, ds: false });
+  assert.deepEqual(heart.map((s) => [s.pos, s.made]), [['name.heart', false]]);
+  const md = spots({ chart: 'name', position: 'mindDiamond', number: 34, ds: false });
+  assert.deepEqual(md.map((s) => [s.pos, s.made]), [['name.upperLeft', true], ['name.upperRight', true]]);
+  const day = spots({ chart: 'essence', position: 'day', number: 19, ds: false });
+  assert.deepEqual(day.map((s) => [s.pos, s.at]), [['essence.day', 'name']]);
+  assert.deepEqual(spots({ chart: 'name', position: 'heart', number: 99, ds: false }), []);
+});

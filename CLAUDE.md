@@ -155,6 +155,9 @@ Who they are: `.brain/USER.md`. Why a rule exists: grep `.brain/HISTORY.md`.
   the search screen, × = drop), "+ Add Another Spot"; no search box, no size buttons, two across on a phone. Numbers read
   "Any 4", "Plain 4", never "digit sum". Back: results -> search screen (spots kept) -> where it was opened from
   (`showPositionResults` pushes, `editPositionSearch` steps back, `fromPos` in history.state).
+- Thumbnail rings (owner 2026-12-02, "catch my eye as I scroll"): every position search's results ring the matched numbers
+  on each drawn thumbnail (`matchedSpots` in positions.js -> `spots` on /api/images -> `ringSpots` in app.js). A diamond is
+  not drawn, so the two numbers that MAKE it get a DASHED ring; a combination rings both its parts solid.
 - A number searched ANYWHERE (`*.*` or `chart.*`, one condition, no combo) lists the charts holding it the most first,
   the count (`hits`) on each thumbnail, counted like the Reading's repeats (`NOT_A_REPEAT` in positions.js, one list
   with facts.js); `hitsOf` in queries.js orders the list and the viewer's prev/next alike.
