@@ -15,12 +15,12 @@ const seen = new Map(); let unknown = 0, dropped = [];
 const keepOld = (now, before) => (now === null || now === undefined || now === 'unknown' ? before : now);
 function combine(before, now) {
   const join = (a, b) => [...new Set([...(a || []), ...(b || [])])];
-  const ev = new Map(); for (const e of [...(before.events || []), ...(now.events || [])]) ev.set(`${e.year}|${e.what}`, e);
+  const ev = new Map(); for (const e of [...(before.events || []), ...(now.events || [])]) { const k = `${e.year}|${e.what}`; ev.set(k, { ...e, date: e.date || (ev.get(k) || {}).date }); if (!ev.get(k).date) delete ev.get(k).date; }
   const born = keepOld(now.born, before.born);
   return {
     ...before, ...now,
     fields: join(before.fields, now.fields), flags: join(before.flags, now.flags), roles: join(before.roles, now.roles),
-    events: [...ev.values()].sort((x, y) => (x.year || 0) - (y.year || 0)),
+    events: [...ev.values()].sort((x, y) => (x.year || 0) - (y.year || 0) || String(x.date || '').localeCompare(String(y.date || ''))),
     born, date_matches: now.born ? now.date_matches : before.date_matches,
     died: keepOld(now.died, before.died), death_cause: keepOld(now.death_cause, before.death_cause), age_at_death: keepOld(now.age_at_death, before.age_at_death),
     country: keepOld(now.country, before.country), summary: now.summary || before.summary, known_as: now.known_as || before.known_as,

@@ -49,6 +49,15 @@ export function loadPeopleSeed() {
 // so a typo in the seed can never become a button on a screen.
 const text = (v, max) => (typeof v === 'string' && v.trim() ? v.trim().slice(0, max) : null);
 const date = (v) => (typeof v === 'string' && /^\d{4}(-\d{2}(-\d{2})?)?$/.test(v) ? v : null);
+// A life event: its year, and its date when a source gave one ("2022-12-29", or "2022-06" when only the month is known;
+// owner 2026-12-04: the year rows change every few weeks, so the day matters). A date that is not in its year is dropped.
+function eventOf(x) {
+  const year = Number.isInteger(x && x.year) ? x.year : null;
+  const d = typeof (x && x.date) === 'string' && /^\d{4}-(0[1-9]|1[0-2])(-(0[1-9]|[12]\d|3[01]))?$/.test(x.date) ? x.date : null;
+  const ev = { year: year ?? (d ? Number(d.slice(0, 4)) : null), what: String((x && x.what) || '').replace(/\s+/g, ' ').trim().slice(0, 200) };
+  if (d && Number(d.slice(0, 4)) === ev.year) ev.date = d;
+  return ev;
+}
 export function cleanRecord(e) {
   const pick = (list, allowed) => [...new Set((Array.isArray(list) ? list : []).filter((v) => typeof v === 'string' && allowed[v]))];
   const kind = KINDS[e.kind] ? e.kind : 'unknown';
@@ -61,7 +70,7 @@ export function cleanRecord(e) {
     born: date(e.born), date_matches: typeof e.date_matches === 'boolean' ? e.date_matches : null,
     died: date(e.died), death_cause: e.died && DEATHS[e.death_cause] ? e.death_cause : null,
     age_at_death: Number.isInteger(e.age_at_death) ? e.age_at_death : null,
-    events: (Array.isArray(e.events) ? e.events : []).map((x) => ({ year: Number.isInteger(x && x.year) ? x.year : null, what: text(x && x.what, 200) })).filter((x) => x.what).slice(0, 10),
+    events: (Array.isArray(e.events) ? e.events : []).map((x) => eventOf(x)).filter((x) => x.what).slice(0, 12),
     flags: pick(e.flags, FLAGS),
     fame: [1, 2, 3, 4, 5].includes(e.fame) ? e.fame : null,
     checked: e.checked === true,

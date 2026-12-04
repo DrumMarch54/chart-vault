@@ -100,3 +100,15 @@ because it could not search. Your job is to CHECK it with web search, not to rew
 - An entry you did not get to: copy `first_pass` unchanged. Never mark something unknown just because you ran out.
 - Never mark an entry `unknown` that the first pass identified; if you think it is the wrong person, say so in `note`.
 - Output: same object shape as above, without `first_pass`.
+
+## Third pass: the DATE of each life event (batches 31 and up, owner 2026-12-04)
+The owner reads each event against the person's year rows, which change every few weeks, so the day matters.
+Your input is a list of finished records. Write the SAME records back (every field exactly as given, same order), with
+`date` added to each event whose date you can confirm: `{ "year": 2022, "date": "2022-12-29", "what": "..." }`.
+- `date` = "YYYY-MM-DD" when the day is known, "YYYY-MM" when only the month is. It must start with the event's `year`.
+- Only a date a page you opened states, or one you are certain of (a president's inauguration). Never guess a day;
+  never put a date on a vague event ("rose to fame on YouTube"): leave it without `date`.
+- Read the person's English Wikipedia article with WebFetch first (it is not a search and has most dates); use
+  WebSearch only when the article lacks the date of a big event (arrest, conviction, death), at most 15 searches in all.
+- You may ADD a missing big turning point with its date (same rules as above). Never remove or reword anything.
+- Add the Wikipedia URL to `sources` if you used it and it is not there.

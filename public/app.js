@@ -48,7 +48,7 @@
     'screen.home': 'Home Screen', 'screen.chart': 'Chart Viewer', 'screen.settings': 'Settings', 'settings.search': 'Settings: search', 'settings.look': 'Settings: change the look', 'screen.quick': 'Quick Chart',
     'screen.tags': 'All Tags', 'screen.upload': 'Upload Screenshots', 'screen.import': 'Import Tags', 'screen.status': 'Status and backup',
     'viewer.add_tag': 'Add a tag to a chart', 'quick.save': 'Save a quick chart', 'quick.full_screen': 'Quick Chart full screen',
-    'quick.year_rows': 'Year Rows and Day Vibrations', 'rows.on_date': 'Year Rows: pick a date', 'rows.meaning': 'Year Rows: tap a number for its meaning', 'quick.show_parts': 'Show and Hide Parts', 'quick.augment': 'Augmentation On or Off', 'status.backup': 'Back up now', 'status.logout': 'Log out',
+    'quick.year_rows': 'Year Rows and Day Vibrations', 'rows.on_date': 'Year Rows: pick a date', 'rows.life_event': 'Year Rows: a life event tapped', 'rows.meaning': 'Year Rows: tap a number for its meaning', 'quick.show_parts': 'Show and Hide Parts', 'quick.augment': 'Augmentation On or Off', 'status.backup': 'Back up now', 'status.logout': 'Log out',
     'screen.position': 'Search by Position', 'home.quick': 'Home → Quick Chart', 'home.recent_all': 'Home → Recently Opened: Show All', 'app.back_to_start': 'Back to the home screen after a while away', 'home.position': 'Home → Search by Position', 'viewer.fix_inputs': 'Fix a chart\'s name or date', 'status.recompute': 'Recompute chart numbers',
     'viewer.show_screenshot': 'See the original screenshot', 'viewer.show_drawn': 'Back to the drawn chart', 'viewer.name_tap': 'Tap a name on a chart', 'viewer.year_rows': 'Year Rows from a chart',
     'position.add_more': 'Tap + Another number', 'reading.show_number': 'Most Often → ring a number on the chart', 'viewer.whole_pyramid': 'Whole Name Pyramid from a chart', 'viewer.share': 'Share Picture from a chart', 'quick.share': 'Share Picture from the Quick Chart', 'quick.whole_pyramid': 'Whole Name Pyramid from the Quick Chart',
@@ -938,7 +938,9 @@
       const inp = img.inputs;
       if (!inp || !(inp.day && inp.month && inp.year)) { toast('This chart has no full birth date yet. Swipe up, tap More, then Edit Name and Date.', true); return; }
       count('viewer.year_rows');
-      openForecast({ day: inp.day, month: inp.month, year: inp.year, name: inp.name || '', augment: true });
+      const open = (events) => openForecast({ day: inp.day, month: inp.month, year: inp.year, name: inp.name || '', augment: true }, { events });
+      // A known person's life events go beside the rows; without them (a friend, or the server not answering) the popup is as before.
+      api(`/api/images/${img.id}/person`).then((r) => open((r.person && r.person.events) || []), () => open([]));
     };
     // The pyramid of every name run together, from the chart's own name (also a button in the sheet).
     const wholePyramid = () => {
@@ -2375,9 +2377,13 @@
       cell(p.main, `ps num ${now}${c('ps.main')}`, plain, p.vertical), cell(p.aura, `ps aura ${now}${c('ps.aura')}`), cell(p.shadow, `ps ${now}${c('ps.shadow')}`, plain, p.verticalShadow)]; };
     return h('div', { class: 'yrows' }, ...head(), ...rows.flatMap((x, i) => {
       const m = mark ? mark(x, i) || '' : '', n = typeof m === 'string' ? m : m.row || '', hit = typeof m === 'string' ? [] : m.cells || [];
-      return [h('div', { class: `ydate ${n}` }, /\bnow\b/.test(n) ? h('i', { class: 'nowtag' }, 'Now') : null, h('b', {}, label(x)), h('span', {}, FORMULA_WORDS[x.source])), ...six(x, n, hit, i)]; }));
+      return [h('div', { class: `ydate ${n}` }, /\bnow\b/.test(n) ? h('i', { class: 'nowtag' }, /\bevrow\b/.test(n) ? 'Event' : 'Now') : null, h('b', {}, label(x)), h('span', {}, FORMULA_WORDS[x.source])), ...six(x, n, hit, i)]; }));
   }
-  function openForecast(input) {
+  // Life events (owner 2026-12-04): a known person's turning points beside their year rows. A dated event moves the whole
+  // popup to its day (period, year row, day rows); a month-only one marks the rows of that month; a year-only one opens the year.
+  const evDate = (ev) => { const m = /^(\d{4})-(\d{2})(?:-(\d{2}))?$/.exec(ev.date || ''); return m ? { y: Number(m[1]), m: Number(m[2]), d: m[3] ? Number(m[3]) : null } : { y: ev.year, m: null, d: null }; };
+  const evLabel = (ev) => { const t = evDate(ev); return t.d ? `${MON[t.m - 1]} ${t.d}, ${t.y}` : t.m ? `${MON[t.m - 1]} ${t.y}` : String(t.y || ''); };
+  function openForecast(input, opts = {}) {
     const e = Numeroscope.essence(input.day, input.month, input.year);
     if (!(e.day && e.month && e.year)) { toast('Type the whole birth date first: day, month and year.', true); return; }
     const birthYear = Number(input.year);
@@ -2394,6 +2400,11 @@
     const $onDate = h('div', { class: 'ondate' });
     const longDay = (d) => `${MON[d.m - 1]} ${d.d}, ${d.y}`;
     const inRow = (x, d) => (d.m > x.month || (d.m === x.month && d.d >= x.day)) && (d.m < x.until.month || (d.m === x.until.month && d.d <= x.until.day));
+    // A row that touches a month (an event known only to the month): it starts before the month ends and ends after it starts.
+    const inMonth = (x, y, m) => (x.month < m || x.month === m) && (x.until.month > m || x.until.month === m);
+    const events = (opts.events || []).filter((ev) => ev.year && ev.year >= birthYear);
+    let evPick = null; // the event tapped: its date, a month (rows of that month marked) or a year
+    const eventsOn = (d) => events.filter((ev) => { const t = evDate(ev); return t.y === d.y && t.m === d.m && t.d === d.d; });
     const drawOnDate = () => {
       if (date.y < birthYear || (date.y === birthYear && (date.m < e.month.sum || (date.m === e.month.sum && date.d < e.day.sum)))) { fill($onDate, h('p', { class: 'muted small', style: 'margin:0' }, `${longDay(date)} is before the birth date.`)); return; }
       const p = Numeroscope.destinyPeriods(birthYear, 12).find((x) => date.y >= x.start && date.y <= x.end);
@@ -2405,6 +2416,7 @@
       const line = (label, a, b) => h('div', { class: 'onrow' }, h('span', { class: 'muted small' }, label), ...a.flatMap((v, i) => [i ? h('span', { class: 'muted small' }, b[i]) : null, v]));
       fill($onDate,
         h('div', { class: 'onhead' }, longDay(date), h('span', { class: 'muted small' }, ` · age ${date.y - birthYear - (date.m < e.month.sum || (date.m === e.month.sum && date.d < e.day.sum) ? 1 : 0)}`)),
+        ...eventsOn(date).map((ev) => h('div', { class: 'onevent' }, ev.what)),
         p ? line('Destiny period', [h('button', { type: 'button', class: 'onum', onclick: () => destinySheet(p, birthYear, date.y) }, String(p.number)), h('span', { class: 'muted small' }, `${window.DestinyWords ? DestinyWords.periods[p.number].planet : ''} · ${p.start}–${p.end}`)], ['', '']) : null,
         x ? h('div', { class: 'muted small', style: 'margin:6px 0 2px' }, `Year row ${yearRowLabel(x)} · ${FORMULA_WORDS[x.source]}`) : null,
         x ? line('Human self', [num(x.main, x.vertical, x.source !== 'sum', ['human', 'main']), num(x.aura, null, false, ['human', 'aura']), num(x.shadow, x.verticalShadow, x.source !== 'sum', ['human', 'shadow'])], ['', 'aura', 'shadow']) : null,
@@ -2420,6 +2432,7 @@
       fill($periods, ...ps.map((p) => { const on = year >= p.start && year <= p.end, cur = now.y >= p.start && now.y <= p.end;
         return h('button', { type: 'button', class: `period ${on ? 'active' : ''} ${cur ? 'cur' : ''}`, onclick: () => (on ? destinySheet(p, birthYear, now.y) : show(p)) },
           cur ? h('i', { class: 'nowtag' }, 'Now') : null,
+          events.some((ev) => ev.year >= p.start && ev.year <= p.end) ? h('i', { class: 'evdot', title: 'A life event happened in this period' }) : null,
           h('b', {}, String(p.number)), h('span', {}, p.years === 1 ? String(p.start) : `${p.start}–${p.end}`), h('span', { class: 'muted' }, p.years === 1 ? `age ${p.start - birthYear}` : `age ${p.start - birthYear}–${p.end - birthYear}`)); }),
         h('p', { class: 'muted small', style: 'margin:4px 2px 0;width:100%' }, 'Tap the gold period for what it means; tap another to see its year rows.'));
     };
@@ -2429,7 +2442,9 @@
       if (!r) { fill($year, h('p', { class: 'muted' }, 'Before the birth year.')); $yearNote.textContent = ''; return; }
       $yearNote.textContent = `Age ${r.formula.age} · ${r.formula.words}${r.hasName ? '' : ' · type a name to fill the life expression and pillar rows'}`;
       const isNow = (x) => year === date.y && inRow(x, date);
-      fill($year, rowsTable(r.rows, yearRowLabel, (x) => (isNow(x) ? 'now' : '')));
+      const onEvent = eventsOn(date).length > 0;
+      const inPick = (x) => evPick && !evPick.d && evPick.m && evPick.y === year && inMonth(x, evPick.y, evPick.m);
+      fill($year, rowsTable(r.rows, yearRowLabel, (x) => (inPick(x) ? 'now evrow' : isNow(x) && !(evPick && !evPick.d) ? `now${onEvent ? ' evrow' : ''}` : '')));
     };
     const drawDay = () => {
       const r = Numeroscope.dayRows(input, date.y, date.m, date.d);
@@ -2441,11 +2456,25 @@
     const drawAll = () => { drawYear(); drawDay(); };
     // A new date moves everything: the year shown follows it (when it is after the birth year).
     const setDate = (d) => { date = d; $date.value = `${date.y}-${String(date.m).padStart(2, '0')}-${String(date.d).padStart(2, '0')}`; if (date.y >= birthYear && date.y !== year) { year = date.y; drawPeriods(); } drawYear(); drawDay(); drawOnDate(); };
-    const shiftDay = (by) => { const dt = new Date(date.y, date.m - 1, date.d + by); setDate({ y: dt.getFullYear(), m: dt.getMonth() + 1, d: dt.getDate() }); };
-    $date.addEventListener('change', () => { const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec($date.value); if (m) { count('rows.on_date'); setDate({ y: Number(m[1]), m: Number(m[2]), d: Number(m[3]) }); } });
+    const shiftDay = (by) => { evPick = null; drawEvents(); const dt = new Date(date.y, date.m - 1, date.d + by); setDate({ y: dt.getFullYear(), m: dt.getMonth() + 1, d: dt.getDate() }); };
+    $date.addEventListener('change', () => { const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec($date.value); if (m) { count('rows.on_date'); evPick = null; drawEvents(); setDate({ y: Number(m[1]), m: Number(m[2]), d: Number(m[3]) }); } });
     const name = String(input.name || '').trim();
+    const $evNote = h('p', { class: 'muted small', style: 'margin:6px 2px 0' }, 'Tap an event to see what this person was in when it happened.');
+    const $evList = h('div', { class: 'evlist' });
+    const drawEvents = () => fill($evList, ...events.map((ev) => { const t = evDate(ev), on = evPick && evPick.ev === ev;
+      return h('button', { type: 'button', class: `evrowbtn ${on ? 'on' : ''}`, onclick: () => pickEvent(ev) }, h('b', {}, evLabel(ev)), h('span', {}, ev.what), t.d ? null : h('i', { class: 'muted small' }, t.m ? 'Day not known' : 'Only the year is known')); }));
+    const pickEvent = (ev) => {
+      count('rows.life_event');
+      const t = evDate(ev); evPick = { ...t, ev };
+      if (t.d) { setDate({ y: t.y, m: t.m, d: t.d }); $evNote.textContent = 'The whole popup is at this day: the period, the year row (marked Event) and the day rows.'; }
+      else { year = Math.max(t.y, birthYear); drawPeriods(); drawYear(); $evNote.textContent = t.m ? `Only the month is known: the year rows in ${MON[t.m - 1]} ${t.y} are marked Event.` : `Only the year is known: the year rows of ${t.y} are shown below.`; }
+      drawEvents();
+      ($pop.querySelector(t.d ? '.ondate' : '.yrows') || $pop).scrollIntoView({ behavior: 'smooth', block: 'center' });
+    };
+    drawEvents();
     const $pop = h('div', { class: 'wordpop' },
       h('div', { class: 'pagetop' }, h('button', { type: 'button', class: 'btn iconbtn', 'aria-label': 'Close', onclick: close }, '‹'), h('h1', {}, name || 'Year Rows'), h('span', { class: 'muted small' }, `${e.day.sum} ${MON[e.month.sum - 1]} ${birthYear}`)),
+      events.length ? h('div', { class: 'wcard' }, h('div', { class: 'wlabel' }, 'Life Events'), $evList, $evNote) : null,
       h('div', { class: 'wcard' }, h('div', { class: 'wlabel' }, 'On a Date'), h('div', { class: 'row ynav' }, h('button', { type: 'button', class: 'cbtn', 'aria-label': 'Previous day', onclick: () => shiftDay(-1) }, '‹'), $date, h('button', { type: 'button', class: 'cbtn', 'aria-label': 'Next day', onclick: () => shiftDay(1) }, '›')), $onDate),
       h('div', { class: 'wcard' }, h('div', { class: 'wlabel' }, 'Destiny Periods'), $periods),
       h('div', { class: 'wcard' }, $yearTitle,
