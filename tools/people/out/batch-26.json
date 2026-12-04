@@ -1,0 +1,1928 @@
+[
+  {
+    "title": "Warren Buffett",
+    "ids": [
+      1008
+    ],
+    "kind": "person",
+    "known_as": "Warren Buffett",
+    "summary": "American investor who built Berkshire Hathaway into one of the world's largest companies; known as the Oracle of Omaha.",
+    "fields": [
+      "finance",
+      "business"
+    ],
+    "roles": [
+      "investor",
+      "chief executive",
+      "philanthropist"
+    ],
+    "country": "US",
+    "born": "1930-08-30",
+    "date_matches": true,
+    "died": null,
+    "death_cause": null,
+    "age_at_death": null,
+    "events": [
+      {
+        "year": 1965,
+        "what": "Took control of Berkshire Hathaway"
+      },
+      {
+        "year": 1970,
+        "what": "Became chairman of Berkshire Hathaway"
+      },
+      {
+        "year": 2006,
+        "what": "Pledged most of his fortune to charity, chiefly the Gates Foundation"
+      },
+      {
+        "year": 2025,
+        "what": "Announced at the annual meeting that he would step down as chief executive, naming Greg Abel"
+      },
+      {
+        "year": 2026,
+        "what": "Retired as chief executive of Berkshire Hathaway on January 1, aged 95"
+      },
+      {
+        "year": 2026,
+        "what": "Stepped down as chairman in September; his son Howard took the post"
+      }
+    ],
+    "flags": [
+      "billionaire",
+      "self_made_wealth"
+    ],
+    "fame": 5,
+    "checked": true,
+    "sources": [
+      "https://www.npr.org/2026/01/01/nx-s1-5661491/warren-buffett-officially-retires-as-berkshire-hathways-ceo",
+      "https://www.opb.org/article/2026/09/18/warren-buffett-berkshire-hathaway/",
+      "https://www.cbsnews.com/news/greg-abel-berkshire-hathaway-warren-buffett-successor"
+    ],
+    "note": ""
+  },
+  {
+    "title": "Nikocado Avocado",
+    "ids": [
+      780,
+      774
+    ],
+    "kind": "person",
+    "known_as": "Nikocado Avocado",
+    "summary": "Ukrainian-born American YouTuber known for extreme mukbang eating videos and a secret 250-pound weight loss revealed in 2024.",
+    "fields": [
+      "youtube",
+      "influencer"
+    ],
+    "roles": [
+      "youtuber",
+      "mukbang creator"
+    ],
+    "country": "US",
+    "born": "1992-05-19",
+    "date_matches": true,
+    "died": null,
+    "death_cause": null,
+    "age_at_death": null,
+    "events": [
+      {
+        "year": 2016,
+        "what": "Gave up vegan vlogging and began the mukbang videos that made him famous"
+      },
+      {
+        "year": 2024,
+        "what": "Revealed he had secretly lost about 250 pounds while posting old videos, calling it a two-year social experiment"
+      }
+    ],
+    "flags": [],
+    "fame": 3,
+    "checked": true,
+    "sources": [
+      "https://www.Wikipedia.org/wiki/Nicholas_Perry",
+      "https://www.aol.com/news/youtuber-nikocado-avocado-bamboozles-viewers-224607676.html"
+    ],
+    "note": ""
+  },
+  {
+    "title": "Shannon McCoole (\"Skee\")",
+    "ids": [
+      764
+    ],
+    "kind": "person",
+    "known_as": "Shannon McCoole",
+    "summary": "Former South Australian state child care worker jailed for sexually abusing children in his care and running a global child abuse website.",
+    "fields": [
+      "crime"
+    ],
+    "roles": [
+      "child care worker",
+      "website administrator"
+    ],
+    "country": "AU",
+    "born": null,
+    "date_matches": null,
+    "died": null,
+    "death_cause": null,
+    "age_at_death": null,
+    "events": [
+      {
+        "year": 2011,
+        "what": "Began abusing children in state residential and after-school care; the offending ran to 2014"
+      },
+      {
+        "year": 2015,
+        "what": "Sentenced in Adelaide to 35 years, 28 without parole, a record for his lead role in a child abuse website; the case prompted a royal commission into child protection"
+      },
+      {
+        "year": 2018,
+        "what": "Non-parole period cut by two years for helping overseas authorities"
+      }
+    ],
+    "flags": [
+      "convicted_crime",
+      "violent_crime",
+      "prison",
+      "major_scandal"
+    ],
+    "fame": 2,
+    "checked": true,
+    "sources": [
+      "https://www.cdpp.gov.au/news/record-sentence-head-administrator-paedophile-site",
+      "https://au.news.yahoo.com/a/29206991/shannon-grant-mccoole-sentenced-to-35-years-in-prison/",
+      "https://www.indailysa.com.au/news/archive/2018/04/19/pedophile-mccooles-jail-term-reduced"
+    ],
+    "note": "The batch has no birth date for him and the search showed none. \"Skee\" in the title is taken to be his online name; the search did not confirm it."
+  },
+  {
+    "title": "Criss Angel",
+    "ids": [
+      992,
+      52
+    ],
+    "kind": "person",
+    "known_as": "Criss Angel",
+    "summary": "American magician and illusionist, star of the TV series Mindfreak and long-running Las Vegas stage shows.",
+    "fields": [
+      "film_tv",
+      "other"
+    ],
+    "roles": [
+      "magician",
+      "illusionist"
+    ],
+    "country": "US",
+    "born": "1967-12-19",
+    "date_matches": true,
+    "died": null,
+    "death_cause": null,
+    "age_at_death": null,
+    "events": [
+      {
+        "year": 2005,
+        "what": "Criss Angel Mindfreak premieres on A&E"
+      },
+      {
+        "year": 2008,
+        "what": "Opens Believe with Cirque du Soleil at the Luxor, Las Vegas"
+      },
+      {
+        "year": 2018,
+        "what": "Moves his Mindfreak show to Planet Hollywood, Las Vegas"
+      }
+    ],
+    "flags": [],
+    "fame": 4,
+    "checked": true,
+    "sources": [
+      "https://www.ticketmaster.com/crissangel",
+      "https://concerts.vegas/tickets/criss-angel-mindfreak/"
+    ],
+    "note": "Still performing Mindfreak at the Criss Angel Theater, Planet Hollywood, through 2026; nothing new to add."
+  },
+  {
+    "title": "Lex Fridman",
+    "ids": [
+      942,
+      190
+    ],
+    "kind": "person",
+    "known_as": "Lex Fridman",
+    "summary": "Russian-American computer scientist and host of the Lex Fridman Podcast, long interviews with scientists, tech leaders and politicians.",
+    "fields": [
+      "podcast",
+      "tech",
+      "youtube"
+    ],
+    "roles": [
+      "podcast host",
+      "ai researcher"
+    ],
+    "country": "US",
+    "born": "1983-08-15",
+    "date_matches": true,
+    "died": null,
+    "death_cause": null,
+    "age_at_death": null,
+    "events": [
+      {
+        "year": 2018,
+        "what": "Started the podcast, first called the Artificial Intelligence Podcast"
+      },
+      {
+        "year": 2019,
+        "what": "A Tesla Autopilot study brought wide attention and an Elon Musk interview"
+      },
+      {
+        "year": 2024,
+        "what": "Interviewed Donald Trump"
+      },
+      {
+        "year": 2025,
+        "what": "Interviewed Volodymyr Zelensky and Narendra Modi"
+      }
+    ],
+    "flags": [],
+    "fame": 4,
+    "checked": true,
+    "sources": [
+      "https://podcasts.apple.com/us/podcast/lex-fridman-podcast/id1434243584",
+      "https://www.shortform.com/podcast/lex-fridman-podcast"
+    ],
+    "note": "The chart spells the name \"Alexeil Fridman\"; his birth name is reported as Alexei."
+  },
+  {
+    "title": "Gucci Mane",
+    "ids": [
+      913,
+      283
+    ],
+    "kind": "person",
+    "known_as": "Gucci Mane",
+    "summary": "American rapper from Atlanta, a pioneer of trap music and founder of 1017 Records.",
+    "fields": [
+      "rapper",
+      "music",
+      "business"
+    ],
+    "roles": [
+      "rapper",
+      "label founder",
+      "author"
+    ],
+    "country": "US",
+    "born": "1980-02-12",
+    "date_matches": true,
+    "died": null,
+    "death_cause": null,
+    "age_at_death": null,
+    "events": [
+      {
+        "year": 2005,
+        "what": "Released debut album Trap House; shot and killed a man he said attacked him, murder charge later dropped"
+      },
+      {
+        "year": 2005,
+        "what": "Jailed for assaulting a nightclub promoter"
+      },
+      {
+        "year": 2009,
+        "what": "Album The State vs. Radric Davis released while he was back in jail"
+      },
+      {
+        "year": 2014,
+        "what": "Pleaded guilty to a federal charge of possessing a firearm as a felon"
+      },
+      {
+        "year": 2016,
+        "what": "Released from federal prison, sober; released Everybody Looking and \"Black Beatles\" reached number 1"
+      },
+      {
+        "year": 2017,
+        "what": "Published The Autobiography of Gucci Mane"
+      },
+      {
+        "year": 2026,
+        "what": "Robbed at gunpoint at a Dallas studio in January, prosecutors say; rapper Pooh Shiesty and others were charged with kidnapping and robbery"
+      }
+    ],
+    "flags": [
+      "charged_crime",
+      "convicted_crime",
+      "violent_crime",
+      "killed_someone",
+      "prison",
+      "addiction_public",
+      "founder"
+    ],
+    "fame": 4,
+    "checked": true,
+    "sources": [
+      "https://www.wcax.com/2026/04/02/gucci-mane-among-victims-robbed-kidnapped-by-fellow-rapper-pooh-shiesty-others-authorities-say/?outputType=amp",
+      "https://www.thefader.com/2026/04/10/gucci-mane-diss-track-pooh-shiesty-alleged-robbery",
+      "https://www.complex.com/music/a/will-schube/gucci-mane-pooh-shiesty-beef-history"
+    ],
+    "note": "Checked 2026-12-04. In 2026 he was the reported VICTIM of the Dallas robbery (others are charged, no verdict found). Seven events now, one over the usual six, because nothing may be dropped. The 2005 killing was treated as self-defense and the murder charge was dropped in 2006."
+  },
+  {
+    "title": "Dave Ramsey",
+    "ids": [
+      877,
+      383
+    ],
+    "kind": "person",
+    "known_as": "Dave Ramsey",
+    "summary": "American radio host and author who teaches getting out of debt, host of The Ramsey Show.",
+    "fields": [
+      "finance",
+      "business",
+      "writing"
+    ],
+    "roles": [
+      "radio host",
+      "author",
+      "businessman"
+    ],
+    "country": "US",
+    "born": "1960-09-03",
+    "date_matches": true,
+    "died": null,
+    "death_cause": null,
+    "age_at_death": null,
+    "events": [
+      {
+        "year": 1988,
+        "what": "Filed for personal bankruptcy after his real estate business failed"
+      },
+      {
+        "year": 1992,
+        "what": "Started his radio show and published Financial Peace"
+      },
+      {
+        "year": 2003,
+        "what": "Published the bestseller The Total Money Makeover"
+      },
+      {
+        "year": 2015,
+        "what": "Inducted into the National Radio Hall of Fame"
+      },
+      {
+        "year": 2023,
+        "what": "Sued for $150 million by former listeners over his endorsement of a timeshare-exit company (civil case; no outcome found)"
+      }
+    ],
+    "flags": [
+      "bankruptcy",
+      "founder",
+      "self_made_wealth"
+    ],
+    "fame": 4,
+    "checked": true,
+    "sources": [
+      "https://www.cbsnews.com/amp/news/dave-ramsey-getting-sued-150-million-lawsuit-timeshare-exit",
+      "https://religionnews.com/2023/12/22/cult-like-lawsuit-against-dave-ramsey-dismissed-but-class-action-timeshare-suit-moves-forward/"
+    ],
+    "note": ""
+  },
+  {
+    "title": "Josh Hawley",
+    "ids": [
+      844,
+      507
+    ],
+    "kind": "person",
+    "known_as": "Josh Hawley",
+    "summary": "Republican United States senator from Missouri since 2019 and the state's former attorney general.",
+    "fields": [
+      "politics"
+    ],
+    "roles": [
+      "senator",
+      "lawyer"
+    ],
+    "country": "US",
+    "born": "1979-12-31",
+    "date_matches": true,
+    "died": null,
+    "death_cause": null,
+    "age_at_death": null,
+    "events": [
+      {
+        "year": 2016,
+        "what": "Elected Attorney General of Missouri"
+      },
+      {
+        "year": 2018,
+        "what": "Elected to the US Senate, defeating Claire McCaskill"
+      },
+      {
+        "year": 2021,
+        "what": "Led the Senate objection to certifying the 2020 presidential election results"
+      },
+      {
+        "year": 2024,
+        "what": "Re-elected to the US Senate"
+      }
+    ],
+    "flags": [
+      "elected_office"
+    ],
+    "fame": 4,
+    "checked": true,
+    "sources": [
+      "https://www.hawley.senate.gov/page/2/"
+    ],
+    "note": "Search returned only his Senate press pages; still a senator, nothing new found for 2026."
+  },
+  {
+    "title": "Benny Hinn",
+    "ids": [
+      804,
+      621
+    ],
+    "kind": "person",
+    "known_as": "Benny Hinn",
+    "summary": "Israeli-born American televangelist known for his faith healing crusades and the TV program This Is Your Day.",
+    "fields": [
+      "religion"
+    ],
+    "roles": [
+      "televangelist",
+      "faith healer",
+      "pastor"
+    ],
+    "country": "US",
+    "born": "1952-12-03",
+    "date_matches": true,
+    "died": null,
+    "death_cause": null,
+    "age_at_death": null,
+    "events": [
+      {
+        "year": 1983,
+        "what": "Founded Orlando Christian Center"
+      },
+      {
+        "year": 1990,
+        "what": "Launched the TV program This Is Your Day and published Good Morning, Holy Spirit"
+      },
+      {
+        "year": 2007,
+        "what": "His ministry was one of six examined in a US Senate inquiry into televangelists' finances; it ended in 2011 with no penalties"
+      },
+      {
+        "year": 2026,
+        "what": "A Texas court ruled against his ministry over an unpaid marketing bill and ordered its bank assets seized"
+      }
+    ],
+    "flags": [
+      "religious_leader",
+      "founder"
+    ],
+    "fame": 4,
+    "checked": true,
+    "sources": [
+      "https://www.hallels.com/articles/36180/20260423/court-orders-asset-seizure-from-benny-hinn-ministries-over-unpaid-debt.htm",
+      "https://culteducation.com/group/1259-benny-hinn/38742-well-known-televangelist-famous-for-prosperity-gospel-hit-with-asset-garnishment.html"
+    ],
+    "note": ""
+  },
+  {
+    "title": "Jonathan Kirk",
+    "ids": [
+      740
+    ],
+    "kind": "person",
+    "known_as": "DaBaby",
+    "summary": "Rapper from Charlotte, North Carolina, known for the hits Suge and Rockstar.",
+    "fields": [
+      "rapper",
+      "music"
+    ],
+    "roles": [
+      "rapper"
+    ],
+    "country": "US",
+    "born": "1991-12-22",
+    "date_matches": true,
+    "died": null,
+    "death_cause": null,
+    "age_at_death": null,
+    "events": [
+      {
+        "year": 2018,
+        "what": "Fatally shot a man in a Walmart in Huntersville, North Carolina; said it was self-defense; convicted only of a misdemeanor weapon charge"
+      },
+      {
+        "year": 2019,
+        "what": "Broke through with Suge and the album Baby on Baby"
+      },
+      {
+        "year": 2020,
+        "what": "Rockstar reached number one on the Billboard Hot 100"
+      },
+      {
+        "year": 2021,
+        "what": "Dropped from festivals after remarks about gay people and HIV at Rolling Loud"
+      },
+      {
+        "year": 2022,
+        "what": "Charged in Los Angeles with felony battery over an alleged attack on a property owner at a music video shoot"
+      }
+    ],
+    "flags": [
+      "killed_someone",
+      "convicted_crime",
+      "major_scandal",
+      "charged_crime"
+    ],
+    "fame": 4,
+    "checked": true,
+    "sources": [
+      "https://www.rollingstone.com/music/music-news/dababy-felony-battery-charge-alleged-music-video-attack-1345552/",
+      "https://www.nme.com/news/music/dababy-found-not-liable-in-6million-lawsuit-3370728",
+      "https://www.billboard.com/lists/dababy-controversies-timeline/homophobic-rolling-loud-comments/"
+    ],
+    "note": "The search confirmed the Los Angeles felony battery charge but not its year or outcome; 2022 is my reading of the Rolling Stone report. Nothing from 2025-2026 found."
+  },
+  {
+    "title": "Nikolas Cruz",
+    "ids": [
+      614
+    ],
+    "kind": "person",
+    "known_as": "Nikolas Cruz",
+    "summary": "Gunman who killed 17 people at Marjory Stoneman Douglas High School in Parkland, Florida, in 2018.",
+    "fields": [
+      "mass_violence"
+    ],
+    "roles": [
+      "mass shooter"
+    ],
+    "country": "US",
+    "born": "1998-09-24",
+    "date_matches": true,
+    "died": null,
+    "death_cause": null,
+    "age_at_death": null,
+    "events": [
+      {
+        "year": 2018,
+        "what": "Killed 17 and wounded 17 at Marjory Stoneman Douglas High School on February 14"
+      },
+      {
+        "year": 2018,
+        "what": "Attacked a jail officer in Broward County in November; later pleaded guilty and got 25 years"
+      },
+      {
+        "year": 2021,
+        "what": "Pleaded guilty to 17 counts of murder and 17 of attempted murder"
+      },
+      {
+        "year": 2022,
+        "what": "Sentenced to life in prison without parole after the jury did not agree on death"
+      }
+    ],
+    "flags": [
+      "convicted_crime",
+      "violent_crime",
+      "killed_someone",
+      "prison"
+    ],
+    "fame": 4,
+    "checked": true,
+    "sources": [
+      "https://www.axios.com/2022/11/02/nikolas-cruz-parkland-shooter-sentence-life-prison",
+      "https://abc7chicago.com/post/nikolas-cruz-parkland-shooting-sentence/12336873/"
+    ],
+    "note": ""
+  },
+  {
+    "title": "TMZ",
+    "ids": [
+      483,
+      482
+    ],
+    "kind": "company",
+    "known_as": "TMZ",
+    "summary": "American celebrity news and gossip website and television show founded by Harvey Levin, known for breaking celebrity stories first.",
+    "fields": [
+      "journalism",
+      "film_tv"
+    ],
+    "roles": [
+      "celebrity news website",
+      "tv show"
+    ],
+    "country": "US",
+    "born": "2005-11-08",
+    "date_matches": true,
+    "died": null,
+    "death_cause": null,
+    "age_at_death": null,
+    "events": [
+      {
+        "year": 2005,
+        "what": "Website launched as a joint venture of AOL and Telepictures, led by Harvey Levin"
+      },
+      {
+        "year": 2007,
+        "what": "Television show TMZ on TV began"
+      },
+      {
+        "year": 2009,
+        "what": "First to report the death of Michael Jackson"
+      },
+      {
+        "year": 2014,
+        "what": "Published the Donald Sterling recordings and the Ray Rice elevator video"
+      },
+      {
+        "year": 2021,
+        "what": "Sold by WarnerMedia to Fox Corporation"
+      }
+    ],
+    "flags": [],
+    "fame": 4,
+    "checked": true,
+    "sources": [
+      "https://www.axios.com/2021/09/13/warnermedia-tmz-fox-entertainment?stream=top",
+      "https://www.thewrap.com/tmz-acquired-fox-entertainment-harvey-levin",
+      "https://www.mediaite.com/tag/harvey-levin/"
+    ],
+    "note": ""
+  },
+  {
+    "title": "Portland",
+    "ids": [
+      393
+    ],
+    "kind": "place",
+    "known_as": "Portland, Oregon",
+    "summary": "Largest city in the US state of Oregon, on the Willamette and Columbia rivers.",
+    "fields": [
+      "other"
+    ],
+    "roles": [
+      "city"
+    ],
+    "country": "US",
+    "born": "1851-02-08",
+    "date_matches": true,
+    "died": null,
+    "death_cause": null,
+    "age_at_death": null,
+    "events": [
+      {
+        "year": 1845,
+        "what": "Townsite named Portland after a coin toss between its two founders"
+      },
+      {
+        "year": 1851,
+        "what": "Incorporated as a city"
+      },
+      {
+        "year": 2020,
+        "what": "Site of more than 100 nights of protests after the killing of George Floyd"
+      },
+      {
+        "year": 2025,
+        "what": "Keith Wilson took office as the first mayor under the city's new form of government"
+      }
+    ],
+    "flags": [],
+    "fame": 4,
+    "checked": true,
+    "sources": [
+      "https://ballotpedia.org/Portland,_Oregon",
+      "https://www.portland.gov/mayor/keith-wilson/bio"
+    ],
+    "note": "The search did not show the 1851 incorporation date; kept as the first pass had it."
+  },
+  {
+    "title": "Morgan Wallen",
+    "ids": [
+      279
+    ],
+    "kind": "person",
+    "known_as": "Morgan Wallen",
+    "summary": "American country singer from Tennessee whose albums Dangerous and One Thing at a Time broke chart records.",
+    "fields": [
+      "music"
+    ],
+    "roles": [
+      "country singer",
+      "songwriter"
+    ],
+    "country": "US",
+    "born": "1993-05-13",
+    "date_matches": true,
+    "died": null,
+    "death_cause": null,
+    "age_at_death": null,
+    "events": [
+      {
+        "year": 2014,
+        "what": "Competed on The Voice"
+      },
+      {
+        "year": 2021,
+        "what": "Dangerous: The Double Album topped the charts; suspended by his label after a video showed him using a racial slur"
+      },
+      {
+        "year": 2023,
+        "what": "One Thing at a Time and \"Last Night\" both reached number 1"
+      },
+      {
+        "year": 2024,
+        "what": "Arrested for throwing a chair off a Nashville rooftop bar; pleaded guilty to reckless endangerment"
+      },
+      {
+        "year": 2024,
+        "what": "Named CMA Entertainer of the Year"
+      },
+      {
+        "year": 2025,
+        "what": "Released the album I'm the Problem"
+      }
+    ],
+    "flags": [
+      "charged_crime",
+      "convicted_crime",
+      "major_scandal",
+      "major_award"
+    ],
+    "fame": 4,
+    "checked": true,
+    "sources": [
+      "https://musicrow.com/2025/03/morgan-wallen-makes-second-appearance-on-saturday-night-live/",
+      "https://www.nme.com/news/music/watch-morgan-wallen-perform-im-the-problem-and-just-in-case-on-snl-3850332"
+    ],
+    "note": "Checked 2026-12-04: the 2025 album I'm the Problem and its stadium tour confirmed; nothing new from 2026 found. The 2024 plea was to two misdemeanors, with probation."
+  },
+  {
+    "title": "Ethan Klein · H3H3",
+    "ids": [
+      151
+    ],
+    "kind": "person",
+    "known_as": "Ethan Klein",
+    "summary": "American YouTuber and podcaster who runs h3h3Productions and the H3 Podcast with his wife Hila Klein.",
+    "fields": [
+      "youtube",
+      "podcast",
+      "comedy"
+    ],
+    "roles": [
+      "youtuber",
+      "podcast host",
+      "comedian"
+    ],
+    "country": "US",
+    "born": "1985-06-25",
+    "date_matches": true,
+    "died": null,
+    "death_cause": null,
+    "age_at_death": null,
+    "events": [
+      {
+        "year": 2016,
+        "what": "h3h3Productions became one of YouTube's best known comedy channels"
+      },
+      {
+        "year": 2017,
+        "what": "Won a landmark fair use ruling in Hosseinzadeh v. Klein"
+      },
+      {
+        "year": 2017,
+        "what": "Started the H3 Podcast"
+      },
+      {
+        "year": 2021,
+        "what": "The Frenemies podcast with Trisha Paytas ended in a public falling out"
+      },
+      {
+        "year": 2025,
+        "what": "Sued three Twitch streamers for copyright infringement over their streams of his video about Hasan Piker"
+      }
+    ],
+    "flags": [
+      "founder"
+    ],
+    "fame": 4,
+    "checked": true,
+    "sources": [
+      "https://www.plagiarismtoday.com/2025/06/23/h3h3-ethan-klein-sues-three-reaction-streamers/",
+      "https://www.dailydot.com/news/ethan-klein-copyright-lawsuit-hasan-piker/"
+    ],
+    "note": "Checked 2026-12-04. One of the three lawsuits appears settled; a trial in another was reported set for October 2026, outcome not found."
+  },
+  {
+    "title": "Warren Jeffs",
+    "ids": [
+      98
+    ],
+    "kind": "person",
+    "known_as": "Warren Jeffs",
+    "summary": "Leader of the polygamist FLDS Church, serving life in a Texas prison for sexually assaulting girls he took as wives.",
+    "fields": [
+      "cult",
+      "religion",
+      "crime"
+    ],
+    "roles": [
+      "religious leader",
+      "church president"
+    ],
+    "country": "US",
+    "born": "1955-12-03",
+    "date_matches": true,
+    "died": null,
+    "death_cause": null,
+    "age_at_death": null,
+    "events": [
+      {
+        "year": 2002,
+        "what": "Became president of the FLDS Church after his father died"
+      },
+      {
+        "year": 2006,
+        "what": "Placed on the FBI's Ten Most Wanted list and arrested in Nevada"
+      },
+      {
+        "year": 2007,
+        "what": "Convicted in Utah as an accomplice to rape (overturned in 2010)"
+      },
+      {
+        "year": 2011,
+        "what": "Convicted in Texas of sexual assault of two children; sentenced to life plus 20 years"
+      }
+    ],
+    "flags": [
+      "convicted_crime",
+      "violent_crime",
+      "prison",
+      "religious_leader",
+      "cult_leader",
+      "major_scandal"
+    ],
+    "fame": 4,
+    "checked": true,
+    "sources": [
+      "https://www.axios.com/local/salt-lake-city/2026/08/10/warren-jeffs-sentence-polygamy-sex-abuse-texas-utah",
+      "https://www.kuer.org/race-religion-social-justice/2026-01-30/hildale-and-colorado-city-emerge-from-court-supervision-and-warren-jeffs-shadow",
+      "https://www.biography.com/crime/warren-jeffs"
+    ],
+    "note": ""
+  },
+  {
+    "title": "Shaquille O'Neal (Shaq)",
+    "ids": [
+      1004,
+      1003,
+      753
+    ],
+    "kind": "person",
+    "known_as": "Shaquille O'Neal",
+    "summary": "American basketball Hall of Famer, four-time NBA champion, now a television analyst and businessman.",
+    "fields": [
+      "sports",
+      "film_tv",
+      "business"
+    ],
+    "roles": [
+      "basketball player",
+      "tv analyst",
+      "businessman"
+    ],
+    "country": "US",
+    "born": "1972-03-06",
+    "date_matches": true,
+    "died": null,
+    "death_cause": null,
+    "age_at_death": null,
+    "events": [
+      {
+        "year": 1992,
+        "what": "Drafted first overall by the Orlando Magic"
+      },
+      {
+        "year": 2000,
+        "what": "NBA MVP and first of three straight titles with the Lakers"
+      },
+      {
+        "year": 2006,
+        "what": "Won a fourth title with the Miami Heat"
+      },
+      {
+        "year": 2011,
+        "what": "Retired and joined TNT's Inside the NBA"
+      },
+      {
+        "year": 2016,
+        "what": "Inducted into the Basketball Hall of Fame"
+      },
+      {
+        "year": 2025,
+        "what": "Agreed to pay $1.8 million to settle a class action over his promotion of the failed crypto exchange FTX, admitting no wrongdoing"
+      }
+    ],
+    "flags": [
+      "major_award"
+    ],
+    "fame": 5,
+    "checked": true,
+    "sources": [
+      "https://www.nbcnews.com/tech/tech-news/shaquille-oneal-pay-18-million-settle-ftx-investor-lawsuit-rcna212580"
+    ],
+    "note": ""
+  },
+  {
+    "title": "Bob Marley",
+    "ids": [
+      964,
+      135,
+      704
+    ],
+    "kind": "person",
+    "known_as": "Bob Marley",
+    "summary": "Jamaican singer and songwriter who brought reggae to a worldwide audience with the Wailers.",
+    "fields": [
+      "music"
+    ],
+    "roles": [
+      "singer",
+      "songwriter",
+      "guitarist"
+    ],
+    "country": "JM",
+    "born": "1945-02-06",
+    "date_matches": true,
+    "died": "1981-05-11",
+    "death_cause": "illness",
+    "age_at_death": 36,
+    "events": [
+      {
+        "year": 1963,
+        "what": "Formed the Wailers"
+      },
+      {
+        "year": 1973,
+        "what": "International breakthrough with the album Catch a Fire"
+      },
+      {
+        "year": 1976,
+        "what": "Wounded in a shooting at his home in Kingston"
+      },
+      {
+        "year": 1977,
+        "what": "Released Exodus"
+      },
+      {
+        "year": 1981,
+        "what": "Died of melanoma in Miami"
+      },
+      {
+        "year": 1994,
+        "what": "Inducted into the Rock and Roll Hall of Fame"
+      }
+    ],
+    "flags": [
+      "died_young",
+      "major_award"
+    ],
+    "fame": 5,
+    "checked": true,
+    "sources": [
+      "https://en.wikipedia.org/wiki/Bob_Marley",
+      "https://www.britannica.com/biography/Bob-Marley"
+    ],
+    "note": ""
+  },
+  {
+    "title": "Eminem",
+    "ids": [
+      948,
+      947,
+      175
+    ],
+    "kind": "person",
+    "known_as": "Eminem",
+    "summary": "American rapper from Detroit, one of the best-selling music artists of all time, also known for the film 8 Mile.",
+    "fields": [
+      "rapper",
+      "music",
+      "acting"
+    ],
+    "roles": [
+      "rapper",
+      "songwriter",
+      "producer"
+    ],
+    "country": "US",
+    "born": "1972-10-17",
+    "date_matches": true,
+    "died": null,
+    "death_cause": null,
+    "age_at_death": null,
+    "events": [
+      {
+        "year": 1999,
+        "what": "The Slim Shady LP made him famous"
+      },
+      {
+        "year": 2000,
+        "what": "The Marshall Mathers LP became one of the fastest-selling rap albums"
+      },
+      {
+        "year": 2001,
+        "what": "Sentenced to probation on weapons charges"
+      },
+      {
+        "year": 2003,
+        "what": "Won the Academy Award for Best Original Song for Lose Yourself"
+      },
+      {
+        "year": 2007,
+        "what": "Nearly died of a methadone overdose; later got sober"
+      },
+      {
+        "year": 2022,
+        "what": "Inducted into the Rock and Roll Hall of Fame"
+      }
+    ],
+    "flags": [
+      "convicted_crime",
+      "addiction_public",
+      "major_award"
+    ],
+    "fame": 5,
+    "checked": true,
+    "sources": [
+      "https://www.cbsnews.com/amp/detroit/news/eminem-is-going-to-be-a-grandfather",
+      "https://www.nme.com/news/music/eminem-announces-new-album-the-death-of-slim-shady-coup-de-grace-3750971"
+    ],
+    "note": "Checked 2026-12-04: no arrest, death or other turning point found for 2025-2026."
+  },
+  {
+    "title": "Steven Tyler · Aerosmith",
+    "ids": [
+      892,
+      346
+    ],
+    "kind": "person",
+    "known_as": "Steven Tyler",
+    "summary": "American singer, lead vocalist of the rock band Aerosmith.",
+    "fields": [
+      "music"
+    ],
+    "roles": [
+      "singer",
+      "songwriter",
+      "tv talent judge"
+    ],
+    "country": "US",
+    "born": "1948-03-26",
+    "date_matches": true,
+    "died": null,
+    "death_cause": null,
+    "age_at_death": null,
+    "events": [
+      {
+        "year": 1970,
+        "what": "Co-founded Aerosmith in Boston"
+      },
+      {
+        "year": 1975,
+        "what": "Breakthrough with the album Toys in the Attic"
+      },
+      {
+        "year": 2001,
+        "what": "Inducted into the Rock and Roll Hall of Fame with Aerosmith"
+      },
+      {
+        "year": 2011,
+        "what": "Became a judge on American Idol"
+      },
+      {
+        "year": 2024,
+        "what": "Aerosmith retired from touring after his vocal cord injury"
+      },
+      {
+        "year": 2026,
+        "what": "A Los Angeles judge sent a civil lawsuit accusing him of sexually abusing a teenage girl in the 1970s to trial, after dismissing most of its claims; he denies it"
+      }
+    ],
+    "flags": [
+      "addiction_public",
+      "major_award"
+    ],
+    "fame": 5,
+    "checked": true,
+    "sources": [
+      "https://m.washingtontimes.com/news/2026/may/6/steven-tyler-headed-trial-child-sexual-assault-claims-judge-dismisses/",
+      "https://metalinjection.net/news/steven-tyler-abuse-trial-delayed-to-may-2027-as-fifth-judge-takes-over",
+      "https://www.rollingstone.com/music/music-news/steven-tyler-accuser-california-sex-abuse-claims-aerosmith-1235486885/"
+    ],
+    "note": "The lawsuit is civil, not a criminal charge, so no crime flag was added; the trial is reported for May 2027."
+  },
+  {
+    "title": "Doja Cat",
+    "ids": [
+      853,
+      470,
+      205
+    ],
+    "kind": "person",
+    "known_as": "Doja Cat",
+    "summary": "American rapper and singer known for hits such as \"Say So\", \"Kiss Me More\" and \"Paint the Town Red\".",
+    "fields": [
+      "music",
+      "rapper"
+    ],
+    "roles": [
+      "rapper",
+      "singer",
+      "songwriter"
+    ],
+    "country": "US",
+    "born": "1995-10-21",
+    "date_matches": true,
+    "died": null,
+    "death_cause": null,
+    "age_at_death": null,
+    "events": [
+      {
+        "year": 2018,
+        "what": "Went viral with the song \"Mooo!\""
+      },
+      {
+        "year": 2020,
+        "what": "\"Say So\" reached number one in the US"
+      },
+      {
+        "year": 2021,
+        "what": "Released the album Planet Her"
+      },
+      {
+        "year": 2022,
+        "what": "Won a Grammy for \"Kiss Me More\""
+      },
+      {
+        "year": 2023,
+        "what": "\"Paint the Town Red\" reached number one in the US"
+      },
+      {
+        "year": 2025,
+        "what": "Released her fifth album, Vie, and announced her biggest world tour"
+      }
+    ],
+    "flags": [
+      "major_award"
+    ],
+    "fame": 5,
+    "checked": true,
+    "sources": [
+      "https://news.livenationentertainment.com/news/doja-cat-announces-2026-dates-for-tour-ma-vie-world-tour",
+      "https://hypebeast.com/2025/9/doja-cat-tour-ma-vie-world-tour-announcement"
+    ],
+    "note": ""
+  },
+  {
+    "title": "Mark Twain",
+    "ids": [
+      818,
+      592
+    ],
+    "kind": "person",
+    "known_as": "Mark Twain",
+    "summary": "American writer and humorist, author of The Adventures of Tom Sawyer and Adventures of Huckleberry Finn.",
+    "fields": [
+      "writing",
+      "comedy"
+    ],
+    "roles": [
+      "novelist",
+      "humorist",
+      "lecturer"
+    ],
+    "country": "US",
+    "born": "1835-11-30",
+    "date_matches": true,
+    "died": "1910-04-21",
+    "death_cause": "natural",
+    "age_at_death": 74,
+    "events": [
+      {
+        "year": 1865,
+        "what": "The Celebrated Jumping Frog of Calaveras County made him nationally known"
+      },
+      {
+        "year": 1876,
+        "what": "Published The Adventures of Tom Sawyer"
+      },
+      {
+        "year": 1884,
+        "what": "Published Adventures of Huckleberry Finn"
+      },
+      {
+        "year": 1894,
+        "what": "Declared bankruptcy after failed investments, then paid his debts through a world lecture tour"
+      },
+      {
+        "year": 1910,
+        "what": "Died of a heart attack in Redding, Connecticut"
+      }
+    ],
+    "flags": [
+      "bankruptcy"
+    ],
+    "fame": 5,
+    "checked": true,
+    "sources": [
+      "https://www.britannica.com/biography/Mark-Twain",
+      "https://poets.org/poet/mark-twain"
+    ],
+    "note": ""
+  },
+  {
+    "title": "Stephen Hawking",
+    "ids": [
+      759
+    ],
+    "kind": "person",
+    "known_as": "Stephen Hawking",
+    "summary": "English theoretical physicist known for work on black holes and the bestselling book A Brief History of Time.",
+    "fields": [
+      "science",
+      "writing"
+    ],
+    "roles": [
+      "theoretical physicist",
+      "cosmologist",
+      "author"
+    ],
+    "country": "GB",
+    "born": "1942-01-08",
+    "date_matches": true,
+    "died": "2018-03-14",
+    "death_cause": "illness",
+    "age_at_death": 76,
+    "events": [
+      {
+        "year": 1963,
+        "what": "Diagnosed with motor neurone disease at 21"
+      },
+      {
+        "year": 1974,
+        "what": "Proposed that black holes emit radiation (Hawking radiation)"
+      },
+      {
+        "year": 1979,
+        "what": "Became Lucasian Professor of Mathematics at Cambridge"
+      },
+      {
+        "year": 1988,
+        "what": "Published A Brief History of Time"
+      },
+      {
+        "year": 2018,
+        "what": "Died in Cambridge"
+      }
+    ],
+    "flags": [
+      "major_award"
+    ],
+    "fame": 5,
+    "checked": true,
+    "sources": [
+      "https://www.cam.ac.uk/news/professor-stephen-hawking-1942-2018",
+      "https://www.britannica.com/biography/Stephen-Hawking"
+    ],
+    "note": ""
+  },
+  {
+    "title": "Matthew McConaughey",
+    "ids": [
+      732
+    ],
+    "kind": "person",
+    "known_as": "Matthew McConaughey",
+    "summary": "American actor who won the Best Actor Oscar for Dallas Buyers Club and starred in True Detective and Interstellar.",
+    "fields": [
+      "acting",
+      "film_tv",
+      "writing"
+    ],
+    "roles": [
+      "actor",
+      "producer",
+      "author"
+    ],
+    "country": "US",
+    "born": "1969-11-04",
+    "date_matches": true,
+    "died": null,
+    "death_cause": null,
+    "age_at_death": null,
+    "events": [
+      {
+        "year": 1993,
+        "what": "Breakout role in Dazed and Confused"
+      },
+      {
+        "year": 1996,
+        "what": "Leading role in A Time to Kill"
+      },
+      {
+        "year": 2014,
+        "what": "Won the Academy Award for Best Actor for Dallas Buyers Club; starred in True Detective and Interstellar"
+      },
+      {
+        "year": 2020,
+        "what": "Published the bestselling memoir Greenlights"
+      }
+    ],
+    "flags": [
+      "major_award"
+    ],
+    "fame": 5,
+    "checked": true,
+    "sources": [
+      "https://www.britannica.com/biography/Matthew-McConaughey",
+      "https://www.newsweek.com/topic/matthew-mcconaughey"
+    ],
+    "note": "Search showed undated headlines about a possible run for Texas governor and a withdrawal; not added because no date or detail could be confirmed."
+  },
+  {
+    "title": "Rihanna",
+    "ids": [
+      659
+    ],
+    "kind": "person",
+    "known_as": "Rihanna",
+    "summary": "Barbadian singer and businesswoman, one of the best-selling music artists ever and founder of Fenty Beauty.",
+    "fields": [
+      "music",
+      "business",
+      "fashion"
+    ],
+    "roles": [
+      "singer",
+      "entrepreneur"
+    ],
+    "country": "BB",
+    "born": "1988-02-20",
+    "date_matches": true,
+    "died": null,
+    "death_cause": null,
+    "age_at_death": null,
+    "events": [
+      {
+        "year": 2005,
+        "what": "Debut single Pon de Replay and first album"
+      },
+      {
+        "year": 2007,
+        "what": "Umbrella became a worldwide number one; first Grammy followed"
+      },
+      {
+        "year": 2017,
+        "what": "Launched Fenty Beauty"
+      },
+      {
+        "year": 2021,
+        "what": "Declared a billionaire by Forbes; named National Hero of Barbados"
+      },
+      {
+        "year": 2023,
+        "what": "Headlined the Super Bowl halftime show"
+      }
+    ],
+    "flags": [
+      "billionaire",
+      "self_made_wealth",
+      "founder",
+      "major_award"
+    ],
+    "fame": 5,
+    "checked": true,
+    "sources": [
+      "https://www.ktvu.com/news/rihanna-asap-rocky-third-child-birth",
+      "https://www.nme.com/news/music/it-looks-like-rihanna-has-been-recording-her-new-album-3931974"
+    ],
+    "note": "Checked 2026-12-04: her ninth album is still unreleased; no new turning point."
+  },
+  {
+    "title": "Elvis Presley",
+    "ids": [
+      583,
+      582
+    ],
+    "kind": "person",
+    "known_as": "Elvis Presley",
+    "summary": "American singer and actor, the \"King of Rock and Roll\", one of the best-selling music artists in history.",
+    "fields": [
+      "music",
+      "acting"
+    ],
+    "roles": [
+      "singer",
+      "actor"
+    ],
+    "country": "US",
+    "born": "1935-01-08",
+    "date_matches": true,
+    "died": "1977-08-16",
+    "death_cause": "natural",
+    "age_at_death": 42,
+    "events": [
+      {
+        "year": 1954,
+        "what": "First recordings at Sun Records in Memphis"
+      },
+      {
+        "year": 1956,
+        "what": "Heartbreak Hotel hits number one; national fame"
+      },
+      {
+        "year": 1958,
+        "what": "Drafted into the US Army, served until 1960"
+      },
+      {
+        "year": 1968,
+        "what": "Televised comeback special"
+      },
+      {
+        "year": 1973,
+        "what": "Aloha from Hawaii satellite concert"
+      },
+      {
+        "year": 1977,
+        "what": "Died at Graceland of cardiac arrest"
+      }
+    ],
+    "flags": [
+      "military_service",
+      "major_award"
+    ],
+    "fame": 5,
+    "checked": true,
+    "sources": [
+      "https://en.wikipedia.org/wiki/Elvis_Presley",
+      "https://www.britannica.com/biography/Elvis-Presley"
+    ],
+    "note": ""
+  },
+  {
+    "title": "Kurt Cobain",
+    "ids": [
+      521
+    ],
+    "kind": "person",
+    "known_as": "Kurt Cobain",
+    "summary": "American singer, guitarist and songwriter of Nirvana, the face of grunge, who died by suicide at 27.",
+    "fields": [
+      "music"
+    ],
+    "roles": [
+      "singer",
+      "guitarist",
+      "songwriter"
+    ],
+    "country": "US",
+    "born": "1967-02-20",
+    "date_matches": true,
+    "died": "1994-04-05",
+    "death_cause": "suicide",
+    "age_at_death": 27,
+    "events": [
+      {
+        "year": 1987,
+        "what": "Formed Nirvana with Krist Novoselic"
+      },
+      {
+        "year": 1991,
+        "what": "Nevermind and Smells Like Teen Spirit made Nirvana world famous"
+      },
+      {
+        "year": 1992,
+        "what": "Married Courtney Love"
+      },
+      {
+        "year": 1993,
+        "what": "In Utero and the MTV Unplugged session"
+      },
+      {
+        "year": 1994,
+        "what": "Died by suicide at his Seattle home"
+      },
+      {
+        "year": 2014,
+        "what": "Inducted into the Rock and Roll Hall of Fame with Nirvana, in the band's first year of eligibility"
+      }
+    ],
+    "flags": [
+      "suicide",
+      "died_young",
+      "addiction_public",
+      "major_award"
+    ],
+    "fame": 5,
+    "checked": true,
+    "sources": [
+      "https://rockhall.com/inductees/nirvana",
+      "https://www.rollingstone.com/music/music-news/michael-stipe-inducts-nirvana-into-rock-and-roll-hall-of-fame-243983"
+    ],
+    "note": ""
+  },
+  {
+    "title": "Billie Eilish",
+    "ids": [
+      494,
+      493
+    ],
+    "kind": "person",
+    "known_as": "Billie Eilish",
+    "summary": "American singer-songwriter who became a global pop star as a teenager and has won multiple Grammys and two Oscars.",
+    "fields": [
+      "music"
+    ],
+    "roles": [
+      "singer",
+      "songwriter"
+    ],
+    "country": "US",
+    "born": "2001-12-18",
+    "date_matches": true,
+    "died": null,
+    "death_cause": null,
+    "age_at_death": null,
+    "events": [
+      {
+        "year": 2015,
+        "what": "\"Ocean Eyes\" went viral on SoundCloud"
+      },
+      {
+        "year": 2019,
+        "what": "Debut album When We All Fall Asleep, Where Do We Go?; \"Bad Guy\" reached number 1"
+      },
+      {
+        "year": 2020,
+        "what": "Won all four major Grammy categories in one night, the youngest artist to do so"
+      },
+      {
+        "year": 2022,
+        "what": "Won the Academy Award for Best Original Song for \"No Time to Die\""
+      },
+      {
+        "year": 2024,
+        "what": "Won a second Academy Award for \"What Was I Made For?\"; released Hit Me Hard and Soft"
+      },
+      {
+        "year": 2026,
+        "what": "Won the Grammy for Song of the Year for \"Wildflower\", the first three-time winner of that award"
+      }
+    ],
+    "flags": [
+      "major_award"
+    ],
+    "fame": 5,
+    "checked": true,
+    "sources": [
+      "https://www.rollingstone.com/music/music-news/billie-eilish-song-of-the-year-wildflower-grammys-2026-1235503771/",
+      "https://www.grammy.com/video/billie-eilish-wildflower-wins-song-of-the-year/"
+    ],
+    "note": ""
+  },
+  {
+    "title": "Reddit",
+    "ids": [
+      448,
+      403
+    ],
+    "kind": "company",
+    "known_as": "Reddit",
+    "summary": "American social news and discussion website made of user-run communities called subreddits.",
+    "fields": [
+      "tech",
+      "business"
+    ],
+    "roles": [
+      "social media company"
+    ],
+    "country": "US",
+    "born": "2005-06-23",
+    "date_matches": true,
+    "died": null,
+    "death_cause": null,
+    "age_at_death": null,
+    "events": [
+      {
+        "year": 2005,
+        "what": "Founded by Steve Huffman and Alexis Ohanian"
+      },
+      {
+        "year": 2006,
+        "what": "Bought by Conde Nast"
+      },
+      {
+        "year": 2021,
+        "what": "r/wallstreetbets drove the GameStop short squeeze"
+      },
+      {
+        "year": 2023,
+        "what": "Thousands of communities went dark over API pricing"
+      },
+      {
+        "year": 2024,
+        "what": "Went public on the New York Stock Exchange"
+      },
+      {
+        "year": 2025,
+        "what": "Sued the AI companies Anthropic and Perplexity over scraping of its users' posts"
+      }
+    ],
+    "flags": [],
+    "fame": 5,
+    "checked": true,
+    "sources": [
+      "https://www.pbs.org/newshour/nation/reddit-sues-ai-company-over-alleged-industrial-scale-scraping-of-its-users-comments",
+      "https://www.engadget.com/social-media/reddit-sues-perplexity-and-three-other-companies-for-allegedly-using-its-content-without-paying-205136436.html?src=rss"
+    ],
+    "note": ""
+  },
+  {
+    "title": "YouTube",
+    "ids": [
+      398
+    ],
+    "kind": "company",
+    "known_as": "YouTube",
+    "summary": "American video-sharing platform owned by Google, the world's largest online video site.",
+    "fields": [
+      "tech",
+      "business",
+      "youtube"
+    ],
+    "roles": [
+      "video platform"
+    ],
+    "country": "US",
+    "born": "2005-02-14",
+    "date_matches": true,
+    "died": null,
+    "death_cause": null,
+    "age_at_death": null,
+    "events": [
+      {
+        "year": 2005,
+        "what": "Founded by Chad Hurley, Steve Chen and Jawed Karim; first video uploaded in April"
+      },
+      {
+        "year": 2006,
+        "what": "Bought by Google for $1.65 billion"
+      },
+      {
+        "year": 2007,
+        "what": "Started the Partner Program, paying creators a share of ad revenue"
+      },
+      {
+        "year": 2025,
+        "what": "Agreed to pay $24.5 million to settle Donald Trump's lawsuit over his 2021 channel suspension"
+      }
+    ],
+    "flags": [
+      "founder"
+    ],
+    "fame": 5,
+    "checked": true,
+    "sources": [
+      "https://www.npr.org/2025/09/29/nx-s1-5557371/youtube-trump-lawsuit-settlement",
+      "https://www.aljazeera.com/economy/2025/9/30/youtube-to-pay-24-5m-to-settle-lawsuit-over-trumps-account-suspension"
+    ],
+    "note": ""
+  },
+  {
+    "title": "Piers Morgan",
+    "ids": [
+      337,
+      64
+    ],
+    "kind": "person",
+    "known_as": "Piers Morgan",
+    "summary": "British broadcaster and former tabloid editor who hosts the interview and debate show Piers Morgan Uncensored.",
+    "fields": [
+      "journalism",
+      "commentary",
+      "film_tv"
+    ],
+    "roles": [
+      "tv presenter",
+      "newspaper editor",
+      "talk show host"
+    ],
+    "country": "GB",
+    "born": "1965-03-30",
+    "date_matches": true,
+    "died": null,
+    "death_cause": null,
+    "age_at_death": null,
+    "events": [
+      {
+        "year": 1995,
+        "what": "Became editor of the Daily Mirror"
+      },
+      {
+        "year": 2004,
+        "what": "Sacked from the Daily Mirror over faked photos of Iraqi prisoner abuse"
+      },
+      {
+        "year": 2011,
+        "what": "Took over Larry King's CNN slot with Piers Morgan Live"
+      },
+      {
+        "year": 2021,
+        "what": "Left Good Morning Britain after his remarks about Meghan Markle"
+      },
+      {
+        "year": 2022,
+        "what": "Launched Piers Morgan Uncensored"
+      },
+      {
+        "year": 2024,
+        "what": "Moved Piers Morgan Uncensored from TalkTV to YouTube; later took ownership of the show from Rupert Murdoch's company"
+      }
+    ],
+    "flags": [
+      "major_scandal"
+    ],
+    "fame": 5,
+    "checked": true,
+    "sources": [
+      "https://en.wikipedia.org/wiki/Piers_Morgan_Uncensored",
+      "https://au.news.yahoo.com/piers-morgan-uncensored-tv-show-093538035.html",
+      "https://www.yahoo.com/news/no-filter-piers-morgan-sounds-192230179.html"
+    ],
+    "note": ""
+  },
+  {
+    "title": "Greta Thunberg",
+    "ids": [
+      280
+    ],
+    "kind": "person",
+    "known_as": "Greta Thunberg",
+    "summary": "Swedish climate activist whose school strike outside parliament in 2018 grew into the worldwide Fridays for Future movement.",
+    "fields": [
+      "activism"
+    ],
+    "roles": [
+      "climate activist"
+    ],
+    "country": "SE",
+    "born": "2003-01-03",
+    "date_matches": true,
+    "died": null,
+    "death_cause": null,
+    "age_at_death": null,
+    "events": [
+      {
+        "year": 2018,
+        "what": "Began a solo school strike for the climate outside the Swedish parliament"
+      },
+      {
+        "year": 2019,
+        "what": "\"How dare you\" speech at the United Nations; named Time Person of the Year"
+      },
+      {
+        "year": 2023,
+        "what": "Fined by a Swedish court for disobeying police at a protest in Malmo"
+      },
+      {
+        "year": 2024,
+        "what": "Cleared by a London court of a public order charge over an oil industry protest"
+      },
+      {
+        "year": 2025,
+        "what": "Detained and deported by Israel after sailing with aid flotillas toward Gaza"
+      }
+    ],
+    "flags": [
+      "convicted_crime",
+      "charged_crime",
+      "major_award"
+    ],
+    "fame": 5,
+    "checked": true,
+    "sources": [
+      "https://www.npr.org/2025/06/09/nx-s1-5427962/israel-gaza-boat-greta-thunberg-detain",
+      "https://abc7news.com/post/greta-thunberg-news-activists-detained-israel-military-intercepts-gaza-bound-aid-flotilla/17925190/",
+      "https://www.middleeasteye.net/live-blog/live-blog-update/greta-thunberg-says-activists-are-being-tortured-israel"
+    ],
+    "note": "Checked 2026-12-04: detained by Israel twice in 2025 (June, the Madleen; October, the Global Sumud Flotilla) and deported. A further flotilla interception in 2026 is reported but I could not confirm its date. The conviction is a minor protest offence punished by a fine. The award is the 2019 Right Livelihood Award."
+  },
+  {
+    "title": "Aldous Huxley",
+    "ids": [
+      214
+    ],
+    "kind": "person",
+    "known_as": "Aldous Huxley",
+    "summary": "English writer and philosopher, author of Brave New World and The Doors of Perception.",
+    "fields": [
+      "writing"
+    ],
+    "roles": [
+      "novelist",
+      "essayist",
+      "philosopher"
+    ],
+    "country": "GB",
+    "born": "1894-07-26",
+    "date_matches": true,
+    "died": "1963-11-22",
+    "death_cause": "illness",
+    "age_at_death": 69,
+    "events": [
+      {
+        "year": 1932,
+        "what": "Published Brave New World"
+      },
+      {
+        "year": 1937,
+        "what": "Moved to the United States"
+      },
+      {
+        "year": 1954,
+        "what": "Published The Doors of Perception about his mescaline experience"
+      },
+      {
+        "year": 1962,
+        "what": "Published his last novel, Island"
+      },
+      {
+        "year": 1963,
+        "what": "Died of laryngeal cancer"
+      }
+    ],
+    "flags": [],
+    "fame": 5,
+    "checked": true,
+    "sources": [
+      "https://www.britannica.com/biography/Aldous-Huxley",
+      "https://sf-encyclopedia.com/entry/huxley_aldous"
+    ],
+    "note": ""
+  },
+  {
+    "title": "Jeffrey Epstein",
+    "ids": [
+      133
+    ],
+    "kind": "person",
+    "known_as": "Jeffrey Epstein",
+    "summary": "American financier and convicted sex offender who died in jail while awaiting trial on federal sex trafficking charges.",
+    "fields": [
+      "finance",
+      "crime"
+    ],
+    "roles": [
+      "financier"
+    ],
+    "country": "US",
+    "born": "1953-01-20",
+    "date_matches": true,
+    "died": "2019-08-10",
+    "death_cause": "suicide",
+    "age_at_death": 66,
+    "events": [
+      {
+        "year": 2005,
+        "what": "Police in Palm Beach, Florida began investigating him"
+      },
+      {
+        "year": 2008,
+        "what": "Pleaded guilty in Florida to soliciting prostitution, including from a minor; served about 13 months"
+      },
+      {
+        "year": 2019,
+        "what": "Arrested on federal sex trafficking charges"
+      },
+      {
+        "year": 2019,
+        "what": "Found dead in his New York jail cell; ruled a suicide"
+      }
+    ],
+    "flags": [
+      "convicted_crime",
+      "charged_crime",
+      "prison",
+      "suicide",
+      "major_scandal"
+    ],
+    "fame": 5,
+    "checked": false,
+    "sources": [],
+    "note": null
+  }
+]

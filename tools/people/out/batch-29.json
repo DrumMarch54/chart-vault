@@ -1,0 +1,1886 @@
+[
+  {
+    "title": "Odell Beckham Jr. (OBJ)",
+    "ids": [
+      1002,
+      1001,
+      776
+    ],
+    "kind": "person",
+    "known_as": "Odell Beckham Jr.",
+    "summary": "American football wide receiver, a star with the New York Giants known for a one-handed catch in 2014; Super Bowl winner with the Rams.",
+    "fields": [
+      "sports"
+    ],
+    "roles": [
+      "nfl wide receiver"
+    ],
+    "country": "US",
+    "born": "1992-11-05",
+    "date_matches": true,
+    "died": null,
+    "death_cause": null,
+    "age_at_death": null,
+    "events": [
+      {
+        "year": 2014,
+        "what": "Drafted by the New York Giants; his one-handed catch against Dallas made him famous"
+      },
+      {
+        "year": 2019,
+        "what": "Traded to the Cleveland Browns"
+      },
+      {
+        "year": 2022,
+        "what": "Won the Super Bowl with the Los Angeles Rams"
+      },
+      {
+        "year": 2025,
+        "what": "Suspended six games under the NFL policy on performance-enhancing drugs; did not play that season"
+      },
+      {
+        "year": 2026,
+        "what": "Re-signed with the Giants in June; released after three games"
+      }
+    ],
+    "flags": [],
+    "fame": 4,
+    "checked": true,
+    "sources": [
+      "https://africa.espn.com/nfl/player/_/id/16733/odell-beckham-jr.",
+      "https://www.cbssports.com/nfl/news/odell-beckham-jr-reunites-with-giants-veteran-wr-inks-deal-new-york/",
+      "https://www.tsn.ca/nfl/article/report-giants-end-obj-reunion-release-veteran-receiver/"
+    ],
+    "note": "A Vikings roster page also lists him; a signing after the Giants release could not be confirmed."
+  },
+  {
+    "title": "Osama bin Laden",
+    "ids": [
+      768
+    ],
+    "kind": "person",
+    "known_as": "Osama bin Laden",
+    "summary": "Saudi-born founder and leader of al-Qaeda who masterminded the September 11 attacks; killed by US Navy SEALs in Pakistan in 2011.",
+    "fields": [
+      "mass_violence"
+    ],
+    "roles": [
+      "al-qaeda founder",
+      "militant leader"
+    ],
+    "country": "SA",
+    "born": "1957-03-10",
+    "date_matches": true,
+    "died": "2011-05-02",
+    "death_cause": "homicide",
+    "age_at_death": 54,
+    "events": [
+      {
+        "year": 1988,
+        "what": "Founded al-Qaeda"
+      },
+      {
+        "year": 1998,
+        "what": "Al-Qaeda bombed the US embassies in Kenya and Tanzania; he was indicted in the United States"
+      },
+      {
+        "year": 2001,
+        "what": "September 11 attacks killed nearly 3,000 people; he went into hiding"
+      },
+      {
+        "year": 2011,
+        "what": "Shot dead by US Navy SEALs in a raid on his compound in Abbottabad, Pakistan"
+      }
+    ],
+    "flags": [
+      "violent_crime",
+      "killed_someone",
+      "charged_crime",
+      "founder"
+    ],
+    "fame": 5,
+    "checked": true,
+    "sources": [
+      "https://www.britannica.com/biography/Osama-bin-Laden",
+      "https://www.biography.com/crime/osama-bin-laden",
+      "https://www.wral.com/osama-bin-laden-fast-facts/16746379/"
+    ],
+    "note": "10 March 1957 is the date he gave himself in 1998; CNN notes some sources give 30 July. Death cause: killed in a US military raid (listed as homicide, the nearest choice)."
+  },
+  {
+    "title": "Bradley Martyn",
+    "ids": [
+      89
+    ],
+    "kind": "person",
+    "known_as": "Bradley Martyn",
+    "summary": "American fitness YouTuber and bodybuilder, founder of the Zoo Culture gym and host of the Raw Talk podcast.",
+    "fields": [
+      "youtube",
+      "influencer",
+      "podcast"
+    ],
+    "roles": [
+      "fitness youtuber",
+      "bodybuilder",
+      "podcast host"
+    ],
+    "country": "US",
+    "born": "1989-05-22",
+    "date_matches": true,
+    "died": null,
+    "death_cause": null,
+    "age_at_death": null,
+    "events": [
+      {
+        "year": 2014,
+        "what": "Started his fitness YouTube channel"
+      },
+      {
+        "year": 2017,
+        "what": "Opened the Zoo Culture gym in Los Angeles"
+      }
+    ],
+    "flags": [
+      "founder"
+    ],
+    "fame": 3,
+    "checked": true,
+    "sources": [
+      "https://creators.spotify.com/pod/profile/rawtalkbradley/episodes/Why-Nick-Nayersina-Left-Nelk--Dating-Sky-Bri--Why-Katie-Sigmond-Quit-e2jv01a",
+      "https://radioandpodcast.com/podcast/culture-cast/episode/confronting-cono-for-being-an-industry-plant-6310055"
+    ],
+    "note": ""
+  },
+  {
+    "title": "Bert Kreischer",
+    "ids": [
+      986,
+      84
+    ],
+    "kind": "person",
+    "known_as": "Bert Kreischer",
+    "summary": "American stand-up comedian and podcaster known as \"The Machine\", for performing shirtless and for his Netflix specials.",
+    "fields": [
+      "comedy",
+      "podcast",
+      "acting"
+    ],
+    "roles": [
+      "comedian",
+      "podcast host",
+      "actor"
+    ],
+    "country": "US",
+    "born": "1972-11-03",
+    "date_matches": true,
+    "died": null,
+    "death_cause": null,
+    "age_at_death": null,
+    "events": [
+      {
+        "year": 1997,
+        "what": "Rolling Stone profiled him as the top partyer at Florida State University"
+      },
+      {
+        "year": 2016,
+        "what": "His \"The Machine\" story went viral"
+      },
+      {
+        "year": 2018,
+        "what": "Netflix special Secret Time"
+      },
+      {
+        "year": 2023,
+        "what": "Starred in the film The Machine"
+      },
+      {
+        "year": 2025,
+        "what": "Netflix stand-up special Lucky"
+      },
+      {
+        "year": 2026,
+        "what": "His Netflix sitcom Free Bert premiered and was renewed for a second season"
+      }
+    ],
+    "flags": [],
+    "fame": 4,
+    "checked": true,
+    "sources": [
+      "https://www.netflix.com/tudum/articles/free-bert-release-date-news",
+      "https://www.ajc.com/arts-entertainment/2026/03/bert-kreischers-netflix-comedy-is-staying-in-atlanta-for-season-2/"
+    ],
+    "note": ""
+  },
+  {
+    "title": "Theo Von",
+    "ids": [
+      922,
+      257,
+      63
+    ],
+    "kind": "person",
+    "known_as": "Theo Von",
+    "summary": "American stand-up comedian and host of the podcast This Past Weekend, who first appeared on MTV reality shows.",
+    "fields": [
+      "comedy",
+      "podcast"
+    ],
+    "roles": [
+      "comedian",
+      "podcaster"
+    ],
+    "country": "US",
+    "born": "1980-03-19",
+    "date_matches": true,
+    "died": null,
+    "death_cause": null,
+    "age_at_death": null,
+    "events": [
+      {
+        "year": 2000,
+        "what": "Appeared on MTV's Road Rules, then The Challenge"
+      },
+      {
+        "year": 2016,
+        "what": "Netflix special No Offense; started the podcast This Past Weekend"
+      },
+      {
+        "year": 2021,
+        "what": "Netflix special Regular People"
+      },
+      {
+        "year": 2024,
+        "what": "Interviewed Donald Trump on his podcast during the presidential campaign"
+      }
+    ],
+    "flags": [],
+    "fame": 4,
+    "checked": true,
+    "sources": [
+      "https://www.wikipedia.org/wiki/Theo Von",
+      "https://www.rollingstone.com/culture/culture-features/theo-von-comedy-tiktok-1234711587/"
+    ],
+    "note": ""
+  },
+  {
+    "title": "Matt Walsh",
+    "ids": [
+      898,
+      327
+    ],
+    "kind": "person",
+    "known_as": "Matt Walsh",
+    "summary": "American conservative commentator and Daily Wire host, known for the films What Is a Woman? and Am I Racist?",
+    "fields": [
+      "commentary",
+      "podcast",
+      "film_tv"
+    ],
+    "roles": [
+      "political commentator",
+      "podcast host",
+      "author"
+    ],
+    "country": "US",
+    "born": "1986-06-18",
+    "date_matches": true,
+    "died": null,
+    "death_cause": null,
+    "age_at_death": null,
+    "events": [
+      {
+        "year": 2017,
+        "what": "Joined The Daily Wire"
+      },
+      {
+        "year": 2022,
+        "what": "Released the documentary What Is a Woman?"
+      },
+      {
+        "year": 2024,
+        "what": "Released Am I Racist?, the year's top-grossing documentary in the US"
+      }
+    ],
+    "flags": [],
+    "fame": 4,
+    "checked": true,
+    "sources": [
+      "https://www.dailywire.com/topic/matt-walsh",
+      "https://www.mediaite.com/tag/matt-walsh/"
+    ],
+    "note": ""
+  },
+  {
+    "title": "Hasbulla",
+    "ids": [
+      862,
+      861,
+      432
+    ],
+    "kind": "person",
+    "known_as": "Hasbulla",
+    "summary": "Russian social media personality from Dagestan who went viral in 2021 and is linked with UFC fighters.",
+    "fields": [
+      "influencer",
+      "combat_sports"
+    ],
+    "roles": [
+      "social media personality"
+    ],
+    "country": "RU",
+    "born": "2002-07-07",
+    "date_matches": true,
+    "died": null,
+    "death_cause": null,
+    "age_at_death": null,
+    "events": [
+      {
+        "year": 2021,
+        "what": "Went viral on TikTok and Instagram"
+      },
+      {
+        "year": 2022,
+        "what": "Signed a promotional deal with the UFC"
+      },
+      {
+        "year": 2023,
+        "what": "Detained in Dagestan over traffic violations"
+      }
+    ],
+    "flags": [],
+    "fame": 4,
+    "checked": true,
+    "sources": [
+      "https://en.wikipedia.org/wiki/Hasbulla",
+      "https://www.iheart.com/content/2023-05-08-viral-internet-star-hasbulla-arrested-report",
+      "https://www.lowkickmma.com/hasbulla-signs-with-the-ufc/"
+    ],
+    "note": "Wikipedia gives 7 July 2002, matching the chart (some sources give 2003)."
+  },
+  {
+    "title": "Jason Aldean",
+    "ids": [
+      828,
+      552
+    ],
+    "kind": "person",
+    "known_as": "Jason Aldean",
+    "summary": "American country music singer with many number-one country hits, including Dirt Road Anthem and Try That in a Small Town.",
+    "fields": [
+      "music"
+    ],
+    "roles": [
+      "country singer"
+    ],
+    "country": "US",
+    "born": "1977-02-28",
+    "date_matches": true,
+    "died": null,
+    "death_cause": null,
+    "age_at_death": null,
+    "events": [
+      {
+        "year": 2005,
+        "what": "Debut album and first hit, Hicktown"
+      },
+      {
+        "year": 2010,
+        "what": "My Kinda Party makes him a top country star"
+      },
+      {
+        "year": 2017,
+        "what": "Was on stage when the Las Vegas Route 91 festival shooting began"
+      },
+      {
+        "year": 2019,
+        "what": "Named ACM Artist of the Decade"
+      },
+      {
+        "year": 2023,
+        "what": "Try That in a Small Town video controversy; the song reaches number one on the Hot 100"
+      },
+      {
+        "year": 2026,
+        "what": "Released his twelfth album, Songs About Us, and toured it"
+      }
+    ],
+    "flags": [
+      "major_award"
+    ],
+    "fame": 4,
+    "checked": true,
+    "sources": [
+      "https://music.apple.com/us/artist/63684710",
+      "https://news.pollstar.com/2026/02/27/jason-aldean-announces-songs-about-us-2026-summer-tour/"
+    ],
+    "note": ""
+  },
+  {
+    "title": "Stephen Paddock",
+    "ids": [
+      758
+    ],
+    "kind": "person",
+    "known_as": "Stephen Paddock",
+    "summary": "Gunman in the 2017 Las Vegas shooting, the deadliest mass shooting by one person in US history; he killed himself.",
+    "fields": [
+      "mass_violence"
+    ],
+    "roles": [
+      "mass shooter"
+    ],
+    "country": "US",
+    "born": "1953-04-09",
+    "date_matches": true,
+    "died": "2017-10-01",
+    "death_cause": "suicide",
+    "age_at_death": 64,
+    "events": [
+      {
+        "year": 2017,
+        "what": "Fired from the Mandalay Bay hotel on a concert crowd in Las Vegas, killing 60 people"
+      },
+      {
+        "year": 2017,
+        "what": "Shot himself before police entered his room"
+      }
+    ],
+    "flags": [
+      "violent_crime",
+      "killed_someone",
+      "suicide"
+    ],
+    "fame": 4,
+    "checked": true,
+    "sources": [
+      "https://www.wikiwand.com/en/articles/Stephen_Paddock",
+      "https://www.aljazeera.com/news/2017/10/7/las-vegas-shooting-who-is-stephen-paddock"
+    ],
+    "note": "The owner's tag says schoolshooter; this was a shooting at a music festival, not a school."
+  },
+  {
+    "title": "Joel Osteen",
+    "ids": [
+      683
+    ],
+    "kind": "person",
+    "known_as": "Joel Osteen",
+    "summary": "American televangelist and author, senior pastor of Lakewood Church in Houston, one of the largest churches in the US.",
+    "fields": [
+      "religion",
+      "writing",
+      "film_tv"
+    ],
+    "roles": [
+      "pastor",
+      "televangelist",
+      "author"
+    ],
+    "country": "US",
+    "born": "1963-03-05",
+    "date_matches": true,
+    "died": null,
+    "death_cause": null,
+    "age_at_death": null,
+    "events": [
+      {
+        "year": 1999,
+        "what": "Became senior pastor of Lakewood Church after his father's death"
+      },
+      {
+        "year": 2004,
+        "what": "Published the bestseller Your Best Life Now"
+      },
+      {
+        "year": 2005,
+        "what": "Lakewood moved into the former Compaq Center arena in Houston"
+      },
+      {
+        "year": 2017,
+        "what": "Criticized over the church's response to Hurricane Harvey flooding"
+      },
+      {
+        "year": 2024,
+        "what": "Announced Lakewood Church had paid off its $100 million renovation loan"
+      }
+    ],
+    "flags": [
+      "religious_leader"
+    ],
+    "fame": 4,
+    "checked": true,
+    "sources": [
+      "https://www.ebsco.com/research-starters/religion-and-philosophy/joel-osteen",
+      "https://en.wikipedia.com/wiki/Lakewood_Church"
+    ],
+    "note": ""
+  },
+  {
+    "title": "Eckhart Tolle",
+    "ids": [
+      532
+    ],
+    "kind": "person",
+    "known_as": "Eckhart Tolle",
+    "summary": "German-born spiritual teacher living in Canada, author of The Power of Now and A New Earth.",
+    "fields": [
+      "spirituality",
+      "writing"
+    ],
+    "roles": [
+      "spiritual teacher",
+      "author"
+    ],
+    "country": "CA",
+    "born": "1948-02-16",
+    "date_matches": true,
+    "died": null,
+    "death_cause": null,
+    "age_at_death": null,
+    "events": [
+      {
+        "year": 1977,
+        "what": "Says he went through an inner transformation at 29 after long depression"
+      },
+      {
+        "year": 1997,
+        "what": "The Power of Now first published"
+      },
+      {
+        "year": 2005,
+        "what": "A New Earth published"
+      },
+      {
+        "year": 2008,
+        "what": "Web seminars with Oprah Winfrey on A New Earth reached millions"
+      }
+    ],
+    "flags": [],
+    "fame": 4,
+    "checked": true,
+    "sources": [
+      "https://en.wikipedia.org/wiki/Eckhart_Tolle",
+      "https://oprah.com/oprahsbookclub/eckhart-tolles-biography"
+    ],
+    "note": "Born Ulrich Leonard Toelle; Eckhart is a name he took later."
+  },
+  {
+    "title": "Minnesota",
+    "ids": [
+      454,
+      451
+    ],
+    "kind": "place",
+    "known_as": "Minnesota",
+    "summary": "Upper Midwest state of the United States, admitted as the 32nd state on May 11, 1858.",
+    "fields": [
+      "other"
+    ],
+    "roles": [
+      "us state"
+    ],
+    "country": "US",
+    "born": "1858-05-11",
+    "date_matches": true,
+    "died": null,
+    "death_cause": null,
+    "age_at_death": null,
+    "events": [
+      {
+        "year": 1849,
+        "what": "Minnesota Territory created"
+      },
+      {
+        "year": 1858,
+        "what": "Became the 32nd US state"
+      },
+      {
+        "year": 1862,
+        "what": "US-Dakota War"
+      }
+    ],
+    "flags": [],
+    "fame": 4,
+    "checked": false,
+    "sources": [],
+    "note": "Not checked online (search budget ran out); from general knowledge."
+  },
+  {
+    "title": "Cynthia Erivo",
+    "ids": [
+      331
+    ],
+    "kind": "person",
+    "known_as": "Cynthia Erivo",
+    "summary": "British actress and singer known for The Color Purple on Broadway, Harriet and playing Elphaba in Wicked.",
+    "fields": [
+      "acting",
+      "music"
+    ],
+    "roles": [
+      "actress",
+      "singer"
+    ],
+    "country": "GB",
+    "born": "1987-01-08",
+    "date_matches": true,
+    "died": null,
+    "death_cause": null,
+    "age_at_death": null,
+    "events": [
+      {
+        "year": 2016,
+        "what": "Won the Tony Award for The Color Purple on Broadway"
+      },
+      {
+        "year": 2019,
+        "what": "Starred as Harriet Tubman in Harriet; two Oscar nominations"
+      },
+      {
+        "year": 2024,
+        "what": "Starred as Elphaba in the film Wicked; Oscar nomination for Best Actress"
+      },
+      {
+        "year": 2025,
+        "what": "Wicked: For Good released; Golden Globe nomination for Best Actress"
+      },
+      {
+        "year": 2026,
+        "what": "Won a Grammy with Ariana Grande for Defying Gravity"
+      }
+    ],
+    "flags": [
+      "major_award"
+    ],
+    "fame": 4,
+    "checked": true,
+    "sources": [
+      "https://www.biography.com/actor/cynthia-erivo",
+      "https://www.whatsonstage.com/news/cynthia-erivo-and-ariana-grande-win-grammy-for-defying-gravity-performance_1710712",
+      "https://www.aol.com/articles/why-cynthia-erivo-isnt-2026-002429026.html"
+    ],
+    "note": "The typed name starts with 'okwu'; her full name is usually given as Cynthia Chinasaokwu Onyedinmanasu Amarachukwu Erivo. Owner may want to check what was typed."
+  },
+  {
+    "title": "John Dee",
+    "ids": [
+      263
+    ],
+    "kind": "person",
+    "known_as": "John Dee",
+    "summary": "English mathematician, astronomer, astrologer and occultist who advised Queen Elizabeth I and recorded angelic conversations with Edward Kelley.",
+    "fields": [
+      "occult",
+      "science",
+      "spirituality"
+    ],
+    "roles": [
+      "mathematician",
+      "astrologer",
+      "court adviser",
+      "alchemist"
+    ],
+    "country": "GB",
+    "born": "1527-07-13",
+    "date_matches": true,
+    "died": "1609",
+    "death_cause": "natural",
+    "age_at_death": 81,
+    "events": [
+      {
+        "year": 1558,
+        "what": "Chose the coronation date for Elizabeth I by astrology and became her adviser"
+      },
+      {
+        "year": 1564,
+        "what": "Published Monas Hieroglyphica"
+      },
+      {
+        "year": 1582,
+        "what": "Began the angelic (Enochian) sessions with Edward Kelley"
+      },
+      {
+        "year": 1583,
+        "what": "Left England for Central Europe; his library at Mortlake was looted"
+      },
+      {
+        "year": 1595,
+        "what": "Appointed warden of Christ's College, Manchester"
+      }
+    ],
+    "flags": [],
+    "fame": 4,
+    "checked": true,
+    "sources": [
+      "https://www.britannica.com/biography/John-Dee",
+      "https://mathshistory.st-andrews.ac.uk/Biographies/Dee/",
+      "https://Www.wikipedia.org/wiki/John_Dee"
+    ],
+    "note": "Death date is uncertain in the records: December 1608 or March 1609, aged 81."
+  },
+  {
+    "title": "Trisha Paytas",
+    "ids": [
+      127
+    ],
+    "kind": "person",
+    "known_as": "Trisha Paytas",
+    "summary": "American YouTuber, podcaster and singer, on YouTube since 2007 and known for vlogs, internet feuds and the Frenemies podcast.",
+    "fields": [
+      "youtube",
+      "podcast",
+      "music"
+    ],
+    "roles": [
+      "youtuber",
+      "podcaster",
+      "singer"
+    ],
+    "country": "US",
+    "born": "1988-05-08",
+    "date_matches": true,
+    "died": null,
+    "death_cause": null,
+    "age_at_death": null,
+    "events": [
+      {
+        "year": 2007,
+        "what": "Started the YouTube channel blndsundoll4mj"
+      },
+      {
+        "year": 2017,
+        "what": "Appeared on Celebrity Big Brother in the UK"
+      },
+      {
+        "year": 2020,
+        "what": "Started the Frenemies podcast with Ethan Klein; left it in 2021"
+      },
+      {
+        "year": 2023,
+        "what": "Started the Just Trish podcast"
+      },
+      {
+        "year": 2025,
+        "what": "Broadway debut: a one-night benefit show in February, then Maxine Dean in Beetlejuice from October"
+      }
+    ],
+    "flags": [],
+    "fame": 4,
+    "checked": true,
+    "sources": [
+      "https://www.rollingstone.com/culture/culture-features/trisha-paytas-interview-beetlejuice-youtube-broadway-1235468118/",
+      "https://www.newyorktheatreguide.com/stars-on-stage/trisha-paytas",
+      "https://www.broadwayworld.com/people/Trisha-Paytas/"
+    ],
+    "note": ""
+  },
+  {
+    "title": "Daniel Tosh",
+    "ids": [
+      55
+    ],
+    "kind": "person",
+    "known_as": "Daniel Tosh",
+    "summary": "American stand-up comedian who hosted the Comedy Central clip show Tosh.0.",
+    "fields": [
+      "comedy",
+      "film_tv",
+      "podcast"
+    ],
+    "roles": [
+      "stand-up comedian",
+      "tv host",
+      "podcaster"
+    ],
+    "country": "US",
+    "born": "1975-05-29",
+    "date_matches": true,
+    "died": null,
+    "death_cause": null,
+    "age_at_death": null,
+    "events": [
+      {
+        "year": 2009,
+        "what": "Tosh.0 premieres on Comedy Central"
+      },
+      {
+        "year": 2012,
+        "what": "Criticized over a rape joke at a comedy club; apologizes"
+      },
+      {
+        "year": 2020,
+        "what": "Tosh.0 ends after twelve seasons"
+      },
+      {
+        "year": 2026,
+        "what": "North American stand-up tour, My First Farewell Tour; hosts the podcast Tosh Show"
+      }
+    ],
+    "flags": [],
+    "fame": 4,
+    "checked": true,
+    "sources": [
+      "https://www.wikipedia.com/wiki/Daniel_Tosh",
+      "https://podcasts.apple.com/podcast/id1715463842",
+      "https://www.center.iastate.edu/events/daniel-tosh-my-first-farewell-tour/"
+    ],
+    "note": ""
+  },
+  {
+    "title": "Whoopi Goldberg",
+    "ids": [
+      984,
+      90
+    ],
+    "kind": "person",
+    "known_as": "Whoopi Goldberg",
+    "summary": "American actress, comedian and co-host of The View; one of the few people to win an Emmy, Grammy, Oscar and Tony.",
+    "fields": [
+      "acting",
+      "comedy",
+      "film_tv"
+    ],
+    "roles": [
+      "actress",
+      "comedian",
+      "talk show host"
+    ],
+    "country": "US",
+    "born": "1955-11-13",
+    "date_matches": true,
+    "died": null,
+    "death_cause": null,
+    "age_at_death": null,
+    "events": [
+      {
+        "year": 1985,
+        "what": "Film breakthrough in The Color Purple"
+      },
+      {
+        "year": 1991,
+        "what": "Won the Academy Award for Best Supporting Actress for Ghost"
+      },
+      {
+        "year": 2002,
+        "what": "Completed the EGOT with a Tony Award"
+      },
+      {
+        "year": 2007,
+        "what": "Became moderator of The View"
+      },
+      {
+        "year": 2022,
+        "what": "Suspended from The View for two weeks over remarks about the Holocaust"
+      }
+    ],
+    "flags": [
+      "major_award"
+    ],
+    "fame": 5,
+    "checked": true,
+    "sources": [
+      "https://www.newsweek.com/entertainment/after-nearly-20-years-whoopi-goldberg-seems-over-the-view-12468359",
+      "https://soaps.sheknows.com/soaps/news/845035/why-whoopi-goldberg-wasnt-on-the-view-replacement-cohosts/"
+    ],
+    "note": ""
+  },
+  {
+    "title": "Jimmy Fallon",
+    "ids": [
+      955,
+      153
+    ],
+    "kind": "person",
+    "known_as": "Jimmy Fallon",
+    "summary": "American comedian and television host, a former Saturday Night Live cast member who hosts The Tonight Show.",
+    "fields": [
+      "comedy",
+      "film_tv"
+    ],
+    "roles": [
+      "talk show host",
+      "comedian",
+      "actor"
+    ],
+    "country": "US",
+    "born": "1974-09-19",
+    "date_matches": true,
+    "died": null,
+    "death_cause": null,
+    "age_at_death": null,
+    "events": [
+      {
+        "year": 1998,
+        "what": "Joined the cast of Saturday Night Live"
+      },
+      {
+        "year": 2009,
+        "what": "Became host of Late Night"
+      },
+      {
+        "year": 2014,
+        "what": "Took over The Tonight Show"
+      }
+    ],
+    "flags": [
+      "major_award"
+    ],
+    "fame": 5,
+    "checked": true,
+    "sources": [
+      "https://www.thewrap.com/media-platforms/politics/jimmy-fallon-november-2026-song-recap/",
+      "https://www.nbcuniversal.com/article/tonight-show-goes-gold-special-post-olympic-opening-ceremony-episode-friday-feb-6"
+    ],
+    "note": ""
+  },
+  {
+    "title": "Joe Rogan",
+    "ids": [
+      930,
+      223
+    ],
+    "kind": "person",
+    "known_as": "Joe Rogan",
+    "summary": "American podcaster, comedian and UFC commentator who hosts The Joe Rogan Experience, one of the most listened-to podcasts in the world.",
+    "fields": [
+      "podcast",
+      "comedy",
+      "commentary"
+    ],
+    "roles": [
+      "podcast host",
+      "stand-up comedian",
+      "ufc commentator"
+    ],
+    "country": "US",
+    "born": "1967-08-11",
+    "date_matches": true,
+    "died": null,
+    "death_cause": null,
+    "age_at_death": null,
+    "events": [
+      {
+        "year": 1997,
+        "what": "Began working for the UFC as an interviewer, later color commentator"
+      },
+      {
+        "year": 2001,
+        "what": "Became host of the TV show Fear Factor"
+      },
+      {
+        "year": 2009,
+        "what": "Launched The Joe Rogan Experience podcast"
+      },
+      {
+        "year": 2020,
+        "what": "Signed an exclusive podcast licensing deal with Spotify"
+      },
+      {
+        "year": 2022,
+        "what": "Artists pulled music from Spotify in protest over COVID-19 claims on his show"
+      },
+      {
+        "year": 2024,
+        "what": "Interviewed Donald Trump and endorsed him for president"
+      }
+    ],
+    "flags": [],
+    "fame": 5,
+    "checked": true,
+    "sources": [
+      "https://newsroom.spotify.com/2026-10-08/joe-rogan-experience-partnership/",
+      "https://www.thewrap.com/media-platforms/tv/spotify-the-joe-rogan-experience-renew-deal/"
+    ],
+    "note": "Not added to the six events: in October 2026 Spotify renewed his podcast deal for several more years."
+  },
+  {
+    "title": "Post Malone",
+    "ids": [
+      865,
+      426
+    ],
+    "kind": "person",
+    "known_as": "Post Malone",
+    "summary": "American rapper, singer and songwriter with multiple number-one hits who later moved into country music.",
+    "fields": [
+      "music",
+      "rapper"
+    ],
+    "roles": [
+      "rapper",
+      "singer",
+      "songwriter"
+    ],
+    "country": "US",
+    "born": "1995-07-04",
+    "date_matches": true,
+    "died": null,
+    "death_cause": null,
+    "age_at_death": null,
+    "events": [
+      {
+        "year": 2015,
+        "what": "Broke through with the single White Iverson"
+      },
+      {
+        "year": 2018,
+        "what": "Album Beerbongs & Bentleys debuted at number one"
+      },
+      {
+        "year": 2019,
+        "what": "Album Hollywood's Bleeding released; Sunflower became a number-one hit"
+      },
+      {
+        "year": 2024,
+        "what": "Released country album F-1 Trillion; I Had Some Help with Morgan Wallen reached number one"
+      },
+      {
+        "year": 2026,
+        "what": "Second Big Ass Stadium Tour with Jelly Roll, delayed three weeks while he finished a double album"
+      }
+    ],
+    "flags": [],
+    "fame": 5,
+    "checked": true,
+    "sources": [
+      "https://hypebeast.com/2026/2/post-malone-jelly-roll-the-big-ass-stadium-tour-part-2-dates-announcement",
+      "https://www.jambase.com/article/post-malone-jelly-roll-big-ass-stadium-tour-part-2-delayed"
+    ],
+    "note": ""
+  },
+  {
+    "title": "Jim Carrey",
+    "ids": [
+      840,
+      522
+    ],
+    "kind": "person",
+    "known_as": "Jim Carrey",
+    "summary": "Canadian-American actor and comedian known for Ace Ventura, The Mask, Dumb and Dumber and The Truman Show.",
+    "fields": [
+      "acting",
+      "comedy"
+    ],
+    "roles": [
+      "actor",
+      "comedian"
+    ],
+    "country": "US",
+    "born": "1962-01-17",
+    "date_matches": true,
+    "died": null,
+    "death_cause": null,
+    "age_at_death": null,
+    "events": [
+      {
+        "year": 1990,
+        "what": "Joined the sketch show In Living Color"
+      },
+      {
+        "year": 1994,
+        "what": "Ace Ventura, The Mask and Dumb and Dumber made him a film star"
+      },
+      {
+        "year": 1999,
+        "what": "Won a Golden Globe for The Truman Show"
+      },
+      {
+        "year": 2000,
+        "what": "Won a second Golden Globe, for Man on the Moon"
+      },
+      {
+        "year": 2004,
+        "what": "Eternal Sunshine of the Spotless Mind"
+      },
+      {
+        "year": 2026,
+        "what": "Received an Honorary César, France's lifetime film honor, in Paris"
+      }
+    ],
+    "flags": [
+      "major_award"
+    ],
+    "fame": 5,
+    "checked": true,
+    "sources": [
+      "https://deadline.com/2025/10/jim-carrey-france-honorary-cesar-award-1236567245",
+      "https://www.ctvnews.ca/entertainment/article/comedy-genius-jim-carrey-honoured-at-frances-cesar-awards/"
+    ],
+    "note": "Born in Canada; career in the United States."
+  },
+  {
+    "title": "Lil Wayne",
+    "ids": [
+      784,
+      760
+    ],
+    "kind": "person",
+    "known_as": "Lil Wayne",
+    "summary": "New Orleans rapper, one of the best-selling hip-hop artists, known for Tha Carter albums and founding Young Money.",
+    "fields": [
+      "rapper",
+      "music",
+      "business"
+    ],
+    "roles": [
+      "rapper",
+      "record executive"
+    ],
+    "country": "US",
+    "born": "1982-09-27",
+    "date_matches": true,
+    "died": null,
+    "death_cause": null,
+    "age_at_death": null,
+    "events": [
+      {
+        "year": 1997,
+        "what": "Joined the Hot Boys on Cash Money Records as a teenager"
+      },
+      {
+        "year": 2008,
+        "what": "Tha Carter III sold a million copies in a week and won the Grammy for Best Rap Album"
+      },
+      {
+        "year": 2010,
+        "what": "Served eight months at Rikers Island on a gun charge"
+      },
+      {
+        "year": 2020,
+        "what": "Pleaded guilty to a federal gun charge"
+      },
+      {
+        "year": 2021,
+        "what": "Pardoned by President Trump"
+      },
+      {
+        "year": 2025,
+        "what": "Released Tha Carter VI, which debuted at number two on the Billboard 200"
+      }
+    ],
+    "flags": [
+      "convicted_crime",
+      "prison",
+      "major_award",
+      "founder",
+      "child_star"
+    ],
+    "fame": 5,
+    "checked": true,
+    "sources": [
+      "https://en.wikipedia.org/wiki/Tha_Carter_VI",
+      "https://www.axios.com/local/new-orleans/2025/06/06/lil-wayne-tha-carter-vi-release"
+    ],
+    "note": ""
+  },
+  {
+    "title": "Vladimir Putin",
+    "ids": [
+      747
+    ],
+    "kind": "person",
+    "known_as": "Vladimir Putin",
+    "summary": "President of Russia, in power as president or prime minister since 1999; ordered the 2022 invasion of Ukraine.",
+    "fields": [
+      "politics"
+    ],
+    "roles": [
+      "president",
+      "former intelligence officer"
+    ],
+    "country": "RU",
+    "born": "1952-10-07",
+    "date_matches": true,
+    "died": null,
+    "death_cause": null,
+    "age_at_death": null,
+    "events": [
+      {
+        "year": 1999,
+        "what": "Became prime minister, then acting president of Russia"
+      },
+      {
+        "year": 2000,
+        "what": "Elected president"
+      },
+      {
+        "year": 2012,
+        "what": "Returned to the presidency after four years as prime minister"
+      },
+      {
+        "year": 2014,
+        "what": "Annexed Crimea"
+      },
+      {
+        "year": 2022,
+        "what": "Launched the full-scale invasion of Ukraine"
+      },
+      {
+        "year": 2023,
+        "what": "International Criminal Court issued a warrant for his arrest"
+      }
+    ],
+    "flags": [
+      "head_of_state",
+      "elected_office"
+    ],
+    "fame": 5,
+    "checked": true,
+    "sources": [
+      "https://epthinktank.eu/2026/02/19/russia-under-vladimir-putin-his-26-year-rule-in-facts-and-figures/",
+      "https://english.alarabiya.net/amp/News/world/2026/06/28/putin-says-russia-is-going-through-a-difficult-period-that-has-taught-it-much-tass-"
+    ],
+    "note": ""
+  },
+  {
+    "title": "Ellen DeGeneres",
+    "ids": [
+      690
+    ],
+    "kind": "person",
+    "known_as": "Ellen DeGeneres",
+    "summary": "American comedian and television host of the sitcom Ellen and the long-running daytime talk show The Ellen DeGeneres Show.",
+    "fields": [
+      "comedy",
+      "film_tv",
+      "acting"
+    ],
+    "roles": [
+      "comedian",
+      "talk show host",
+      "actress"
+    ],
+    "country": "US",
+    "born": "1958-01-26",
+    "date_matches": true,
+    "died": null,
+    "death_cause": null,
+    "age_at_death": null,
+    "events": [
+      {
+        "year": 1994,
+        "what": "Sitcom Ellen began"
+      },
+      {
+        "year": 2003,
+        "what": "The Ellen DeGeneres Show began; voiced Dory in Finding Nemo"
+      },
+      {
+        "year": 2016,
+        "what": "Awarded the Presidential Medal of Freedom"
+      },
+      {
+        "year": 2020,
+        "what": "Toxic workplace allegations against her talk show led to an internal investigation"
+      },
+      {
+        "year": 2022,
+        "what": "Talk show ended after 19 seasons"
+      },
+      {
+        "year": 2024,
+        "what": "Moved from California to England; said in 2025 the move was permanent"
+      }
+    ],
+    "flags": [
+      "major_award",
+      "major_scandal"
+    ],
+    "fame": 5,
+    "checked": true,
+    "sources": [
+      "https://www.nbcnews.com/world/united-kingdom/ellen-degeneres-says-moved-britain-trump-rcna219942?rand=315",
+      "https://www.euronews.com/2025/07/21/no-laughing-matter-us-star-ellen-degeneres-confirms-she-moved-to-the-uk-because-of-trump"
+    ],
+    "note": ""
+  },
+  {
+    "title": "Kevin Hart",
+    "ids": [
+      639
+    ],
+    "kind": "person",
+    "known_as": "Kevin Hart",
+    "summary": "American stand-up comedian and actor, one of the highest-earning comedians, known for arena tours and films like Ride Along and Jumanji.",
+    "fields": [
+      "comedy",
+      "acting",
+      "business"
+    ],
+    "roles": [
+      "comedian",
+      "actor",
+      "producer"
+    ],
+    "country": "US",
+    "born": "1979-07-06",
+    "date_matches": true,
+    "died": null,
+    "death_cause": null,
+    "age_at_death": null,
+    "events": [
+      {
+        "year": 2011,
+        "what": "Laugh at My Pain tour and film made him a top-drawing comedian"
+      },
+      {
+        "year": 2018,
+        "what": "Stepped down as Oscars host over old tweets"
+      },
+      {
+        "year": 2019,
+        "what": "Seriously injured in a car crash"
+      },
+      {
+        "year": 2024,
+        "what": "Received the Mark Twain Prize for American Humor"
+      },
+      {
+        "year": 2026,
+        "what": "Subject of a live Netflix roast at the Kia Forum"
+      }
+    ],
+    "flags": [
+      "major_award",
+      "founder"
+    ],
+    "fame": 5,
+    "checked": true,
+    "sources": [
+      "https://www.biography.com/celebrities/kevin-hart",
+      "https://www.netflix.com/tudum/features/the-roast-of-kevin-hart-live-on-netflix",
+      "https://www.inc.com/amaya-nichole/as-ceo-kevin-hart-reportedly-never-showed-up-to-his-650-million-company/91343228"
+    ],
+    "note": ""
+  },
+  {
+    "title": "Tupac Shakur",
+    "ids": [
+      542
+    ],
+    "kind": "person",
+    "known_as": "Tupac Shakur (2Pac)",
+    "summary": "American rapper and actor, one of the best-selling and most influential hip-hop artists, shot dead in Las Vegas at 25.",
+    "fields": [
+      "rapper",
+      "music",
+      "acting"
+    ],
+    "roles": [
+      "rapper",
+      "actor"
+    ],
+    "country": "US",
+    "born": "1971-06-16",
+    "date_matches": true,
+    "died": "1996-09-13",
+    "death_cause": "homicide",
+    "age_at_death": 25,
+    "events": [
+      {
+        "year": 1991,
+        "what": "Debut album 2Pacalypse Now"
+      },
+      {
+        "year": 1994,
+        "what": "Shot five times in a robbery at Quad Studios in New York"
+      },
+      {
+        "year": 1995,
+        "what": "Convicted of sexual abuse and sent to prison; Me Against the World reached number one"
+      },
+      {
+        "year": 1996,
+        "what": "Released All Eyez on Me on Death Row Records"
+      },
+      {
+        "year": 1996,
+        "what": "Shot in a drive-by in Las Vegas on September 7, died six days later"
+      },
+      {
+        "year": 2023,
+        "what": "Duane \"Keffe D\" Davis charged with his murder"
+      },
+      {
+        "year": 2026,
+        "what": "A Las Vegas jury convicted Duane \"Keffe D\" Davis of first-degree murder for his killing, the first conviction in the case"
+      }
+    ],
+    "flags": [
+      "convicted_crime",
+      "prison",
+      "died_young",
+      "murdered"
+    ],
+    "fame": 5,
+    "checked": true,
+    "sources": [
+      "https://www.npr.org/2026/09/01/g-s1-141341/conviction-tupac-shakur-murder",
+      "https://abc7.com/19768705/",
+      "https://www.kqed.org/arts/13993495/tupac-shakur-murder-trial-guilty-verdict"
+    ],
+    "note": ""
+  },
+  {
+    "title": "Whitney Houston",
+    "ids": [
+      506
+    ],
+    "kind": "person",
+    "known_as": "Whitney Houston",
+    "summary": "American singer and actress, one of the best-selling artists of all time, known for \"I Will Always Love You\".",
+    "fields": [
+      "music",
+      "acting"
+    ],
+    "roles": [
+      "singer",
+      "actress"
+    ],
+    "country": "US",
+    "born": "1963-08-09",
+    "date_matches": false,
+    "died": "2012-02-11",
+    "death_cause": "accident",
+    "age_at_death": 48,
+    "events": [
+      {
+        "year": 1985,
+        "what": "Debut album Whitney Houston became a multi-million seller"
+      },
+      {
+        "year": 1992,
+        "what": "Starred in The Bodyguard; \"I Will Always Love You\" spent 14 weeks at number 1"
+      },
+      {
+        "year": 1994,
+        "what": "Won the Grammy for Album of the Year for The Bodyguard soundtrack"
+      },
+      {
+        "year": 2002,
+        "what": "Spoke publicly about her drug use in a television interview"
+      },
+      {
+        "year": 2012,
+        "what": "Died in a Beverly Hills hotel bathtub; ruled accidental drowning with heart disease and cocaine use as factors"
+      }
+    ],
+    "flags": [
+      "addiction_public",
+      "major_award"
+    ],
+    "fame": 5,
+    "checked": true,
+    "sources": [
+      "https://en.wikipedia.org/wiki/Whitney_Houston",
+      "https://www.britannica.com/biography/Whitney-Houston"
+    ],
+    "note": "Birth year differs: she was born 9 August 1963; the batch has 1973-08-09 (ten years off)."
+  },
+  {
+    "title": "Cardi B",
+    "ids": [
+      469,
+      332
+    ],
+    "kind": "person",
+    "known_as": "Cardi B",
+    "summary": "American rapper known for \"Bodak Yellow\" and \"WAP\", the first solo woman to win the Grammy for Best Rap Album.",
+    "fields": [
+      "rapper",
+      "music",
+      "film_tv"
+    ],
+    "roles": [
+      "rapper",
+      "songwriter",
+      "television personality"
+    ],
+    "country": "US",
+    "born": "1992-10-11",
+    "date_matches": true,
+    "died": null,
+    "death_cause": null,
+    "age_at_death": null,
+    "events": [
+      {
+        "year": 2015,
+        "what": "Joined the reality show Love & Hip Hop: New York"
+      },
+      {
+        "year": 2017,
+        "what": "\"Bodak Yellow\" reached number one in the US"
+      },
+      {
+        "year": 2019,
+        "what": "Won the Grammy for Best Rap Album for Invasion of Privacy"
+      },
+      {
+        "year": 2020,
+        "what": "Released \"WAP\" with Megan Thee Stallion"
+      },
+      {
+        "year": 2022,
+        "what": "Pleaded guilty to two misdemeanors over a 2018 strip club fight"
+      },
+      {
+        "year": 2025,
+        "what": "Released second album Am I the Drama?"
+      }
+    ],
+    "flags": [
+      "major_award",
+      "convicted_crime"
+    ],
+    "fame": 5,
+    "checked": true,
+    "sources": [
+      "https://tribune.com.pk/story/2567210/cardi-b-announces-2026-little-miss-drama-arena-tour-ahead-of-new-album-release",
+      "https://tribune.com.pk/story/2594526/cardi-b-proves-the-doubters-wrong-with-sold-out-tour-just-three-months-after-giving-birth"
+    ],
+    "note": "Not added to the six events: her first headlining arena tour, Little Miss Drama, began in February 2026."
+  },
+  {
+    "title": "George Floyd",
+    "ids": [
+      410
+    ],
+    "kind": "person",
+    "known_as": "George Floyd",
+    "summary": "African-American man murdered by Minneapolis police officer Derek Chauvin in 2020; his death set off worldwide protests against police brutality.",
+    "fields": [
+      "other"
+    ],
+    "roles": [
+      "victim of police killing"
+    ],
+    "country": "US",
+    "born": "1973-10-14",
+    "date_matches": true,
+    "died": "2020-05-25",
+    "death_cause": "killed_by_police",
+    "age_at_death": 46,
+    "events": [
+      {
+        "year": 2009,
+        "what": "Sentenced to five years in prison in Texas after pleading guilty to aggravated robbery (2007 offense)"
+      },
+      {
+        "year": 2014,
+        "what": "Moved from Houston to Minneapolis"
+      },
+      {
+        "year": 2020,
+        "what": "Killed during an arrest when an officer knelt on his neck for over nine minutes; global protests followed"
+      },
+      {
+        "year": 2021,
+        "what": "Derek Chauvin convicted of his murder"
+      }
+    ],
+    "flags": [
+      "convicted_crime",
+      "violent_crime",
+      "prison",
+      "murdered"
+    ],
+    "fame": 5,
+    "checked": true,
+    "sources": [
+      "https://www.npr.org/987777911",
+      "https://www.pbs.org/wgbh/frontline/article/derek-chauvin-convicted-george-floyd"
+    ],
+    "note": ""
+  },
+  {
+    "title": "World Economic Forum",
+    "ids": [
+      386
+    ],
+    "kind": "group",
+    "known_as": "World Economic Forum",
+    "summary": "Swiss-based international organization that brings business and political leaders together, best known for its annual meeting in Davos.",
+    "fields": [
+      "business",
+      "politics"
+    ],
+    "roles": [
+      "international organization"
+    ],
+    "country": "CH",
+    "born": "1971-01-24",
+    "date_matches": true,
+    "died": null,
+    "death_cause": null,
+    "age_at_death": null,
+    "events": [
+      {
+        "year": 1971,
+        "what": "Founded by Klaus Schwab as the European Management Forum"
+      },
+      {
+        "year": 1987,
+        "what": "Renamed the World Economic Forum"
+      },
+      {
+        "year": 2025,
+        "what": "Founder Klaus Schwab stepped down as chairman"
+      },
+      {
+        "year": 2025,
+        "what": "Board investigated whistleblower allegations against Schwab; André Hoffmann and Larry Fink became interim co-chairs"
+      }
+    ],
+    "flags": [],
+    "fame": 5,
+    "checked": true,
+    "sources": [
+      "https://www.weforum.org/press/2025/08/news-release/",
+      "https://www.weforum.org/media/world-economic-forum-announces-governance-transition/",
+      "https://www.yahoo.com/news/world-economic-forum-probes-allegations-132828869.html"
+    ],
+    "note": "The name typed in the batch is misspelled (\"Economilc\")."
+  },
+  {
+    "title": "Logan Paul",
+    "ids": [
+      316
+    ],
+    "kind": "person",
+    "known_as": "Logan Paul",
+    "summary": "American YouTuber, WWE wrestler and co-founder of the Prime drinks brand.",
+    "fields": [
+      "youtube",
+      "combat_sports",
+      "business"
+    ],
+    "roles": [
+      "youtuber",
+      "wwe wrestler",
+      "boxer",
+      "podcast host"
+    ],
+    "country": "US",
+    "born": "1995-04-01",
+    "date_matches": true,
+    "died": null,
+    "death_cause": null,
+    "age_at_death": null,
+    "events": [
+      {
+        "year": 2013,
+        "what": "Rose to fame on Vine"
+      },
+      {
+        "year": 2017,
+        "what": "Posted a video showing a dead body in Japan's Aokigahara forest; worldwide backlash"
+      },
+      {
+        "year": 2018,
+        "what": "First boxing match against KSI"
+      },
+      {
+        "year": 2022,
+        "what": "Launched Prime with KSI and signed with WWE"
+      },
+      {
+        "year": 2023,
+        "what": "Accused of misleading buyers over his failed CryptoZoo project; won the WWE United States Championship"
+      },
+      {
+        "year": 2025,
+        "what": "A federal judge dismissed the CryptoZoo class action against him"
+      }
+    ],
+    "flags": [
+      "major_scandal",
+      "founder",
+      "self_made_wealth"
+    ],
+    "fame": 5,
+    "checked": true,
+    "sources": [
+      "https://news.bloomberglaw.com/litigation/wrestler-logan-paul-gets-reprieve-in-cryptozoo-fraud-lawsuit",
+      "https://www.complex.com/sports/a/bernadette-giacomazzo/wwe-star-logan-paul-gets-reprieve-in-cryptocurrency-fraud-case",
+      "https://www.tmz.com/2024/06/27/logan-paul-sues-youtuber-coffeezilla-cryptozoo-coverage/"
+    ],
+    "note": ""
+  },
+  {
+    "title": "David Blaine",
+    "ids": [
+      262
+    ],
+    "kind": "person",
+    "known_as": "David Blaine",
+    "summary": "American illusionist and endurance artist known for street magic television specials and public endurance stunts.",
+    "fields": [
+      "film_tv",
+      "other"
+    ],
+    "roles": [
+      "magician",
+      "illusionist",
+      "endurance artist"
+    ],
+    "country": "US",
+    "born": "1973-04-04",
+    "date_matches": false,
+    "died": null,
+    "death_cause": null,
+    "age_at_death": null,
+    "events": [
+      {
+        "year": 1997,
+        "what": "Television special David Blaine: Street Magic made him famous"
+      },
+      {
+        "year": 1999,
+        "what": "Buried Alive: seven days in a plastic coffin in New York"
+      },
+      {
+        "year": 2000,
+        "what": "Frozen in Time: encased in a block of ice in Times Square"
+      },
+      {
+        "year": 2003,
+        "what": "Above the Below: 44 days without food in a box over the Thames in London"
+      },
+      {
+        "year": 2008,
+        "what": "Held his breath for 17 minutes on live television, a record at the time"
+      },
+      {
+        "year": 2020,
+        "what": "Ascension: floated to about 24,000 feet holding helium balloons"
+      }
+    ],
+    "flags": [],
+    "fame": 5,
+    "checked": true,
+    "sources": [
+      "https://www.wikipedia.com/wiki/David_Blane",
+      "https://www.hollywoodreporter.com/tv/tv-features/david-blaine-interview-do-not-attempt-series-stunts-1236191362/",
+      "https://www.wynnlasvegas.com/entertainment/upcoming-shows/david-blaine"
+    ],
+    "note": "Year differs: David Blaine was born 4 April 1973 (confirmed by web search); the chart has 1983-04-04 (ten years off). Not added to the six events: 2025 National Geographic series Do Not Attempt and a Las Vegas residency."
+  },
+  {
+    "title": "Charles Manson",
+    "ids": [
+      164
+    ],
+    "kind": "person",
+    "known_as": "Charles Manson",
+    "summary": "American cult leader whose followers, the Manson Family, carried out the 1969 Tate-LaBianca murders in Los Angeles.",
+    "fields": [
+      "crime",
+      "cult"
+    ],
+    "roles": [
+      "cult leader",
+      "convicted murderer"
+    ],
+    "country": "US",
+    "born": "1934-11-12",
+    "date_matches": true,
+    "died": "2017-11-19",
+    "death_cause": "natural",
+    "age_at_death": 83,
+    "events": [
+      {
+        "year": 1967,
+        "what": "Released from prison and gathered the Manson Family in California"
+      },
+      {
+        "year": 1969,
+        "what": "His followers committed the Tate-LaBianca murders; he was arrested"
+      },
+      {
+        "year": 1971,
+        "what": "Convicted of first-degree murder and conspiracy, sentenced to death"
+      },
+      {
+        "year": 1972,
+        "what": "Sentence became life in prison when California voided the death penalty"
+      },
+      {
+        "year": 2017,
+        "what": "Died in custody at 83"
+      }
+    ],
+    "flags": [
+      "convicted_crime",
+      "violent_crime",
+      "killed_someone",
+      "prison",
+      "cult_leader"
+    ],
+    "fame": 5,
+    "checked": true,
+    "sources": [
+      "https://en.Wikipedia.com/wiki/Manson_family",
+      "https://www.aetv.com/articles/manson-family-members-charles-manson"
+    ],
+    "note": "Born Charles Milles Maddox; Manson was his stepfather's name."
+  },
+  {
+    "title": "Boris Johnson",
+    "ids": [
+      70
+    ],
+    "kind": "person",
+    "known_as": "Boris Johnson",
+    "summary": "British Conservative politician, Mayor of London, Brexit campaigner and Prime Minister of the United Kingdom from 2019 to 2022.",
+    "fields": [
+      "politics",
+      "journalism",
+      "writing"
+    ],
+    "roles": [
+      "prime minister",
+      "mayor of london",
+      "journalist"
+    ],
+    "country": "GB",
+    "born": "1964-06-19",
+    "date_matches": true,
+    "died": null,
+    "death_cause": null,
+    "age_at_death": null,
+    "events": [
+      {
+        "year": 2008,
+        "what": "Elected Mayor of London"
+      },
+      {
+        "year": 2016,
+        "what": "Led the Leave campaign in the Brexit referendum; became Foreign Secretary"
+      },
+      {
+        "year": 2019,
+        "what": "Became Prime Minister and won a large election majority"
+      },
+      {
+        "year": 2022,
+        "what": "Fined over lockdown parties (Partygate); resigned as Prime Minister"
+      },
+      {
+        "year": 2023,
+        "what": "Resigned as MP; a committee found he misled Parliament"
+      }
+    ],
+    "flags": [
+      "elected_office",
+      "major_scandal"
+    ],
+    "fame": 5,
+    "checked": true,
+    "sources": [
+      "https://www.axios.com/2023/06/09/boris-johnson-resigns-parliament-witch-hunt",
+      "https://theweek.com/tags/boris-johnson"
+    ],
+    "note": ""
+  }
+]

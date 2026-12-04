@@ -1,0 +1,2023 @@
+[
+ {
+  "title": "Jon Minadeo",
+  "ids": [
+   1007
+  ],
+  "kind": "person",
+  "known_as": "Jon Minadeo II",
+  "summary": "American antisemitic agitator, founder and leader of the Goyim Defense League, known for antisemitic flyer drops and street stunts.",
+  "fields": [
+   "activism",
+   "commentary"
+  ],
+  "roles": [
+   "hate group leader",
+   "online broadcaster"
+  ],
+  "country": "US",
+  "born": null,
+  "date_matches": null,
+  "died": null,
+  "death_cause": null,
+  "age_at_death": null,
+  "events": [
+   {
+    "year": 2022,
+    "what": "Arrested in Poland after an antisemitic demonstration outside Auschwitz"
+   },
+   {
+    "year": 2023,
+    "what": "Arrested in Palm Beach County, Florida, while handing out antisemitic flyers from a truck"
+   },
+   {
+    "year": 2023,
+    "what": "Arrested in Bibb County, Georgia, at a demonstration outside a synagogue"
+   },
+   {
+    "year": 2023,
+    "what": "Convicted of littering by a Florida jury over the flyers; sentenced to 30 days in jail"
+   }
+  ],
+  "flags": [
+   "founder",
+   "charged_crime",
+   "convicted_crime"
+  ],
+  "fame": 2,
+  "checked": true,
+  "sources": [
+   "https://www.adl.org/glossary/jon-minadeo-ii",
+   "https://forward.com/fast-forward/568041/goyim-defense-league-founder-jon-minadeo-sentenced-to-30-days-jail-for-antisemitic-littering/",
+   "https://www.algemeiner.com/2023/06/26/neo-nazi-leader-of-goyim-defense-league-arrested/"
+  ],
+  "note": "Birth date not confirmed: the search gave no birth date for him. Nothing about him from 2025-2026 turned up (the newer cases found are other members of the group)."
+ },
+ {
+  "title": "Neil deGrasse Tyson",
+  "ids": [
+   778,
+   777
+  ],
+  "kind": "person",
+  "known_as": "Neil deGrasse Tyson",
+  "summary": "American astrophysicist and science communicator, director of the Hayden Planetarium, host of StarTalk and author of popular science books.",
+  "fields": [
+   "science",
+   "film_tv",
+   "writing"
+  ],
+  "roles": [
+   "astrophysicist",
+   "science communicator",
+   "author",
+   "podcast host"
+  ],
+  "country": "US",
+  "born": "1958-10-05",
+  "date_matches": true,
+  "died": null,
+  "death_cause": null,
+  "age_at_death": null,
+  "events": [
+   {
+    "year": 1991,
+    "what": "Earned his PhD in astrophysics from Columbia University"
+   },
+   {
+    "year": 2000,
+    "what": "The rebuilt Hayden Planetarium opened under his direction; memoir The Sky Is Not the Limit"
+   },
+   {
+    "year": 2001,
+    "what": "Appointed by President George W. Bush to a commission on the future of the aerospace industry"
+   },
+   {
+    "year": 2017,
+    "what": "Astrophysics for People in a Hurry became a bestseller"
+   },
+   {
+    "year": 2018,
+    "what": "Three women accused him of sexual misconduct"
+   }
+  ],
+  "flags": [],
+  "fame": 4,
+  "checked": true,
+  "sources": [
+   "https://www.britannica.com/biography/Neil-deGrasse-Tyson",
+   "https://www.biography.com/scientists/neil-degrasse-tyson",
+   "https://amnh.org/learn-teach/seminars-on-science/about/faculty/neil-degrasse-tyson"
+  ],
+  "note": ""
+ },
+ {
+  "title": "Numerologist Pro",
+  "ids": [
+   850,
+   487,
+   486
+  ],
+  "kind": "company",
+  "known_as": "Numerologist PRO",
+  "summary": "Online numerology business offering courses and chart software.",
+  "fields": [
+   "spirituality",
+   "business"
+  ],
+  "roles": [
+   "numerology software",
+   "online courses"
+  ],
+  "country": null,
+  "born": null,
+  "date_matches": null,
+  "died": null,
+  "death_cause": null,
+  "age_at_death": null,
+  "events": [],
+  "flags": [],
+  "fame": 1,
+  "checked": true,
+  "sources": [
+   "https://groups.google.com/g/tensorflow-max/c/604dB8riC8g"
+  ],
+  "note": "Second search (2026-12-04): no official page, founding date or registration found. One unofficial, promotional post names Johannes Ehvass as the person behind numerologistpro.com: unconfirmed. The batch has two dates (2016-05-27 and 2017-08-23) and neither could be verified. Not the same site as Numerologist.com."
+ },
+ {
+  "title": "Rob Dyrdek",
+  "ids": [
+   991,
+   54
+  ],
+  "kind": "person",
+  "known_as": "Rob Dyrdek",
+  "summary": "American former professional skateboarder, MTV star of Rob & Big and Ridiculousness, and entrepreneur.",
+  "fields": [
+   "film_tv",
+   "sports",
+   "business"
+  ],
+  "roles": [
+   "skateboarder",
+   "tv host",
+   "entrepreneur",
+   "producer"
+  ],
+  "country": "US",
+  "born": "1974-06-28",
+  "date_matches": true,
+  "died": null,
+  "death_cause": null,
+  "age_at_death": null,
+  "events": [
+   {
+    "year": 2006,
+    "what": "Rob & Big premieres on MTV"
+   },
+   {
+    "year": 2009,
+    "what": "Rob Dyrdek's Fantasy Factory premieres"
+   },
+   {
+    "year": 2010,
+    "what": "Founds Street League Skateboarding"
+   },
+   {
+    "year": 2011,
+    "what": "Ridiculousness premieres on MTV"
+   },
+   {
+    "year": 2016,
+    "what": "Starts the venture studio Dyrdek Machine"
+   },
+   {
+    "year": 2025,
+    "what": "MTV cancelled Ridiculousness after 46 seasons"
+   }
+  ],
+  "flags": [
+   "founder",
+   "self_made_wealth"
+  ],
+  "fame": 4,
+  "checked": true,
+  "sources": [
+   "https://au.variety.com/2025/tv/news/ridiculousness-canceled-mtv-29559",
+   "https://www.tvline.com/2013090/ridiculousness-cancelled-mtv-new-episodes-rob-dyrdek/",
+   "https://snapshot.apple.com/am/person/6621217703"
+  ],
+  "note": ""
+ },
+ {
+  "title": "Aleister Crowley",
+  "ids": [
+   939,
+   195
+  ],
+  "kind": "person",
+  "known_as": "Aleister Crowley",
+  "summary": "English occultist, ceremonial magician and writer who founded the religion of Thelema.",
+  "fields": [
+   "occult",
+   "religion",
+   "writing"
+  ],
+  "roles": [
+   "occultist",
+   "ceremonial magician",
+   "author"
+  ],
+  "country": "GB",
+  "born": "1875-10-12",
+  "date_matches": true,
+  "died": "1947-12-01",
+  "death_cause": "illness",
+  "age_at_death": 72,
+  "events": [
+   {
+    "year": 1898,
+    "what": "Joined the Hermetic Order of the Golden Dawn"
+   },
+   {
+    "year": 1904,
+    "what": "Wrote The Book of the Law in Cairo, the founding text of Thelema"
+   },
+   {
+    "year": 1907,
+    "what": "Co-founded the order A.A."
+   },
+   {
+    "year": 1920,
+    "what": "Set up the Abbey of Thelema in Sicily"
+   },
+   {
+    "year": 1923,
+    "what": "Expelled from Italy by Mussolini's government after a follower died"
+   },
+   {
+    "year": 1947,
+    "what": "Died in Hastings of bronchitis and heart disease"
+   }
+  ],
+  "flags": [
+   "founder",
+   "religious_leader",
+   "addiction_public"
+  ],
+  "fame": 4,
+  "checked": true,
+  "sources": [
+   "https://www.encyclopedia.com/religion/legal-and-political-magazines/crowley-aleister-1875-1947-occultist",
+   "https://simple.wikipedia.com/wiki/Aleister_Crowley",
+   "https://www.thecollector.com/who-was-aleister-crowley/"
+  ],
+  "note": ""
+ },
+ {
+  "title": "Jack Harlow",
+  "ids": [
+   907,
+   303
+  ],
+  "kind": "person",
+  "known_as": "Jack Harlow",
+  "summary": "American rapper from Louisville, Kentucky, with number one hits \"Industry Baby\", \"First Class\" and \"Lovin on Me\".",
+  "fields": [
+   "rapper",
+   "music",
+   "acting"
+  ],
+  "roles": [
+   "rapper",
+   "songwriter",
+   "actor"
+  ],
+  "country": "US",
+  "born": "1998-03-13",
+  "date_matches": true,
+  "died": null,
+  "death_cause": null,
+  "age_at_death": null,
+  "events": [
+   {
+    "year": 2020,
+    "what": "Broke through with \"Whats Poppin\""
+   },
+   {
+    "year": 2021,
+    "what": "\"Industry Baby\" with Lil Nas X reached number 1 on the Billboard Hot 100"
+   },
+   {
+    "year": 2022,
+    "what": "\"First Class\" debuted at number 1; album Come Home the Kids Miss You"
+   },
+   {
+    "year": 2023,
+    "what": "\"Lovin on Me\" reached number 1; acting debut in White Men Can't Jump"
+   },
+   {
+    "year": 2026,
+    "what": "Released his fourth album, Monica"
+   }
+  ],
+  "flags": [],
+  "fame": 4,
+  "checked": true,
+  "sources": [
+   "https://ca.billboard.com/music/rb-hip-hop/jack-harlow-monica-album-release-date-1236177578",
+   "https://www.complex.com/music/a/markelibert/jack-harlow-announces-new-album-monica",
+   "https://ca.billboard.com/music/rb-hip-hop/jack-harlow-birthday-monica-stream-it-now-1236198630/"
+  ],
+  "note": ""
+ },
+ {
+  "title": "Shane Dawson",
+  "ids": [
+   872,
+   407
+  ],
+  "kind": "person",
+  "known_as": "Shane Dawson",
+  "summary": "American YouTuber, one of the platform's early stars, known for sketch comedy, conspiracy videos and documentary series.",
+  "fields": [
+   "youtube",
+   "comedy",
+   "film_tv"
+  ],
+  "roles": [
+   "youtuber",
+   "filmmaker",
+   "author"
+  ],
+  "country": "US",
+  "born": "1988-07-19",
+  "date_matches": true,
+  "died": null,
+  "death_cause": null,
+  "age_at_death": null,
+  "events": [
+   {
+    "year": 2008,
+    "what": "Started his YouTube channel and became one of the site's most subscribed creators"
+   },
+   {
+    "year": 2014,
+    "what": "Directed and starred in the feature film Not Cool"
+   },
+   {
+    "year": 2018,
+    "what": "Released hit documentary series about Jeffree Star and Jake Paul"
+   },
+   {
+    "year": 2019,
+    "what": "Launched the Conspiracy makeup collection with Jeffree Star"
+   },
+   {
+    "year": 2020,
+    "what": "Apologized after old videos with blackface and offensive jokes resurfaced; YouTube suspended ads on his channels"
+   },
+   {
+    "year": 2021,
+    "what": "Returned to posting videos"
+   },
+   {
+    "year": 2025,
+    "what": "Returned with Jeffree Star in the docuseries The Cancelled World of Jeffree Star and Shane Dawson"
+   }
+  ],
+  "flags": [
+   "major_scandal",
+   "cancelled_or_banned"
+  ],
+  "fame": 4,
+  "checked": true,
+  "sources": [
+   "https://wikiwand.com/en/articles/Shane_Dawson",
+   "https://www.tubefilter.com/?p=187698",
+   "https://www.hercampus.com/culture/shane-dawson-cancelled-pilot-info-internet-reactions/"
+  ],
+  "note": ""
+ },
+ {
+  "title": "Asmongold",
+  "ids": [
+   839,
+   838,
+   524,
+   450,
+   449
+  ],
+  "kind": "person",
+  "known_as": "Asmongold",
+  "summary": "American Twitch and YouTube streamer from Austin, Texas, famous for World of Warcraft and commentary; co-founder of One True King.",
+  "fields": [
+   "streaming",
+   "youtube",
+   "commentary"
+  ],
+  "roles": [
+   "twitch streamer",
+   "youtuber",
+   "commentator"
+  ],
+  "country": "US",
+  "born": "1990-04-20",
+  "date_matches": true,
+  "died": null,
+  "death_cause": null,
+  "age_at_death": null,
+  "events": [
+   {
+    "year": 2019,
+    "what": "Became one of the most watched streamers with World of Warcraft Classic"
+   },
+   {
+    "year": 2020,
+    "what": "Co-founded the creator organization One True King (OTK)"
+   },
+   {
+    "year": 2022,
+    "what": "Co-founded the PC maker Starforge Systems"
+   },
+   {
+    "year": 2024,
+    "what": "Suspended from Twitch for remarks about Palestinians; stepped down from his OTK leadership role"
+   }
+  ],
+  "flags": [
+   "founder",
+   "cancelled_or_banned"
+  ],
+  "fame": 4,
+  "checked": true,
+  "sources": [
+   "https://wikipedia.com/wiki/Asmongold",
+   "https://www.famousbirthdays.com/people/asmongold.html",
+   "https://sportskeeda.com/esports/how-old-is-asmongold"
+  ],
+  "note": "Known publicly as Zack Hoyt. Most sources give April 20, 1990, which matches the chart; one 2022 article said 1991."
+ },
+ {
+  "title": "DJ Akademiks",
+  "ids": [
+   802,
+   630,
+   622
+  ],
+  "kind": "person",
+  "known_as": "DJ Akademiks",
+  "summary": "Jamaican-American hip-hop commentator, streamer and podcaster known for rap news coverage and the Off the Record podcast.",
+  "fields": [
+   "commentary",
+   "streaming",
+   "podcast"
+  ],
+  "roles": [
+   "hip-hop commentator",
+   "streamer",
+   "podcaster"
+  ],
+  "country": "US",
+  "born": "1991-05-17",
+  "date_matches": true,
+  "died": null,
+  "death_cause": null,
+  "age_at_death": null,
+  "events": [
+   {
+    "year": 2017,
+    "what": "Became co-host of Complex's Everyday Struggle"
+   },
+   {
+    "year": 2024,
+    "what": "Sued in a civil lawsuit accusing him of sexual assault, which he denied"
+   },
+   {
+    "year": 2025,
+    "what": "Said he was subpoenaed in Megan Thee Stallion's defamation lawsuit against a blogger"
+   }
+  ],
+  "flags": [],
+  "fame": 4,
+  "checked": true,
+  "sources": [
+   "https://au.rollingstone.com/music/music-news/dj-akademiks-sued-rape-defamation-ziya-abashe-59905",
+   "https://www.bet.com/article/rz2wvp/megan-thee-stallion-presses-court-to-order-dj-akademiks-to-testify",
+   "https://www.hotnewhiphop.com/991682-drake-adin-ross-dj-akademiks-gambling-lawsuit-inflicting-harm"
+  ],
+  "note": "Birth date not confirmed by the search. The 2024 civil lawsuit (New Jersey) showed no reported outcome. He is also named, with Drake and Adin Ross, in a New Jersey civil suit over online gambling promotion (date not given in the results)."
+ },
+ {
+  "title": "Ariel Castro",
+  "ids": [
+   736
+  ],
+  "kind": "person",
+  "known_as": "Ariel Castro",
+  "summary": "Cleveland man who kidnapped three young women and held them captive in his house for about a decade until 2013.",
+  "fields": [
+   "crime"
+  ],
+  "roles": [
+   "kidnapper",
+   "school bus driver"
+  ],
+  "country": "US",
+  "born": "1960-07-10",
+  "date_matches": true,
+  "died": "2013-09-03",
+  "death_cause": "suicide",
+  "age_at_death": 53,
+  "events": [
+   {
+    "year": 2002,
+    "what": "Abducted the first of three women in Cleveland; two more followed by 2004"
+   },
+   {
+    "year": 2013,
+    "what": "Arrested after one captive escaped and called police"
+   },
+   {
+    "year": 2013,
+    "what": "Pleaded guilty to 937 counts; sentenced to life plus 1,000 years"
+   },
+   {
+    "year": 2013,
+    "what": "Found hanged in his prison cell a month into the sentence"
+   }
+  ],
+  "flags": [
+   "convicted_crime",
+   "violent_crime",
+   "prison",
+   "suicide"
+  ],
+  "fame": 4,
+  "checked": true,
+  "sources": [
+   "https://en.wikipedia.org/wiki/Ariel_Castro_kidnappings",
+   "https://www.npr.org/2013/09/04/218995976/ohio-kidnapper-ariel-castro-commits-suicide-in-prison",
+   "https://www.biography.com/crime/ariel-castro"
+  ],
+  "note": ""
+ },
+ {
+  "title": "Miranda Cosgrove",
+  "ids": [
+   555
+  ],
+  "kind": "person",
+  "known_as": "Miranda Cosgrove",
+  "summary": "American actress and singer, star of Nickelodeon's iCarly and Drake & Josh and of the film School of Rock.",
+  "fields": [
+   "acting",
+   "music"
+  ],
+  "roles": [
+   "actress",
+   "singer"
+  ],
+  "country": "US",
+  "born": "1993-05-14",
+  "date_matches": true,
+  "died": null,
+  "death_cause": null,
+  "age_at_death": null,
+  "events": [
+   {
+    "year": 2003,
+    "what": "Film debut in School of Rock"
+   },
+   {
+    "year": 2004,
+    "what": "Cast in Drake & Josh"
+   },
+   {
+    "year": 2007,
+    "what": "iCarly begins; becomes one of the highest-paid child stars on TV"
+   },
+   {
+    "year": 2010,
+    "what": "Voice of Margo in Despicable Me; debut album Sparks Fly"
+   },
+   {
+    "year": 2021,
+    "what": "iCarly revival begins on Paramount+"
+   },
+   {
+    "year": 2025,
+    "what": "Starred in and executive produced the Netflix romantic comedy The Wrong Paris; confirmed an iCarly movie is being written"
+   }
+  ],
+  "flags": [
+   "child_star"
+  ],
+  "fame": 4,
+  "checked": true,
+  "sources": [
+   "https://foxbaltimore.com/news/entertainment/the-wrong-paris-miranda-cosgrove-pierce-fode-reunite-in-texas-rom-com-with-twist",
+   "https://www.aol.com/articles/icarly-movie-coming-miranda-cosgrove-130717285.html"
+  ],
+  "note": ""
+ },
+ {
+  "title": "Kevin Gates",
+  "ids": [
+   478,
+   477
+  ],
+  "kind": "person",
+  "known_as": "Kevin Gates",
+  "summary": "American rapper and singer from Baton Rouge, Louisiana, known for the album Islah and the hit \"2 Phones\".",
+  "fields": [
+   "rapper",
+   "music"
+  ],
+  "roles": [
+   "rapper",
+   "singer"
+  ],
+  "country": "US",
+  "born": "1986-02-05",
+  "date_matches": true,
+  "died": null,
+  "death_cause": null,
+  "age_at_death": null,
+  "events": [
+   {
+    "year": 2013,
+    "what": "Mixtape The Luca Brasi Story brought national attention"
+   },
+   {
+    "year": 2016,
+    "what": "Debut album Islah reached number 2 on the Billboard 200 with \"2 Phones\" and \"Really Really\""
+   },
+   {
+    "year": 2016,
+    "what": "Convicted of battery for kicking a fan at a Florida concert; sentenced to 180 days in jail"
+   },
+   {
+    "year": 2017,
+    "what": "Sentenced to 30 months in prison in Illinois on a weapons charge"
+   },
+   {
+    "year": 2018,
+    "what": "Released from prison on parole"
+   },
+   {
+    "year": 2026,
+    "what": "A judge ordered him to pay about $929,000 in child and spousal support and part of his music catalog sale to his estranged wife Dreka"
+   }
+  ],
+  "flags": [
+   "convicted_crime",
+   "violent_crime",
+   "prison"
+  ],
+  "fame": 4,
+  "checked": true,
+  "sources": [
+   "https://en.wikipedia.com/wiki/Kevin_Gates",
+   "https://atlantablackstar.com/2026/10/22/kevin-gates-estranged-wife-dreka-gets-the-last-laugh-as-judge-orders-him-to-share-his-music-fortune/",
+   "https://www.hotnewhiphop.com/1014062-kevin-gates-dreka-1-million-music-catalog-split"
+  ],
+  "note": "No new criminal case from 2025-2026 turned up in the search."
+ },
+ {
+  "title": "Patrick Crusius",
+  "ids": [
+   376
+  ],
+  "kind": "person",
+  "known_as": "Patrick Crusius",
+  "summary": "Gunman who killed 23 people at a Walmart in El Paso, Texas, in 2019 in an attack aimed at Hispanic people.",
+  "fields": [
+   "mass_violence",
+   "crime"
+  ],
+  "roles": [
+   "mass shooter"
+  ],
+  "country": "US",
+  "born": "1998-07-27",
+  "date_matches": true,
+  "died": null,
+  "death_cause": null,
+  "age_at_death": null,
+  "events": [
+   {
+    "year": 2019,
+    "what": "Shot and killed 23 people at a Walmart in El Paso on 3 August and was arrested"
+   },
+   {
+    "year": 2023,
+    "what": "Pleaded guilty to federal hate crime charges; sentenced to 90 consecutive life terms"
+   },
+   {
+    "year": 2025,
+    "what": "Pleaded guilty to capital murder in Texas state court; life without parole"
+   }
+  ],
+  "flags": [
+   "convicted_crime",
+   "charged_crime",
+   "violent_crime",
+   "killed_someone",
+   "prison"
+  ],
+  "fame": 4,
+  "checked": true,
+  "sources": [
+   "https://www.pbs.org/newshour/nation/gunman-who-killed-23-in-a-racist-attack-at-a-walmart-in-el-paso-pleads-guilty-to-capital-murder-in-state-case",
+   "https://www.cbsnews.com/news/el-paso-walmart-shooting-gunman-guilty-plea",
+   "https://www.nbcnews.com/news/us-news/gunman-killed-23-racist-attack-walmart-el-paso-pleads-guilty-capital-m-rcna202161"
+  ],
+  "note": "The owner's tag says \"schoolshooter\"; the shooting was at a Walmart store, not a school. The search confirmed the cases (state plea 21 April 2025) and his age, not the exact birth day."
+ },
+ {
+  "title": "Tucker Carlson",
+  "ids": [
+   274
+  ],
+  "kind": "person",
+  "known_as": "Tucker Carlson",
+  "summary": "American conservative commentator who hosted Fox News's top-rated show until 2023 and now runs his own online network.",
+  "fields": [
+   "commentary",
+   "journalism",
+   "podcast"
+  ],
+  "roles": [
+   "political commentator",
+   "tv host",
+   "podcaster"
+  ],
+  "country": "US",
+  "born": "1969-05-16",
+  "date_matches": true,
+  "died": null,
+  "death_cause": null,
+  "age_at_death": null,
+  "events": [
+   {
+    "year": 2001,
+    "what": "Became a co-host of CNN's Crossfire"
+   },
+   {
+    "year": 2010,
+    "what": "Co-founded the news site The Daily Caller"
+   },
+   {
+    "year": 2016,
+    "what": "Tucker Carlson Tonight began on Fox News and became cable's most-watched show"
+   },
+   {
+    "year": 2023,
+    "what": "Dismissed by Fox News; started a show on X and the Tucker Carlson Network"
+   },
+   {
+    "year": 2024,
+    "what": "Interviewed Vladimir Putin in Moscow"
+   },
+   {
+    "year": 2026,
+    "what": "Broke with Donald Trump over the war with Iran, apologized for helping elect him and said he no longer supports the Republican Party"
+   }
+  ],
+  "flags": [
+   "founder"
+  ],
+  "fame": 4,
+  "checked": true,
+  "sources": [
+   "https://www.nbcwashington.com/news/politics/tucker-carlson-no-longer-supports-republican-party/4120465/",
+   "https://www.iheart.com/content/2026-04-21-tucker-carlson-says-hes-tormented-by-helping-trump-get-elected/",
+   "https://www.kpbs.org/news/politics/2026/01/27/how-did-tucker-carlson-become-one-of-the-far-rights-most-influential-voices"
+  ],
+  "note": ""
+ },
+ {
+  "title": "Gavin Newsom",
+  "ids": [
+   136
+  ],
+  "kind": "person",
+  "known_as": "Gavin Newsom",
+  "summary": "Democratic politician, Governor of California since 2019 and former mayor of San Francisco.",
+  "fields": [
+   "politics",
+   "business"
+  ],
+  "roles": [
+   "governor",
+   "former mayor"
+  ],
+  "country": "US",
+  "born": "1967-10-10",
+  "date_matches": true,
+  "died": null,
+  "death_cause": null,
+  "age_at_death": null,
+  "events": [
+   {
+    "year": 1992,
+    "what": "Co-founded the PlumpJack wine business"
+   },
+   {
+    "year": 2004,
+    "what": "Became mayor of San Francisco; ordered same-sex marriage licenses issued"
+   },
+   {
+    "year": 2011,
+    "what": "Became lieutenant governor of California"
+   },
+   {
+    "year": 2019,
+    "what": "Became governor of California"
+   },
+   {
+    "year": 2021,
+    "what": "Defeated a recall election"
+   },
+   {
+    "year": 2022,
+    "what": "Re-elected governor"
+   },
+   {
+    "year": 2025,
+    "what": "Led Proposition 50, the California redistricting measure voters approved; said he is weighing a 2028 presidential run"
+   }
+  ],
+  "flags": [
+   "elected_office",
+   "founder"
+  ],
+  "fame": 4,
+  "checked": true,
+  "sources": [
+   "https://calmatters.org/politics/2025/11/proposition-50-newsom-spotlight/",
+   "https://www.kpbs.org/news/politics/2025/11/06/gavin-newsom-light-years-ahead-in-2028-democratic-field-after-prop-50-win"
+  ],
+  "note": ""
+ },
+ {
+  "title": "Tristan Tate",
+  "ids": [
+   96
+  ],
+  "kind": "person",
+  "known_as": "Tristan Tate",
+  "summary": "Former kickboxer and online personality, younger brother of Andrew Tate, charged with him in Romania with human trafficking.",
+  "fields": [
+   "influencer",
+   "combat_sports",
+   "business"
+  ],
+  "roles": [
+   "online personality",
+   "kickboxer"
+  ],
+  "country": "US",
+  "born": "1988-07-15",
+  "date_matches": true,
+  "died": null,
+  "death_cause": null,
+  "age_at_death": null,
+  "events": [
+   {
+    "year": 2011,
+    "what": "Appeared on the British reality show Shipwrecked"
+   },
+   {
+    "year": 2022,
+    "what": "Arrested in Romania with his brother Andrew"
+   },
+   {
+    "year": 2023,
+    "what": "Charged in Romania with human trafficking and forming an organized crime group; denies it"
+   },
+   {
+    "year": 2025,
+    "what": "Travel ban lifted; flew from Romania to the United States"
+   },
+   {
+    "year": 2025,
+    "what": "UK prosecutors confirmed 11 charges against him, including rape and human trafficking; he denies them"
+   },
+   {
+    "year": 2026,
+    "what": "Indicted in Romania for complicity in a new case against his brother (trafficking of minors, money laundering); UK prosecutors added charges over four more alleged victims"
+   }
+  ],
+  "flags": [
+   "charged_crime"
+  ],
+  "fame": 4,
+  "checked": true,
+  "sources": [
+   "https://www.aljazeera.com/news/2025/5/28/influencers-andrew-and-tristan-tate-face-uk-rape-and-trafficking-charges",
+   "https://www.aljazeera.com/news/2026/9/4/andrew-tate-indicted-in-romania-for-trafficking-minors-money-laundering",
+   "https://www.rollingstone.com/culture/culture-features/andrew-tate-tristan-arrest-extradition-uk-1235596380/"
+  ],
+  "note": "No verdict anywhere as of the search; he denies all charges. The results also mention an arrest of the brothers in Miami in July on a UK extradition request, the year not clear (probably 2026): worth a check. The exact birth day was not in the results (year 1988 was)."
+ },
+ {
+  "title": "Dave Chappelle",
+  "ids": [
+   990,
+   62,
+   706
+  ],
+  "kind": "person",
+  "known_as": "Dave Chappelle",
+  "summary": "American stand-up comedian and actor, creator of Chappelle's Show and a long run of stand-up specials.",
+  "fields": [
+   "comedy",
+   "acting",
+   "film_tv"
+  ],
+  "roles": [
+   "stand-up comedian",
+   "actor",
+   "writer"
+  ],
+  "country": "US",
+  "born": "1973-08-24",
+  "date_matches": true,
+  "died": null,
+  "death_cause": null,
+  "age_at_death": null,
+  "events": [
+   {
+    "year": 2003,
+    "what": "Chappelle's Show premieres on Comedy Central"
+   },
+   {
+    "year": 2005,
+    "what": "Walks away from the show and a reported $50 million deal"
+   },
+   {
+    "year": 2017,
+    "what": "Returns with stand-up specials on Netflix"
+   },
+   {
+    "year": 2019,
+    "what": "Receives the Mark Twain Prize for American Humor"
+   },
+   {
+    "year": 2021,
+    "what": "Special The Closer draws protests over jokes about transgender people"
+   },
+   {
+    "year": 2025,
+    "what": "Surprise-released The Unstoppable..., his eighth Netflix special"
+   },
+   {
+    "year": 2026,
+    "what": "Announced the Karmageddon arena tour ending at Madison Square Garden"
+   }
+  ],
+  "flags": [
+   "major_award"
+  ],
+  "fame": 5,
+  "checked": true,
+  "sources": [
+   "https://hypebeast.com/2025/12/netflix-dave-chappelle-the-unstoppable-standup-trailer-stream",
+   "https://news.pollstar.com/2026/09/17/dave-chappelle-adds-second-karmageddon-madison-square-garden-date/",
+   "https://hypebeast.com/2026/9/dave-chappelle-fall-2026-arena-dates-announcement-ticket-info"
+  ],
+  "note": "The batch has two dates: his birth date 1973-08-24 (matches) and 1992-01-24, which is not his birth date. The search did not restate the birth date."
+ },
+ {
+  "title": "Mahatma Gandhi",
+  "ids": [
+   963,
+   137
+  ],
+  "kind": "person",
+  "known_as": "Mahatma Gandhi",
+  "summary": "Leader of India's independence movement against British rule, known for nonviolent civil disobedience.",
+  "fields": [
+   "politics",
+   "activism",
+   "spirituality"
+  ],
+  "roles": [
+   "independence leader",
+   "lawyer",
+   "activist"
+  ],
+  "country": "IN",
+  "born": "1869-10-02",
+  "date_matches": true,
+  "died": "1948-01-30",
+  "death_cause": "homicide",
+  "age_at_death": 78,
+  "events": [
+   {
+    "year": 1893,
+    "what": "Went to South Africa, where he began civil rights campaigning"
+   },
+   {
+    "year": 1915,
+    "what": "Returned to India"
+   },
+   {
+    "year": 1922,
+    "what": "Convicted of sedition and sentenced to six years in prison"
+   },
+   {
+    "year": 1930,
+    "what": "Led the Salt March"
+   },
+   {
+    "year": 1947,
+    "what": "India became independent"
+   },
+   {
+    "year": 1948,
+    "what": "Shot dead in New Delhi by Nathuram Godse"
+   }
+  ],
+  "flags": [
+   "murdered",
+   "prison",
+   "convicted_crime"
+  ],
+  "fame": 5,
+  "checked": true,
+  "sources": [
+   "https://en.wikipedia.com/wiki/Gandhi",
+   "https://www.britannica.com/summary/Mahatma-Gandhi",
+   "https://www.history.com/this-day-in-history/january-30/gandhi-assassinated"
+  ],
+  "note": "The name on the chart is typed \"Gandh\" (the final i is missing)."
+ },
+ {
+  "title": "L Ron Hubbard",
+  "ids": [
+   937,
+   199
+  ],
+  "kind": "person",
+  "known_as": "L. Ron Hubbard",
+  "summary": "American science fiction writer who wrote Dianetics and founded the Church of Scientology.",
+  "fields": [
+   "religion",
+   "writing",
+   "cult"
+  ],
+  "roles": [
+   "scientology founder",
+   "author"
+  ],
+  "country": "US",
+  "born": "1911-03-13",
+  "date_matches": true,
+  "died": "1986-01-24",
+  "death_cause": "natural",
+  "age_at_death": 74,
+  "events": [
+   {
+    "year": 1946,
+    "what": "Took part in occult rituals with Jack Parsons in Pasadena"
+   },
+   {
+    "year": 1950,
+    "what": "Published Dianetics"
+   },
+   {
+    "year": 1953,
+    "what": "Founded the Church of Scientology"
+   },
+   {
+    "year": 1978,
+    "what": "Convicted of fraud in absentia by a French court"
+   },
+   {
+    "year": 1980,
+    "what": "Went into seclusion for the rest of his life"
+   },
+   {
+    "year": 1986,
+    "what": "Died of a stroke in California"
+   }
+  ],
+  "flags": [
+   "founder",
+   "religious_leader",
+   "convicted_crime",
+   "military_service"
+  ],
+  "fame": 5,
+  "checked": true,
+  "sources": [
+   "https://en.wikipedia.org/wiki/L._Ron_Hubbard",
+   "https://www.britannica.com/biography/L-Ron-Hubbard",
+   "https://ebsco.com/research-starters/history/l-ron-hubbard"
+  ],
+  "note": "Scientology is widely described as a cult by critics and some governments; I left the cult_leader flag off because that is disputed, not a finding. One source in the search dates the founding of the church to 1954, not 1953."
+ },
+ {
+  "title": "XXXTentacion",
+  "ids": [
+   884,
+   883,
+   367
+  ],
+  "kind": "person",
+  "known_as": "XXXTentacion",
+  "summary": "American rapper and singer from Florida whose emotional, genre-mixing music made him a star before he was shot dead at 20.",
+  "fields": [
+   "rapper",
+   "music"
+  ],
+  "roles": [
+   "rapper",
+   "singer",
+   "songwriter"
+  ],
+  "country": "US",
+  "born": "1998-01-23",
+  "date_matches": true,
+  "died": "2018-06-18",
+  "death_cause": "homicide",
+  "age_at_death": 20,
+  "events": [
+   {
+    "year": 2016,
+    "what": "Arrested on robbery and assault charges, then charged with aggravated battery of his pregnant girlfriend"
+   },
+   {
+    "year": 2017,
+    "what": "\"Look at Me\" became a hit while he was in jail; released the album 17"
+   },
+   {
+    "year": 2018,
+    "what": "Album ? reached number one on the Billboard 200"
+   },
+   {
+    "year": 2018,
+    "what": "Shot dead in a robbery in Deerfield Beach, Florida"
+   },
+   {
+    "year": 2023,
+    "what": "Three men were convicted of his murder"
+   }
+  ],
+  "flags": [
+   "convicted_crime",
+   "charged_crime",
+   "violent_crime",
+   "prison",
+   "died_young",
+   "murdered"
+  ],
+  "fame": 5,
+  "checked": true,
+  "sources": [
+   "https://www.cbsnews.com/news/xxxtentacion-murder-guilty-verdicts-michael-boatwright-dedrick-williams-trayvon-newsome",
+   "https://www.nbcnews.com/news/us-news/not-pub-jury-returns-verdict-trial-3-men-accused-killing-rapper-xxxten-rcna74121",
+   "https://www.rollingstone.com/music/music-news/xxxtentacion-trial-suspects-guilty-murder-rapper-2018-1234693194/"
+  ],
+  "note": ""
+ },
+ {
+  "title": "Tony Hawk",
+  "ids": [
+   851,
+   476
+  ],
+  "kind": "person",
+  "known_as": "Tony Hawk",
+  "summary": "American professional skateboarder, the first to land a 900, and the name behind the Tony Hawk's Pro Skater video games.",
+  "fields": [
+   "sports",
+   "business"
+  ],
+  "roles": [
+   "skateboarder",
+   "entrepreneur"
+  ],
+  "country": "US",
+  "born": "1968-05-12",
+  "date_matches": true,
+  "died": null,
+  "death_cause": null,
+  "age_at_death": null,
+  "events": [
+   {
+    "year": 1982,
+    "what": "Turned professional skateboarder at 14"
+   },
+   {
+    "year": 1992,
+    "what": "Founded the skateboard company Birdhouse"
+   },
+   {
+    "year": 1999,
+    "what": "Landed the first 900 at the X Games"
+   },
+   {
+    "year": 1999,
+    "what": "First Tony Hawk's Pro Skater video game released"
+   },
+   {
+    "year": 2025,
+    "what": "Tony Hawk's Pro Skater 3+4 released"
+   }
+  ],
+  "flags": [
+   "founder"
+  ],
+  "fame": 5,
+  "checked": true,
+  "sources": [
+   "https://tonyhawk.com/",
+   "https://frontofficesports.com/article/tony-hawk-skateboarding-interview-auction/",
+   "https://www.tmz.com/person/tony-hawk/"
+  ],
+  "note": ""
+ },
+ {
+  "title": "J Cole",
+  "ids": [
+   817,
+   594
+  ],
+  "kind": "person",
+  "known_as": "J. Cole",
+  "summary": "American rapper and producer, founder of Dreamville Records, known for 2014 Forest Hills Drive.",
+  "fields": [
+   "rapper",
+   "music"
+  ],
+  "roles": [
+   "rapper",
+   "record producer",
+   "label founder"
+  ],
+  "country": "US",
+  "born": "1985-01-28",
+  "date_matches": true,
+  "died": null,
+  "death_cause": null,
+  "age_at_death": null,
+  "events": [
+   {
+    "year": 2007,
+    "what": "Founded Dreamville Records"
+   },
+   {
+    "year": 2009,
+    "what": "First artist signed to Jay-Z's Roc Nation"
+   },
+   {
+    "year": 2011,
+    "what": "Debut album Cole World: The Sideline Story went to number one"
+   },
+   {
+    "year": 2014,
+    "what": "Released 2014 Forest Hills Drive, his biggest album"
+   },
+   {
+    "year": 2020,
+    "what": "Won his first Grammy, for A Lot with 21 Savage"
+   },
+   {
+    "year": 2024,
+    "what": "Released, then publicly apologized for and withdrew, a diss track aimed at Kendrick Lamar"
+   },
+   {
+    "year": 2026,
+    "what": "Released the double album The Fall-Off, which he framed as his last"
+   }
+  ],
+  "flags": [
+   "founder",
+   "major_award"
+  ],
+  "fame": 5,
+  "checked": true,
+  "sources": [
+   "https://www.npr.org/2026/02/12/g-s1-109736/j-cole-the-fall-off-review",
+   "https://stereogum.com/2488320/j-cole-releases-sprawling-stressed-out-new-double-album-the-fall-off/music",
+   "https://www.xxlmag.com/j-cole-the-fall-off-album/"
+  ],
+  "note": ""
+ },
+ {
+  "title": "LeBron James",
+  "ids": [
+   754
+  ],
+  "kind": "person",
+  "known_as": "LeBron James",
+  "summary": "American basketball player, four-time NBA champion and the league's all-time leading scorer.",
+  "fields": [
+   "sports",
+   "business"
+  ],
+  "roles": [
+   "basketball player"
+  ],
+  "country": "US",
+  "born": "1984-12-30",
+  "date_matches": true,
+  "died": null,
+  "death_cause": null,
+  "age_at_death": null,
+  "events": [
+   {
+    "year": 2003,
+    "what": "Drafted first overall by the Cleveland Cavaliers out of high school"
+   },
+   {
+    "year": 2012,
+    "what": "Won his first NBA title with the Miami Heat"
+   },
+   {
+    "year": 2016,
+    "what": "Led Cleveland to its first NBA title"
+   },
+   {
+    "year": 2020,
+    "what": "Won a fourth title with the Los Angeles Lakers"
+   },
+   {
+    "year": 2023,
+    "what": "Became the NBA's all-time leading scorer"
+   },
+   {
+    "year": 2026,
+    "what": "Left the Los Angeles Lakers after eight seasons to play a 24th NBA season elsewhere"
+   }
+  ],
+  "flags": [
+   "major_award",
+   "billionaire",
+   "self_made_wealth"
+  ],
+  "fame": 5,
+  "checked": true,
+  "sources": [
+   "https://www.foxsports.com/articles/nba/lebron-hits-free-agency-james-not-returning-to-lakers-plans-to-play-24th-season-elsewhere",
+   "https://www.nbcsports.com/nba/news/lebron-james-informs-lakers-he-plans-to-play-elsewhere-in-2026-27-says-rich-paul",
+   "https://www.nba.com/news/lebron-james-lakers-legacy-closes"
+  ],
+  "note": "One source says he signed with the Philadelphia 76ers in July 2026; the other results did not name the team."
+ },
+ {
+  "title": "Timothy Leary",
+  "ids": [
+   699
+  ],
+  "kind": "person",
+  "known_as": "Timothy Leary",
+  "summary": "American psychologist and writer who championed LSD and psychedelics in the 1960s counterculture: \"turn on, tune in, drop out\".",
+  "fields": [
+   "science",
+   "writing",
+   "activism"
+  ],
+  "roles": [
+   "psychologist",
+   "author",
+   "psychedelics advocate"
+  ],
+  "country": "US",
+  "born": "1920-10-22",
+  "date_matches": true,
+  "died": "1996-05-31",
+  "death_cause": "illness",
+  "age_at_death": 75,
+  "events": [
+   {
+    "year": 1960,
+    "what": "Began the Harvard Psilocybin Project"
+   },
+   {
+    "year": 1963,
+    "what": "Dismissed from Harvard"
+   },
+   {
+    "year": 1970,
+    "what": "Sentenced to prison for marijuana possession; escaped and fled abroad"
+   },
+   {
+    "year": 1973,
+    "what": "Recaptured in Afghanistan and returned to US prison"
+   },
+   {
+    "year": 1976,
+    "what": "Released from prison"
+   },
+   {
+    "year": 1996,
+    "what": "Died of prostate cancer"
+   }
+  ],
+  "flags": [
+   "convicted_crime",
+   "prison",
+   "military_service"
+  ],
+  "fame": 5,
+  "checked": true,
+  "sources": [
+   "https://en.wikipedia.org/wiki/Timothy_Leary",
+   "https://www.britannica.com/biography/Timothy-Leary",
+   "https://www.biography.com/scientists/timothy-leary"
+  ],
+  "note": ""
+ },
+ {
+  "title": "Republican Party",
+  "ids": [
+   649,
+   462,
+   441
+  ],
+  "kind": "group",
+  "known_as": "Republican Party (GOP)",
+  "summary": "One of the two major political parties of the United States, founded in 1854 by opponents of the expansion of slavery.",
+  "fields": [
+   "politics"
+  ],
+  "roles": [
+   "political party"
+  ],
+  "country": "US",
+  "born": "1854-03-20",
+  "date_matches": true,
+  "died": null,
+  "death_cause": null,
+  "age_at_death": null,
+  "events": [
+   {
+    "year": 1854,
+    "what": "Founded; first meeting at Ripon, Wisconsin on March 20"
+   },
+   {
+    "year": 1860,
+    "what": "Abraham Lincoln elected as the first Republican president"
+   }
+  ],
+  "flags": [],
+  "fame": 5,
+  "checked": true,
+  "sources": [
+   "https://www.history.com/this-day-in-history/march-20/republican-party-founded",
+   "https://www.cbsnews.com/news/the-origin-of-the-republican-party",
+   "https://ebsco.com/research-starters/history/birth-republican-party"
+  ],
+  "note": "The owner's tags on these charts include both \"Democrat\" and \"Republican\". 20 March 1854 (Ripon) is the date usually given; some sources count earlier Ripon meetings in February 1854 or the later convention in Jackson, Michigan."
+ },
+ {
+  "title": "Nikola Tesla",
+  "ids": [
+   581
+  ],
+  "kind": "person",
+  "known_as": "Nikola Tesla",
+  "summary": "Serbian-American inventor and electrical engineer whose work made alternating-current power systems possible.",
+  "fields": [
+   "science",
+   "tech"
+  ],
+  "roles": [
+   "inventor",
+   "electrical engineer"
+  ],
+  "country": "US",
+  "born": "1856-07-10",
+  "date_matches": true,
+  "died": "1943-01-07",
+  "death_cause": "natural",
+  "age_at_death": 86,
+  "events": [
+   {
+    "year": 1884,
+    "what": "Emigrated to the United States"
+   },
+   {
+    "year": 1888,
+    "what": "Patented the AC induction motor; licensed to Westinghouse"
+   },
+   {
+    "year": 1893,
+    "what": "AC system lit the Chicago World's Fair"
+   },
+   {
+    "year": 1899,
+    "what": "Colorado Springs high-voltage experiments"
+   },
+   {
+    "year": 1901,
+    "what": "Began Wardenclyffe Tower, later abandoned for lack of funds"
+   },
+   {
+    "year": 1943,
+    "what": "Died alone in a New York hotel room"
+   }
+  ],
+  "flags": [],
+  "fame": 5,
+  "checked": true,
+  "sources": [
+   "https://www.britannica.com/biography/Nikola-Tesla",
+   "https://www.biography.com/inventors/nikola-tesla",
+   "https://lemelson.mit.edu/resources/nikola-tesla"
+  ],
+  "note": "Born around midnight: Britannica gives July 9/10, 1856, one source July 9; most use July 10, as the chart does."
+ },
+ {
+  "title": "Juice WRLD",
+  "ids": [
+   516,
+   427
+  ],
+  "kind": "person",
+  "known_as": "Juice WRLD",
+  "summary": "American rapper and singer whose emo-rap hit \"Lucid Dreams\" made him a star before his death at 21.",
+  "fields": [
+   "rapper",
+   "music"
+  ],
+  "roles": [
+   "rapper",
+   "singer",
+   "songwriter"
+  ],
+  "country": "US",
+  "born": "1998-12-02",
+  "date_matches": true,
+  "died": "2019-12-08",
+  "death_cause": "overdose",
+  "age_at_death": 21,
+  "events": [
+   {
+    "year": 2018,
+    "what": "\"Lucid Dreams\" reached number 2 on the Billboard Hot 100; debut album Goodbye & Good Riddance"
+   },
+   {
+    "year": 2019,
+    "what": "Album Death Race for Love debuted at number 1 in the US"
+   },
+   {
+    "year": 2019,
+    "what": "Died after a seizure at Chicago Midway airport; ruled an accidental overdose of oxycodone and codeine"
+   },
+   {
+    "year": 2020,
+    "what": "Posthumous album Legends Never Die debuted at number 1"
+   }
+  ],
+  "flags": [
+   "died_young",
+   "overdose",
+   "addiction_public"
+  ],
+  "fame": 5,
+  "checked": true,
+  "sources": [
+   "https://www.britannica.com/biography/Juice-WRLD",
+   "https://npr.org/2020/01/22/798756656/juice-wrld-cause-of-death-was-accidental-overdose",
+   "https://www.cbsnews.com/amp/news/juice-wrld-death-oxycodone-and-codeine-overdose-medical-examiner-report-says-today-2020-01-22"
+  ],
+  "note": ""
+ },
+ {
+  "title": "Nicki Minaj",
+  "ids": [
+   491,
+   489
+  ],
+  "kind": "person",
+  "known_as": "Nicki Minaj",
+  "summary": "Trinidadian-born American rapper and singer, one of the best-selling female rappers of all time.",
+  "fields": [
+   "rapper",
+   "music"
+  ],
+  "roles": [
+   "rapper",
+   "singer",
+   "songwriter"
+  ],
+  "country": "US",
+  "born": "1982-12-08",
+  "date_matches": true,
+  "died": null,
+  "death_cause": null,
+  "age_at_death": null,
+  "events": [
+   {
+    "year": 2009,
+    "what": "Signed to Lil Wayne's Young Money label"
+   },
+   {
+    "year": 2010,
+    "what": "Debut album Pink Friday"
+   },
+   {
+    "year": 2014,
+    "what": "\"Anaconda\" reached number 2 on the Billboard Hot 100"
+   },
+   {
+    "year": 2022,
+    "what": "\"Super Freaky Girl\" debuted at number 1 on the Billboard Hot 100"
+   },
+   {
+    "year": 2023,
+    "what": "Album Pink Friday 2 debuted at number 1"
+   },
+   {
+    "year": 2024,
+    "what": "Detained at Amsterdam airport over alleged soft drugs; fined and released"
+   },
+   {
+    "year": 2025,
+    "what": "Said she was cancelling her planned 2026 album during a public feud with Jay-Z"
+   },
+   {
+    "year": 2026,
+    "what": "Appeared on stage with Donald Trump at a Treasury event, calling herself his number one fan"
+   }
+  ],
+  "flags": [],
+  "fame": 5,
+  "checked": true,
+  "sources": [
+   "https://au.variety.com/2025/music/global/nicki-minaj-not-putting-out-album-jay-z-28986/",
+   "https://www.tmz.com/people/nicki-minaj/",
+   "https://stereogum.com/tag/nicki-minaj"
+  ],
+  "note": "Also in the results: a former employee sued her for assault in January 2025 (she denies it), outcome not shown."
+ },
+ {
+  "title": "China",
+  "ids": [
+   430
+  ],
+  "kind": "place",
+  "known_as": "People's Republic of China",
+  "summary": "East Asian country governed by the Chinese Communist Party, proclaimed by Mao Zedong on October 1, 1949.",
+  "fields": [
+   "other"
+  ],
+  "roles": [
+   "country"
+  ],
+  "country": "CN",
+  "born": "1949-10-01",
+  "date_matches": true,
+  "died": null,
+  "death_cause": null,
+  "age_at_death": null,
+  "events": [
+   {
+    "year": 1949,
+    "what": "People's Republic proclaimed in Beijing"
+   },
+   {
+    "year": 1966,
+    "what": "Cultural Revolution began"
+   },
+   {
+    "year": 1978,
+    "what": "Economic reforms began under Deng Xiaoping"
+   },
+   {
+    "year": 1989,
+    "what": "Tiananmen Square protests crushed"
+   },
+   {
+    "year": 2001,
+    "what": "Joined the World Trade Organization"
+   }
+  ],
+  "flags": [],
+  "fame": 5,
+  "checked": true,
+  "sources": [
+   "https://en.wikipedia.com/wiki/Proclamation_of_the_PRC",
+   "https://www.britannica.com/biography/Mao-Zedong/Formation-of-the-Peoples-Republic-of-China",
+   "https://origins.osu.edu/read/establishment-peoples-republic-china"
+  ],
+  "note": ""
+ },
+ {
+  "title": "Barack Obama",
+  "ids": [
+   394
+  ],
+  "kind": "person",
+  "known_as": "Barack Obama",
+  "summary": "44th president of the United States (2009-2017), the first African-American president, and Nobel Peace Prize winner.",
+  "fields": [
+   "politics",
+   "writing"
+  ],
+  "roles": [
+   "president",
+   "senator",
+   "author"
+  ],
+  "country": "US",
+  "born": "1961-08-04",
+  "date_matches": true,
+  "died": null,
+  "death_cause": null,
+  "age_at_death": null,
+  "events": [
+   {
+    "year": 2004,
+    "what": "Gave the Democratic convention keynote and was elected US senator from Illinois"
+   },
+   {
+    "year": 2008,
+    "what": "Elected president of the United States"
+   },
+   {
+    "year": 2009,
+    "what": "Awarded the Nobel Peace Prize"
+   },
+   {
+    "year": 2010,
+    "what": "Signed the Affordable Care Act"
+   },
+   {
+    "year": 2011,
+    "what": "Ordered the raid that killed Osama bin Laden"
+   },
+   {
+    "year": 2012,
+    "what": "Re-elected president"
+   },
+   {
+    "year": 2026,
+    "what": "The Obama Presidential Center opened in Chicago"
+   }
+  ],
+  "flags": [
+   "elected_office",
+   "head_of_state",
+   "major_award"
+  ],
+  "fame": 5,
+  "checked": true,
+  "sources": [
+   "https://www.obama.org/visit/grand-opening/",
+   "https://www.kpbs.org/news/politics/2026/06/18/reminiscent-of-a-former-era-in-american-politics-the-obama-presidential-center-opens",
+   "https://www.cbsnews.com/pictures/obama-presidential-center-opens-chicago/"
+  ],
+  "note": ""
+ },
+ {
+  "title": "Ariana Grande",
+  "ids": [
+   330
+  ],
+  "kind": "person",
+  "known_as": "Ariana Grande",
+  "summary": "American pop singer and actress, a Nickelodeon star turned multi-Grammy-winning artist who played Glinda in Wicked.",
+  "fields": [
+   "music",
+   "acting"
+  ],
+  "roles": [
+   "singer",
+   "songwriter",
+   "actress"
+  ],
+  "country": "US",
+  "born": "1993-06-26",
+  "date_matches": true,
+  "died": null,
+  "death_cause": null,
+  "age_at_death": null,
+  "events": [
+   {
+    "year": 2010,
+    "what": "Rose to fame as Cat Valentine on Nickelodeon's Victorious"
+   },
+   {
+    "year": 2013,
+    "what": "Debut album Yours Truly reached number one in the US"
+   },
+   {
+    "year": 2017,
+    "what": "Bombing at her Manchester Arena concert killed 22 people"
+   },
+   {
+    "year": 2019,
+    "what": "Won her first Grammy, for the album Sweetener"
+   },
+   {
+    "year": 2024,
+    "what": "Played Glinda in the film Wicked; Oscar nomination"
+   },
+   {
+    "year": 2026,
+    "what": "The Eternal Sunshine Tour, her first tour in years, and her eighth album Petal"
+   }
+  ],
+  "flags": [
+   "child_star",
+   "major_award"
+  ],
+  "fame": 5,
+  "checked": true,
+  "sources": [
+   "https://www.hollywoodreporter.com/music/music-news/ariana-grande-2026-tour-eternal-sunshine-1236355776/",
+   "https://globalnews.ca/news/11820494/ariana-grande-announces-new-album-petal/",
+   "https://thefader.com/2026/11/30/ariana-grande-eternal-sunshine-tour-live-album-film-announce"
+  ],
+  "note": ""
+ },
+ {
+  "title": "Justin Trudeau",
+  "ids": [
+   273
+  ],
+  "kind": "person",
+  "known_as": "Justin Trudeau",
+  "summary": "Prime minister of Canada from 2015 to 2025 and leader of the Liberal Party, son of former prime minister Pierre Trudeau.",
+  "fields": [
+   "politics"
+  ],
+  "roles": [
+   "former prime minister",
+   "party leader"
+  ],
+  "country": "CA",
+  "born": "1971-12-25",
+  "date_matches": true,
+  "died": null,
+  "death_cause": null,
+  "age_at_death": null,
+  "events": [
+   {
+    "year": 2013,
+    "what": "Elected leader of the Liberal Party of Canada"
+   },
+   {
+    "year": 2015,
+    "what": "Won a majority and became prime minister"
+   },
+   {
+    "year": 2019,
+    "what": "SNC-Lavalin affair and old blackface photos; re-elected with a minority"
+   },
+   {
+    "year": 2022,
+    "what": "Invoked the Emergencies Act to end the trucker convoy protests"
+   },
+   {
+    "year": 2025,
+    "what": "Announced his resignation in January; succeeded by Mark Carney in March"
+   }
+  ],
+  "flags": [
+   "elected_office",
+   "major_scandal"
+  ],
+  "fame": 5,
+  "checked": true,
+  "sources": [
+   "https://www.yahoo.com/news/canadian-prime-minister-justin-trudeau-163215079.html",
+   "https://www.business-standard.com/about/who-is-justin-trudeau",
+   "https://www.ctvnews.ca/politics/article/video-message-from-justin-trudeau-shared-at-liberal-convention/"
+  ],
+  "note": ""
+ },
+ {
+  "title": "Adolf Hitler",
+  "ids": [
+   184
+  ],
+  "kind": "person",
+  "known_as": "Adolf Hitler",
+  "summary": "Dictator of Nazi Germany 1933-1945 who started World War II in Europe and ordered the Holocaust.",
+  "fields": [
+   "politics",
+   "mass_violence",
+   "military"
+  ],
+  "roles": [
+   "dictator",
+   "nazi party leader",
+   "chancellor"
+  ],
+  "country": "DE",
+  "born": "1889-04-20",
+  "date_matches": true,
+  "died": "1945-04-30",
+  "death_cause": "suicide",
+  "age_at_death": 56,
+  "events": [
+   {
+    "year": 1923,
+    "what": "Led the failed Beer Hall Putsch"
+   },
+   {
+    "year": 1924,
+    "what": "Convicted of treason, jailed at Landsberg, wrote Mein Kampf"
+   },
+   {
+    "year": 1933,
+    "what": "Appointed chancellor of Germany"
+   },
+   {
+    "year": 1939,
+    "what": "Invaded Poland, starting World War II in Europe"
+   },
+   {
+    "year": 1941,
+    "what": "Invaded the Soviet Union; the Holocaust began"
+   },
+   {
+    "year": 1945,
+    "what": "Killed himself in his Berlin bunker"
+   }
+  ],
+  "flags": [
+   "head_of_state",
+   "convicted_crime",
+   "prison",
+   "suicide",
+   "killed_someone",
+   "violent_crime",
+   "military_service"
+  ],
+  "fame": 5,
+  "checked": true,
+  "sources": [
+   "https://www.britannica.com/biography/Adolf-Hitler",
+   "https://www.biography.com/dictator/adolf-hitler",
+   "https://worldhistory.org/Adolf_Hitler"
+  ],
+  "note": ""
+ },
+ {
+  "title": "Justin Bieber",
+  "ids": [
+   364
+  ],
+  "kind": "person",
+  "known_as": "Justin Bieber",
+  "summary": "Canadian pop singer discovered on YouTube as a teenager who became one of the best-selling music artists in the world.",
+  "fields": [
+   "music"
+  ],
+  "roles": [
+   "singer",
+   "songwriter"
+  ],
+  "country": "CA",
+  "born": "1994-03-01",
+  "date_matches": true,
+  "died": null,
+  "death_cause": null,
+  "age_at_death": null,
+  "events": [
+   {
+    "year": 2009,
+    "what": "Debut release My World made him a teen star"
+   },
+   {
+    "year": 2010,
+    "what": "Single \"Baby\" became a worldwide hit"
+   },
+   {
+    "year": 2014,
+    "what": "Arrested in Miami Beach; later pleaded guilty to careless driving and resisting arrest"
+   },
+   {
+    "year": 2016,
+    "what": "Won his first Grammy Award"
+   },
+   {
+    "year": 2018,
+    "what": "Married Hailey Baldwin"
+   },
+   {
+    "year": 2025,
+    "what": "Released the album Swag"
+   }
+  ],
+  "flags": [
+   "child_star",
+   "major_award",
+   "charged_crime",
+   "convicted_crime"
+  ],
+  "fame": 5,
+  "checked": false,
+  "sources": [],
+  "note": ""
+ }
+]

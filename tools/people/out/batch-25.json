@@ -1,0 +1,2086 @@
+[
+  {
+    "title": "Britney Spears",
+    "ids": [
+      1009
+    ],
+    "kind": "person",
+    "known_as": "Britney Spears",
+    "summary": "American pop singer who became a teen star with ...Baby One More Time and spent 13 years under a court conservatorship.",
+    "fields": [
+      "music"
+    ],
+    "roles": [
+      "singer",
+      "dancer",
+      "author"
+    ],
+    "country": "US",
+    "born": "1981-12-02",
+    "date_matches": true,
+    "died": null,
+    "death_cause": null,
+    "age_at_death": null,
+    "events": [
+      {
+        "year": 1998,
+        "what": "Debut single ...Baby One More Time made her a worldwide star at 16"
+      },
+      {
+        "year": 2007,
+        "what": "Charged with misdemeanor hit-and-run and driving without a valid license"
+      },
+      {
+        "year": 2008,
+        "what": "Placed under a court conservatorship run by her father"
+      },
+      {
+        "year": 2021,
+        "what": "Conservatorship ended after 13 years and the Free Britney campaign"
+      },
+      {
+        "year": 2023,
+        "what": "Published the memoir The Woman in Me"
+      },
+      {
+        "year": 2026,
+        "what": "Arrested on suspicion of DUI in Ventura County, California; released hours later"
+      }
+    ],
+    "flags": [
+      "child_star",
+      "major_award",
+      "charged_crime"
+    ],
+    "fame": 5,
+    "checked": true,
+    "sources": [
+      "https://abc7.com/post/britney-spears-arrested-ventura-county-released/18680181/",
+      "https://www.goodmorningamerica.com/culture/story/britney-spears-arrested-california-130788063",
+      "https://www.yahoo.com/entertainment/celebrity/articles/britney-spears-arrested-details-timeline-160125190.html"
+    ],
+    "note": "The outcome of the March 2026 DUI arrest (a court date was set for May 2026) was not in the search results. The birth date is from general knowledge."
+  },
+  {
+    "title": "Marilyn Manson",
+    "ids": [
+      781,
+      773
+    ],
+    "kind": "person",
+    "known_as": "Marilyn Manson",
+    "summary": "American shock rock singer, frontman of the band Marilyn Manson, accused of abuse by several women since 2021.",
+    "fields": [
+      "music"
+    ],
+    "roles": [
+      "singer",
+      "songwriter",
+      "band frontman"
+    ],
+    "country": "US",
+    "born": "1969-01-05",
+    "date_matches": true,
+    "died": null,
+    "death_cause": null,
+    "age_at_death": null,
+    "events": [
+      {
+        "year": 1996,
+        "what": "Album Antichrist Superstar made him a star and a target of protests"
+      },
+      {
+        "year": 1999,
+        "what": "Widely blamed in the media after the Columbine school shooting"
+      },
+      {
+        "year": 2021,
+        "what": "Evan Rachel Wood and other women publicly accused him of abuse, which he denies; dropped by his record label"
+      },
+      {
+        "year": 2023,
+        "what": "Pleaded no contest to a misdemeanor for blowing his nose on a camerawoman at a 2019 concert"
+      },
+      {
+        "year": 2025,
+        "what": "Los Angeles prosecutors declined to file criminal charges after a four-year investigation"
+      },
+      {
+        "year": 2026,
+        "what": "A former assistant's sexual assault lawsuit was dismissed, then revived under a new California law; trial set for November 2027"
+      }
+    ],
+    "flags": [
+      "major_scandal",
+      "charged_crime",
+      "cancelled_or_banned"
+    ],
+    "fame": 5,
+    "checked": true,
+    "sources": [
+      "https://www.complex.com/music/a/backwoodsaltar/marilyn-manson-ashley-walters-trial-date-2027",
+      "https://www.loudersound.com/bands-artists/marilyn-manson-sexual-assault-and-battery-lawsuit-dismissed",
+      "https://newschannel9.com/news/entertainment/marilyn-manson-brian-warner-drops-lawsuit-against-evan-rachel-wood-agrees-to-pay-her-legal-fees-los-angeles-county-judge-sexual-physical-abuse-allegations-metoo-movement"
+    ],
+    "note": "The search covered the lawsuits (he dropped his own suit against Evan Rachel Wood and settled with several accusers). The 2023 plea and the 2025 decision not to charge him are from general knowledge, not from this search."
+  },
+  {
+    "title": "Russell Brand",
+    "ids": [
+      765
+    ],
+    "kind": "person",
+    "known_as": "Russell Brand",
+    "summary": "English comedian, actor and online commentator, convicted in London in 2026 of rape and sexual assault.",
+    "fields": [
+      "comedy",
+      "acting",
+      "commentary"
+    ],
+    "roles": [
+      "comedian",
+      "actor",
+      "online commentator"
+    ],
+    "country": "GB",
+    "born": "1975-06-04",
+    "date_matches": true,
+    "died": null,
+    "death_cause": null,
+    "age_at_death": null,
+    "events": [
+      {
+        "year": 2004,
+        "what": "Rose to fame hosting Big Brother's Big Mouth"
+      },
+      {
+        "year": 2008,
+        "what": "Starred in Forgetting Sarah Marshall; resigned from the BBC over prank calls to actor Andrew Sachs"
+      },
+      {
+        "year": 2023,
+        "what": "Accused of rape and sexual assault by several women in a newspaper and TV investigation; he denied it"
+      },
+      {
+        "year": 2025,
+        "what": "Charged in England with rape and sexual assault; pleaded not guilty"
+      },
+      {
+        "year": 2026,
+        "what": "Convicted of one count of rape and three of sexual assault against four women; acquitted on three other counts"
+      }
+    ],
+    "flags": [
+      "charged_crime",
+      "convicted_crime",
+      "violent_crime",
+      "major_scandal",
+      "addiction_public"
+    ],
+    "fame": 5,
+    "checked": true,
+    "sources": [
+      "https://abc7news.com/20017685/",
+      "https://katv.com/news/entertainment/british-comedian-actor-russel-brand-found-guilty-of-rape-and-sexual-assault-sentencing-united-kingdom-london-court",
+      "https://www.rollingstone.com/tv-movies/tv-movie-news/russell-brand-pleads-not-guilty-rape-trial-date-1235351210/"
+    ],
+    "note": "Verdict reported in early November 2026; the judge said a substantial prison term would follow, but the sentence itself was not in the search results, and reports differ on whether he was held in custody. No prison flag until that is confirmed."
+  },
+  {
+    "title": "Howie Mandel",
+    "ids": [
+      993,
+      45
+    ],
+    "kind": "person",
+    "known_as": "Howie Mandel",
+    "summary": "Canadian comedian and TV host, known for Deal or No Deal and as a judge on America's Got Talent.",
+    "fields": [
+      "comedy",
+      "film_tv",
+      "acting"
+    ],
+    "roles": [
+      "comedian",
+      "tv host",
+      "talent show judge",
+      "actor"
+    ],
+    "country": "CA",
+    "born": "1955-11-29",
+    "date_matches": true,
+    "died": null,
+    "death_cause": null,
+    "age_at_death": null,
+    "events": [
+      {
+        "year": 1982,
+        "what": "Joins the cast of the drama St. Elsewhere"
+      },
+      {
+        "year": 1990,
+        "what": "Creates the animated series Bobby's World"
+      },
+      {
+        "year": 2005,
+        "what": "Becomes host of Deal or No Deal"
+      },
+      {
+        "year": 2010,
+        "what": "Joins America's Got Talent as a judge"
+      }
+    ],
+    "flags": [],
+    "fame": 4,
+    "checked": true,
+    "sources": [
+      "https://kfiam640.iheart.com/content/2026-01-18-howie-mandel-on-finding-the-next-comedy-star-on-agt/",
+      "https://cnycentral.com/news/entertainment/howie-mandel-shares-agt-wisdom-after-21-seasons-no-such-thing-as-too-late-a-message-for-comedians-auditioning-to-compete"
+    ],
+    "note": "Confirmed who he is and that he is still an America's Got Talent judge in 2026; the search results did not show the birth date."
+  },
+  {
+    "title": "Moist Critikal",
+    "ids": [
+      969,
+      121
+    ],
+    "kind": "person",
+    "known_as": "MoistCr1TiKaL (penguinz0)",
+    "summary": "American YouTuber and streamer known for deadpan commentary videos as penguinz0, and co-founder of Moist Esports.",
+    "fields": [
+      "youtube",
+      "streaming",
+      "commentary"
+    ],
+    "roles": [
+      "youtuber",
+      "streamer",
+      "commentator"
+    ],
+    "country": "US",
+    "born": "1994-08-02",
+    "date_matches": true,
+    "died": null,
+    "death_cause": null,
+    "age_at_death": null,
+    "events": [
+      {
+        "year": 2007,
+        "what": "Started the penguinz0 YouTube channel"
+      },
+      {
+        "year": 2018,
+        "what": "Began streaming regularly on Twitch"
+      },
+      {
+        "year": 2021,
+        "what": "Co-founded the esports organization Moist Esports"
+      }
+    ],
+    "flags": [
+      "founder"
+    ],
+    "fame": 4,
+    "checked": true,
+    "sources": [
+      "https://wikipedia.com/wiki/Cr1TiKaL",
+      "https://www.wikiwand.com/en/articles/Penguinz0"
+    ],
+    "note": null
+  },
+  {
+    "title": "Lia Thomas",
+    "ids": [
+      920,
+      265,
+      264
+    ],
+    "kind": "person",
+    "known_as": "Lia Thomas",
+    "summary": "American swimmer who in 2022 became the first openly transgender athlete to win an NCAA Division I national title.",
+    "fields": [
+      "sports"
+    ],
+    "roles": [
+      "swimmer"
+    ],
+    "country": "US",
+    "born": null,
+    "date_matches": null,
+    "died": null,
+    "death_cause": null,
+    "age_at_death": null,
+    "events": [
+      {
+        "year": 2017,
+        "what": "Began swimming for the University of Pennsylvania"
+      },
+      {
+        "year": 2022,
+        "what": "Won the NCAA Division I women's 500-yard freestyle for the University of Pennsylvania"
+      },
+      {
+        "year": 2022,
+        "what": "World Aquatics adopted rules that barred her from elite women's events"
+      },
+      {
+        "year": 2024,
+        "what": "Lost her challenge to those rules at the Court of Arbitration for Sport"
+      },
+      {
+        "year": 2025,
+        "what": "University of Pennsylvania agreed with the US Education Department to revise its swimming records"
+      }
+    ],
+    "flags": [],
+    "fame": 4,
+    "checked": true,
+    "sources": [
+      "https://en.wikipedia.org/wiki/Lia_Thomas",
+      "https://www.npr.org/2025/07/02/nx-s1-5454369/upenn-swimming-records-feds-transgender-athletes",
+      "https://whyy.org/articles/penn-transgender-athletes-ban/"
+    ],
+    "note": "Wikipedia gives the birth as May 1999 without a day in the search result, so the exact date (13 May) is not confirmed online."
+  },
+  {
+    "title": "NBA YoungBoy",
+    "ids": [
+      881,
+      370
+    ],
+    "kind": "person",
+    "known_as": "YoungBoy Never Broke Again (NBA YoungBoy)",
+    "summary": "American rapper from Baton Rouge, one of the most streamed artists in the United States, with repeated gun cases.",
+    "fields": [
+      "rapper",
+      "music"
+    ],
+    "roles": [
+      "rapper",
+      "singer",
+      "songwriter"
+    ],
+    "country": "US",
+    "born": "1999-10-20",
+    "date_matches": true,
+    "died": null,
+    "death_cause": null,
+    "age_at_death": null,
+    "events": [
+      {
+        "year": 2016,
+        "what": "Arrested over a drive-by shooting; later pleaded guilty to aggravated assault with a firearm"
+      },
+      {
+        "year": 2019,
+        "what": "Album AI YoungBoy 2 reached number one on the Billboard 200"
+      },
+      {
+        "year": 2021,
+        "what": "Arrested on federal gun charges"
+      },
+      {
+        "year": 2022,
+        "what": "Acquitted in his federal gun trial in California"
+      },
+      {
+        "year": 2024,
+        "what": "Sentenced to 23 months in federal prison in a gun case"
+      },
+      {
+        "year": 2025,
+        "what": "Pardoned by President Donald Trump"
+      },
+      {
+        "year": 2025,
+        "what": "Headlined the national MASA arena tour after the pardon lifted his travel limits"
+      }
+    ],
+    "flags": [
+      "convicted_crime",
+      "charged_crime",
+      "violent_crime",
+      "prison"
+    ],
+    "fame": 4,
+    "checked": true,
+    "sources": [
+      "https://www.hollywoodreporter.com/news/general-news/trump-pardons-rapper-nba-youngboy-1236232445/",
+      "https://www.jambase.com/article/nba-youngboy-trump-pardon",
+      "https://www.phoenixnewtimes.com/music/nba-youngboy-pardoned-by-trump-brings-tour-to-phoenix-21865138"
+    ],
+    "note": null
+  },
+  {
+    "title": "Kid Rock",
+    "ids": [
+      847,
+      501
+    ],
+    "kind": "person",
+    "known_as": "Kid Rock",
+    "summary": "American musician from Michigan who mixes rap, rock and country, known for Devil Without a Cause and outspoken conservative politics.",
+    "fields": [
+      "music",
+      "rapper"
+    ],
+    "roles": [
+      "singer",
+      "rapper",
+      "songwriter"
+    ],
+    "country": "US",
+    "born": "1971-01-17",
+    "date_matches": true,
+    "died": null,
+    "death_cause": null,
+    "age_at_death": null,
+    "events": [
+      {
+        "year": 1998,
+        "what": "Album Devil Without a Cause sold millions and made him a star"
+      },
+      {
+        "year": 2006,
+        "what": "Married and separated from actress Pamela Anderson within months"
+      },
+      {
+        "year": 2007,
+        "what": "Arrested after a fight at a Waffle House in Georgia; pleaded no contest to misdemeanor battery"
+      },
+      {
+        "year": 2008,
+        "what": "\"All Summer Long\" became an international hit"
+      },
+      {
+        "year": 2026,
+        "what": "Testified at a US Senate hearing against Live Nation and Ticketmaster and launched the Freedom 250 tour"
+      }
+    ],
+    "flags": [
+      "charged_crime"
+    ],
+    "fame": 4,
+    "checked": true,
+    "sources": [
+      "https://kidrock.com/blogs/news",
+      "https://stereogum.com/tag/kid-rock",
+      "https://www.newsweek.com/topic/kid-rock"
+    ],
+    "note": "Checked for 2026 news; the search results did not show the birth date."
+  },
+  {
+    "title": "Rick Ross",
+    "ids": [
+      807,
+      610
+    ],
+    "kind": "person",
+    "known_as": "Rick Ross",
+    "summary": "Florida rapper and record executive, founder of Maybach Music Group, known for Hustlin' and a string of number one albums.",
+    "fields": [
+      "rapper",
+      "music",
+      "business"
+    ],
+    "roles": [
+      "rapper",
+      "record executive"
+    ],
+    "country": "US",
+    "born": "1976-01-28",
+    "date_matches": true,
+    "died": null,
+    "death_cause": null,
+    "age_at_death": null,
+    "events": [
+      {
+        "year": 2006,
+        "what": "Debut album Port of Miami with the single Hustlin' went to number one"
+      },
+      {
+        "year": 2008,
+        "what": "His past job as a correctional officer became public"
+      },
+      {
+        "year": 2009,
+        "what": "Founded Maybach Music Group"
+      },
+      {
+        "year": 2015,
+        "what": "Arrested in Georgia on kidnapping and assault charges"
+      },
+      {
+        "year": 2017,
+        "what": "Pleaded no contest in that case and received probation"
+      },
+      {
+        "year": 2026,
+        "what": "Arrested in Florida and charged with battery by strangulation and battery on a domestic violence accusation; pleaded not guilty"
+      }
+    ],
+    "flags": [
+      "charged_crime",
+      "founder"
+    ],
+    "fame": 4,
+    "checked": true,
+    "sources": [
+      "https://abc13.com/story/rapper-rick-ross-charged-battery-domestic-violence-accusation/19896838/",
+      "https://www.azfamily.com/2026/10/01/rapper-rick-ross-arrested-florida/?outputType=amp",
+      "https://www.bangordailynews.com/2026/10/01/nation/rapper-rick-ross-charged-with-battery-after-domestic-violence-accusation/"
+    ],
+    "note": "The October 2026 case is not resolved (his lawyers say he is wrongly accused). In the 2015 case he pleaded no contest to aggravated assault and a Georgia first-offender order later cleared the felony; the violent crime flag was left off for the owner to decide."
+  },
+  {
+    "title": "Imane Anys",
+    "ids": [
+      742
+    ],
+    "kind": "person",
+    "known_as": "Pokimane",
+    "summary": "Moroccan-Canadian streamer, long one of the most-followed women on Twitch and a co-founder of OfflineTV.",
+    "fields": [
+      "streaming",
+      "youtube",
+      "business"
+    ],
+    "roles": [
+      "streamer",
+      "youtuber",
+      "entrepreneur"
+    ],
+    "country": "CA",
+    "born": "1996-05-14",
+    "date_matches": true,
+    "died": null,
+    "death_cause": null,
+    "age_at_death": null,
+    "events": [
+      {
+        "year": 2013,
+        "what": "Started streaming on Twitch"
+      },
+      {
+        "year": 2017,
+        "what": "Co-founded the creator group OfflineTV"
+      },
+      {
+        "year": 2023,
+        "what": "Launched the snack brand Myna Snacks"
+      },
+      {
+        "year": 2024,
+        "what": "Ended her exclusive deal with Twitch"
+      }
+    ],
+    "flags": [
+      "founder"
+    ],
+    "fame": 4,
+    "checked": true,
+    "sources": [
+      "https://en.wikipedia.org/wiki/Pokimane",
+      "https://techcrunch.com/2024/01/30/iconic-streamer-pokimane-is-leaving-twitch",
+      "https://www.talkesport.com/news/pokimane-leaves-twitch-toxic-culture-critique/"
+    ],
+    "note": "An August 2026 article says she announced leaving Twitch for good, while Wikipedia (June 2026) still calls her the most-followed woman on Twitch; not settled by one search. Birth date not shown in the results."
+  },
+  {
+    "title": "Tony Hinchcliffe",
+    "ids": [
+      637
+    ],
+    "kind": "person",
+    "known_as": "Tony Hinchcliffe",
+    "summary": "American stand-up and roast comedian, host of the live comedy podcast Kill Tony.",
+    "fields": [
+      "comedy",
+      "podcast"
+    ],
+    "roles": [
+      "comedian",
+      "podcast host",
+      "roast writer"
+    ],
+    "country": "US",
+    "born": "1984-06-08",
+    "date_matches": true,
+    "died": null,
+    "death_cause": null,
+    "age_at_death": null,
+    "events": [
+      {
+        "year": 2013,
+        "what": "Started the Kill Tony podcast"
+      },
+      {
+        "year": 2021,
+        "what": "Dropped by his agency after video of him using a racial slur on stage"
+      },
+      {
+        "year": 2024,
+        "what": "Joke about Puerto Rico at a Trump rally in Madison Square Garden caused a national backlash"
+      },
+      {
+        "year": 2024,
+        "what": "Kill Tony played two nights at Madison Square Garden"
+      },
+      {
+        "year": 2025,
+        "what": "Kill Tony specials released on Netflix"
+      }
+    ],
+    "flags": [
+      "major_scandal"
+    ],
+    "fame": 4,
+    "checked": true,
+    "sources": [
+      "https://www.aol.com/news/trump-friends-smiled-partied-madison-020646608.html",
+      "https://www.msg.com/calendar/madison-square-garden-august-2025-kill-tony",
+      "https://www.notus.org/trump-2024/trumps-msg-rally-became-notable-for-racist-tropes-and-hate-even-before-trump-took-the-stage"
+    ],
+    "note": "The 2024 rally joke and the Madison Square Garden shows are confirmed; the search results did not show the birth date."
+  },
+  {
+    "title": "Mac Miller",
+    "ids": [
+      485,
+      146
+    ],
+    "kind": "person",
+    "known_as": "Mac Miller",
+    "summary": "American rapper, singer and producer from Pittsburgh who died of an accidental overdose at 26.",
+    "fields": [
+      "rapper",
+      "music"
+    ],
+    "roles": [
+      "rapper",
+      "singer",
+      "record producer"
+    ],
+    "country": "US",
+    "born": "1992-01-19",
+    "date_matches": true,
+    "died": "2018-09-07",
+    "death_cause": "overdose",
+    "age_at_death": 26,
+    "events": [
+      {
+        "year": 2010,
+        "what": "Mixtape K.I.D.S. brought him a large following"
+      },
+      {
+        "year": 2011,
+        "what": "Debut album Blue Slide Park debuted at number 1 as an independent release"
+      },
+      {
+        "year": 2018,
+        "what": "Arrested and charged with DUI after a car crash in Los Angeles"
+      },
+      {
+        "year": 2018,
+        "what": "Released the album Swimming"
+      },
+      {
+        "year": 2018,
+        "what": "Died at home in Los Angeles of an accidental overdose of fentanyl, cocaine and alcohol"
+      },
+      {
+        "year": 2020,
+        "what": "Posthumous album Circles released"
+      },
+      {
+        "year": 2022,
+        "what": "Two men who supplied the fentanyl-laced pills were sentenced to about 11 and 17.5 years in federal prison"
+      }
+    ],
+    "flags": [
+      "died_young",
+      "overdose",
+      "addiction_public",
+      "charged_crime"
+    ],
+    "fame": 4,
+    "checked": true,
+    "sources": [
+      "https://www.npr.org/2022/05/17/1099449075/mac-miller-drug-dealer-stephen-walter-prison-fentanyl",
+      "https://www.nbcnews.com/pop-culture/music/dealer-sentenced-almost-11-years-rapper-mac-millers-overdose-death-rcna24929"
+    ],
+    "note": null
+  },
+  {
+    "title": "Alex Jones",
+    "ids": [
+      397,
+      243
+    ],
+    "kind": "person",
+    "known_as": "Alex Jones",
+    "summary": "American far-right radio host and conspiracy theorist, founder of Infowars, found liable for defaming Sandy Hook families.",
+    "fields": [
+      "conspiracy",
+      "commentary",
+      "podcast"
+    ],
+    "roles": [
+      "radio host",
+      "conspiracy theorist",
+      "infowars founder"
+    ],
+    "country": "US",
+    "born": "1974-02-11",
+    "date_matches": true,
+    "died": null,
+    "death_cause": null,
+    "age_at_death": null,
+    "events": [
+      {
+        "year": 1999,
+        "what": "Founded Infowars"
+      },
+      {
+        "year": 2012,
+        "what": "Began claiming the Sandy Hook school shooting was a hoax"
+      },
+      {
+        "year": 2018,
+        "what": "Banned from YouTube, Facebook, Apple and Twitter"
+      },
+      {
+        "year": 2022,
+        "what": "Ordered to pay about $1.4 billion in damages to Sandy Hook families; filed for bankruptcy"
+      },
+      {
+        "year": 2024,
+        "what": "Court ordered his personal assets liquidated to pay the families"
+      },
+      {
+        "year": 2025,
+        "what": "US Supreme Court refused his appeal of the $1.4 billion Sandy Hook judgment; a Texas judge put Infowars' assets under a receiver to be sold"
+      }
+    ],
+    "flags": [
+      "founder",
+      "bankruptcy",
+      "major_scandal",
+      "cancelled_or_banned"
+    ],
+    "fame": 4,
+    "checked": true,
+    "sources": [
+      "https://www.npr.org/2025/10/15/nx-s1-5574929/supreme-court-alex-jones-defamation-judgment",
+      "https://www.nbcnews.com/politics/supreme-court/supreme-court-turns-away-alex-jones-attempt-block-huge-defamation-judg-rcna236968",
+      "https://www.axios.com/2025/10/14/alex-jones-supreme-court-sandy-hook"
+    ],
+    "note": "Checked up to October 2025 (an earlier sale of Infowars to The Onion was thrown out by the bankruptcy judge). The search returned nothing from 2026, so whether Infowars has since been sold or closed is not confirmed."
+  },
+  {
+    "title": "Kai Cenat",
+    "ids": [
+      292
+    ],
+    "kind": "person",
+    "known_as": "Kai Cenat",
+    "summary": "American live streamer and YouTuber from New York, the most-subscribed streamer on Twitch.",
+    "fields": [
+      "streaming",
+      "youtube",
+      "influencer"
+    ],
+    "roles": [
+      "twitch streamer",
+      "youtuber"
+    ],
+    "country": "US",
+    "born": "2001-12-16",
+    "date_matches": true,
+    "died": null,
+    "death_cause": null,
+    "age_at_death": null,
+    "events": [
+      {
+        "year": 2021,
+        "what": "Moved from YouTube to Twitch and joined the group AMP"
+      },
+      {
+        "year": 2023,
+        "what": "Broke Twitch's record for paid subscribers with a month-long stream"
+      },
+      {
+        "year": 2023,
+        "what": "Charged with inciting a riot after a giveaway in Union Square, New York, drew thousands"
+      },
+      {
+        "year": 2024,
+        "what": "Prosecutors dropped the riot case after he paid restitution and apologized"
+      },
+      {
+        "year": 2025,
+        "what": "Became the first Twitch streamer to pass one million paid subscribers"
+      },
+      {
+        "year": 2026,
+        "what": "Stepped back from streaming after an \"I Quit\" video in January, started a clothing brand, and returned in July streaming on Twitch and YouTube at once"
+      }
+    ],
+    "flags": [
+      "charged_crime",
+      "major_award"
+    ],
+    "fame": 4,
+    "checked": true,
+    "sources": [
+      "https://hypebeast.com/2026/7/kai-cenat-after-nine-month-haitus-history-making-dual-streamer-univeristy-return",
+      "https://www.guinnessworldrecords.com/world-records/376813-most-followers-on-twitch-for-a-video-games-broadcaster",
+      "https://www.tubefilter.com/2026/01/14/kai-cenat-streaming-update-clothing-brand-vivet/"
+    ],
+    "note": "The award is the Streamy Awards' Streamer of the Year (from the first pass; this search did not show it)."
+  },
+  {
+    "title": "Adin Ross",
+    "ids": [
+      161
+    ],
+    "kind": "person",
+    "known_as": "Adin Ross",
+    "summary": "American live streamer known for gaming, gambling and celebrity streams, first on Twitch and then on Kick.",
+    "fields": [
+      "streaming",
+      "youtube",
+      "influencer"
+    ],
+    "roles": [
+      "live streamer",
+      "online personality"
+    ],
+    "country": "US",
+    "born": "2000-10-11",
+    "date_matches": true,
+    "died": null,
+    "death_cause": null,
+    "age_at_death": null,
+    "events": [
+      {
+        "year": 2020,
+        "what": "Rose to fame on Twitch with NBA 2K and GTA streams"
+      },
+      {
+        "year": 2023,
+        "what": "Permanently banned from Twitch; moved to Kick"
+      },
+      {
+        "year": 2024,
+        "what": "Hosted Donald Trump on a live stream"
+      },
+      {
+        "year": 2025,
+        "what": "Twitch lifted his ban"
+      },
+      {
+        "year": 2025,
+        "what": "Briefly banned from Kick for the first time, with no reason given"
+      },
+      {
+        "year": 2026,
+        "what": "Reported to have a multi-million dollar deal to promote the betting market Polymarket on his streams"
+      }
+    ],
+    "flags": [
+      "cancelled_or_banned"
+    ],
+    "fame": 4,
+    "checked": true,
+    "sources": [
+      "https://en.wikipedia.org/wiki/Adin_Ross",
+      "https://streamscharts.com/news/adin-ross-twitch-return-kick-ban-2025"
+    ],
+    "note": ""
+  },
+  {
+    "title": "David Dobrik",
+    "ids": [
+      112
+    ],
+    "kind": "person",
+    "known_as": "David Dobrik",
+    "summary": "Slovak-born American YouTuber who rose on Vine and led the Vlog Squad, known for fast-cut vlogs and giveaways.",
+    "fields": [
+      "youtube",
+      "influencer",
+      "business"
+    ],
+    "roles": [
+      "youtuber",
+      "vlogger",
+      "podcaster"
+    ],
+    "country": "US",
+    "born": "1996-07-23",
+    "date_matches": true,
+    "died": null,
+    "death_cause": null,
+    "age_at_death": null,
+    "events": [
+      {
+        "year": 2013,
+        "what": "Began posting on Vine"
+      },
+      {
+        "year": 2015,
+        "what": "Started his YouTube vlog channel"
+      },
+      {
+        "year": 2019,
+        "what": "Launched the photo app that became Dispo"
+      },
+      {
+        "year": 2021,
+        "what": "Lost sponsors and left Dispo after a sexual assault allegation against a former Vlog Squad member"
+      },
+      {
+        "year": 2022,
+        "what": "Sued by Jeff Wittek over a 2020 excavator stunt injury"
+      },
+      {
+        "year": 2022,
+        "what": "Opened Doughbrik's Pizza in Los Angeles"
+      },
+      {
+        "year": 2025,
+        "what": "Returned to his YouTube vlog channel after a hiatus of nearly four years"
+      },
+      {
+        "year": 2026,
+        "what": "Jeff Wittek dropped the $10 million lawsuit; reported as settled, terms not public"
+      }
+    ],
+    "flags": [
+      "major_scandal",
+      "founder"
+    ],
+    "fame": 4,
+    "checked": true,
+    "sources": [
+      "https://www.tmz.com/2026/05/17/jeff-wittek-david-dobrik-lawsuit-settled/",
+      "https://www.tubefilter.com/2025/01/08/david-dobrik-returns-youtube-vlog-channel-end-hiatus/amp/",
+      "https://en.wikipedia.org/wiki/Jeff_Wittek"
+    ],
+    "note": null
+  },
+  {
+    "title": "Dana White · UFC",
+    "ids": [
+      35
+    ],
+    "kind": "person",
+    "known_as": "Dana White",
+    "summary": "American businessman, longtime president and chief executive of the Ultimate Fighting Championship.",
+    "fields": [
+      "combat_sports",
+      "business"
+    ],
+    "roles": [
+      "ufc president",
+      "promoter",
+      "executive"
+    ],
+    "country": "US",
+    "born": "1969-07-28",
+    "date_matches": true,
+    "died": null,
+    "death_cause": null,
+    "age_at_death": null,
+    "events": [
+      {
+        "year": 2001,
+        "what": "Becomes UFC president when the Fertitta brothers buy the company"
+      },
+      {
+        "year": 2005,
+        "what": "The Ultimate Fighter reality show brings the UFC to a wide TV audience"
+      },
+      {
+        "year": 2016,
+        "what": "UFC sold for about $4 billion; he stays on as president"
+      },
+      {
+        "year": 2023,
+        "what": "Video shows him slapping his wife at a New Year's party; he apologizes"
+      },
+      {
+        "year": 2023,
+        "what": "UFC merges with WWE into TKO; he becomes UFC chief executive"
+      },
+      {
+        "year": 2025,
+        "what": "Joins the board of directors of Meta"
+      },
+      {
+        "year": 2025,
+        "what": "UFC signed a seven-year, $7.7 billion broadcast deal with Paramount and announced a fight card at the White House for July 4, 2026"
+      }
+    ],
+    "flags": [
+      "self_made_wealth"
+    ],
+    "fame": 4,
+    "checked": true,
+    "sources": [
+      "https://www.cbsnews.com/news/ufc-to-host-first-ever-white-house-fight-on-july-4-2026-dana-white",
+      "https://africa.espn.com/mma/story/_/id/45954717/dana-white-says-ucf-fight-night-white-house-going-happen",
+      "https://www.si.com/onsi/athlete-lifestyle/business/dana-white-reveals-ufc-fights-white-house-details-7-7-billion-deal-paramount-cbs"
+    ],
+    "note": "The search returned the 2025 announcements only; whether the White House card took place in July 2026 was not confirmed."
+  },
+  {
+    "title": "MrBeast",
+    "ids": [
+      971,
+      970,
+      120
+    ],
+    "kind": "person",
+    "known_as": "MrBeast",
+    "summary": "American YouTuber with the most-subscribed channel in the world, known for expensive challenge and giveaway videos.",
+    "fields": [
+      "youtube",
+      "business"
+    ],
+    "roles": [
+      "youtuber",
+      "entrepreneur",
+      "philanthropist"
+    ],
+    "country": "US",
+    "born": "1998-05-07",
+    "date_matches": true,
+    "died": null,
+    "death_cause": null,
+    "age_at_death": null,
+    "events": [
+      {
+        "year": 2012,
+        "what": "Started posting on YouTube"
+      },
+      {
+        "year": 2017,
+        "what": "Went viral counting to 100,000"
+      },
+      {
+        "year": 2021,
+        "what": "Recreated Squid Game in real life"
+      },
+      {
+        "year": 2022,
+        "what": "Launched the Feastables snack brand"
+      },
+      {
+        "year": 2024,
+        "what": "Became the most-subscribed YouTube channel"
+      },
+      {
+        "year": 2024,
+        "what": "Beast Games premiered on Prime Video"
+      },
+      {
+        "year": 2026,
+        "what": "His company Beast Industries, valued at about $5 billion, bought the banking app Step and took a $200 million investment"
+      }
+    ],
+    "flags": [
+      "founder",
+      "self_made_wealth"
+    ],
+    "fame": 5,
+    "checked": true,
+    "sources": [
+      "https://fortune.com/2026/10/21/mrbeast-jimmy-donaldson-creator-economy-evolution-fortune-500-holding-company-steven-bartlett/",
+      "https://www.tubefilter.com/2026/02/09/mrbeast-acquires-step-gen-z-financial-services-company/",
+      "https://www.tubefilter.com/2025/12/04/mrbeast-industries-jimmy-donaldson-ipo-dealbook-summit/amp/"
+    ],
+    "note": null
+  },
+  {
+    "title": "Katy Perry",
+    "ids": [
+      952,
+      169
+    ],
+    "kind": "person",
+    "known_as": "Katy Perry",
+    "summary": "American pop singer and songwriter with a record-tying run of number one singles from the album Teenage Dream.",
+    "fields": [
+      "music",
+      "film_tv"
+    ],
+    "roles": [
+      "singer",
+      "songwriter",
+      "tv judge"
+    ],
+    "country": "US",
+    "born": "1984-10-25",
+    "date_matches": true,
+    "died": null,
+    "death_cause": null,
+    "age_at_death": null,
+    "events": [
+      {
+        "year": 2008,
+        "what": "Broke through with I Kissed a Girl"
+      },
+      {
+        "year": 2010,
+        "what": "Teenage Dream produced five US number one singles"
+      },
+      {
+        "year": 2015,
+        "what": "Headlined the Super Bowl halftime show"
+      },
+      {
+        "year": 2018,
+        "what": "Became a judge on American Idol"
+      },
+      {
+        "year": 2025,
+        "what": "Flew to the edge of space on a Blue Origin flight"
+      },
+      {
+        "year": 2025,
+        "what": "Ended her engagement to actor Orlando Bloom after about nine years together"
+      }
+    ],
+    "flags": [],
+    "fame": 5,
+    "checked": true,
+    "sources": [
+      "https://www.aol.com/news/whats-done-done-katy-perry-162107744.html",
+      "https://www.nbcbayarea.com/entertainment/entertainment-news/orlando-bloom-katy-perry-reps-break-silence-on-breakup/"
+    ],
+    "note": null
+  },
+  {
+    "title": "Will Smith",
+    "ids": [
+      895,
+      342
+    ],
+    "kind": "person",
+    "known_as": "Will Smith",
+    "summary": "American actor and rapper, star of The Fresh Prince of Bel-Air, Men in Black and King Richard.",
+    "fields": [
+      "acting",
+      "rapper",
+      "film_tv"
+    ],
+    "roles": [
+      "actor",
+      "rapper",
+      "film producer"
+    ],
+    "country": "US",
+    "born": "1968-09-25",
+    "date_matches": true,
+    "died": null,
+    "death_cause": null,
+    "age_at_death": null,
+    "events": [
+      {
+        "year": 1989,
+        "what": "Won the first rap Grammy as The Fresh Prince with DJ Jazzy Jeff"
+      },
+      {
+        "year": 1990,
+        "what": "The Fresh Prince of Bel-Air premiered"
+      },
+      {
+        "year": 1996,
+        "what": "Independence Day made him a box-office star"
+      },
+      {
+        "year": 2022,
+        "what": "Won the Best Actor Oscar for King Richard"
+      },
+      {
+        "year": 2022,
+        "what": "Slapped Chris Rock on stage at the Oscars; banned from Academy events for 10 years"
+      },
+      {
+        "year": 2025,
+        "what": "Released Based on a True Story, his first album in 20 years; in December a tour violinist sued him alleging sexual harassment and wrongful firing, which he denies"
+      }
+    ],
+    "flags": [
+      "major_award",
+      "major_scandal",
+      "cancelled_or_banned"
+    ],
+    "fame": 5,
+    "checked": true,
+    "sources": [
+      "https://abc7.com/post/will-smith-sued-former-tour-member-wrongful-termination-sexual-harassment/18342563/",
+      "https://stereogum.com/2484024/will-smith-sued-by-violinist-for-sexual-harassment/news"
+    ],
+    "note": "The outcome of the violinist's lawsuit (filed 30 December 2025) was not in the search results."
+  },
+  {
+    "title": "JD Vance",
+    "ids": [
+      856,
+      444,
+      443
+    ],
+    "kind": "person",
+    "known_as": "JD Vance",
+    "summary": "Vice president of the United States since 2025, former Ohio senator and author of the memoir Hillbilly Elegy.",
+    "fields": [
+      "politics",
+      "writing",
+      "military"
+    ],
+    "roles": [
+      "vice president",
+      "former senator",
+      "author"
+    ],
+    "country": "US",
+    "born": "1984-08-02",
+    "date_matches": true,
+    "died": null,
+    "death_cause": null,
+    "age_at_death": null,
+    "events": [
+      {
+        "year": 2003,
+        "what": "Enlisted in the US Marine Corps, served in Iraq"
+      },
+      {
+        "year": 2016,
+        "what": "Published the memoir Hillbilly Elegy"
+      },
+      {
+        "year": 2022,
+        "what": "Elected US senator from Ohio"
+      },
+      {
+        "year": 2024,
+        "what": "Elected vice president with Donald Trump"
+      },
+      {
+        "year": 2025,
+        "what": "Sworn in as the 50th vice president"
+      }
+    ],
+    "flags": [
+      "elected_office",
+      "military_service"
+    ],
+    "fame": 5,
+    "checked": true,
+    "sources": [
+      "https://www.nbcnews.com/jd-vance",
+      "https://www.presidency.ucsb.edu/documents/vice-presidential-pool-reports-july-8-2026"
+    ],
+    "note": "Born James Donald Bowman; later renamed James David Vance. Confirmed still vice president in 2026; the search results did not show the birth date or the birth name."
+  },
+  {
+    "title": "HP Lovecraft",
+    "ids": [
+      820,
+      580
+    ],
+    "kind": "person",
+    "known_as": "H. P. Lovecraft",
+    "summary": "American writer of weird and horror fiction, creator of the Cthulhu Mythos, who became famous only after his death.",
+    "fields": [
+      "writing"
+    ],
+    "roles": [
+      "horror writer",
+      "author"
+    ],
+    "country": "US",
+    "born": "1890-08-20",
+    "date_matches": true,
+    "died": "1937-03-15",
+    "death_cause": "illness",
+    "age_at_death": 46,
+    "events": [
+      {
+        "year": 1923,
+        "what": "Began publishing in Weird Tales magazine"
+      },
+      {
+        "year": 1924,
+        "what": "Married Sonia Greene and moved to New York; the marriage failed and he returned to Providence"
+      },
+      {
+        "year": 1928,
+        "what": "The Call of Cthulhu published"
+      },
+      {
+        "year": 1936,
+        "what": "At the Mountains of Madness and The Shadow over Innsmouth published"
+      },
+      {
+        "year": 1937,
+        "what": "Died of intestinal cancer in Providence, poor and little known"
+      }
+    ],
+    "flags": [],
+    "fame": 5,
+    "checked": true,
+    "sources": [
+      "https://britannica.com/biography/H-P-Lovecraft",
+      "https://www.biography.com/authors-writers/hp-lovecraft"
+    ],
+    "note": null
+  },
+  {
+    "title": "John Wayne Gacy",
+    "ids": [
+      767,
+      163
+    ],
+    "kind": "person",
+    "known_as": "John Wayne Gacy",
+    "summary": "American serial killer who murdered at least 33 young men and boys near Chicago in the 1970s.",
+    "fields": [
+      "crime"
+    ],
+    "roles": [
+      "serial killer",
+      "contractor"
+    ],
+    "country": "US",
+    "born": "1942-03-17",
+    "date_matches": true,
+    "died": "1994-05-10",
+    "death_cause": "executed",
+    "age_at_death": 52,
+    "events": [
+      {
+        "year": 1968,
+        "what": "Convicted of sodomy in Iowa and sent to prison"
+      },
+      {
+        "year": 1972,
+        "what": "Committed his first known murder"
+      },
+      {
+        "year": 1978,
+        "what": "Arrested after bodies were found under his house"
+      },
+      {
+        "year": 1980,
+        "what": "Convicted of 33 murders and sentenced to death"
+      },
+      {
+        "year": 1994,
+        "what": "Executed by lethal injection in Illinois"
+      }
+    ],
+    "flags": [
+      "convicted_crime",
+      "violent_crime",
+      "killed_someone",
+      "prison"
+    ],
+    "fame": 5,
+    "checked": true,
+    "sources": [
+      "https://www.britannica.com/biography/John-Wayne-Gacy",
+      "https://www.upi.com/Archives/1994/05/10/The-events-leading-to-Gacys-execution/7264768542400/",
+      "https://www.biography.com/crime/john-wayne-gacy-timeline-murders"
+    ],
+    "note": null
+  },
+  {
+    "title": "YouTube 0",
+    "ids": [
+      744
+    ],
+    "kind": "company",
+    "known_as": "YouTube",
+    "summary": "Online video platform founded in 2005 by three former PayPal employees and owned by Google since 2006.",
+    "fields": [
+      "tech",
+      "youtube",
+      "business"
+    ],
+    "roles": [
+      "video platform"
+    ],
+    "country": "US",
+    "born": "2005-02-14",
+    "date_matches": true,
+    "died": null,
+    "death_cause": null,
+    "age_at_death": null,
+    "events": [
+      {
+        "year": 2005,
+        "what": "Founded; first video, Me at the zoo, uploaded in April"
+      },
+      {
+        "year": 2006,
+        "what": "Bought by Google for 1.65 billion dollars"
+      },
+      {
+        "year": 2023,
+        "what": "Neal Mohan became chief executive after Susan Wojcicki stepped down"
+      }
+    ],
+    "flags": [],
+    "fame": 5,
+    "checked": true,
+    "sources": [
+      "https://ballotpedia.org/YouTube",
+      "https://interestingengineering.com/youtubes-history-and-its-impact-on-the-internet",
+      "https://en.wikipedia.org/wiki/Neal_Mohan"
+    ],
+    "note": "14 February 2005 is the day the YouTube name, logo and domain were registered, which is the date on the chart."
+  },
+  {
+    "title": "Google",
+    "ids": [
+      668,
+      667,
+      387
+    ],
+    "kind": "company",
+    "known_as": "Google",
+    "summary": "American technology company founded by Larry Page and Sergey Brin, operator of the world's most used search engine.",
+    "fields": [
+      "tech",
+      "business"
+    ],
+    "roles": [
+      "search engine",
+      "advertising company"
+    ],
+    "country": "US",
+    "born": "1998-09-04",
+    "date_matches": true,
+    "died": null,
+    "death_cause": null,
+    "age_at_death": null,
+    "events": [
+      {
+        "year": 1998,
+        "what": "Incorporated by Larry Page and Sergey Brin in California"
+      },
+      {
+        "year": 2004,
+        "what": "Went public"
+      },
+      {
+        "year": 2006,
+        "what": "Bought YouTube"
+      },
+      {
+        "year": 2008,
+        "what": "Launched Android and the Chrome browser"
+      },
+      {
+        "year": 2015,
+        "what": "Reorganized under the parent company Alphabet"
+      },
+      {
+        "year": 2024,
+        "what": "A US federal judge ruled it held an illegal monopoly in online search"
+      },
+      {
+        "year": 2025,
+        "what": "Found to hold an illegal advertising technology monopoly; in the search case a judge let it keep Chrome and Android but ordered an end to exclusive deals"
+      },
+      {
+        "year": 2026,
+        "what": "Judge refused to break up its advertising business but ordered it to open its ad tools to rivals"
+      }
+    ],
+    "flags": [],
+    "fame": 5,
+    "checked": true,
+    "sources": [
+      "https://techcrunch.com/2026/09/02/google-spared-from-ad-business-breakup-but-judge-orders-changes-to-how-it-operates/",
+      "https://justice.gov/opa/pr/department-justice-again-wins-substantial-relief-against-google",
+      "https://techpolicy.press/the-google-remedies-turn-landmark-verdicts-into-a-whimper"
+    ],
+    "note": null
+  },
+  {
+    "title": "Kesha",
+    "ids": [
+      599
+    ],
+    "kind": "person",
+    "known_as": "Kesha",
+    "summary": "American pop singer and songwriter known for Tik Tok and for her long legal fight with producer Dr. Luke.",
+    "fields": [
+      "music"
+    ],
+    "roles": [
+      "singer",
+      "songwriter"
+    ],
+    "country": "US",
+    "born": "1987-03-01",
+    "date_matches": true,
+    "died": null,
+    "death_cause": null,
+    "age_at_death": null,
+    "events": [
+      {
+        "year": 2009,
+        "what": "Debut single Tik Tok became a worldwide number one"
+      },
+      {
+        "year": 2014,
+        "what": "Entered treatment for an eating disorder and sued producer Dr. Luke, alleging abuse; he denied it and countersued"
+      },
+      {
+        "year": 2017,
+        "what": "Comeback album Rainbow with the single Praying"
+      },
+      {
+        "year": 2023,
+        "what": "Settled the litigation with Dr. Luke"
+      },
+      {
+        "year": 2024,
+        "what": "Began releasing music on her own label"
+      },
+      {
+        "year": 2025,
+        "what": "Released Period, her first album on her own label Kesha Records"
+      }
+    ],
+    "flags": [],
+    "fame": 5,
+    "checked": true,
+    "sources": [
+      "https://www.billboard.com/music/music-news/kesha-period-album-listen-1236013957",
+      "https://www.npr.org/2026/05/24/nx-s1-5761298/kesha-is-back-with-a-new-world-tour",
+      "https://www.rollingstone.com/music/music-news/kesha-announces-new-album-period-yippee-ki-yay-t-pain-1235304579/"
+    ],
+    "note": null
+  },
+  {
+    "title": "Robin Williams",
+    "ids": [
+      523
+    ],
+    "kind": "person",
+    "known_as": "Robin Williams",
+    "summary": "American comedian and Oscar-winning actor known for Mork & Mindy, Mrs. Doubtfire, Aladdin and Good Will Hunting.",
+    "fields": [
+      "comedy",
+      "acting"
+    ],
+    "roles": [
+      "comedian",
+      "actor"
+    ],
+    "country": "US",
+    "born": "1951-07-21",
+    "date_matches": true,
+    "died": "2014-08-11",
+    "death_cause": "suicide",
+    "age_at_death": 63,
+    "events": [
+      {
+        "year": 1978,
+        "what": "Became a star as Mork in Mork & Mindy"
+      },
+      {
+        "year": 1987,
+        "what": "First Oscar nomination, for Good Morning, Vietnam"
+      },
+      {
+        "year": 1993,
+        "what": "Mrs. Doubtfire"
+      },
+      {
+        "year": 1998,
+        "what": "Won the Academy Award for Good Will Hunting"
+      },
+      {
+        "year": 2014,
+        "what": "Died by suicide at home in California; Lewy body dementia was found afterwards"
+      }
+    ],
+    "flags": [
+      "suicide",
+      "addiction_public",
+      "major_award"
+    ],
+    "fame": 5,
+    "checked": true,
+    "sources": [
+      "https://britannica.com/biography/Robin-Williams",
+      "https://www.bafta.org/heritage/in-memory-of/robin-williams"
+    ],
+    "note": null
+  },
+  {
+    "title": "Metallica",
+    "ids": [
+      503,
+      502
+    ],
+    "kind": "group",
+    "known_as": "Metallica",
+    "summary": "American heavy metal band formed in Los Angeles in 1981, one of the best-selling rock bands in history.",
+    "fields": [
+      "music"
+    ],
+    "roles": [
+      "heavy metal band"
+    ],
+    "country": "US",
+    "born": "1981-10-28",
+    "date_matches": true,
+    "died": null,
+    "death_cause": null,
+    "age_at_death": null,
+    "events": [
+      {
+        "year": 1981,
+        "what": "Formed in Los Angeles by James Hetfield and Lars Ulrich"
+      },
+      {
+        "year": 1986,
+        "what": "Released Master of Puppets; bassist Cliff Burton died in a tour bus crash in Sweden"
+      },
+      {
+        "year": 1991,
+        "what": "Metallica (the Black Album) became one of the best-selling albums ever"
+      },
+      {
+        "year": 2000,
+        "what": "Sued the file-sharing service Napster"
+      },
+      {
+        "year": 2009,
+        "what": "Inducted into the Rock and Roll Hall of Fame"
+      },
+      {
+        "year": 2023,
+        "what": "Released 72 Seasons and began the M72 World Tour, still running in 2026 and extended into 2027"
+      }
+    ],
+    "flags": [
+      "major_award"
+    ],
+    "fame": 5,
+    "checked": true,
+    "sources": [
+      "https://blabbermouth.net/news/metallica-announces-spring-2027-north-american-tour-with-limp-bizkit-and-avatar",
+      "https://www.nme.com/news/music/metallica-announce-m72-2026-uk-and-european-tour-buy-tickets-3864154",
+      "https://jambase.com/article/metallica-tour-dates-2027-north-america"
+    ],
+    "note": "The search covered the tour; the formation date (28 October 1981) is from general knowledge."
+  },
+  {
+    "title": "United States",
+    "ids": [
+      457,
+      456,
+      150
+    ],
+    "kind": "place",
+    "known_as": "United States of America",
+    "summary": "Federal republic of 50 states in North America; independence declared July 4, 1776.",
+    "fields": [
+      "other"
+    ],
+    "roles": [
+      "country"
+    ],
+    "country": "US",
+    "born": "1776-07-04",
+    "date_matches": true,
+    "died": null,
+    "death_cause": null,
+    "age_at_death": null,
+    "events": [
+      {
+        "year": 1776,
+        "what": "Declaration of Independence adopted"
+      },
+      {
+        "year": 1788,
+        "what": "Constitution ratified"
+      },
+      {
+        "year": 1861,
+        "what": "Civil War began"
+      },
+      {
+        "year": 1945,
+        "what": "Emerged from World War II as a superpower"
+      },
+      {
+        "year": 2001,
+        "what": "September 11 attacks"
+      },
+      {
+        "year": 2026,
+        "what": "250th anniversary of independence, marked nationwide on July 4"
+      }
+    ],
+    "flags": [],
+    "fame": 5,
+    "checked": true,
+    "sources": [
+      "https://npr.org/2025/07/02/nx-s1-5437962/america-250-declaration-of-independence-anniversary-trump-celebration",
+      "https://www.nbcnewyork.com/250-america-anniversary/america250-everything-you-need-to-know-about-our-nations-big-birthday-celebration/6409161/"
+    ],
+    "note": "The search returned the plans for the 250th anniversary, not reports of the day itself."
+  },
+  {
+    "title": "X",
+    "ids": [
+      400,
+      399
+    ],
+    "kind": "company",
+    "known_as": "X (X Corp.)",
+    "summary": "Social media platform formerly called Twitter, owned by Elon Musk's X Corp., which was incorporated in Nevada in March 2023.",
+    "fields": [
+      "tech",
+      "business"
+    ],
+    "roles": [
+      "social media platform"
+    ],
+    "country": "US",
+    "born": "2023-03-09",
+    "date_matches": true,
+    "died": null,
+    "death_cause": null,
+    "age_at_death": null,
+    "events": [
+      {
+        "year": 2006,
+        "what": "Began as Twitter (first tweet 21 March 2006)"
+      },
+      {
+        "year": 2022,
+        "what": "Twitter acquired by Elon Musk for $44 billion"
+      },
+      {
+        "year": 2023,
+        "what": "X Corp. incorporated on 9 March; Twitter, Inc. merged into it; platform rebranded X in July"
+      },
+      {
+        "year": 2025,
+        "what": "X Corp. was acquired by Musk's AI company xAI"
+      },
+      {
+        "year": 2026,
+        "what": "SpaceX acquired xAI in February, making X part of Elon Musk's SpaceX"
+      }
+    ],
+    "flags": [],
+    "fame": 5,
+    "checked": true,
+    "sources": [
+      "https://finance.yahoo.com/news/elon-musk-merges-spacex-artificial-233427458.html",
+      "https://siliconangle.com/2026/02/02/elon-musk-confirms-spacex-acquired-xai-accelerate-space-based-data-center-plans/",
+      "https://www.aol.com/articles/elon-musk-spacex-acquires-elon-121011959.html"
+    ],
+    "note": "Both batch dates fit: 9 March 2023 is X Corp.'s incorporation, 21 March 2006 is Twitter's first tweet. The search confirmed the 2025 and 2026 ownership changes but did not show the incorporation date."
+  },
+  {
+    "title": "Charlie Sheen",
+    "ids": [
+      344,
+      343
+    ],
+    "kind": "person",
+    "known_as": "Charlie Sheen",
+    "summary": "American actor known for Platoon, Wall Street and the sitcom Two and a Half Men.",
+    "fields": [
+      "acting",
+      "film_tv"
+    ],
+    "roles": [
+      "actor"
+    ],
+    "country": "US",
+    "born": "1965-09-03",
+    "date_matches": true,
+    "died": null,
+    "death_cause": null,
+    "age_at_death": null,
+    "events": [
+      {
+        "year": 1986,
+        "what": "Breakthrough as the lead in Platoon"
+      },
+      {
+        "year": 2003,
+        "what": "Began starring in Two and a Half Men"
+      },
+      {
+        "year": 2010,
+        "what": "Pleaded guilty to misdemeanor assault after a 2009 domestic incident in Aspen"
+      },
+      {
+        "year": 2011,
+        "what": "Fired from Two and a Half Men after public meltdown"
+      },
+      {
+        "year": 2025,
+        "what": "Published a memoir, The Book of Sheen, alongside a Netflix documentary"
+      }
+    ],
+    "flags": [
+      "convicted_crime",
+      "violent_crime",
+      "addiction_public",
+      "major_scandal"
+    ],
+    "fame": 5,
+    "checked": true,
+    "sources": [
+      "https://www.netflix.com/tudum/articles/aka-charlie-sheen-release-date-trailer-news",
+      "https://www.upi.com/Entertainment_News/2025/08/13/charlie-sheen-documentary-netflix-preview/6461755097185/"
+    ],
+    "note": null
+  },
+  {
+    "title": "Carl Jung",
+    "ids": [
+      299
+    ],
+    "kind": "person",
+    "known_as": "Carl Jung",
+    "summary": "Swiss psychiatrist who founded analytical psychology and introduced archetypes, the collective unconscious, introversion and extraversion.",
+    "fields": [
+      "science",
+      "medicine",
+      "writing"
+    ],
+    "roles": [
+      "psychiatrist",
+      "psychoanalyst",
+      "author"
+    ],
+    "country": "CH",
+    "born": "1875-07-26",
+    "date_matches": true,
+    "died": "1961-06-06",
+    "death_cause": "natural",
+    "age_at_death": 85,
+    "events": [
+      {
+        "year": 1907,
+        "what": "Met Sigmund Freud and became his closest collaborator"
+      },
+      {
+        "year": 1912,
+        "what": "Published Psychology of the Unconscious, the book that ended his alliance with Freud"
+      },
+      {
+        "year": 1913,
+        "what": "Broke with Freud and began the inner work recorded in The Red Book"
+      },
+      {
+        "year": 1921,
+        "what": "Published Psychological Types"
+      },
+      {
+        "year": 1948,
+        "what": "The C. G. Jung Institute was founded in Zurich"
+      },
+      {
+        "year": 1961,
+        "what": "Died in Kusnacht, Switzerland"
+      }
+    ],
+    "flags": [
+      "founder"
+    ],
+    "fame": 5,
+    "checked": true,
+    "sources": [
+      "https://www.britannica.com/summary/Carl-Jung",
+      "https://iaap.org/jung-analytical-psychology/carl-gustav-jung/",
+      "https://www.biography.com/scholar/carl-jung"
+    ],
+    "note": null
+  },
+  {
+    "title": "Heinrich Himmler",
+    "ids": [
+      220
+    ],
+    "kind": "person",
+    "known_as": "Heinrich Himmler",
+    "summary": "Head of the Nazi SS and Gestapo and a chief architect of the Holocaust.",
+    "fields": [
+      "politics",
+      "mass_violence",
+      "military"
+    ],
+    "roles": [
+      "reichsfuhrer-ss",
+      "nazi leader",
+      "police chief"
+    ],
+    "country": "DE",
+    "born": "1900-10-07",
+    "date_matches": true,
+    "died": "1945-05-23",
+    "death_cause": "suicide",
+    "age_at_death": 44,
+    "events": [
+      {
+        "year": 1923,
+        "what": "Took part in the Beer Hall Putsch"
+      },
+      {
+        "year": 1929,
+        "what": "Appointed Reichsfuhrer-SS"
+      },
+      {
+        "year": 1936,
+        "what": "Became chief of all German police"
+      },
+      {
+        "year": 1941,
+        "what": "Directed the SS killing units and the extermination camps of the Holocaust"
+      },
+      {
+        "year": 1945,
+        "what": "Captured by British forces and killed himself with cyanide"
+      }
+    ],
+    "flags": [
+      "suicide",
+      "killed_someone",
+      "violent_crime"
+    ],
+    "fame": 5,
+    "checked": true,
+    "sources": [
+      "https://en.wikipedia.org/wiki/Heinrich_Himmler",
+      "https://encyclopedia.ushmm.org/content/en/article/heinrich-himmler",
+      "https://www.worldhistory.org/Heinrich_Himmler/"
+    ],
+    "note": "He died before any trial, so there is no conviction; the flags rest on the historical record of the Holocaust."
+  },
+  {
+    "title": "Elon Musk",
+    "ids": [
+      154
+    ],
+    "kind": "person",
+    "known_as": "Elon Musk",
+    "summary": "South African-born American businessman who leads Tesla, SpaceX and X, and is among the richest people in the world.",
+    "fields": [
+      "business",
+      "tech",
+      "politics"
+    ],
+    "roles": [
+      "ceo",
+      "entrepreneur",
+      "investor"
+    ],
+    "country": "US",
+    "born": "1971-06-28",
+    "date_matches": true,
+    "died": null,
+    "death_cause": null,
+    "age_at_death": null,
+    "events": [
+      {
+        "year": 2002,
+        "what": "Founded SpaceX after PayPal was sold to eBay"
+      },
+      {
+        "year": 2008,
+        "what": "Became chief executive of Tesla"
+      },
+      {
+        "year": 2021,
+        "what": "Became the richest person in the world"
+      },
+      {
+        "year": 2022,
+        "what": "Bought Twitter and later renamed it X"
+      },
+      {
+        "year": 2025,
+        "what": "Led the Department of Government Efficiency in the Trump administration, then left"
+      }
+    ],
+    "flags": [
+      "billionaire",
+      "founder"
+    ],
+    "fame": 5,
+    "checked": false,
+    "sources": [],
+    "note": null
+  },
+  {
+    "title": "Robert Plant · Led Zeppelin",
+    "ids": [
+      40
+    ],
+    "kind": "person",
+    "known_as": "Robert Plant",
+    "summary": "English rock singer and songwriter, lead vocalist of Led Zeppelin and a long-running solo artist.",
+    "fields": [
+      "music"
+    ],
+    "roles": [
+      "singer",
+      "songwriter"
+    ],
+    "country": "GB",
+    "born": "1948-08-20",
+    "date_matches": null,
+    "died": null,
+    "death_cause": null,
+    "age_at_death": null,
+    "events": [
+      {
+        "year": 1968,
+        "what": "Joins Jimmy Page to form Led Zeppelin"
+      },
+      {
+        "year": 1971,
+        "what": "Led Zeppelin IV released, with Stairway to Heaven"
+      },
+      {
+        "year": 1980,
+        "what": "Led Zeppelin disbands after drummer John Bonham's death"
+      },
+      {
+        "year": 1995,
+        "what": "Inducted into the Rock and Roll Hall of Fame with Led Zeppelin"
+      },
+      {
+        "year": 2009,
+        "what": "Raising Sand with Alison Krauss wins the Grammy for Album of the Year"
+      }
+    ],
+    "flags": [
+      "major_award"
+    ],
+    "fame": 5,
+    "checked": false,
+    "sources": [],
+    "note": "The chart has no name or date to match."
+  }
+]
