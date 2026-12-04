@@ -18,6 +18,8 @@ Who they are: `.brain/USER.md`. Why a rule exists: grep `.brain/HISTORY.md`.
   /root/chart-vault-autodeploy.sh), runs `npm ci`, restarts `chart-vault.service`.
   Waits while `/api/health` says `busy` (10 min max) or does not answer (5 min).
   `test/autodeploy.test.js` drives every decision; change both together.
+- A friend's EMPTY copy (owner 2026-12-04): `bash /root/chart-vault/deploy/install-copy.sh <name>` makes
+  /root/chart-vault-<name> (own code, data, password, port 8091+, service, cron line; memory capped 700M).
 - Status screen and `GET /api/deploy-guard` say whether the installed copy is
   `current` / `stale` / `missing` and when it last ran.
 - Live at https://charts.tiktok-automation.com (Cloudflare Tunnel → 127.0.0.1:8090).
