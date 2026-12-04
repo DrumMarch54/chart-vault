@@ -213,7 +213,7 @@ body.noscroll { overflow: hidden; }
 .wordpop .pagetop h1 { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .wordpop .two { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
 .wcard { background: #fff; border-radius: var(--radius); padding: 8px 6px 6px; margin-bottom: 10px; color: #303030; }
-.wlabel { font: 600 13px/1 system-ui, sans-serif; letter-spacing: .08em; text-transform: uppercase; color: #8a8f9c; text-align: center; padding: 4px 0 6px; }
+.wlabel { font: 600 13px/1 system-ui, sans-serif; letter-spacing: .08em; text-transform: uppercase; color: #6b7080; text-align: center; padding: 4px 0 6px; }
 .wcard .nscope { display: block; }
 .pyr { padding: 6px 0 2px; overflow-x: auto; }
 .pyr-row { display: flex; justify-content: center; gap: 2px; }
@@ -231,12 +231,12 @@ html[data-style="glass"] .pyr .n-faded, html[data-style="blueprint"] .pyr .n-fad
 html[data-style="glass"] .pyr .n-blue, html[data-style="blueprint"] .pyr .n-blue { color: #9fb8cf; }
 .verdict { display: flex; align-items: center; justify-content: space-between; gap: 8px; border-top: 1px solid #eceef2; margin: 8px 4px 0; padding: 10px 4px 4px; }
 .verdict > div { display: flex; flex-direction: column; align-items: center; gap: 2px; }
-.verdict .muted { color: #8a8f9c; font-size: 12px; }
+.verdict .muted { color: #6b7080; font-size: 12px; }
 .verdict b { font-size: 18px; color: #303030; }
 .verdict b.ok { color: #2fa64a; } .verdict b.err { color: #c43c3c; }
 .linkbtn { background: none; color: #5f7990; min-height: 36px; padding: 0 6px; font-size: 15px; text-decoration: underline; }
 .wtable { margin: 8px 0 0; background: #f6f7f9; color: #303030; }
-.wtable .muted { color: #8a8f9c; }
+.wtable .muted { color: #6b7080; }
 .wrow { display: grid; grid-template-columns: 1fr 56px 70px; gap: 8px; padding: 5px 0; border-bottom: 1px solid #e6e8ed; font-size: 15px; }
 .wrow span:nth-child(2), .wrow b { text-align: right; }
 .wrow.head { border-bottom-color: #c8ccd5; }
@@ -287,21 +287,21 @@ html[data-style="glass"] .pyr .n-blue, html[data-style="blueprint"] .pyr .n-blue
 .periods { display: flex; flex-wrap: wrap; gap: 6px; padding: 2px 2px 4px; }
 .period { display: flex; flex-direction: column; align-items: center; gap: 1px; min-height: 0; padding: 6px 8px; border-radius: 10px; background: #f3f4f7; color: #303030; font-size: 12px; line-height: 1.2; }
 .period b { font-size: 18px; }
-.period .muted { color: #8a8f9c; }
+.period .muted { color: #6b7080; }
 .period.active { background: var(--accent); color: var(--accent-text); }
-.period.active .muted { color: #4a3b12; }
+.period.active .muted { color: inherit; opacity: .78; }
 .ynav { flex-wrap: nowrap; justify-content: space-between; gap: 8px; padding: 0 2px 6px; }
-.ynote { flex: 1; min-width: 0; text-align: center; margin: 0; color: #8a8f9c; }
+.ynote { flex: 1; min-width: 0; text-align: center; margin: 0; color: #6b7080; }
 .datebox { flex: 1; min-width: 0; min-height: 36px; height: 36px; font: inherit; font-size: 15px; border-radius: 10px; border: 1px solid #e1e3e9; background: #f3f4f7; color: #22252e; padding: 0 8px; }
 /* One table like the paid tool's: period + formula, then value / aura / shadow for the human self and the psychic self */
 .yrows { display: grid; grid-template-columns: minmax(92px, 1.2fr) repeat(6, minmax(36px, 1fr)); font-size: 13px; color: #303030; margin: 0 -2px; }
 .yrows > div { padding: 5px 2px; border-bottom: 1px solid #eceef2; display: flex; flex-direction: column; justify-content: center; min-height: 42px; }
-.yrows .yh { color: #8a8f9c; font-size: 10px; text-transform: uppercase; letter-spacing: .04em; min-height: 0; text-align: center; padding-top: 2px; padding-bottom: 2px; }
+.yrows .yh { color: #6b7080; font-size: 10px; text-transform: uppercase; letter-spacing: .04em; min-height: 0; text-align: center; padding-top: 2px; padding-bottom: 2px; }
 .yrows .yg { grid-column: span 3; font-weight: 700; color: #5f7990; border-bottom: 0; }
 .yrows .yg:first-child { grid-column: span 1; }
 .yrows .yh.ps { background: #eef4f8; }
 .yrows .ydate b { font-weight: 600; font-size: 12px; }
-.yrows .ydate span { color: #8a8f9c; font-size: 10px; line-height: 1.15; }
+.yrows .ydate span { color: #6b7080; font-size: 10px; line-height: 1.15; }
 .yrows .yv { align-items: center; text-align: center; font: 600 14px/1.15 "Open Sans", system-ui, sans-serif; cursor: pointer; }
 .yrows .yv.num { background: #4d5a6b; color: #fff; font-weight: 700; }
 .yrows .yv.aura { color: #5f7990; font-weight: 500; }
@@ -319,7 +319,7 @@ html[data-style="glass"] .pyr .n-blue, html[data-style="blueprint"] .pyr .n-blue
 .ondate .onhead { color: #22252e; }
 /* the row we are in: a gold band with a gold edge, the number cells gold, "Now" over the date (owner 2026-11-09) */
 .yrows .now { box-shadow: inset 0 3px 0 #e0a528, inset 0 -3px 0 #e0a528, inset 0 0 0 100px rgba(240, 182, 74, .42); }
-.yrows .yv.num.now { background: var(--accent); color: #1b1f2a; }
+.yrows .yv.num.now { background: var(--accent); color: var(--accent-text); }
 .yrows .yv.ps.num.now { background: #f6d48e; color: #1b1f2a; }
 .nowtag { display: inline-block; align-self: flex-start; font-style: normal; font-size: 10px; font-weight: 800; padding: 1px 6px; border-radius: 6px; background: #e0a528; color: #1b1f2a; margin-bottom: 2px; }
 .period { position: relative; }
@@ -371,7 +371,7 @@ html[data-style="glass"] .pyr .n-blue, html[data-style="blueprint"] .pyr .n-blue
 .reading .head { display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap; }
 .reading .head b { font-size: 20px; }
 .reading .head .nm { color: #5f7990; font-weight: 600; }
-.reading .head .pos { color: #8a8f9c; font-size: 12px; text-transform: uppercase; letter-spacing: .06em; margin-left: auto; text-align: right; }
+.reading .head .pos { color: #6b7080; font-size: 12px; text-transform: uppercase; letter-spacing: .06em; margin-left: auto; text-align: right; }
 .reading p { margin: 6px 0 0; font-size: 14px; line-height: 1.4; }
 .reading.yes { background: #eef8f1; } .reading.no { background: #f3f3f5; }
 .codes { display: flex; gap: 6px; flex-wrap: wrap; margin: 8px 0; }
@@ -381,7 +381,7 @@ html[data-style="glass"] .pyr .n-blue, html[data-style="blueprint"] .pyr .n-blue
 .bignum { display: flex; align-items: baseline; gap: 10px; padding: 6px 4px; color: #303030; flex-wrap: wrap; }
 .bignum b { font-size: 34px; }
 .bignum .nm { font-size: 18px; color: #b8860b; font-weight: 600; }
-.bignum .ty { color: #8a8f9c; font-size: 13px; margin-left: auto; text-align: right; }
+.bignum .ty { color: #6b7080; font-size: 13px; margin-left: auto; text-align: right; }
 .numsheet { max-height: 75vh; overflow: auto; }
 .numsheet h3 { font-size: 20px; }
 .numsheet p { margin: 4px 0 8px; font-size: 15px; line-height: 1.45; }
@@ -395,11 +395,11 @@ html[data-style="glass"] .pyr .n-blue, html[data-style="blueprint"] .pyr .n-blue
 /* big diamond */
 .bigd { color: #303030; }
 .bigd .level { background: #f6f7f9; border-radius: 12px; padding: 6px 6px 4px; margin-bottom: 8px; }
-.bigd .lv { font: 700 11px/1.2 system-ui; letter-spacing: .1em; text-transform: uppercase; color: #8a8f9c; padding: 2px 4px 6px; display: flex; justify-content: space-between; gap: 8px; }
-.bigd .lv .r { color: #8a8f9c; font-weight: 500; letter-spacing: 0; text-transform: none; text-align: right; }
+.bigd .lv { font: 700 11px/1.2 system-ui; letter-spacing: .1em; text-transform: uppercase; color: #6b7080; padding: 2px 4px 6px; display: flex; justify-content: space-between; gap: 8px; }
+.bigd .lv .r { color: #6b7080; font-weight: 500; letter-spacing: 0; text-transform: none; text-align: right; }
 .bigd .trio { display: grid; grid-template-columns: 1fr 1.35fr 1fr; align-items: end; gap: 2px; }
 .bigd .side { text-align: center; }
-.bigd .side .lab, .bigd .unb .lab { font-size: 10px; color: #8a8f9c; text-align: center; }
+.bigd .side .lab, .bigd .unb .lab { font-size: 10px; color: #6b7080; text-align: center; }
 .bigd .unb { display: flex; justify-content: space-between; padding: 0 6px; margin-top: -4px; }
 .bigd .unb .lab { color: #b07c7c; }
 .bigd .who { display: flex; justify-content: space-between; font-size: 13px; color: #5f7990; font-weight: 600; padding: 0 10px 4px; }
@@ -424,7 +424,7 @@ html[data-style="glass"] .pyr .n-blue, html[data-style="blueprint"] .pyr .n-blue
 .wlabel.tl { text-align: left; padding: 8px 2px 6px; }
 .pricebox { display: flex; gap: 8px; align-items: center; }
 .pricebox input { font: 700 24px system-ui; min-height: 52px; height: 52px; border-radius: 12px; border: 1px solid #e1e3e9; background: #f3f4f7; color: #22252e; padding: 0 12px; width: 100%; }
-.pricebox .cur { font-size: 24px; font-weight: 700; color: #8a8f9c; }
+.pricebox .cur { font-size: 24px; font-weight: 700; color: #6b7080; }
 .prices { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
 .prow { display: flex; flex-direction: column; align-items: flex-start; gap: 4px; background: #f6f7f9; border: 0; border-radius: 12px; padding: 10px 12px; color: #303030; cursor: pointer; font-family: inherit; text-align: left; min-width: 0; }
 .prow b { font-size: 22px; }
@@ -494,7 +494,7 @@ html.light .tscreen .reading .rate { margin-left: auto; }
 .psytog { min-height: 32px; padding: 0 12px; font-size: 13px; border-radius: 16px; background: #fff; border: 1px solid #dcdfe7; color: #1d2130; margin-left: auto; }
 .why { border-radius: 14px; padding: 10px 12px 8px; margin: 10px 0 4px; background: #fff; border: 1px solid #e6e8f0; }
 .why .head { display: flex; align-items: center; gap: 10px; }
-.why .head .pos { color: #8e98b4; font-size: 12px; text-transform: uppercase; letter-spacing: .06em; }
+.why .head .pos { color: #636d8a; font-size: 12px; text-transform: uppercase; letter-spacing: .06em; }
 .why ul { margin: 6px 0 0; padding-left: 18px; font-size: 14px; line-height: 1.4; color: #3a3f52; }
 .why li { margin: 2px 0; }
 .why.beware { background: #fff5f5; border-color: #f3cdcd; } .why.super { background: #fffbea; border-color: #ecd27a; } .why.good { background: #f3faf5; border-color: #cfe8d6; }
@@ -539,11 +539,11 @@ html.light .tscreen .reading .rate { margin-left: auto; }
 .useday .head .pos { text-transform: none; letter-spacing: 0; font-size: 13px; }
 .useday .qword { font-weight: 700; color: #b8860b; }
 .useitem { margin-top: 8px; }
-.useitem b { font-size: 12px; text-transform: uppercase; letter-spacing: .06em; color: #8a8f9c; font-weight: 600; }
+.useitem b { font-size: 12px; text-transform: uppercase; letter-spacing: .06em; color: #6b7080; font-weight: 600; }
 .useitem p { margin-top: 2px; }
 .why p.use { margin: 6px 0 0; font-size: 14px; color: #1d2130; font-weight: 600; }
-.daykw { margin: 8px 10px 0; font-size: 14px; line-height: 1.35; color: #e9edf7; }
-.daykw.muted { color: #aab3cc; margin-top: 2px; }
+.daykw { margin: 8px 10px 0; font-size: 14px; line-height: 1.35; color: var(--text); }
+.daykw.muted { color: var(--muted); margin-top: 2px; }
 .dayfull .useday { margin: 10px 8px; }
 /* compare: "Compare" button in the viewer, banner on Browse, two-pane screen */
 .vbtn { pointer-events: auto; min-height: 40px; padding: 0 14px; border-radius: 20px; background: rgba(40,40,50,.75); color: #fff; font-size: 15px; white-space: nowrap; max-width: 48vw; overflow: hidden; text-overflow: ellipsis; display: inline-block; line-height: 40px; }
@@ -637,10 +637,10 @@ html.day .bignum { flex-wrap: nowrap; } html.day .bignum .ty { max-width: 42%; w
 .pt-pricebox:focus-within { border-color: var(--blue); }
 .pt-pricebox .cur { font-size: 28px; }
 .pricebox.pt-pricebox input { font: 700 30px system-ui; height: 100%; min-height: 0; border: 0; border-radius: 0; background: transparent; padding: 0; font-variant-numeric: tabular-nums; }
-.pt-hint { margin: 12px 4px 0; color: #8a8f9c; font-size: 14px; line-height: 1.45; }
+.pt-hint { margin: 12px 4px 0; color: #6b7080; font-size: 14px; line-height: 1.45; }
 .pt-box { background: #f6f7f9; border-radius: 14px; padding: 14px; margin-top: 10px; color: #303030; }
 .pt-sum { margin-top: 12px; }
-.pt-label { color: #8a8f9c; font-size: 12px; text-transform: uppercase; letter-spacing: .06em; }
+.pt-label { color: #6b7080; font-size: 12px; text-transform: uppercase; letter-spacing: .06em; }
 .pt-sumrow { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
 .pt-sumnum { min-width: 0; cursor: pointer; }
 .pt .pt-sumnum .bignum, .pt .pt-vibe .bignum { padding: 0; gap: 10px; }
@@ -661,11 +661,11 @@ html.day .bignum { flex-wrap: nowrap; } html.day .bignum .ty { max-width: 42%; w
 .pt-stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-top: 1px solid #e6e8ee; }
 .pt-stats > div { display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 10px 4px; }
 .pt-stats > div + div { border-left: 1px solid #e6e8ee; }
-.pt-stats span { color: #8a8f9c; font-size: 12px; }
+.pt-stats span { color: #6b7080; font-size: 12px; }
 .pt-stats b { font-size: 18px; color: #303030; }
 .pt-stats b.ok { color: #2fa64a; }
 .pt-stats b.err { color: #c43c3c; }
-.pt-ratio { margin: 0 0 10px; text-align: center; font-size: 12px; color: #8a8f9c; }
+.pt-ratio { margin: 0 0 10px; text-align: center; font-size: 12px; color: #6b7080; }
 .pt .wlabel.pt-section { padding: 22px 4px 8px; }
 .pt .bookex.pt-ex { margin: 0 0 8px; padding: 10px 12px; border-radius: 12px; background: #eef8f1; line-height: 1.4; }
 .pt-cards { display: flex; flex-direction: column; gap: 8px; }
@@ -687,7 +687,7 @@ html.day .bignum { flex-wrap: nowrap; } html.day .bignum .ty { max-width: 42%; w
 .pt-sub { margin-top: 10px; padding-top: 8px; border-top: 1px solid #e6e8ee; }
 .pt-sheet .pt-sub, .pt-sheet .pt-subhead { margin-top: 14px; }
 .pt-subhead { display: flex; align-items: baseline; gap: 6px; flex-wrap: wrap; }
-.pt-subhead > span:first-child { color: #8a8f9c; font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: .06em; }
+.pt-subhead > span:first-child { color: #6b7080; font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: .06em; }
 .pt-subnote { color: #5f7990; font-size: 13px; font-weight: 600; }
 .pt .pt-card .pt-sub p { margin-top: 4px; }
 .pt .pt-card .pt-sub .codes { margin: 6px 0 0; }
@@ -713,7 +713,7 @@ html.day .bignum { flex-wrap: nowrap; } html.day .bignum .ty { max-width: 42%; w
 .pt-fits .codes span { padding: 4px 10px; }
 /* Find a Price */
 .pt .picks.pt-box { padding: 12px; gap: 10px; margin-top: 0; }
-.pt .pick .muted { color: #8a8f9c; font-size: 13px; }
+.pt .pick .muted { color: #6b7080; font-size: 13px; }
 .pt .pickbox { border-radius: 10px; }
 .pt-vibe { padding: 16px 4px 4px; }
 .pt-words { font-size: 14px; color: #5f7990; font-weight: 600; margin-top: 2px; }
@@ -723,7 +723,7 @@ html.day .bignum { flex-wrap: nowrap; } html.day .bignum .ty { max-width: 42%; w
 .pt-example { min-height: 36px; padding: 0 12px; border-radius: 18px; background: #eef8f1; color: #1f6b3a; font-size: 14px; font-weight: 600; text-align: left; }
 .pt-listhead { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 20px 4px 8px; }
 .pt .pt-listhead .wlabel { padding: 0; }
-.pt-legend { display: flex; gap: 8px; font-size: 12px; color: #8a8f9c; }
+.pt-legend { display: flex; gap: 8px; font-size: 12px; color: #6b7080; }
 .pt-legend span { display: flex; align-items: center; gap: 4px; }
 .pt-legend i { display: block; width: 8px; height: 8px; border-radius: 4px; }
 .pt-legend i.g { background: #2fa64a; }
@@ -734,7 +734,7 @@ html.day .bignum { flex-wrap: nowrap; } html.day .bignum .ty { max-width: 42%; w
 .pt .prow b { color: #22252e; font-variant-numeric: tabular-nums; }
 .pt .prow .top { padding: 3px 8px; }
 .pt .prow .inbook { font-size: 11px; font-weight: 700; color: #1f6b3a; background: #eef8f1; padding: 2px 6px; border-radius: 8px; }
-.pt-foot { margin: 14px 4px 0; color: #8a8f9c; font-size: 13px; line-height: 1.45; }
+.pt-foot { margin: 14px 4px 0; color: #6b7080; font-size: 13px; line-height: 1.45; }
 
 /* What a number means where it sits (public/meaning.js): the page a tap on a drawn number opens. */
 .nscope .n-hit { cursor: pointer; }
@@ -747,7 +747,7 @@ html.day .bignum { flex-wrap: nowrap; } html.day .bignum .ty { max-width: 42%; w
 .mshow { background: var(--panel2); color: var(--text); min-height: 40px; padding: 0 14px; border-radius: 14px; font-size: 15px; }
 .mcard { background: var(--panel); color: var(--text); border-radius: var(--radius); padding: 10px 12px; margin-bottom: 10px; }
 .mcard p { margin: 0 0 8px; font-size: 16px; line-height: 1.45; } .mcard p:last-child { margin-bottom: 0; }
-.mfrom { font-size: 12px; color: #8a8f9c; letter-spacing: .02em; margin-bottom: 6px; }
+.mfrom { font-size: 12px; color: #6b7080; letter-spacing: .02em; margin-bottom: 6px; }
 .nscope .n-sel { fill: rgba(47, 111, 235, .12); stroke: #2f6feb; stroke-width: 3; pointer-events: none; }
 .mrel { margin: 18px 0 6px; padding-top: 14px; border-top: 1px solid var(--panel2); }
 .mrel-t { font-size: 19px; font-weight: 700; }
@@ -759,8 +759,8 @@ html.day .bignum { flex-wrap: nowrap; } html.day .bignum .ty { max-width: 42%; w
 .mpairnote { margin: -2px 0 8px; line-height: 1.4; }
 .mbits ul { margin: 0; padding-left: 20px; }
 .mbits li { font-size: 16px; line-height: 1.4; margin: 0 0 7px; }
-.mcite { font-size: 12px; color: #8a8f9c; white-space: nowrap; margin-left: 6px; }
-.mbits-from { font-size: 12px; color: #8a8f9c; letter-spacing: .02em; padding: 4px 0 6px; border-top: 1px solid #eceef2; margin-top: 6px; }
+.mcite { font-size: 12px; color: #6b7080; white-space: nowrap; margin-left: 6px; }
+.mbits-from { font-size: 12px; color: #6b7080; letter-spacing: .02em; padding: 4px 0 6px; border-top: 1px solid #eceef2; margin-top: 6px; }
 .mmore { background: none; color: var(--muted); min-height: 40px; padding: 0 4px; font-size: 15px; margin: 0 0 8px; }
 .mwords[hidden] { display: none; }
 /* Meaning page (owner 2026-11-20): every part has its own color (band, jump-chip dot, bullets); one point shape. */
@@ -997,7 +997,7 @@ span.ns-pill { display: inline-flex; align-items: center; background: none; padd
 /* House Number, Phone and Domain, Business Words (2026-10-20): the Price Tool's shapes, plus a few of their own. */
 .pt-formula { margin: 6px 4px 0; font-size: 14px; color: #5f7990; font-weight: 600; font-variant-numeric: tabular-nums; }
 .pt-quote { margin: 6px 0 0; font-size: 15px; line-height: 1.45; color: #303030; }
-.pt-quote.muted { color: #8a8f9c; font-size: 14px; }
+.pt-quote.muted { color: #6b7080; font-size: 14px; }
 .house-in input { width: 100%; min-height: 40px; font-size: 15px; border-radius: 10px; border: 1px solid #e1e3e9; background: #f3f4f7; color: #22252e; padding: 0 10px; }
 .house-in .dmy input { padding: 0 8px; font-size: 14px; }
 .togglerow .linkbtn.right { margin-left: auto; }
@@ -1008,7 +1008,7 @@ span.ns-pill { display: inline-flex; align-items: center; background: none; padd
 .wordrows { display: flex; flex-direction: column; gap: 6px; }
 .wordrow { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; align-items: center; gap: 10px; min-height: 44px; padding: 6px 12px; border-radius: 12px; background: #f6f7f9; color: #303030; font-family: inherit; text-align: left; }
 .wordrow .wword { font-size: 17px; font-weight: 700; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.wordrow .wkv, .wkv { font-size: 12px; color: #8a8f9c; white-space: nowrap; }
+.wordrow .wkv, .wkv { font-size: 12px; color: #6b7080; white-space: nowrap; }
 .wtop { font-size: 12px; font-weight: 700; padding: 4px 8px; border-radius: 10px; white-space: nowrap; }
 .wtop.g { background: #d9f3e1; color: #1f6b3a; } .wtop.y { background: #fff3d6; color: #7a5200; } .wtop.r { background: #fde8e8; color: #9b2c2c; }
 .wtitle { margin: 4px 0; font-size: 14px; line-height: 1.4; }
@@ -1020,7 +1020,7 @@ span.ns-pill { display: inline-flex; align-items: center; background: none; padd
 
 /* Find a Date, Plan With Year Rows, Famous People (2026-10-20). White-page tools, like the Price Tool. */
 .pt-purpose { margin: 2px 4px 6px; font-size: 14px; line-height: 1.4; color: #303030; }
-.pt-purpose span { color: #8a8f9c; }
+.pt-purpose span { color: #6b7080; }
 .pt-fitnote { margin: 4px 4px 2px; line-height: 1.4; }
 .fdrows { display: flex; flex-direction: column; gap: 8px; margin-top: 8px; }
 .fdrow { display: grid; grid-template-columns: 84px minmax(0, 1fr) auto; gap: 10px; align-items: center; padding: 8px 10px 8px 6px; border-radius: 12px; background: #f6f7f9; color: #303030; cursor: pointer; }
@@ -1035,7 +1035,7 @@ span.ns-pill { display: inline-flex; align-items: center; background: none; padd
 .tscreen .chip.warn { background: #fde8e8; color: #9b2c2c; font-weight: 700; }
 .planwho { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; margin: 0 2px 8px; font-size: 15px; color: #303030; }
 .planwho b { font-size: 17px; }
-.planwho span { color: #8a8f9c; }
+.planwho span { color: #6b7080; }
 .planwho a { color: #5f7990; margin-left: auto; }
 .plancard { margin-top: 10px; }
 .planfound { margin: 6px 0 10px; }
@@ -1043,7 +1043,7 @@ span.ns-pill { display: inline-flex; align-items: center; background: none; padd
 .hitrow .hn { font: 700 17px/1 "Open Sans", system-ui, sans-serif; color: #1f6b3a; }
 .hitrow.difficult .hn { color: #9b2c2c; }
 .hitrow .hw { font-size: 14px; color: #303030; line-height: 1.3; }
-.hitrow .hw span { display: block; color: #8a8f9c; font-size: 12px; margin-top: 1px; }
+.hitrow .hw span { display: block; color: #6b7080; font-size: 12px; margin-top: 1px; }
 .hitrow.on { box-shadow: inset 0 0 0 2px var(--accent); }
 .yrows .hit { box-shadow: inset 0 0 0 100px rgba(240, 182, 74, .16); }
 .yrows .now.hit { box-shadow: inset 0 0 0 100px rgba(240, 182, 74, .3); }
@@ -1057,13 +1057,13 @@ span.ns-pill { display: inline-flex; align-items: center; background: none; padd
 .famrow .place.top { background: #d9f3e1; color: #1f6b3a; }
 .famrow .fgcol { display: flex; flex-direction: column; min-width: 0; }
 .famrow .fg { font-size: 16px; font-weight: 700; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.famrow .fs { font-size: 12px; color: #8a8f9c; }
+.famrow .fs { font-size: 12px; color: #6b7080; }
 .famrow .fdays { font-size: 13px; color: #5f7990; font-weight: 600; white-space: nowrap; }
 .famname { font-size: 24px; font-weight: 700; color: #303030; margin-top: 2px; }
 .famdays { display: flex; flex-wrap: wrap; gap: 8px; margin: 6px 0 10px; }
 .famday { display: flex; flex-direction: column; align-items: center; min-width: 66px; padding: 8px 10px; border-radius: 12px; background: #fff; color: #303030; border: 1px solid #e1e3e9; font: inherit; }
 .famday b { font-size: 20px; }
-.famday span { font-size: 11px; color: #8a8f9c; white-space: nowrap; }
+.famday span { font-size: 11px; color: #6b7080; white-space: nowrap; }
 .pt-vault { display: inline-block; margin-top: 10px; font-weight: 600; color: #5f7990; }
 .tscreen input[type=search] { width: 100%; min-height: 40px; font-size: 15px; border-radius: 10px; border: 1px solid #e1e3e9; background: #f3f4f7; color: #22252e; padding: 0 10px; margin-bottom: 6px; -webkit-appearance: none; appearance: none; }
 .pt-switch.three .pt-tab { font-size: 15px; padding: 0 6px; white-space: nowrap; }
@@ -1421,9 +1421,11 @@ html[data-style]:not([data-style="classic"]) .cell { border: 1px solid var(--lin
 html[data-style]:not([data-style="classic"]) input::placeholder { color: var(--muted); opacity: 1; }
 .ins-big:has(+ .ins-headbox) { white-space: nowrap; }
 
-/* The day pages (Today, Coming Days) keep their own light page in every look: the light colors come back with it,
+/* The day pages (Today, Coming Days) keep their own light page in every look: the light colors come back with it
+   (and with the white tool pages in Classic Dark: its pale gray text was unreadable on white, owner 2026-12-04),
    or a dark look's pale text vanishes on the light page (seen 2026-11-23: "Today in Arizona" unreadable). */
-html.day[data-style="classic"], html.day[data-style="light"] {
+html.day[data-style="classic"], html.day[data-style="light"], html.light[data-style="classic"],
+html[data-style="classic"] .dayfull, html[data-style="light"] .dayfull, html[data-style="classic"] .wcard {
   --bg: #f3f4f8; --panel: #ffffff; --panel2: #e6e8f0; --text: #1d2130; --muted: #5f6475;
   --accent: #f0b64a; --accent-text: #1b1f2a; --blue: #2e6fd0; --green: #1f7a38; --red: #c43c3c;
   --chip-pos: #d7e4f3; --chip-num: #f6e9c4; --chip-name: #e6e8f0;
@@ -1506,6 +1508,20 @@ html.day[data-style="classic"], html.day[data-style="light"] {
 .pm-note { margin: 8px 2px 0; }
 .pm-results + .grid, .pm-results ~ .grid { margin-top: 12px; }
 
+/* The full-screen day in the dark looks sits on the look's own ground, like Today under it: it was a pale page with
+   the look's white text on it, nothing readable (owner 2026-12-04). */
+html[data-style="glass"] .dayfull, html[data-style="blueprint"] .dayfull { background: var(--sheet); color: var(--text); }
+
+/* A card that holds a drawn chart stays white in the dark looks (charts stay on white): on the look's dark panel the
+   chart's own gray and black numbers were lost (owner 2026-12-04). */
+html[data-style="glass"] .wcard:has(> .nscope), html[data-style="blueprint"] .wcard:has(> .nscope) { background: #fff; color: #303030; }
+html[data-style="glass"] .wcard:has(> .nscope) .wlabel, html[data-style="blueprint"] .wcard:has(> .nscope) .wlabel { color: #6b7080; }
+
+/* The pyramid on a dark look: a tense number gets a red tint behind it and the reds are lifted, or "12/3" in dull red
+   on a gray patch could not be read (owner 2026-12-04). The shades keep their order. */
+html[data-style="glass"] .pyr .tense, html[data-style="blueprint"] .pyr .tense { background: rgba(255, 96, 96, .2); }
+html[data-style="glass"] .pyr span[class*="n-r"], html[data-style="blueprint"] .pyr span[class*="n-r"] { filter: brightness(1.5); }
+
 /* ===== GENERATED by tools/make-look-colors.mjs: dark looks for fixed colors. Do not edit by hand. ===== */
 :where(html[data-style="glass"]) .qfields input, :where(html[data-style="blueprint"]) .qfields input { background-color: var(--panel); border: 1px solid var(--line); color: var(--text); }
 :where(html[data-style="glass"]) .qfields .iconbtn, :where(html[data-style="blueprint"]) .qfields .iconbtn { background-color: var(--panel); color: var(--text); }
@@ -1514,45 +1530,42 @@ html.day[data-style="classic"], html.day[data-style="light"] {
 :where(html[data-style="glass"]) .cmenu-item, :where(html[data-style="blueprint"]) .cmenu-item { color: var(--text); }
 :where(html[data-style="glass"]) .cmenu-item:active, :where(html[data-style="blueprint"]) .cmenu-item:active { background-color: var(--panel); }
 :where(html[data-style="glass"]) .wcard, :where(html[data-style="blueprint"]) .wcard { background-color: var(--panel); color: var(--text); }
-:where(html[data-style="glass"]) .wlabel, :where(html[data-style="blueprint"]) .wlabel { color: var(--muted); }
+:where(html[data-style="glass"]) .wlabel, :where(html[data-style="blueprint"]) .wlabel { color: var(--text); }
 :where(html[data-style="glass"]) .pyr-row span, :where(html[data-style="blueprint"]) .pyr-row span { color: var(--text); }
 :where(html[data-style="glass"]) .pyr-row.letters span, :where(html[data-style="blueprint"]) .pyr-row.letters span { color: var(--text); }
 :where(html[data-style="glass"]) .pyr .tense, :where(html[data-style="blueprint"]) .pyr .tense { background-color: var(--panel); }
 :where(html[data-style="glass"]) .pyr .top-tense, :where(html[data-style="blueprint"]) .pyr .top-tense { background-color: rgba(255, 163, 0, 0.2); }
 :where(html[data-style="glass"]) .verdict, :where(html[data-style="blueprint"]) .verdict { border-top: 1px solid var(--line); }
-:where(html[data-style="glass"]) .verdict .muted, :where(html[data-style="blueprint"]) .verdict .muted { color: var(--muted); }
+:where(html[data-style="glass"]) .verdict .muted, :where(html[data-style="blueprint"]) .verdict .muted { color: var(--text); }
 :where(html[data-style="glass"]) .verdict b, :where(html[data-style="blueprint"]) .verdict b { color: var(--text); }
 :where(html[data-style="glass"]) .verdict b.ok, :where(html[data-style="blueprint"]) .verdict b.ok { color: rgb(161, 215, 174); }
 :where(html[data-style="glass"]) .verdict b.err, :where(html[data-style="blueprint"]) .verdict b.err { color: rgb(228, 167, 167); }
 :where(html[data-style="glass"]) .linkbtn, :where(html[data-style="blueprint"]) .linkbtn { color: rgb(183, 195, 205); }
 :where(html[data-style="glass"]) .wtable, :where(html[data-style="blueprint"]) .wtable { background-color: var(--panel); color: var(--text); }
-:where(html[data-style="glass"]) .wtable .muted, :where(html[data-style="blueprint"]) .wtable .muted { color: var(--muted); }
+:where(html[data-style="glass"]) .wtable .muted, :where(html[data-style="blueprint"]) .wtable .muted { color: var(--text); }
 :where(html[data-style="glass"]) .wrow, :where(html[data-style="blueprint"]) .wrow { border-bottom: 1px solid var(--line); }
 :where(html[data-style="glass"]) .period, :where(html[data-style="blueprint"]) .period { background-color: var(--panel); color: var(--text); }
-:where(html[data-style="glass"]) .period .muted, :where(html[data-style="blueprint"]) .period .muted { color: var(--muted); }
-:where(html[data-style="glass"]) .period.active .muted, :where(html[data-style="blueprint"]) .period.active .muted { color: var(--text); }
-:where(html[data-style="glass"]) .ynote, :where(html[data-style="blueprint"]) .ynote { color: var(--muted); }
+:where(html[data-style="glass"]) .period .muted, :where(html[data-style="blueprint"]) .period .muted { color: var(--text); }
+:where(html[data-style="glass"]) .ynote, :where(html[data-style="blueprint"]) .ynote { color: var(--text); }
 :where(html[data-style="glass"]) .datebox, :where(html[data-style="blueprint"]) .datebox { border: 1px solid var(--line); background-color: var(--panel); color: var(--text); }
 :where(html[data-style="glass"]) .yrows, :where(html[data-style="blueprint"]) .yrows { color: var(--text); }
 :where(html[data-style="glass"]) .yrows > div, :where(html[data-style="blueprint"]) .yrows > div { border-bottom: 1px solid var(--line); }
-:where(html[data-style="glass"]) .yrows .yh, :where(html[data-style="blueprint"]) .yrows .yh { color: var(--muted); }
+:where(html[data-style="glass"]) .yrows .yh, :where(html[data-style="blueprint"]) .yrows .yh { color: var(--text); }
 :where(html[data-style="glass"]) .yrows .yg, :where(html[data-style="blueprint"]) .yrows .yg { color: rgb(183, 195, 205); }
 :where(html[data-style="glass"]) .yrows .yh.ps, :where(html[data-style="blueprint"]) .yrows .yh.ps { background-color: var(--panel); }
-:where(html[data-style="glass"]) .yrows .ydate span, :where(html[data-style="blueprint"]) .yrows .ydate span { color: var(--muted); }
+:where(html[data-style="glass"]) .yrows .ydate span, :where(html[data-style="blueprint"]) .yrows .ydate span { color: var(--text); }
 :where(html[data-style="glass"]) .yrows .yv.aura, :where(html[data-style="blueprint"]) .yrows .yv.aura { color: rgb(183, 195, 205); }
 :where(html[data-style="glass"]) .yrows .yv.ps, :where(html[data-style="blueprint"]) .yrows .yv.ps { background-color: var(--panel); color: rgb(183, 195, 205); }
 :where(html[data-style="glass"]) .yrows .yv.ps.num, :where(html[data-style="blueprint"]) .yrows .yv.ps.num { background-color: var(--panel2); color: rgb(161, 179, 192); }
 :where(html[data-style="glass"]) .ondate .onum, :where(html[data-style="blueprint"]) .ondate .onum { background-color: var(--panel); color: var(--text); }
 :where(html[data-style="glass"]) .ondate .onhead, :where(html[data-style="blueprint"]) .ondate .onhead { color: var(--text); }
-:where(html[data-style="glass"]) .yrows .yv.num.now, :where(html[data-style="blueprint"]) .yrows .yv.num.now { color: var(--text); }
 :where(html[data-style="glass"]) .yrows .yv.ps.num.now, :where(html[data-style="blueprint"]) .yrows .yv.ps.num.now { background-color: rgba(219, 83, 0, 0.2); color: var(--text); }
-:where(html[data-style="glass"]) .nowtag, :where(html[data-style="blueprint"]) .nowtag { color: var(--text); }
 :where(html[data-style="glass"]) .tscreen, :where(html[data-style="blueprint"]) .tscreen { color: var(--text); }
 :where(html[data-style="glass"]) .ttop .btn, :where(html[data-style="glass"]) .ttop .iconbtn, :where(html[data-style="blueprint"]) .ttop .btn, :where(html[data-style="blueprint"]) .ttop .iconbtn { background-color: var(--panel); color: var(--text); }
 :where(html[data-style="glass"]) .tscreen .chip.off, :where(html[data-style="blueprint"]) .tscreen .chip.off { background-color: var(--panel); color: var(--text); }
 :where(html[data-style="glass"]) .reading, :where(html[data-style="blueprint"]) .reading { background-color: var(--panel); color: var(--text); }
 :where(html[data-style="glass"]) .reading .head .nm, :where(html[data-style="blueprint"]) .reading .head .nm { color: rgb(183, 195, 205); }
-:where(html[data-style="glass"]) .reading .head .pos, :where(html[data-style="blueprint"]) .reading .head .pos { color: var(--muted); }
+:where(html[data-style="glass"]) .reading .head .pos, :where(html[data-style="blueprint"]) .reading .head .pos { color: var(--text); }
 :where(html[data-style="glass"]) .reading.yes, :where(html[data-style="blueprint"]) .reading.yes { background-color: var(--panel); }
 :where(html[data-style="glass"]) .reading.no, :where(html[data-style="blueprint"]) .reading.no { background-color: var(--panel); }
 :where(html[data-style="glass"]) .codes span, :where(html[data-style="blueprint"]) .codes span { background-color: var(--panel); color: rgb(154, 188, 166); }
@@ -1560,12 +1573,12 @@ html.day[data-style="classic"], html.day[data-style="light"] {
 :where(html[data-style="glass"]) .codes span.soft, :where(html[data-style="blueprint"]) .codes span.soft { background-color: var(--panel); color: var(--text); }
 :where(html[data-style="glass"]) .bignum, :where(html[data-style="blueprint"]) .bignum { color: var(--text); }
 :where(html[data-style="glass"]) .bignum .nm, :where(html[data-style="blueprint"]) .bignum .nm { color: rgb(223, 201, 145); }
-:where(html[data-style="glass"]) .bignum .ty, :where(html[data-style="blueprint"]) .bignum .ty { color: var(--muted); }
+:where(html[data-style="glass"]) .bignum .ty, :where(html[data-style="blueprint"]) .bignum .ty { color: var(--text); }
 :where(html[data-style="glass"]) .bigd, :where(html[data-style="blueprint"]) .bigd { color: var(--text); }
 :where(html[data-style="glass"]) .bigd .level, :where(html[data-style="blueprint"]) .bigd .level { background-color: var(--panel); }
-:where(html[data-style="glass"]) .bigd .lv, :where(html[data-style="blueprint"]) .bigd .lv { color: var(--muted); }
-:where(html[data-style="glass"]) .bigd .lv .r, :where(html[data-style="blueprint"]) .bigd .lv .r { color: var(--muted); }
-:where(html[data-style="glass"]) .bigd .side .lab, :where(html[data-style="glass"]) .bigd .unb .lab, :where(html[data-style="blueprint"]) .bigd .side .lab, :where(html[data-style="blueprint"]) .bigd .unb .lab { color: var(--muted); }
+:where(html[data-style="glass"]) .bigd .lv, :where(html[data-style="blueprint"]) .bigd .lv { color: var(--text); }
+:where(html[data-style="glass"]) .bigd .lv .r, :where(html[data-style="blueprint"]) .bigd .lv .r { color: var(--text); }
+:where(html[data-style="glass"]) .bigd .side .lab, :where(html[data-style="glass"]) .bigd .unb .lab, :where(html[data-style="blueprint"]) .bigd .side .lab, :where(html[data-style="blueprint"]) .bigd .unb .lab { color: var(--text); }
 :where(html[data-style="glass"]) .bigd .unb .lab, :where(html[data-style="blueprint"]) .bigd .unb .lab { color: rgb(219, 196, 196); }
 :where(html[data-style="glass"]) .bigd .who, :where(html[data-style="blueprint"]) .bigd .who { color: rgb(183, 195, 205); }
 :where(html[data-style="glass"]) .nftable, :where(html[data-style="blueprint"]) .nftable { background-color: var(--panel); border: 1px solid var(--line); }
@@ -1574,7 +1587,7 @@ html.day[data-style="classic"], html.day[data-style="light"] {
 :where(html[data-style="glass"]) .numrow button, :where(html[data-style="blueprint"]) .numrow button { background-color: var(--panel); color: var(--text); }
 :where(html[data-style="glass"]) .tscreen input.numin, :where(html[data-style="blueprint"]) .tscreen input.numin { border: 1px solid var(--line); background-color: var(--panel); color: var(--text); }
 :where(html[data-style="glass"]) .pricebox input, :where(html[data-style="blueprint"]) .pricebox input { border: 1px solid var(--line); background-color: var(--panel); color: var(--text); }
-:where(html[data-style="glass"]) .pricebox .cur, :where(html[data-style="blueprint"]) .pricebox .cur { color: var(--muted); }
+:where(html[data-style="glass"]) .pricebox .cur, :where(html[data-style="blueprint"]) .pricebox .cur { color: var(--text); }
 :where(html[data-style="glass"]) .prow, :where(html[data-style="blueprint"]) .prow { background-color: var(--panel); color: var(--text); }
 :where(html[data-style="glass"]) .prow .ds, :where(html[data-style="blueprint"]) .prow .ds { color: rgb(183, 195, 205); }
 :where(html[data-style="glass"]) .top.g, :where(html[data-style="blueprint"]) .top.g { background-color: var(--panel); color: rgb(154, 188, 166); }
@@ -1584,7 +1597,7 @@ html.day[data-style="classic"], html.day[data-style="light"] {
 :where(html[data-style="glass"]) .two-people input, :where(html[data-style="blueprint"]) .two-people input { border: 1px solid var(--line); background-color: var(--panel); color: var(--text); }
 :where(html[data-style="glass"]) .psytog, :where(html[data-style="blueprint"]) .psytog { background-color: var(--panel); border: 1px solid var(--line); color: var(--text); }
 :where(html[data-style="glass"]) .why, :where(html[data-style="blueprint"]) .why { background-color: var(--panel); border: 1px solid var(--line); }
-:where(html[data-style="glass"]) .why .head .pos, :where(html[data-style="blueprint"]) .why .head .pos { color: var(--muted); }
+:where(html[data-style="glass"]) .why .head .pos, :where(html[data-style="blueprint"]) .why .head .pos { color: rgb(185, 189, 202); }
 :where(html[data-style="glass"]) .why ul, :where(html[data-style="blueprint"]) .why ul { color: var(--text); }
 :where(html[data-style="glass"]) .why.beware, :where(html[data-style="blueprint"]) .why.beware { background-color: var(--panel); border-color: var(--line); }
 :where(html[data-style="glass"]) .why.super, :where(html[data-style="blueprint"]) .why.super { background-color: var(--panel); border-color: rgba(179, 75, 0, 0.55); }
@@ -1600,9 +1613,8 @@ html.day[data-style="classic"], html.day[data-style="light"] {
 :where(html[data-style="glass"]) .bookex, :where(html[data-style="blueprint"]) .bookex { color: rgb(154, 188, 166); }
 :where(html[data-style="glass"]) .prow .inbook, :where(html[data-style="blueprint"]) .prow .inbook { color: rgb(154, 188, 166); }
 :where(html[data-style="glass"]) .useday .qword, :where(html[data-style="blueprint"]) .useday .qword { color: rgb(223, 201, 145); }
-:where(html[data-style="glass"]) .useitem b, :where(html[data-style="blueprint"]) .useitem b { color: var(--muted); }
+:where(html[data-style="glass"]) .useitem b, :where(html[data-style="blueprint"]) .useitem b { color: var(--text); }
 :where(html[data-style="glass"]) .why p.use, :where(html[data-style="blueprint"]) .why p.use { color: var(--text); }
-:where(html[data-style="glass"]) .daykw.muted, :where(html[data-style="blueprint"]) .daykw.muted { color: var(--muted); }
 html.day:where([data-style="glass"]) .tscreen, html.day:where([data-style="blueprint"]) .tscreen { color: var(--text); }
 html.day:where([data-style="glass"]) .ttop .btn, html.day:where([data-style="glass"]) .ttop .iconbtn, html.day:where([data-style="glass"]) .cbtn, :where(html[data-style="glass"]) .dayfull .ttop .btn, :where(html[data-style="glass"]) .dayfull .ttop .iconbtn, :where(html[data-style="glass"]) .dayfull .cbtn, html.day:where([data-style="blueprint"]) .ttop .btn, html.day:where([data-style="blueprint"]) .ttop .iconbtn, html.day:where([data-style="blueprint"]) .cbtn, :where(html[data-style="blueprint"]) .dayfull .ttop .btn, :where(html[data-style="blueprint"]) .dayfull .ttop .iconbtn, :where(html[data-style="blueprint"]) .dayfull .cbtn { background-color: var(--panel); color: var(--text); }
 html.day:where([data-style="glass"]) .datebox, html.day:where([data-style="blueprint"]) .datebox { background-color: var(--panel); border-color: var(--line); }
@@ -1613,9 +1625,9 @@ html.day:where([data-style="glass"]) .reading, :where(html[data-style="glass"]) 
 :where(html[data-style="glass"]) .pt-switch, :where(html[data-style="blueprint"]) .pt-switch { background-color: var(--panel); }
 :where(html[data-style="glass"]) .pt-tab, :where(html[data-style="blueprint"]) .pt-tab { color: var(--text); }
 :where(html[data-style="glass"]) .pt-pricebox, :where(html[data-style="blueprint"]) .pt-pricebox { border: 1px solid var(--line); background-color: var(--panel); }
-:where(html[data-style="glass"]) .pt-hint, :where(html[data-style="blueprint"]) .pt-hint { color: var(--muted); }
+:where(html[data-style="glass"]) .pt-hint, :where(html[data-style="blueprint"]) .pt-hint { color: var(--text); }
 :where(html[data-style="glass"]) .pt-box, :where(html[data-style="blueprint"]) .pt-box { background-color: var(--panel); color: var(--text); }
-:where(html[data-style="glass"]) .pt-label, :where(html[data-style="blueprint"]) .pt-label { color: var(--muted); }
+:where(html[data-style="glass"]) .pt-label, :where(html[data-style="blueprint"]) .pt-label { color: var(--text); }
 :where(html[data-style="glass"]) .pt .pt-sumnum .bignum b, :where(html[data-style="glass"]) .pt .pt-vibe .bignum b, :where(html[data-style="blueprint"]) .pt .pt-sumnum .bignum b, :where(html[data-style="blueprint"]) .pt .pt-vibe .bignum b { color: var(--text); }
 :where(html[data-style="glass"]) .pt-verdict.good, :where(html[data-style="blueprint"]) .pt-verdict.good { background-color: var(--panel); color: rgb(154, 188, 166); }
 :where(html[data-style="glass"]) .pt-verdict.care, :where(html[data-style="blueprint"]) .pt-verdict.care { background-color: var(--panel2); color: rgb(195, 177, 140); }
@@ -1626,31 +1638,31 @@ html.day:where([data-style="glass"]) .reading, :where(html[data-style="glass"]) 
 :where(html[data-style="glass"]) .pt-kind.soft, :where(html[data-style="blueprint"]) .pt-kind.soft { background-color: var(--panel); color: var(--text); }
 :where(html[data-style="glass"]) .pt-stats, :where(html[data-style="blueprint"]) .pt-stats { border-top: 1px solid var(--line); }
 :where(html[data-style="glass"]) .pt-stats > div + div, :where(html[data-style="blueprint"]) .pt-stats > div + div { border-left: 1px solid var(--line); }
-:where(html[data-style="glass"]) .pt-stats span, :where(html[data-style="blueprint"]) .pt-stats span { color: var(--muted); }
+:where(html[data-style="glass"]) .pt-stats span, :where(html[data-style="blueprint"]) .pt-stats span { color: var(--text); }
 :where(html[data-style="glass"]) .pt-stats b, :where(html[data-style="blueprint"]) .pt-stats b { color: var(--text); }
 :where(html[data-style="glass"]) .pt-stats b.ok, :where(html[data-style="blueprint"]) .pt-stats b.ok { color: rgb(161, 215, 174); }
 :where(html[data-style="glass"]) .pt-stats b.err, :where(html[data-style="blueprint"]) .pt-stats b.err { color: rgb(228, 167, 167); }
-:where(html[data-style="glass"]) .pt-ratio, :where(html[data-style="blueprint"]) .pt-ratio { color: var(--muted); }
+:where(html[data-style="glass"]) .pt-ratio, :where(html[data-style="blueprint"]) .pt-ratio { color: var(--text); }
 :where(html[data-style="glass"]) .pt .bookex.pt-ex, :where(html[data-style="blueprint"]) .pt .bookex.pt-ex { background-color: var(--panel); }
 :where(html[data-style="glass"]) .pt .pt-card .head b, :where(html[data-style="blueprint"]) .pt .pt-card .head b { color: var(--text); }
 :where(html[data-style="glass"]) .pt-more, :where(html[data-style="blueprint"]) .pt-more { color: rgb(183, 195, 205); }
 :where(html[data-style="glass"]) .pt .pt-numname b, :where(html[data-style="blueprint"]) .pt .pt-numname b { color: var(--text); }
 :where(html[data-style="glass"]) .pt-sub, :where(html[data-style="blueprint"]) .pt-sub { border-top: 1px solid var(--line); }
-:where(html[data-style="glass"]) .pt-subhead > span:first-child, :where(html[data-style="blueprint"]) .pt-subhead > span:first-child { color: var(--muted); }
+:where(html[data-style="glass"]) .pt-subhead > span:first-child, :where(html[data-style="blueprint"]) .pt-subhead > span:first-child { color: var(--text); }
 :where(html[data-style="glass"]) .pt-subnote, :where(html[data-style="blueprint"]) .pt-subnote { color: rgb(183, 195, 205); }
 :where(html[data-style="glass"]) .pt-seg, :where(html[data-style="blueprint"]) .pt-seg { background-color: var(--panel); }
 :where(html[data-style="glass"]) .pt-segbtn, :where(html[data-style="blueprint"]) .pt-segbtn { color: var(--text); }
 :where(html[data-style="glass"]) .pt-segbtn.on, :where(html[data-style="blueprint"]) .pt-segbtn.on { background-color: var(--panel); color: var(--text); }
 :where(html[data-style="glass"]) .pt-daylab, :where(html[data-style="blueprint"]) .pt-daylab { color: var(--text); }
 :where(html[data-style="glass"]) .pt-daylab input, :where(html[data-style="blueprint"]) .pt-daylab input { border: 1px solid var(--line); background-color: var(--panel); color: var(--text); }
-:where(html[data-style="glass"]) .pt .pick .muted, :where(html[data-style="blueprint"]) .pt .pick .muted { color: var(--muted); }
+:where(html[data-style="glass"]) .pt .pick .muted, :where(html[data-style="blueprint"]) .pt .pick .muted { color: var(--text); }
 :where(html[data-style="glass"]) .pt-words, :where(html[data-style="blueprint"]) .pt-words { color: rgb(183, 195, 205); }
 :where(html[data-style="glass"]) .pt-example, :where(html[data-style="blueprint"]) .pt-example { background-color: var(--panel); color: rgb(154, 188, 166); }
-:where(html[data-style="glass"]) .pt-legend, :where(html[data-style="blueprint"]) .pt-legend { color: var(--muted); }
+:where(html[data-style="glass"]) .pt-legend, :where(html[data-style="blueprint"]) .pt-legend { color: var(--text); }
 :where(html[data-style="glass"]) .pt .prow b, :where(html[data-style="blueprint"]) .pt .prow b { color: var(--text); }
 :where(html[data-style="glass"]) .pt .prow .inbook, :where(html[data-style="blueprint"]) .pt .prow .inbook { color: rgb(154, 188, 166); background-color: var(--panel); }
-:where(html[data-style="glass"]) .pt-foot, :where(html[data-style="blueprint"]) .pt-foot { color: var(--muted); }
-:where(html[data-style="glass"]) .mfrom, :where(html[data-style="blueprint"]) .mfrom { color: var(--muted); }
+:where(html[data-style="glass"]) .pt-foot, :where(html[data-style="blueprint"]) .pt-foot { color: var(--text); }
+:where(html[data-style="glass"]) .mfrom, :where(html[data-style="blueprint"]) .mfrom { color: var(--text); }
 :where(html[data-style="glass"]) .mbits, :where(html[data-style="blueprint"]) .mbits { background-color: var(--panel); color: var(--text); }
 :where(html[data-style="glass"]) .mbits-g + .mbits-g, :where(html[data-style="blueprint"]) .mbits-g + .mbits-g { border-top: 1px solid var(--line); }
 :where(html[data-style="glass"]) .mbits-t, :where(html[data-style="blueprint"]) .mbits-t { color: var(--text); }
@@ -1658,8 +1670,8 @@ html.day:where([data-style="glass"]) .reading, :where(html[data-style="glass"]) 
 :where(html[data-style="glass"]) .mbits-t.err, :where(html[data-style="blueprint"]) .mbits-t.err { color: var(--text); }
 :where(html[data-style="glass"]) .mbits-t.other, :where(html[data-style="blueprint"]) .mbits-t.other { color: rgb(202, 183, 140); }
 :where(html[data-style="glass"]) .mbits-note, :where(html[data-style="blueprint"]) .mbits-note { color: var(--text); }
-:where(html[data-style="glass"]) .mcite, :where(html[data-style="blueprint"]) .mcite { color: var(--muted); }
-:where(html[data-style="glass"]) .mbits-from, :where(html[data-style="blueprint"]) .mbits-from { color: var(--muted); border-top: 1px solid var(--line); }
+:where(html[data-style="glass"]) .mcite, :where(html[data-style="blueprint"]) .mcite { color: var(--text); }
+:where(html[data-style="glass"]) .mbits-from, :where(html[data-style="blueprint"]) .mbits-from { color: var(--text); border-top: 1px solid var(--line); }
 :where(html[data-style="glass"]) .mdocbtn, :where(html[data-style="blueprint"]) .mdocbtn { color: rgb(161, 190, 246); }
 :where(html[data-style="glass"]) .ddoc .dhead, :where(html[data-style="blueprint"]) .ddoc .dhead { color: var(--text); }
 :where(html[data-style="glass"]) .ddoc .dhl, :where(html[data-style="blueprint"]) .ddoc .dhl { background-color: rgba(255, 207, 0, 0.2); }
@@ -1667,17 +1679,17 @@ html.day:where([data-style="glass"]) .reading, :where(html[data-style="glass"]) 
 :where(html[data-style="glass"]) .nftable .nfc.today, :where(html[data-style="blueprint"]) .nftable .nfc.today { background-color: var(--panel2); }
 :where(html[data-style="glass"]) .pt-formula, :where(html[data-style="blueprint"]) .pt-formula { color: rgb(183, 195, 205); }
 :where(html[data-style="glass"]) .pt-quote, :where(html[data-style="blueprint"]) .pt-quote { color: var(--text); }
-:where(html[data-style="glass"]) .pt-quote.muted, :where(html[data-style="blueprint"]) .pt-quote.muted { color: var(--muted); }
+:where(html[data-style="glass"]) .pt-quote.muted, :where(html[data-style="blueprint"]) .pt-quote.muted { color: var(--text); }
 :where(html[data-style="glass"]) .house-in input, :where(html[data-style="blueprint"]) .house-in input { border: 1px solid var(--line); background-color: var(--panel); color: var(--text); }
 :where(html[data-style="glass"]) .codes.pairs span:not(.warn):not(.soft), :where(html[data-style="blueprint"]) .codes.pairs span:not(.warn):not(.soft) { background-color: var(--panel); color: rgb(154, 188, 166); }
 :where(html[data-style="glass"]) .wordrow, :where(html[data-style="blueprint"]) .wordrow { background-color: var(--panel); color: var(--text); }
-:where(html[data-style="glass"]) .wordrow .wkv, :where(html[data-style="glass"]) .wkv, :where(html[data-style="blueprint"]) .wordrow .wkv, :where(html[data-style="blueprint"]) .wkv { color: var(--muted); }
+:where(html[data-style="glass"]) .wordrow .wkv, :where(html[data-style="glass"]) .wkv, :where(html[data-style="blueprint"]) .wordrow .wkv, :where(html[data-style="blueprint"]) .wkv { color: var(--text); }
 :where(html[data-style="glass"]) .wtop.g, :where(html[data-style="blueprint"]) .wtop.g { background-color: var(--panel); color: rgb(154, 188, 166); }
 :where(html[data-style="glass"]) .wtop.y, :where(html[data-style="blueprint"]) .wtop.y { background-color: var(--panel2); color: rgb(195, 177, 140); }
 :where(html[data-style="glass"]) .wtop.r, :where(html[data-style="blueprint"]) .wtop.r { background-color: var(--panel); color: var(--text); }
 :where(html[data-style="glass"]) .pt-daterow input, :where(html[data-style="blueprint"]) .pt-daterow input { border: 1px solid var(--line); background-color: var(--panel); color: var(--text); }
 :where(html[data-style="glass"]) .pt-purpose, :where(html[data-style="blueprint"]) .pt-purpose { color: var(--text); }
-:where(html[data-style="glass"]) .pt-purpose span, :where(html[data-style="blueprint"]) .pt-purpose span { color: var(--muted); }
+:where(html[data-style="glass"]) .pt-purpose span, :where(html[data-style="blueprint"]) .pt-purpose span { color: var(--text); }
 :where(html[data-style="glass"]) .fdrow, :where(html[data-style="blueprint"]) .fdrow { background-color: var(--panel); color: var(--text); }
 :where(html[data-style="glass"]) .fdrow.clash, :where(html[data-style="blueprint"]) .fdrow.clash { background-color: var(--panel); }
 :where(html[data-style="glass"]) .fdrow .fdv, :where(html[data-style="blueprint"]) .fdrow .fdv { color: rgb(183, 195, 205); }
@@ -1685,22 +1697,22 @@ html.day:where([data-style="glass"]) .reading, :where(html[data-style="glass"]) 
 :where(html[data-style="glass"]) .fit.no, :where(html[data-style="blueprint"]) .fit.no { background-color: var(--panel); color: var(--text); }
 :where(html[data-style="glass"]) .tscreen .chip.warn, :where(html[data-style="blueprint"]) .tscreen .chip.warn { background-color: var(--panel); color: var(--text); }
 :where(html[data-style="glass"]) .planwho, :where(html[data-style="blueprint"]) .planwho { color: var(--text); }
-:where(html[data-style="glass"]) .planwho span, :where(html[data-style="blueprint"]) .planwho span { color: var(--muted); }
+:where(html[data-style="glass"]) .planwho span, :where(html[data-style="blueprint"]) .planwho span { color: var(--text); }
 :where(html[data-style="glass"]) .planwho a, :where(html[data-style="blueprint"]) .planwho a { color: rgb(183, 195, 205); }
 :where(html[data-style="glass"]) .hitrow, :where(html[data-style="blueprint"]) .hitrow { background-color: var(--panel); }
 :where(html[data-style="glass"]) .hitrow .hn, :where(html[data-style="blueprint"]) .hitrow .hn { color: rgb(154, 188, 166); }
 :where(html[data-style="glass"]) .hitrow.difficult .hn, :where(html[data-style="blueprint"]) .hitrow.difficult .hn { color: var(--text); }
 :where(html[data-style="glass"]) .hitrow .hw, :where(html[data-style="blueprint"]) .hitrow .hw { color: var(--text); }
-:where(html[data-style="glass"]) .hitrow .hw span, :where(html[data-style="blueprint"]) .hitrow .hw span { color: var(--muted); }
+:where(html[data-style="glass"]) .hitrow .hw span, :where(html[data-style="blueprint"]) .hitrow .hw span { color: var(--text); }
 :where(html[data-style="glass"]) .daypick button, :where(html[data-style="blueprint"]) .daypick button { background-color: var(--panel); color: var(--text); }
 :where(html[data-style="glass"]) .famrow, :where(html[data-style="blueprint"]) .famrow { background-color: var(--panel); color: var(--text); }
 :where(html[data-style="glass"]) .famrow .place, :where(html[data-style="blueprint"]) .famrow .place { background-color: var(--panel); color: var(--text); }
 :where(html[data-style="glass"]) .famrow .place.top, :where(html[data-style="blueprint"]) .famrow .place.top { background-color: var(--panel); color: rgb(154, 188, 166); }
-:where(html[data-style="glass"]) .famrow .fs, :where(html[data-style="blueprint"]) .famrow .fs { color: var(--muted); }
+:where(html[data-style="glass"]) .famrow .fs, :where(html[data-style="blueprint"]) .famrow .fs { color: var(--text); }
 :where(html[data-style="glass"]) .famrow .fdays, :where(html[data-style="blueprint"]) .famrow .fdays { color: rgb(183, 195, 205); }
 :where(html[data-style="glass"]) .famname, :where(html[data-style="blueprint"]) .famname { color: var(--text); }
 :where(html[data-style="glass"]) .famday, :where(html[data-style="blueprint"]) .famday { background-color: var(--panel); color: var(--text); border: 1px solid var(--line); }
-:where(html[data-style="glass"]) .famday span, :where(html[data-style="blueprint"]) .famday span { color: var(--muted); }
+:where(html[data-style="glass"]) .famday span, :where(html[data-style="blueprint"]) .famday span { color: var(--text); }
 :where(html[data-style="glass"]) .pt-vault, :where(html[data-style="blueprint"]) .pt-vault { color: rgb(183, 195, 205); }
 :where(html[data-style="glass"]) .tscreen input[type=search], :where(html[data-style="blueprint"]) .tscreen input[type=search] { border: 1px solid var(--line); background-color: var(--panel); color: var(--text); }
 :where(html[data-style="glass"]) .pt-bizrow input, :where(html[data-style="blueprint"]) .pt-bizrow input { border: 1px solid var(--line); background-color: var(--panel); color: var(--text); }

@@ -1159,3 +1159,19 @@ mixed the spot's own words, words about the number in any aura, and the general 
 another chart, any other heading = a similar spot); This Spot shows a green / amber / dashed box naming the books. Tabs on
 top, three wide ones (five were scrunched in the mockup); folds replaced by screens of their own (the owner had to scroll
 back up to close a fold). Path to Integration on day pages removed (owner asked another chat; never done).
+
+## 2026-12-04: screens with unreadable colors (owner: "all white the text was white the background was white")
+Every screen and pop-up was opened in all five looks and every text measured against its ground
+(`tools/look-audit/`). Found and fixed, all one cause: a box with a FIXED pale ground whose words take the look's
+variables.
+- Full-screen day (tap the chart on Today / Coming Days): pale page, Glass and Blueprint wrote white on it. The
+  owner's screen. Now the look's dark ground there; light variables in Classic and Light. Its two keyword lines
+  (`.daykw`) were pale-on-pale in EVERY look since they were written for a dark banner.
+- Classic Dark: the white tool pages (`html.light`), the white cards of Year Rows / Pyramid (`.wcard`) kept the dark
+  look's pale gray `--muted`: light variables now come with the white ground.
+- Glass: the year row we are in (white on white: `--accent` is white there) and the active destiny period's age line.
+- Glass / Blueprint: a card holding a drawn chart went dark (name chart of one name); the pyramid's dull reds on a
+  gray patch.
+- Hint text #8a8f9c on white (2.9 to 1) -> #6b7080 everywhere.
+Layout flaws seen on the way are listed, not fixed: `.brain/PLAN-look-fixes.md`.
+
