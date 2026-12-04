@@ -27,6 +27,7 @@ import { factsFor } from './facts.js';
 import { meaningFor, countWith } from './meaning.js';
 import { noteWanted, noteOff, validKey } from './combo-notes.js';
 import { writeCard, cardEstimate, cardsWriting } from './combo-write.js';
+import { openPicks, validPickKey, chartDiamonds, labeledCard } from './picks.js';
 import { paidCardFor } from './neighbors.js';
 import { findInDoc, docWindow, findNumberSection, findPhrase } from './doc.js';
 import { askAboutSpot, spotContext } from './spot-ask.js';
@@ -324,6 +325,20 @@ export function createApp(db, { log = console.log } = {}) {
     const row = noteOff(b.key, b.label, b.note);
     if (!row) return res.status(400).json({ error: 'Type what is wrong first.' });
     res.json({ ok: true, note: row });
+  });
+  // Numbers picked by hand on a drawn chart (server/picks.js, owner 2026-12-04): press and hold a number, tap more,
+  // Interpret. Any spots, two to six. Opening is free (the card when one is written, else the price); writing is paid.
+  app.get('/api/picks/diamonds', (req, res) => res.json({ diamonds: chartDiamonds(inputsOf(req.query)) }));
+  app.post('/api/picks/open', express.json({ limit: '8kb' }), (req, res) => {
+    const r = openPicks((req.body || {}).picks);
+    if (!r) return res.status(400).json({ error: 'Pick two to six numbers the app knows.' });
+    res.json(r);
+  });
+  app.post('/api/picks/write', express.json({ limit: '8kb' }), async (req, res, next) => {
+    const b = req.body || {}, key = String(b.key || '');
+    if (!validPickKey(key)) return res.status(400).json({ error: 'Pick two to six numbers the app knows.' });
+    try { const card = await writeCard(key, { label: String(b.label || '').slice(0, 200) }); res.json({ card: labeledCard(card), spend: spendState() }); }
+    catch (err) { if (err instanceof AiError) return res.status(400).json({ error: err.message }); next(err); }
   });
   // "Open the Document" from a course-words card (server/doc.js): ?source=&text=&heading= opens the document at those
   // words (`at` = the part holding them, null = not found, opened at the top); ?source=&from=&to= reads more of it.

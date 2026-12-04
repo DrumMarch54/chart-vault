@@ -8,9 +8,11 @@ import path from 'node:path';
 import { config } from './config.js';
 import { COMMIT } from './build.js';
 import { loadCards } from './neighbors.js';
+import { appSets } from './combo-store.js';
 
 const file = () => path.join(config.dataDir, 'combo-notes.json');
-const KEY = /^[a-z]+\.[A-Za-z]+=\d{1,2}\|[a-z]+\.[A-Za-z]+=\d{1,2}$/;
+// two sides = a pair's card; three to six = a set picked by hand on the chart (server/picks.js, owner 2026-12-04)
+const KEY = /^[a-z]+\.[A-Za-z]+=\d{1,2}(\|[a-z]+\.[A-Za-z]+=\d{1,2}){1,5}$/;
 export const validKey = (k) => typeof k === 'string' && KEY.test(k);
 const clean = (s, max) => String(s || '').replace(/\s+/g, ' ').trim().slice(0, max);
 
@@ -49,7 +51,7 @@ export function comboReport() {
   const o = read();
   const written = Object.keys(loadCards()).length;
   const wanted = Object.entries(o.wanted).filter(([k]) => !loadCards()[k]).sort((a, b) => b[1].n - a[1].n || String(b[1].last).localeCompare(String(a[1].last)));
-  const lines = [`COMBINATION CARDS (server/neighbors.js, knowledge/combo-cards.json; written by Claude sessions, tools/combo-cards/BRIEF.md): ${written} written · ${wanted.length} pairs tapped while missing · ${o.off.length} "This Is Off" notes`];
+  const lines = [`COMBINATION CARDS (server/neighbors.js, knowledge/combo-cards.json; written by Claude sessions, tools/combo-cards/BRIEF.md): ${written} written · ${wanted.length} pairs tapped while missing · ${o.off.length} "This Is Off" notes · ${Object.keys(appSets()).length} sets of three or more written in the app (picked by hand on a chart)`];
   if (wanted.length) lines.push('  write these first (tapped while missing, most taps first):', ...wanted.slice(0, 40).map(([k, w]) => `    ${w.n}x ${k}  ${w.label || ''}  last ${String(w.last || '').slice(0, 10)}`));
   if (o.off.length) lines.push('  "This Is Off" (the owner\'s words; fix the card in its batch file, add the rule to combinations.md):', ...o.off.slice(-40).reverse().map((x) => `    ${x.at.slice(0, 10)} ${x.key}  ${x.label || ''}: "${x.note}"`));
   return lines;

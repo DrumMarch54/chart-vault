@@ -437,6 +437,12 @@ Who they are: `.brain/USER.md`. Why a rule exists: grep `.brain/HISTORY.md`.
   v1.1 cards live in data/combo-cards-app-v11.json; the v1 paid cards were reset and stay as the backup in combo-cards-app.json.
   No more chat-written batches: new cards come from the owner's paid tap.
   NEVER say "circle" for a center (owner 2026-11-27): a center's two numbers are "in the center".
+- PICK NUMBERS BY HAND (owner 2026-12-04): press and hold a number on a drawn chart (viewer, Quick Chart) and a tray opens
+  (`public/picks.js`); tap more numbers, ANY spots, far apart too, up to six; a plain tap with no tray stays outline-then-page.
+  Diamonds are not drawn: the tray offers the ones the picked numbers help make and "Add a Diamond" lists them all
+  (`chartDiamonds`, server/picks.js). Interpret: two numbers = the SAME cards as With Its Neighbors (same key, same stores);
+  three or more = a set card (`setRequest` / `writeCard` in combo-write.js, Fable medium, data/combo-sets.json), price on the
+  button first, written once per spots + numbers. "Never two far apart" is what the app OFFERS; a hand pick is read anyway.
 - SPEND BY KIND (owner 2026-11-27: "see how much I've spent on what"): every paid call is booked under an area from its
   `what` label (`AREAS` in ai.js; a new paid feature needs its row there) and the last 200 calls are kept in data/ai.json;
   Settings → AI Reading shows Spent This Month on What and Recent Paid Calls with each price.
