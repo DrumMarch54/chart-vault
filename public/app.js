@@ -231,6 +231,7 @@
   let overlays = []; // [{ el, close }], oldest first
   let peopleUi = null; // set once public/people.js is installed (bottom of this file)
   let meaningUi = null; // set once public/meaning.js is installed (bottom of this file)
+  let picksUi = null; // press and hold a number to pick several (public/picks.js), installed with it
   let positionUi = null; // set once public/positionmap.js is installed (bottom of this file)
   let lookupUi = null; // set once public/lookup.js is installed (bottom of this file)
   let closingAll = false, pendingBack = 0, afterBack = [];
@@ -355,19 +356,24 @@
     // thumbnail, and two live sets of listeners made one tap fire twice (two pages opened, one close closed one).
     const ac = new AbortController();
     const listen = (type, fn, opts) => box.addEventListener(type, fn, { ...(opts || {}), signal: ac.signal });
+    let holdT = null, down = null;
+    listen('contextmenu', (e) => { if (on.hold) e.preventDefault(); });
     listen('pointerdown', (e) => {
       if (e.target.closest('button, a, input')) return;
       box.setPointerCapture(e.pointerId);
       origin();
       pointers.set(e.pointerId, loc(e));
       const pts = [...pointers.values()];
+      clearTimeout(holdT); holdT = null;
       if (pts.length === 1) {
         const p = pts[0], now = Date.now();
-        if (now - lastTap < 300) { zoomAt(p.x, p.y, scale > 1.5 ? 1 / scale : 2.5); lastTap = 0; swipe = null; }
-        else { lastTap = now; swipe = scale === 1 ? { x: p.x, y: p.y, t: now, target: e.target } : null; }
+        if (now - lastTap < 300) { zoomAt(p.x, p.y, scale > 1.5 ? 1 / scale : 2.5); lastTap = 0; swipe = null; down = null; }
+        else { lastTap = now; swipe = scale === 1 ? { x: p.x, y: p.y, t: now, target: e.target } : null; down = { x: p.x, y: p.y, t: now, target: e.target }; }
         start = { tx, ty, x: p.x, y: p.y, scale };
+        // Press and hold (on.hold, at any zoom): 450 ms on one finger that has not moved. No tap, swipe or double tap follows it.
+        if (on.hold && down) { const target = e.target; holdT = setTimeout(() => { holdT = null; if (pointers.size === 1 && on.hold(target) !== false) { swipe = null; down = null; lastTap = 0; } }, 450); }
       } else if (pts.length === 2) {
-        swipe = null;
+        swipe = null; down = null;
         start = { tx, ty, scale, dist: Math.hypot(pts[0].x - pts[1].x, pts[0].y - pts[1].y), cx: (pts[0].x + pts[1].x) / 2, cy: (pts[0].y + pts[1].y) / 2 };
       }
     });
@@ -376,6 +382,7 @@
       const p = loc(e);
       pointers.set(e.pointerId, p);
       const pts = [...pointers.values()];
+      if (holdT && down && Math.hypot(p.x - down.x, p.y - down.y) > 8) { clearTimeout(holdT); holdT = null; }
       if (pts.length === 2 && start.dist && base) {
         const dist = Math.hypot(pts[0].x - pts[1].x, pts[0].y - pts[1].y);
         const cx = (pts[0].x + pts[1].x) / 2, cy = (pts[0].y + pts[1].y) / 2;
@@ -396,6 +403,10 @@
       const p = loc(e);
       pointers.delete(e.pointerId);
       const pts = [...pointers.values()];
+      clearTimeout(holdT); holdT = null;
+      // zoomed in, a tap is nobody's unless the owner of the box asks for it (on.tapZoomed: picking numbers)
+      if (!swipe && down && scale > 1 && pts.length === 0 && on.tapZoomed && Math.hypot(p.x - down.x, p.y - down.y) < 8 && Date.now() - down.t < 300) on.tapZoomed(down.target);
+      down = null;
       if (swipe && scale === 1 && pts.length === 0) {
         const dx = p.x - swipe.x, dy = p.y - swipe.y;
         if (swipe.mode === 'drag') on.dragEnd?.(dx, dy, Date.now() - swipe.t);
@@ -410,7 +421,7 @@
     listen('pointerup', up); listen('pointercancel', up);
     listen('wheel', (e) => { e.preventDefault(); origin(); const p = loc(e); zoomAt(p.x, p.y, e.deltaY < 0 ? 1.15 : 1 / 1.15); }, { passive: false });
     listen('dblclick', (e) => e.preventDefault());
-    return { reset, view, set, destroy: () => { ro.disconnect(); ac.abort(); } };
+    return { reset, view, set, destroy: () => { clearTimeout(holdT); ro.disconnect(); ac.abort(); } };
   }
 
   // ---------- compare: the chart picked to compare with ----------
@@ -865,9 +876,18 @@
     const zoomOn = {
       left: () => goTo(ctx.next), right: () => goTo(ctx.prev), up: openSheet,
       down: () => (sheetOpen ? closeSheet() : back()),
+      // Press and hold a number: pick it, and more after it, to read together (public/picks.js, owner 2026-12-04)
+      hold: (target) => {
+        const p = mode === 'drawn' && picksUi && target && target.closest ? target.closest('[data-pos]') : null;
+        if (!p) return false;
+        $menu.classList.add('hidden'); $hl.classList.add('hidden'); picksUi.hold(p);
+      },
+      tapZoomed: (target) => { const p = picksUi && picksUi.active() && target && target.closest ? target.closest('[data-pos]') : null; if (p) picksUi.tap(p); },
       tap: (target) => {
         $menu.classList.add('hidden');
         const p = mode === 'drawn' && target && target.closest ? target.closest('[data-pos]') : null;
+        if (p && picksUi && picksUi.tap(p)) return;
+        if (picksUi && picksUi.active()) return; // picking: a tap beside a number changes nothing (Done closes the tray)
         if (p && meaningUi) { $hl.classList.add('hidden'); pickNumber(p, () => { count('viewer.meaning'); meaningUi.open(meaningUi.fromEl(p)); }); return; }
         if (mode === 'drawn' && clearPick($img)) { $hl.classList.add('hidden'); return; }
         const w = mode === 'drawn' && target && target.closest ? target.closest('[data-word]') : null;
@@ -882,7 +902,7 @@
     $prev.onclick = () => goTo(ctx.prev); $next.onclick = () => goTo(ctx.next);
     const keys = (e) => { if (e.key === 'ArrowLeft') goTo(ctx.prev); else if (e.key === 'ArrowRight') goTo(ctx.next); else if (e.key === 'Escape') (sheetOpen ? closeSheet() : back()); };
     window.addEventListener('keydown', keys);
-    viewerCleanup = () => { $root.remove(); document.body.classList.remove('fullscreen'); window.removeEventListener('keydown', keys); window.removeEventListener('resize', fit); if (z) z.destroy(); };
+    viewerCleanup = () => { if (picksUi) picksUi.clear(); $root.remove(); document.body.classList.remove('fullscreen'); window.removeEventListener('keydown', keys); window.removeEventListener('resize', fit); if (z) z.destroy(); };
     // swipe down on the sheet grip closes it
     let gripY = null;
     $sheet.addEventListener('pointerdown', (e) => { if (e.target.closest('.vsheet-grip')) gripY = e.clientY; });
@@ -2037,7 +2057,7 @@
     const rules = [];
     for (const sheet of document.styleSheets) { try { for (const rule of sheet.cssRules) if (rule.selectorText && rule.selectorText.includes('.nscope')) rules.push(rule.cssText); } catch {} }
     const clone = svg.cloneNode(true);
-    clone.querySelectorAll('.n-sel').forEach((r) => r.remove());
+    clone.querySelectorAll('.n-sel, .n-pick').forEach((r) => r.remove());
     const [vx, vy, vw, vh] = clone.getAttribute('viewBox').split(' ').map(Number);
     const height = Math.round(width * vh / vw);
     clone.setAttribute('width', width); clone.setAttribute('height', height); clone.setAttribute('xmlns', SVGNS);
@@ -2072,10 +2092,14 @@
     const loadDraft = () => { try { const d = JSON.parse(localStorage.getItem(DRAFT) || 'null'); if (d) { $day.value = d.day || ''; $month.value = d.month || ''; $year.value = d.year || ''; $name.value = d.name || ''; } } catch {} };
     const draw = () => {
       data = Numeroscope.numeroscope(input());
+      if (picksUi) picksUi.clear();
       svg = numeroscopeSvg(data); fill($chart, svg); applyShow(svg, show);
     };
+    if (picksUi) picksUi.watch($chart); // press and hold a number: pick numbers to read together
     $chart.addEventListener('click', (e) => {
       const p = e.target.closest && e.target.closest('[data-pos]');
+      if (p && picksUi && picksUi.tap(p)) return;
+      if (picksUi && picksUi.active()) return;
       if (p && meaningUi) { pickNumber(p, () => { count('quick.meaning'); meaningUi.open(meaningUi.fromEl(p)); }); return; }
       if (clearPick(svg)) return;
       const t = e.target.closest && e.target.closest('[data-word]'); if (t) openWord(t.getAttribute('data-word'), data && data.essence.day);
@@ -2557,6 +2581,8 @@
   positionUi = window.PositionMap ? window.PositionMap.install({ routes, h, sv, fill, api, toast, count, go, swap, render, pageTop, fmtN, numeroscopeSvg, loadCatalog, catalog: () => catalog, numLabel, condsOf, condsQuery, positionHash, leaveFlow, afterOverlayClosed, showPositionResults, takePositionReturn, overlay: trackOverlay, overlayGone: untrackOverlay }) : null;
   if (positionUi) Object.assign(USAGE_LABELS, positionUi.USAGE_LABELS);
   meaningUi = window.Meaning ? window.Meaning.install({ h, fill, api, count, go, positionHash, overlay: trackOverlay, overlayGone: untrackOverlay }) : null;
+  picksUi = window.Picks && meaningUi ? window.Picks.install({ h, sv, api, count, toast, comboCard: meaningUi.comboCard, subScreen: meaningUi.subScreen }) : null;
+  if (picksUi) Object.assign(USAGE_LABELS, picksUi.USAGE_LABELS);
 
   // ---------- start ----------
   if ('serviceWorker' in navigator) navigator.serviceWorker.register('/sw.js?v=' + (window.APP_VERSION || '0'), { updateViaCache: 'none' }).catch(() => {});

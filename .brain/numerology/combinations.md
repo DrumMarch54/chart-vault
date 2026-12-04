@@ -402,3 +402,15 @@ both" and then passed four cards written that way ("this is really good", "ok it
   can keep the 155"), and every one of them gets the paid "Write It in the New Style" button "so I can see that reading
   with it". The paid cards written before v1.1 were reset (kept as a backup on the server). A chat started rewriting all
   155 in this chat without asking and was stopped: never batch-rewrite cards; the owner chooses which.
+2026-12-04, picking numbers by hand (press and hold on the chart, `public/picks.js`, `server/picks.js`):
+- Any two numbers may be read together when the owner picks them: "when I click two numbers that are far apart I still
+  want to interpret it". "Never two far apart" stays the rule for what the app OFFERS by itself (With Its Neighbors, the
+  research search); a hand pick is told to the model as such, with no position relation invented.
+- Three, four or more at once: "most times it's going to be just two but I want the ability to do three or four or
+  whatever as well and maybe I'll have to train you on how to do that". NOT yet trained: the set card follows Claude's
+  proposal (one short paragraph per number in its spot, the most dominant position first, then what the person does because
+  all of them are there; a number the chart builds from two picked ones is read parents first, then what they make). The
+  owner's corrections on set cards (This Is Off, the snapshot's COMBINATION CARDS) go here, dated, in their words.
+- Diamonds can be picked too ("what if I want to do two different diamonds"): from the tray's list, since they are not drawn.
+- "I don't think that much is actually written in general so I'm not even really worried about that": missing cards are
+  expected; the paid Write It (Fable, medium) is the way they get written.

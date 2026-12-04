@@ -15,3 +15,15 @@ export function saveAppCard(key, card) {
   fs.writeFileSync(tmp, JSON.stringify({ about: 'Combination cards written in the app in the v1.1 style (server/combo-write.js), paid, one per pair. The v1 paid cards are the backup in combo-cards-app.json.', cards }, null, 1));
   fs.renameSync(tmp, file());
 }
+
+// SETS: three to six numbers picked by hand on a chart and read together (server/picks.js, owner 2026-12-04: "I want
+// the ability to do three or four"). One paid card per set (spots + numbers, never the person): data/combo-sets.json.
+const setFile = () => path.join(config.dataDir, 'combo-sets.json');
+export function appSets() { try { return JSON.parse(fs.readFileSync(setFile(), 'utf8')).cards || {}; } catch { return {}; } }
+export function saveAppSet(key, card) {
+  const cards = appSets(); cards[key] = card;
+  fs.mkdirSync(config.dataDir, { recursive: true });
+  const tmp = setFile() + '.tmp';
+  fs.writeFileSync(tmp, JSON.stringify({ about: 'Cards for three or more numbers picked by hand on a chart (server/combo-write.js writeCard, paid, one per set).', cards }, null, 1));
+  fs.renameSync(tmp, setFile());
+}
