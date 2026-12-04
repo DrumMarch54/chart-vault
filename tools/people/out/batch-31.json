@@ -1,0 +1,2885 @@
+[
+  {
+    "title": "Adolf Hitler",
+    "kind": "person",
+    "known_as": "Adolf Hitler",
+    "summary": "Dictator of Nazi Germany 1933-1945 who started World War II in Europe and ordered the Holocaust.",
+    "fields": [
+      "politics",
+      "mass_violence",
+      "military"
+    ],
+    "roles": [
+      "dictator",
+      "nazi party leader",
+      "chancellor"
+    ],
+    "country": "DE",
+    "born": "1889-04-20",
+    "date_matches": true,
+    "died": "1945-04-30",
+    "death_cause": "suicide",
+    "age_at_death": 56,
+    "events": [
+      {
+        "year": 1923,
+        "date": "1923-11-08",
+        "what": "Led the failed Beer Hall Putsch"
+      },
+      {
+        "year": 1924,
+        "date": "1924-04-01",
+        "what": "Convicted of treason, jailed at Landsberg, wrote Mein Kampf"
+      },
+      {
+        "year": 1933,
+        "date": "1933-01-30",
+        "what": "Appointed chancellor of Germany"
+      },
+      {
+        "year": 1939,
+        "date": "1939-09-01",
+        "what": "Invaded Poland, starting World War II in Europe"
+      },
+      {
+        "year": 1941,
+        "date": "1941-06-22",
+        "what": "Invaded the Soviet Union; the Holocaust began"
+      },
+      {
+        "year": 1945,
+        "date": "1945-04-30",
+        "what": "Killed himself in his Berlin bunker"
+      }
+    ],
+    "flags": [
+      "head_of_state",
+      "convicted_crime",
+      "prison",
+      "suicide",
+      "killed_someone",
+      "violent_crime",
+      "military_service"
+    ],
+    "fame": 5,
+    "checked": true,
+    "sources": [
+      "https://www.britannica.com/biography/Adolf-Hitler",
+      "https://www.biography.com/dictator/adolf-hitler",
+      "https://worldhistory.org/Adolf_Hitler",
+      "https://en.wikipedia.org/wiki/Adolf_Hitler"
+    ],
+    "note": null
+  },
+  {
+    "title": "Tommy Robinson",
+    "kind": "person",
+    "known_as": "Tommy Robinson",
+    "summary": "British far-right, anti-Islam activist who co-founded the English Defence League and has been jailed several times.",
+    "fields": [
+      "activism",
+      "commentary"
+    ],
+    "roles": [
+      "activist",
+      "online commentator"
+    ],
+    "country": "GB",
+    "born": "1982-11-27",
+    "date_matches": true,
+    "died": null,
+    "death_cause": null,
+    "age_at_death": null,
+    "events": [
+      {
+        "year": 2005,
+        "date": "2005-04",
+        "what": "Convicted of assaulting an off-duty police officer and jailed"
+      },
+      {
+        "year": 2009,
+        "what": "Co-founded the English Defence League"
+      },
+      {
+        "year": 2014,
+        "date": "2014-01",
+        "what": "Jailed for mortgage fraud"
+      },
+      {
+        "year": 2019,
+        "date": "2019-07-11",
+        "what": "Jailed for contempt of court; banned from Facebook and Instagram"
+      },
+      {
+        "year": 2024,
+        "date": "2024-10-28",
+        "what": "Jailed for 18 months for contempt of court for repeating libels about a Syrian refugee"
+      },
+      {
+        "year": 2024,
+        "date": "2024-10-28",
+        "what": "Jailed for 18 months for contempt of court for repeating libels about a Syrian refugee (also jailed for contempt in 2019)"
+      },
+      {
+        "year": 2025,
+        "date": "2025-05-27",
+        "what": "Released in May; led the large \"Unite the Kingdom\" march in London in September"
+      },
+      {
+        "year": 2026,
+        "date": "2026-10-28",
+        "what": "Convicted in October of harassing two Daily Mail journalists; sentencing due in December"
+      }
+    ],
+    "flags": [
+      "convicted_crime",
+      "violent_crime",
+      "prison",
+      "founder",
+      "cancelled_or_banned",
+      "bankruptcy"
+    ],
+    "fame": 4,
+    "checked": true,
+    "sources": [
+      "https://www.thestar.com.my/news/world/2026/10/28/uk-anti-islam-activist-robinson-convicted-of-harassing-two-journalists",
+      "https://www.ibtimes.co.uk/tommy-robinson-guilty-harassing-daily-mail-journalists-1828661",
+      "https://en.wikipedia.org/wiki/Tommy_Robinson"
+    ],
+    "note": "Sentence for the 2026 harassment conviction not yet known. Separately acquitted of a terrorism-law offence for refusing to give police his phone PIN (date not confirmed)."
+  },
+  {
+    "title": "Russell Brand",
+    "kind": "person",
+    "known_as": "Russell Brand",
+    "summary": "English comedian, actor and online commentator, convicted in London in 2026 of rape and sexual assault.",
+    "fields": [
+      "comedy",
+      "acting",
+      "commentary"
+    ],
+    "roles": [
+      "comedian",
+      "actor",
+      "online commentator"
+    ],
+    "country": "GB",
+    "born": "1975-06-04",
+    "date_matches": true,
+    "died": null,
+    "death_cause": null,
+    "age_at_death": null,
+    "events": [
+      {
+        "year": 2004,
+        "what": "Rose to fame hosting Big Brother's Big Mouth"
+      },
+      {
+        "year": 2008,
+        "what": "Starred in Forgetting Sarah Marshall; resigned from the BBC over prank calls to actor Andrew Sachs"
+      },
+      {
+        "year": 2023,
+        "date": "2023-09-16",
+        "what": "Accused of rape and sexual assault by several women in a newspaper and TV investigation; he denied it"
+      },
+      {
+        "year": 2025,
+        "date": "2025-04-04",
+        "what": "Charged in England with rape and sexual assault; pleaded not guilty"
+      },
+      {
+        "year": 2026,
+        "date": "2026-11-05",
+        "what": "Convicted of one count of rape and three of sexual assault against four women; acquitted on three other counts"
+      }
+    ],
+    "flags": [
+      "charged_crime",
+      "convicted_crime",
+      "violent_crime",
+      "major_scandal",
+      "addiction_public"
+    ],
+    "fame": 5,
+    "checked": true,
+    "sources": [
+      "https://abc7news.com/20017685/",
+      "https://katv.com/news/entertainment/british-comedian-actor-russel-brand-found-guilty-of-rape-and-sexual-assault-sentencing-united-kingdom-london-court",
+      "https://www.rollingstone.com/tv-movies/tv-movie-news/russell-brand-pleads-not-guilty-rape-trial-date-1235351210/",
+      "https://en.wikipedia.org/wiki/Russell_Brand"
+    ],
+    "note": "Verdict reported in early November 2026; the judge said a substantial prison term would follow, but the sentence itself was not in the search results, and reports differ on whether he was held in custody. No prison flag until that is confirmed."
+  },
+  {
+    "title": "Charlie Sheen",
+    "kind": "person",
+    "known_as": "Charlie Sheen",
+    "summary": "American actor known for Platoon, Wall Street and the sitcom Two and a Half Men.",
+    "fields": [
+      "acting",
+      "film_tv"
+    ],
+    "roles": [
+      "actor"
+    ],
+    "country": "US",
+    "born": "1965-09-03",
+    "date_matches": true,
+    "died": null,
+    "death_cause": null,
+    "age_at_death": null,
+    "events": [
+      {
+        "year": 1986,
+        "what": "Breakthrough as the lead in Platoon"
+      },
+      {
+        "year": 2003,
+        "date": "2003-09-22",
+        "what": "Began starring in Two and a Half Men"
+      },
+      {
+        "year": 2010,
+        "date": "2010-08-02",
+        "what": "Pleaded guilty to misdemeanor assault after a 2009 domestic incident in Aspen"
+      },
+      {
+        "year": 2011,
+        "date": "2011-03-07",
+        "what": "Fired from Two and a Half Men after public meltdown"
+      },
+      {
+        "year": 2025,
+        "date": "2025-09-09",
+        "what": "Published a memoir, The Book of Sheen, alongside a Netflix documentary"
+      }
+    ],
+    "flags": [
+      "convicted_crime",
+      "violent_crime",
+      "addiction_public",
+      "major_scandal"
+    ],
+    "fame": 5,
+    "checked": true,
+    "sources": [
+      "https://www.netflix.com/tudum/articles/aka-charlie-sheen-release-date-trailer-news",
+      "https://www.upi.com/Entertainment_News/2025/08/13/charlie-sheen-documentary-netflix-preview/6461755097185/",
+      "https://en.wikipedia.org/wiki/Charlie_Sheen"
+    ],
+    "note": null
+  },
+  {
+    "title": "Ozzy Osbourne",
+    "kind": "person",
+    "known_as": "Ozzy Osbourne",
+    "summary": "English singer, frontman of Black Sabbath and solo star, called the Prince of Darkness and a founder of heavy metal.",
+    "fields": [
+      "music",
+      "film_tv"
+    ],
+    "roles": [
+      "singer",
+      "songwriter",
+      "reality tv star"
+    ],
+    "country": "GB",
+    "born": "1948-12-03",
+    "date_matches": true,
+    "died": "2025-07-22",
+    "death_cause": "natural",
+    "age_at_death": 76,
+    "events": [
+      {
+        "year": 1970,
+        "date": "1970-02-13",
+        "what": "Black Sabbath released their debut album"
+      },
+      {
+        "year": 1979,
+        "date": "1979-04-27",
+        "what": "Fired from Black Sabbath over drug and alcohol use"
+      },
+      {
+        "year": 1980,
+        "what": "Launched solo career with Blizzard of Ozz"
+      },
+      {
+        "year": 2002,
+        "date": "2002-03-05",
+        "what": "Reality show The Osbournes began on MTV"
+      },
+      {
+        "year": 2020,
+        "date": "2020-01",
+        "what": "Made his Parkinson's disease diagnosis public"
+      },
+      {
+        "year": 2025,
+        "date": "2025-07-05",
+        "what": "Played a farewell concert in Birmingham on 5 July and died on 22 July"
+      }
+    ],
+    "flags": [
+      "major_award",
+      "addiction_public",
+      "convicted_crime",
+      "prison"
+    ],
+    "fame": 5,
+    "checked": true,
+    "sources": [
+      "https://en.wikipedia.org/wiki/Ozzy_Osbourne"
+    ],
+    "note": "Death date and age confirmed on Wikipedia. The cause (heart attack, as reported from the death certificate) and the short jail term for burglary as a teenager are from my own knowledge, not from the part of the page I read."
+  },
+  {
+    "title": "Jonathan Kirk",
+    "kind": "person",
+    "known_as": "DaBaby",
+    "summary": "Rapper from Charlotte, North Carolina, known for the hits Suge and Rockstar.",
+    "fields": [
+      "rapper",
+      "music"
+    ],
+    "roles": [
+      "rapper"
+    ],
+    "country": "US",
+    "born": "1991-12-22",
+    "date_matches": true,
+    "died": null,
+    "death_cause": null,
+    "age_at_death": null,
+    "events": [
+      {
+        "year": 2018,
+        "date": "2018-11",
+        "what": "Fatally shot a man in a Walmart in Huntersville, North Carolina; said it was self-defense; convicted only of a misdemeanor weapon charge"
+      },
+      {
+        "year": 2019,
+        "date": "2019-03",
+        "what": "Broke through with Suge and the album Baby on Baby"
+      },
+      {
+        "year": 2020,
+        "what": "Rockstar reached number one on the Billboard Hot 100"
+      },
+      {
+        "year": 2021,
+        "date": "2021-07-25",
+        "what": "Dropped from festivals after remarks about gay people and HIV at Rolling Loud"
+      },
+      {
+        "year": 2022,
+        "date": "2022-04",
+        "what": "Charged in Los Angeles with felony battery over an alleged attack on a property owner at a music video shoot"
+      }
+    ],
+    "flags": [
+      "killed_someone",
+      "convicted_crime",
+      "major_scandal",
+      "charged_crime"
+    ],
+    "fame": 4,
+    "checked": true,
+    "sources": [
+      "https://www.rollingstone.com/music/music-news/dababy-felony-battery-charge-alleged-music-video-attack-1345552/",
+      "https://www.nme.com/news/music/dababy-found-not-liable-in-6million-lawsuit-3370728",
+      "https://www.billboard.com/lists/dababy-controversies-timeline/homophobic-rolling-loud-comments/",
+      "https://en.wikipedia.org/wiki/DaBaby"
+    ],
+    "note": "The search confirmed the Los Angeles felony battery charge but not its year or outcome; 2022 is my reading of the Rolling Stone report. Nothing from 2025-2026 found."
+  },
+  {
+    "title": "Young Thug",
+    "kind": "person",
+    "known_as": "Young Thug",
+    "summary": "American rapper from Atlanta and founder of the YSL label, who pleaded guilty in Georgia's long-running YSL racketeering case.",
+    "fields": [
+      "rapper",
+      "music"
+    ],
+    "roles": [
+      "rapper",
+      "songwriter",
+      "label founder"
+    ],
+    "country": "US",
+    "born": "1991-08-16",
+    "date_matches": true,
+    "died": null,
+    "death_cause": null,
+    "age_at_death": null,
+    "events": [
+      {
+        "year": 2014,
+        "what": "Broke through with \"Stoner\" and \"Lifestyle\""
+      },
+      {
+        "year": 2019,
+        "date": "2019-02-10",
+        "what": "Won a Grammy as co-writer of \"This Is America\"; album So Much Fun reached number 1"
+      },
+      {
+        "year": 2022,
+        "date": "2022-05-09",
+        "what": "Arrested and charged in a racketeering indictment against YSL"
+      },
+      {
+        "year": 2024,
+        "date": "2024-10-31",
+        "what": "Pleaded guilty to gang, drug and gun charges; released on time served with 15 years of probation"
+      },
+      {
+        "year": 2025,
+        "date": "2025-09-26",
+        "what": "Released the album UY Scuti"
+      }
+    ],
+    "flags": [
+      "charged_crime",
+      "convicted_crime",
+      "founder",
+      "major_award"
+    ],
+    "fame": 4,
+    "checked": true,
+    "sources": [
+      "https://www.fox5atlanta.com/news/young-thug-allowed-visit-atlanta-home-starting-2027-he-does",
+      "https://www.yahoo.com/news/judge-declines-revoke-young-thug-214242012.html",
+      "https://en.wikipedia.org/wiki/Young_Thug"
+    ],
+    "note": "He spent about two and a half years in jail awaiting and during trial. His 15 years of probation include a 10-year ban from the Atlanta area. A judge declined a prosecutors' bid to revoke his probation over a social media repost (date not confirmed). Nothing from 2026 was found."
+  },
+  {
+    "title": "Wes Watson",
+    "kind": "person",
+    "known_as": "Wes Watson",
+    "summary": "American fitness influencer and former California prison inmate who sells coaching built on his prison discipline story.",
+    "fields": [
+      "influencer",
+      "youtube",
+      "business"
+    ],
+    "roles": [
+      "fitness influencer",
+      "coach"
+    ],
+    "country": "US",
+    "born": null,
+    "date_matches": null,
+    "died": null,
+    "death_cause": null,
+    "age_at_death": null,
+    "events": [
+      {
+        "year": 2024,
+        "date": "2024-12-29",
+        "what": "Beat a man at a Miami gym on 29 December"
+      },
+      {
+        "year": 2025,
+        "date": "2025-02-06",
+        "what": "Arrested in Miami on felony battery charges over the gym beating"
+      },
+      {
+        "year": 2026,
+        "date": "2026-03",
+        "what": "Arrested in Broward County in March in a dating violence case; bond revoked"
+      },
+      {
+        "year": 2026,
+        "date": "2026-07-02",
+        "what": "Pleaded guilty in July to aggravated battery in the Miami-Dade gym case"
+      }
+    ],
+    "flags": [
+      "convicted_crime",
+      "charged_crime",
+      "violent_crime",
+      "prison"
+    ],
+    "fame": 3,
+    "checked": true,
+    "sources": [
+      "https://www.nbcmiami.com/news/local/miami-fitness-influencer-pleads-guilty-in-brutal-2024-gym-beating/3828623/",
+      "https://www.local10.com/news/local/2026/07/02/fitness-influencer-pleads-guilty-in-miami-dade-gym-beating/",
+      "https://www.local10.com/news/local/2026/03/19/fitness-influencer-faces-charges-in-dating-violence-case-records-show/"
+    ],
+    "note": "Birth date not confirmed by a source (reports gave his age as 42 in July 2026, which fits the batch date). Sentencing was set for 27 July 2026; the sentence itself and the outcome of the Broward cases were not found (search limit reached). His earlier prison time of about ten years in California is from memory."
+  },
+  {
+    "title": "Barack Obama",
+    "kind": "person",
+    "known_as": "Barack Obama",
+    "summary": "44th president of the United States (2009-2017), the first African-American president, and Nobel Peace Prize winner.",
+    "fields": [
+      "politics",
+      "writing"
+    ],
+    "roles": [
+      "president",
+      "senator",
+      "author"
+    ],
+    "country": "US",
+    "born": "1961-08-04",
+    "date_matches": true,
+    "died": null,
+    "death_cause": null,
+    "age_at_death": null,
+    "events": [
+      {
+        "year": 2004,
+        "what": "Gave the Democratic convention keynote and was elected US senator from Illinois"
+      },
+      {
+        "year": 2008,
+        "date": "2008-11-04",
+        "what": "Elected president of the United States"
+      },
+      {
+        "year": 2009,
+        "date": "2009-10-09",
+        "what": "Awarded the Nobel Peace Prize"
+      },
+      {
+        "year": 2010,
+        "date": "2010-03-23",
+        "what": "Signed the Affordable Care Act"
+      },
+      {
+        "year": 2011,
+        "date": "2011-05",
+        "what": "Ordered the raid that killed Osama bin Laden"
+      },
+      {
+        "year": 2012,
+        "date": "2012-11-06",
+        "what": "Re-elected president"
+      },
+      {
+        "year": 2026,
+        "date": "2026-06-18",
+        "what": "The Obama Presidential Center opened in Chicago"
+      }
+    ],
+    "flags": [
+      "elected_office",
+      "head_of_state",
+      "major_award"
+    ],
+    "fame": 5,
+    "checked": true,
+    "sources": [
+      "https://www.obama.org/visit/grand-opening/",
+      "https://www.kpbs.org/news/politics/2026/06/18/reminiscent-of-a-former-era-in-american-politics-the-obama-presidential-center-opens",
+      "https://www.cbsnews.com/pictures/obama-presidential-center-opens-chicago/",
+      "https://en.wikipedia.org/wiki/Barack_Obama"
+    ],
+    "note": null
+  },
+  {
+    "title": "Jeff Bezos",
+    "kind": "person",
+    "known_as": "Jeff Bezos",
+    "summary": "Founder of Amazon and the space company Blue Origin, owner of The Washington Post, one of the richest people in the world.",
+    "fields": [
+      "business",
+      "tech"
+    ],
+    "roles": [
+      "entrepreneur",
+      "amazon founder",
+      "investor"
+    ],
+    "country": "US",
+    "born": "1964-01-12",
+    "date_matches": true,
+    "died": null,
+    "death_cause": null,
+    "age_at_death": null,
+    "events": [
+      {
+        "year": 1994,
+        "date": "1994-07-05",
+        "what": "Founded Amazon"
+      },
+      {
+        "year": 2000,
+        "date": "2000-09",
+        "what": "Founded Blue Origin"
+      },
+      {
+        "year": 2013,
+        "date": "2013-08-05",
+        "what": "Bought The Washington Post"
+      },
+      {
+        "year": 2019,
+        "date": "2019-01-09",
+        "what": "Divorce from MacKenzie Scott announced"
+      },
+      {
+        "year": 2021,
+        "date": "2021-07-05",
+        "what": "Stepped down as Amazon CEO and flew to space on Blue Origin's first crewed flight"
+      },
+      {
+        "year": 2025,
+        "date": "2025-06-27",
+        "what": "Married Lauren Sánchez in Venice amid local protests"
+      }
+    ],
+    "flags": [
+      "billionaire",
+      "self_made_wealth",
+      "founder"
+    ],
+    "fame": 5,
+    "checked": true,
+    "sources": [
+      "https://www.newsweek.com/topic/jeff-bezos",
+      "https://www.fastcompany.com/section/jeff-bezos",
+      "https://en.wikipedia.org/wiki/Jeff_Bezos"
+    ],
+    "note": null
+  },
+  {
+    "title": "Robin Williams",
+    "kind": "person",
+    "known_as": "Robin Williams",
+    "summary": "American comedian and Oscar-winning actor known for Mork & Mindy, Mrs. Doubtfire, Aladdin and Good Will Hunting.",
+    "fields": [
+      "comedy",
+      "acting"
+    ],
+    "roles": [
+      "comedian",
+      "actor"
+    ],
+    "country": "US",
+    "born": "1951-07-21",
+    "date_matches": true,
+    "died": "2014-08-11",
+    "death_cause": "suicide",
+    "age_at_death": 63,
+    "events": [
+      {
+        "year": 1978,
+        "date": "1978-09-14",
+        "what": "Became a star as Mork in Mork & Mindy"
+      },
+      {
+        "year": 1987,
+        "what": "First Oscar nomination, for Good Morning, Vietnam"
+      },
+      {
+        "year": 1993,
+        "date": "1993-11-24",
+        "what": "Mrs. Doubtfire"
+      },
+      {
+        "year": 1998,
+        "date": "1998-03-23",
+        "what": "Won the Academy Award for Good Will Hunting"
+      },
+      {
+        "year": 2014,
+        "date": "2014-08-11",
+        "what": "Died by suicide at home in California; Lewy body dementia was found afterwards"
+      }
+    ],
+    "flags": [
+      "suicide",
+      "addiction_public",
+      "major_award"
+    ],
+    "fame": 5,
+    "checked": true,
+    "sources": [
+      "https://britannica.com/biography/Robin-Williams",
+      "https://www.bafta.org/heritage/in-memory-of/robin-williams",
+      "https://en.wikipedia.org/wiki/Robin_Williams"
+    ],
+    "note": null
+  },
+  {
+    "title": "Blueface",
+    "kind": "person",
+    "known_as": "Blueface",
+    "summary": "Los Angeles rapper who broke through with the 2018 hit Thotiana, later known for reality shows and repeated legal trouble.",
+    "fields": [
+      "rapper",
+      "music"
+    ],
+    "roles": [
+      "rapper"
+    ],
+    "country": "US",
+    "born": "1997-01-20",
+    "date_matches": true,
+    "died": null,
+    "death_cause": null,
+    "age_at_death": null,
+    "events": [
+      {
+        "year": 2018,
+        "what": "Thotiana went viral; the remix reached the Billboard top ten in 2019"
+      },
+      {
+        "year": 2022,
+        "date": "2022-11",
+        "what": "Arrested in Las Vegas on an attempted murder charge over a shooting"
+      },
+      {
+        "year": 2023,
+        "date": "2023-10",
+        "what": "Pleaded guilty to reduced charges in the Las Vegas case and got probation"
+      },
+      {
+        "year": 2024,
+        "date": "2024-01",
+        "what": "Jailed for a probation violation in a separate assault case and sentenced to four years in prison"
+      },
+      {
+        "year": 2024,
+        "date": "2024-01",
+        "what": "Jailed for violating probation in a 2021 assault case and sentenced to four years in prison"
+      },
+      {
+        "year": 2025,
+        "date": "2025-11-03",
+        "what": "Released from prison in November after about 21 months"
+      }
+    ],
+    "flags": [
+      "convicted_crime",
+      "violent_crime",
+      "prison"
+    ],
+    "fame": 4,
+    "checked": true,
+    "sources": [
+      "https://www.xxlmag.com/blueface-released-prison/",
+      "https://www.bet.com/article/owk3ff/blueface-released-from-prison-after-two-year-sentence",
+      "https://en.wikipedia.org/wiki/Blueface"
+    ],
+    "note": "Most reports say the probation came from a 2021 assault on a club bouncer; one names the 2022 shooting case instead."
+  },
+  {
+    "title": "Zach Bryan",
+    "kind": "person",
+    "known_as": "Zach Bryan",
+    "summary": "American country singer-songwriter and US Navy veteran who rose from self-posted videos to chart-topping albums and stadium tours.",
+    "fields": [
+      "music"
+    ],
+    "roles": [
+      "singer-songwriter",
+      "country musician"
+    ],
+    "country": "US",
+    "born": "1996-04-02",
+    "date_matches": true,
+    "died": null,
+    "death_cause": null,
+    "age_at_death": null,
+    "events": [
+      {
+        "year": 2019,
+        "date": "2019-08-24",
+        "what": "Self-released debut album DeAnn while serving in the Navy"
+      },
+      {
+        "year": 2021,
+        "date": "2021-10",
+        "what": "Honorably discharged from the US Navy to pursue music"
+      },
+      {
+        "year": 2022,
+        "date": "2022-05-20",
+        "what": "Major-label album American Heartbreak; Something in the Orange becomes a hit"
+      },
+      {
+        "year": 2023,
+        "date": "2023-08-25",
+        "what": "Self-titled album and I Remember Everything both reach number one"
+      },
+      {
+        "year": 2023,
+        "date": "2023-09-07",
+        "what": "Arrested in Oklahoma on a charge of obstructing an investigation; apologized publicly"
+      },
+      {
+        "year": 2024,
+        "date": "2024-02-04",
+        "what": "Won a Grammy for I Remember Everything"
+      }
+    ],
+    "flags": [
+      "military_service",
+      "major_award",
+      "charged_crime"
+    ],
+    "fame": 4,
+    "checked": true,
+    "sources": [
+      "https://www.nbcnews.com/pop-culture/music/country-singer-zach-bryan-arrested-incident-oklahoma-troopers-rcna104010",
+      "https://variety.com/2023/music/news/zach-bryan-arrested-oklahoma-1235717256",
+      "https://en.wikipedia.org/wiki/Zach_Bryan"
+    ],
+    "note": "The search found nothing newer than the 2023 arrest; how that case ended was not shown."
+  },
+  {
+    "title": "Lindsay Clancy",
+    "kind": "person",
+    "known_as": "Lindsay Clancy",
+    "summary": "Massachusetts nurse charged with murdering her three children in Duxbury in 2023; her 2026 trial ended in a mistrial.",
+    "fields": [
+      "crime"
+    ],
+    "roles": [
+      "nurse",
+      "murder defendant"
+    ],
+    "country": "US",
+    "born": null,
+    "date_matches": null,
+    "died": null,
+    "death_cause": null,
+    "age_at_death": null,
+    "events": [
+      {
+        "year": 2023,
+        "date": "2023-01-24",
+        "what": "Her three children were killed at the family home in Duxbury, Massachusetts; she was charged with murder"
+      },
+      {
+        "year": 2026,
+        "date": "2026-09-04",
+        "what": "Murder trial, with an insanity defense, ended in a mistrial after the jury deadlocked"
+      }
+    ],
+    "flags": [
+      "charged_crime",
+      "violent_crime",
+      "killed_someone"
+    ],
+    "fame": 3,
+    "checked": true,
+    "sources": [
+      "https://www.fox5ny.com/news/lindsay-clancy-verdict",
+      "https://www.fox29.com/news/what-happens-lindsay-clancy-trial-ends-mistrial",
+      "https://en.wikipedia.org/wiki/Killing_of_Clancy_children"
+    ],
+    "note": "Birth date not confirmed by a source. Not convicted: mistrial in September 2026, still charged; her defense acknowledged she killed the children and argued insanity. Whether there will be a retrial was not known in the reports found."
+  },
+  {
+    "title": "Boris Johnson",
+    "kind": "person",
+    "known_as": "Boris Johnson",
+    "summary": "British Conservative politician, Mayor of London, Brexit campaigner and Prime Minister of the United Kingdom from 2019 to 2022.",
+    "fields": [
+      "politics",
+      "journalism",
+      "writing"
+    ],
+    "roles": [
+      "prime minister",
+      "mayor of london",
+      "journalist"
+    ],
+    "country": "GB",
+    "born": "1964-06-19",
+    "date_matches": true,
+    "died": null,
+    "death_cause": null,
+    "age_at_death": null,
+    "events": [
+      {
+        "year": 2008,
+        "date": "2008-05-01",
+        "what": "Elected Mayor of London"
+      },
+      {
+        "year": 2016,
+        "date": "2016-06-23",
+        "what": "Led the Leave campaign in the Brexit referendum; became Foreign Secretary"
+      },
+      {
+        "year": 2019,
+        "date": "2019-07-24",
+        "what": "Became Prime Minister and won a large election majority"
+      },
+      {
+        "year": 2022,
+        "date": "2022-04",
+        "what": "Fined over lockdown parties (Partygate); resigned as Prime Minister"
+      },
+      {
+        "year": 2023,
+        "date": "2023-06",
+        "what": "Resigned as MP; a committee found he misled Parliament"
+      }
+    ],
+    "flags": [
+      "elected_office",
+      "major_scandal"
+    ],
+    "fame": 5,
+    "checked": true,
+    "sources": [
+      "https://www.axios.com/2023/06/09/boris-johnson-resigns-parliament-witch-hunt",
+      "https://theweek.com/tags/boris-johnson",
+      "https://en.wikipedia.org/wiki/Boris_Johnson"
+    ],
+    "note": null
+  },
+  {
+    "title": "JD Vance",
+    "kind": "person",
+    "known_as": "JD Vance",
+    "summary": "Vice president of the United States since 2025, former Ohio senator and author of the memoir Hillbilly Elegy.",
+    "fields": [
+      "politics",
+      "writing",
+      "military"
+    ],
+    "roles": [
+      "vice president",
+      "former senator",
+      "author"
+    ],
+    "country": "US",
+    "born": "1984-08-02",
+    "date_matches": true,
+    "died": null,
+    "death_cause": null,
+    "age_at_death": null,
+    "events": [
+      {
+        "year": 2003,
+        "what": "Enlisted in the US Marine Corps, served in Iraq"
+      },
+      {
+        "year": 2016,
+        "date": "2016-06",
+        "what": "Published the memoir Hillbilly Elegy"
+      },
+      {
+        "year": 2022,
+        "date": "2022-11-08",
+        "what": "Elected US senator from Ohio"
+      },
+      {
+        "year": 2024,
+        "date": "2024-11-05",
+        "what": "Elected vice president with Donald Trump"
+      },
+      {
+        "year": 2025,
+        "date": "2025-01-20",
+        "what": "Sworn in as the 50th vice president"
+      }
+    ],
+    "flags": [
+      "elected_office",
+      "military_service"
+    ],
+    "fame": 5,
+    "checked": true,
+    "sources": [
+      "https://www.nbcnews.com/jd-vance",
+      "https://www.presidency.ucsb.edu/documents/vice-presidential-pool-reports-july-8-2026",
+      "https://en.wikipedia.org/wiki/JD_Vance"
+    ],
+    "note": "Born James Donald Bowman; later renamed James David Vance. Confirmed still vice president in 2026; the search results did not show the birth date or the birth name."
+  },
+  {
+    "title": "Prince",
+    "kind": "person",
+    "known_as": "Prince",
+    "summary": "American singer, songwriter and multi-instrumentalist, one of the best-selling musicians ever, known for Purple Rain.",
+    "fields": [
+      "music",
+      "acting"
+    ],
+    "roles": [
+      "singer",
+      "songwriter",
+      "guitarist",
+      "producer"
+    ],
+    "country": "US",
+    "born": "1958-06-07",
+    "date_matches": true,
+    "died": "2016-04-21",
+    "death_cause": "overdose",
+    "age_at_death": 57,
+    "events": [
+      {
+        "year": 1978,
+        "date": "1978-04-07",
+        "what": "Released his first album, For You"
+      },
+      {
+        "year": 1984,
+        "date": "1984-06-25",
+        "what": "Purple Rain album and film made him a worldwide star"
+      },
+      {
+        "year": 1993,
+        "date": "1993-06-07",
+        "what": "Changed his name to a symbol during a dispute with Warner Bros."
+      },
+      {
+        "year": 2004,
+        "date": "2004-03",
+        "what": "Inducted into the Rock and Roll Hall of Fame"
+      },
+      {
+        "year": 2007,
+        "date": "2007-02-04",
+        "what": "Played the Super Bowl halftime show"
+      },
+      {
+        "year": 2016,
+        "date": "2016-04-21",
+        "what": "Died of an accidental fentanyl overdose at Paisley Park"
+      }
+    ],
+    "flags": [
+      "overdose",
+      "major_award"
+    ],
+    "fame": 5,
+    "checked": true,
+    "sources": [
+      "https://www.npr.org/2016/06/03/480564725/autopsy-report-prince-died-of-accidental-overdose",
+      "https://www.history.com/this-day-in-history/april-21/music-legend-prince-dies",
+      "https://en.wikipedia.org/wiki/Prince_(musician)"
+    ],
+    "note": null
+  },
+  {
+    "title": "Benny Hinn",
+    "kind": "person",
+    "known_as": "Benny Hinn",
+    "summary": "Israeli-born American televangelist known for his faith healing crusades and the TV program This Is Your Day.",
+    "fields": [
+      "religion"
+    ],
+    "roles": [
+      "televangelist",
+      "faith healer",
+      "pastor"
+    ],
+    "country": "US",
+    "born": "1952-12-03",
+    "date_matches": true,
+    "died": null,
+    "death_cause": null,
+    "age_at_death": null,
+    "events": [
+      {
+        "year": 1983,
+        "what": "Founded Orlando Christian Center"
+      },
+      {
+        "year": 1990,
+        "what": "Launched the TV program This Is Your Day and published Good Morning, Holy Spirit"
+      },
+      {
+        "year": 2007,
+        "what": "His ministry was one of six examined in a US Senate inquiry into televangelists' finances; it ended in 2011 with no penalties"
+      },
+      {
+        "year": 2026,
+        "date": "2026-01",
+        "what": "A Texas court ruled against his ministry over an unpaid marketing bill and ordered its bank assets seized"
+      }
+    ],
+    "flags": [
+      "religious_leader",
+      "founder"
+    ],
+    "fame": 4,
+    "checked": true,
+    "sources": [
+      "https://www.hallels.com/articles/36180/20260423/court-orders-asset-seizure-from-benny-hinn-ministries-over-unpaid-debt.htm",
+      "https://culteducation.com/group/1259-benny-hinn/38742-well-known-televangelist-famous-for-prosperity-gospel-hit-with-asset-garnishment.html",
+      "https://en.wikipedia.org/wiki/Benny_Hinn"
+    ],
+    "note": null
+  },
+  {
+    "title": "Joe Exotic",
+    "kind": "person",
+    "known_as": "Joe Exotic",
+    "summary": "Former Oklahoma zoo operator and star of Netflix's Tiger King, imprisoned for a murder-for-hire plot against Carole Baskin and wildlife crimes.",
+    "fields": [
+      "film_tv",
+      "crime",
+      "business"
+    ],
+    "roles": [
+      "zoo operator",
+      "reality tv figure"
+    ],
+    "country": "US",
+    "born": "1963-03-05",
+    "date_matches": true,
+    "died": null,
+    "death_cause": null,
+    "age_at_death": null,
+    "events": [
+      {
+        "year": 2018,
+        "date": "2018-09-07",
+        "what": "Ran for governor of Oklahoma; arrested on federal charges"
+      },
+      {
+        "year": 2019,
+        "date": "2019-04",
+        "what": "Convicted of murder-for-hire and wildlife violations"
+      },
+      {
+        "year": 2020,
+        "date": "2020-01-22",
+        "what": "Sentenced to 22 years; Tiger King made him famous worldwide"
+      },
+      {
+        "year": 2021,
+        "date": "2021-01",
+        "what": "Left off Trump's end-of-term clemency list"
+      },
+      {
+        "year": 2022,
+        "date": "2022-01-28",
+        "what": "Resentenced to 21 years"
+      }
+    ],
+    "flags": [
+      "convicted_crime",
+      "prison"
+    ],
+    "fame": 4,
+    "checked": true,
+    "sources": [
+      "https://www.cbsnews.com/news/joe-exotic-no-trump-pardon-tiger-king-zoo",
+      "https://www.ibtimes.co.uk/joe-exotic-clemency-prison-guard-support-1782893",
+      "https://en.wikipedia.org/wiki/Joe_Exotic"
+    ],
+    "note": "Search found no report of a release or clemency; still seeking it. Birth date and conviction details are from memory."
+  },
+  {
+    "title": "Shawn Ryan",
+    "kind": "person",
+    "known_as": "Shawn Ryan",
+    "summary": "Former Navy SEAL and CIA contractor who hosts the Shawn Ryan Show podcast and founded the training company Vigilance Elite.",
+    "fields": [
+      "podcast",
+      "military",
+      "youtube"
+    ],
+    "roles": [
+      "podcast host",
+      "former navy seal",
+      "former cia contractor"
+    ],
+    "country": "US",
+    "born": null,
+    "date_matches": null,
+    "died": null,
+    "death_cause": null,
+    "age_at_death": null,
+    "events": [
+      {
+        "year": 2000,
+        "what": "Enlisted in the US Navy at 18; later served with SEAL Teams 2 and 8"
+      },
+      {
+        "year": 2015,
+        "date": "2015-12",
+        "what": "Founded Vigilance Elite after years as a security contractor"
+      },
+      {
+        "year": 2019,
+        "what": "Launched the Shawn Ryan Show"
+      }
+    ],
+    "flags": [
+      "military_service",
+      "founder"
+    ],
+    "fame": 4,
+    "checked": true,
+    "sources": [
+      "https://en.wikipedia.org/wiki/Shawn_Ryan_(United_States_Navy)"
+    ],
+    "note": "Source confirms the full name Shawn Ryan Palmisano and birth year 1982; the day (4 October) was not seen in a source. Year of founding Vigilance Elite is from memory."
+  },
+  {
+    "title": "Gwen Shamblin Lara",
+    "kind": "person",
+    "known_as": "Gwen Shamblin Lara",
+    "summary": "American author who founded the Christian diet program Weigh Down Workshop and the Remnant Fellowship Church, which former members have called a cult.",
+    "fields": [
+      "religion",
+      "writing",
+      "cult"
+    ],
+    "roles": [
+      "church founder",
+      "author",
+      "diet program founder"
+    ],
+    "country": "US",
+    "born": "1955-02-18",
+    "date_matches": true,
+    "died": "2021-05-29",
+    "death_cause": "accident",
+    "age_at_death": 66,
+    "events": [
+      {
+        "year": 1986,
+        "what": "Founded the Weigh Down Workshop"
+      },
+      {
+        "year": 1997,
+        "date": "1997-02",
+        "what": "Published the bestseller The Weigh Down Diet"
+      },
+      {
+        "year": 1999,
+        "what": "Founded Remnant Fellowship Church in Tennessee"
+      },
+      {
+        "year": 2021,
+        "date": "2021-05-29",
+        "what": "Died in a private plane crash into Percy Priest Lake near Nashville"
+      },
+      {
+        "year": 2021,
+        "what": "HBO documentary series The Way Down examined her church"
+      }
+    ],
+    "flags": [
+      "founder",
+      "religious_leader"
+    ],
+    "fame": 3,
+    "checked": true,
+    "sources": [
+      "https://www.nbcnews.com/news/us-news/plane-crash-killed-diet-guru-gwen-shamblin-tarzan-actor-joe-lara-was-r-rcna76276",
+      "https://EN.wikipedia.com/wiki/2021_Percy_Priest_Lake_Cessna_Citation_crash",
+      "https://en.wikipedia.org/wiki/Gwen_Shamblin_Lara"
+    ],
+    "note": "Death in the 29 May 2021 crash confirmed, age 66 (fits 1955); the exact birth day was not confirmed. NTSB found pilot error by her husband. \"Cult\" is what critics, former members and the HBO series call the church; no court or official finding. Her birth name was Gwen Henley."
+  },
+  {
+    "title": "Sam Hyde",
+    "kind": "person",
+    "known_as": "Sam Hyde",
+    "summary": "American comedian, co-founder of the sketch group Million Dollar Extreme and creator of the reality web series Fishtank Live.",
+    "fields": [
+      "comedy",
+      "youtube",
+      "streaming"
+    ],
+    "roles": [
+      "comedian",
+      "writer",
+      "online personality"
+    ],
+    "country": "US",
+    "born": "1985-04-16",
+    "date_matches": true,
+    "died": null,
+    "death_cause": null,
+    "age_at_death": null,
+    "events": [
+      {
+        "year": 2013,
+        "what": "A prank TEDx talk went viral"
+      },
+      {
+        "year": 2016,
+        "date": "2016-08",
+        "what": "Million Dollar Extreme Presents: World Peace aired on Adult Swim and was cancelled after one season"
+      },
+      {
+        "year": 2022,
+        "date": "2022-08-27",
+        "what": "Boxing debut"
+      },
+      {
+        "year": 2023,
+        "what": "Launched the reality web series Fishtank Live"
+      },
+      {
+        "year": 2023,
+        "what": "Launched the reality web series Fishtank"
+      }
+    ],
+    "flags": [
+      "cancelled_or_banned",
+      "founder"
+    ],
+    "fame": 3,
+    "checked": true,
+    "sources": [
+      "https://wikiwand.com/en/Sam_Hyde",
+      "https://knowyourmeme.com/memes/people/sam-hyde",
+      "https://en.wikipedia.org/wiki/Sam_Hyde"
+    ],
+    "note": "Birth date confirmed. Also the subject of a long-running internet hoax naming him after mass shootings; he has no part in them."
+  },
+  {
+    "title": "Billie Eilish",
+    "kind": "person",
+    "known_as": "Billie Eilish",
+    "summary": "American singer-songwriter who became a global pop star as a teenager and has won multiple Grammys and two Oscars.",
+    "fields": [
+      "music"
+    ],
+    "roles": [
+      "singer",
+      "songwriter"
+    ],
+    "country": "US",
+    "born": "2001-12-18",
+    "date_matches": true,
+    "died": null,
+    "death_cause": null,
+    "age_at_death": null,
+    "events": [
+      {
+        "year": 2015,
+        "date": "2015-11",
+        "what": "\"Ocean Eyes\" went viral on SoundCloud"
+      },
+      {
+        "year": 2019,
+        "date": "2019-03-29",
+        "what": "Debut album When We All Fall Asleep, Where Do We Go?; \"Bad Guy\" reached number 1"
+      },
+      {
+        "year": 2020,
+        "date": "2020-01-26",
+        "what": "Won all four major Grammy categories in one night, the youngest artist to do so"
+      },
+      {
+        "year": 2022,
+        "date": "2022-03-27",
+        "what": "Won the Academy Award for Best Original Song for \"No Time to Die\""
+      },
+      {
+        "year": 2024,
+        "date": "2024-03-10",
+        "what": "Won a second Academy Award for \"What Was I Made For?\"; released Hit Me Hard and Soft"
+      },
+      {
+        "year": 2026,
+        "date": "2026-02-01",
+        "what": "Won the Grammy for Song of the Year for \"Wildflower\", the first three-time winner of that award"
+      }
+    ],
+    "flags": [
+      "major_award"
+    ],
+    "fame": 5,
+    "checked": true,
+    "sources": [
+      "https://www.rollingstone.com/music/music-news/billie-eilish-song-of-the-year-wildflower-grammys-2026-1235503771/",
+      "https://www.grammy.com/video/billie-eilish-wildflower-wins-song-of-the-year/",
+      "https://en.wikipedia.org/wiki/Billie_Eilish"
+    ],
+    "note": null
+  },
+  {
+    "title": "Jim Carrey",
+    "kind": "person",
+    "known_as": "Jim Carrey",
+    "summary": "Canadian-American actor and comedian known for Ace Ventura, The Mask, Dumb and Dumber and The Truman Show.",
+    "fields": [
+      "acting",
+      "comedy"
+    ],
+    "roles": [
+      "actor",
+      "comedian"
+    ],
+    "country": "US",
+    "born": "1962-01-17",
+    "date_matches": true,
+    "died": null,
+    "death_cause": null,
+    "age_at_death": null,
+    "events": [
+      {
+        "year": 1990,
+        "date": "1990-04-15",
+        "what": "Joined the sketch show In Living Color"
+      },
+      {
+        "year": 1994,
+        "date": "1994-02",
+        "what": "Ace Ventura, The Mask and Dumb and Dumber made him a film star"
+      },
+      {
+        "year": 1999,
+        "date": "1999-01-24",
+        "what": "Won a Golden Globe for The Truman Show"
+      },
+      {
+        "year": 2000,
+        "date": "2000-01-23",
+        "what": "Won a second Golden Globe, for Man on the Moon"
+      },
+      {
+        "year": 2004,
+        "date": "2004-03-19",
+        "what": "Eternal Sunshine of the Spotless Mind"
+      },
+      {
+        "year": 2026,
+        "date": "2026-02",
+        "what": "Received an Honorary César, France's lifetime film honor, in Paris"
+      }
+    ],
+    "flags": [
+      "major_award"
+    ],
+    "fame": 5,
+    "checked": true,
+    "sources": [
+      "https://deadline.com/2025/10/jim-carrey-france-honorary-cesar-award-1236567245",
+      "https://www.ctvnews.ca/entertainment/article/comedy-genius-jim-carrey-honoured-at-frances-cesar-awards/",
+      "https://en.wikipedia.org/wiki/Jim_Carrey"
+    ],
+    "note": "Born in Canada; career in the United States."
+  },
+  {
+    "title": "Metallica",
+    "kind": "group",
+    "known_as": "Metallica",
+    "summary": "American heavy metal band formed in Los Angeles in 1981, one of the best-selling rock bands in history.",
+    "fields": [
+      "music"
+    ],
+    "roles": [
+      "heavy metal band"
+    ],
+    "country": "US",
+    "born": "1981-10-28",
+    "date_matches": true,
+    "died": null,
+    "death_cause": null,
+    "age_at_death": null,
+    "events": [
+      {
+        "year": 1981,
+        "date": "1981-10-28",
+        "what": "Formed in Los Angeles by James Hetfield and Lars Ulrich"
+      },
+      {
+        "year": 1986,
+        "date": "1986-03-03",
+        "what": "Released Master of Puppets; bassist Cliff Burton died in a tour bus crash in Sweden"
+      },
+      {
+        "year": 1991,
+        "date": "1991-08-12",
+        "what": "Metallica (the Black Album) became one of the best-selling albums ever"
+      },
+      {
+        "year": 2000,
+        "date": "2000-04-13",
+        "what": "Sued the file-sharing service Napster"
+      },
+      {
+        "year": 2009,
+        "date": "2009-04-04",
+        "what": "Inducted into the Rock and Roll Hall of Fame"
+      },
+      {
+        "year": 2023,
+        "date": "2023-04-14",
+        "what": "Released 72 Seasons and began the M72 World Tour, still running in 2026 and extended into 2027"
+      }
+    ],
+    "flags": [
+      "major_award"
+    ],
+    "fame": 5,
+    "checked": true,
+    "sources": [
+      "https://blabbermouth.net/news/metallica-announces-spring-2027-north-american-tour-with-limp-bizkit-and-avatar",
+      "https://www.nme.com/news/music/metallica-announce-m72-2026-uk-and-european-tour-buy-tickets-3864154",
+      "https://jambase.com/article/metallica-tour-dates-2027-north-america",
+      "https://en.wikipedia.org/wiki/Metallica"
+    ],
+    "note": "The search covered the tour; the formation date (28 October 1981) is from general knowledge."
+  },
+  {
+    "title": "Twitter",
+    "kind": "company",
+    "known_as": "Twitter",
+    "summary": "American social media company and microblogging platform, bought by Elon Musk in 2022 and renamed X in 2023.",
+    "fields": [
+      "tech",
+      "business"
+    ],
+    "roles": [
+      "social media platform"
+    ],
+    "country": "US",
+    "born": "2006-03-21",
+    "date_matches": false,
+    "died": null,
+    "death_cause": null,
+    "age_at_death": null,
+    "events": [
+      {
+        "year": 2006,
+        "date": "2006-03-21",
+        "what": "Created by Jack Dorsey, Noah Glass, Biz Stone and Evan Williams; first tweet 21 March, public launch 15 July"
+      },
+      {
+        "year": 2013,
+        "date": "2013-11-07",
+        "what": "Went public on the New York Stock Exchange"
+      },
+      {
+        "year": 2021,
+        "date": "2021-01-08",
+        "what": "Permanently suspended Donald Trump's account after the Capitol attack"
+      },
+      {
+        "year": 2022,
+        "date": "2022-10-27",
+        "what": "Acquired by Elon Musk for $44 billion"
+      },
+      {
+        "year": 2023,
+        "date": "2023-03",
+        "what": "Twitter, Inc. merged into X Corp.; the platform was renamed X"
+      },
+      {
+        "year": 2025,
+        "date": "2025-03",
+        "what": "X was acquired by Elon Musk's xAI in an all-stock deal"
+      }
+    ],
+    "flags": [
+      "founder"
+    ],
+    "fame": 5,
+    "checked": true,
+    "sources": [
+      "https://Www.Britannica.Com/money/Twitter",
+      "https://techcrunch.com/2026/03/21/its-been-20-years-since-the-first-tweet/",
+      "https://en.wikipedia.org/wiki/Twitter"
+    ],
+    "note": "The batch date, 15 July 2006, is the public launch; the first tweet (usually given as the founding) was 21 March 2006."
+  },
+  {
+    "title": "David Icke",
+    "kind": "person",
+    "known_as": "David Icke",
+    "summary": "English conspiracy theorist and author, a former footballer and BBC sports presenter, known for claiming reptilian beings secretly rule the world.",
+    "fields": [
+      "conspiracy",
+      "writing",
+      "sports"
+    ],
+    "roles": [
+      "conspiracy theorist",
+      "author",
+      "former sports broadcaster"
+    ],
+    "country": "GB",
+    "born": "1952-04-29",
+    "date_matches": true,
+    "died": null,
+    "death_cause": null,
+    "age_at_death": null,
+    "events": [
+      {
+        "year": 1973,
+        "what": "Arthritis ended his career as a professional goalkeeper; he moved into sports broadcasting"
+      },
+      {
+        "year": 1991,
+        "what": "Widely ridiculed after a BBC Wogan interview in which he called himself a son of the Godhead"
+      },
+      {
+        "year": 1999,
+        "what": "Published The Biggest Secret, setting out his reptilian theory"
+      },
+      {
+        "year": 2020,
+        "date": "2020-05",
+        "what": "Removed from YouTube and Facebook over Covid-19 misinformation"
+      },
+      {
+        "year": 2022,
+        "date": "2022-11",
+        "what": "Banned from entering the Netherlands and most of the European Union"
+      }
+    ],
+    "flags": [
+      "cancelled_or_banned"
+    ],
+    "fame": 4,
+    "checked": true,
+    "sources": [
+      "https://www.euronews.com/2022/11/04/david-icke-uk-conspiracy-theorist-banned-from-dozens-of-european-countries",
+      "https://bbc.in/3aYfop8",
+      "https://en.wikipedia.org/wiki/David_Icke"
+    ],
+    "note": "The 2020 and 2022 bans are confirmed. The search returned no page stating his birth date and nothing new from 2025-2026."
+  },
+  {
+    "title": "Imane Anys",
+    "kind": "person",
+    "known_as": "Pokimane",
+    "summary": "Moroccan-Canadian streamer, long one of the most-followed women on Twitch and a co-founder of OfflineTV.",
+    "fields": [
+      "streaming",
+      "youtube",
+      "business"
+    ],
+    "roles": [
+      "streamer",
+      "youtuber",
+      "entrepreneur"
+    ],
+    "country": "CA",
+    "born": "1996-05-14",
+    "date_matches": true,
+    "died": null,
+    "death_cause": null,
+    "age_at_death": null,
+    "events": [
+      {
+        "year": 2013,
+        "what": "Started streaming on Twitch"
+      },
+      {
+        "year": 2017,
+        "what": "Co-founded the creator group OfflineTV"
+      },
+      {
+        "year": 2023,
+        "date": "2023-11-13",
+        "what": "Launched the snack brand Myna Snacks"
+      },
+      {
+        "year": 2024,
+        "date": "2024-01-30",
+        "what": "Ended her exclusive deal with Twitch"
+      }
+    ],
+    "flags": [
+      "founder"
+    ],
+    "fame": 4,
+    "checked": true,
+    "sources": [
+      "https://en.wikipedia.org/wiki/Pokimane",
+      "https://techcrunch.com/2024/01/30/iconic-streamer-pokimane-is-leaving-twitch",
+      "https://www.talkesport.com/news/pokimane-leaves-twitch-toxic-culture-critique/"
+    ],
+    "note": "An August 2026 article says she announced leaving Twitch for good, while Wikipedia (June 2026) still calls her the most-followed woman on Twitch; not settled by one search. Birth date not shown in the results."
+  },
+  {
+    "title": "Mike Rowe",
+    "kind": "person",
+    "known_as": "Mike Rowe",
+    "summary": "American television host and narrator best known for Dirty Jobs and for promoting skilled trades through his mikeroweWORKS Foundation.",
+    "fields": [
+      "film_tv",
+      "podcast",
+      "commentary"
+    ],
+    "roles": [
+      "tv host",
+      "narrator",
+      "podcaster"
+    ],
+    "country": "US",
+    "born": "1962-03-18",
+    "date_matches": true,
+    "died": null,
+    "death_cause": null,
+    "age_at_death": null,
+    "events": [
+      {
+        "year": 2005,
+        "what": "Dirty Jobs premiered on Discovery Channel; also became narrator of Deadliest Catch"
+      },
+      {
+        "year": 2008,
+        "date": "2008-09-01",
+        "what": "Founded the mikeroweWORKS Foundation for trade scholarships"
+      },
+      {
+        "year": 2016,
+        "what": "Launched the podcast The Way I Heard It"
+      },
+      {
+        "year": 2026,
+        "what": "His foundation announced $10 million in trade school scholarships"
+      }
+    ],
+    "flags": [
+      "founder"
+    ],
+    "fame": 4,
+    "checked": true,
+    "sources": [
+      "https://en.wikipedia.com/wiki/Mike_Rowe",
+      "https://www.fortune.com/2026/04/14/mike-rowe-foundation-scholarship-10-million-trade-school-ai-automation/"
+    ],
+    "note": null
+  },
+  {
+    "title": "Tyler Robinson",
+    "kind": "person",
+    "known_as": "Tyler Robinson",
+    "summary": "Utah man charged with aggravated murder in the September 2025 shooting death of Charlie Kirk; he has pleaded not guilty.",
+    "fields": [
+      "crime"
+    ],
+    "roles": [
+      "murder defendant"
+    ],
+    "country": "US",
+    "born": null,
+    "date_matches": null,
+    "died": null,
+    "death_cause": null,
+    "age_at_death": null,
+    "events": [
+      {
+        "year": 2025,
+        "date": "2025-09-11",
+        "what": "Arrested and charged with aggravated murder after Charlie Kirk was shot at Utah Valley University"
+      },
+      {
+        "year": 2026,
+        "date": "2026-09-01",
+        "what": "Pleaded not guilty to all seven charges; judge ruled in September he will stand trial, death penalty possible"
+      },
+      {
+        "year": 2026,
+        "what": "One report says jury selection was set for June 2028"
+      }
+    ],
+    "flags": [
+      "charged_crime"
+    ],
+    "fame": 4,
+    "checked": true,
+    "sources": [
+      "https://www.michiganpublic.org/2026-09-01/judge-rules-man-accused-in-charlie-kirk-murder-case-will-stand-trial-facing-possible-death-penalty",
+      "https://www.fox13news.com/news/charlie-kirk-murder-suspect-returns-court-judge-weighs-trial-date",
+      "https://en.wikipedia.org/wiki/Killing_of_Charlie_Kirk"
+    ],
+    "note": "Charged, not convicted. Exact birth date not confirmed (reports give his age as 23 in late 2026, which fits April 2003). The June 2028 trial date rests on a single report."
+  },
+  {
+    "title": "Billy Carson",
+    "kind": "person",
+    "known_as": "Billy Carson",
+    "summary": "American author and media figure, founder of 4biddenknowledge, known for talks on ancient civilizations and alternative history.",
+    "fields": [
+      "spirituality",
+      "conspiracy",
+      "business"
+    ],
+    "roles": [
+      "author",
+      "speaker",
+      "media founder"
+    ],
+    "country": "US",
+    "born": "1971-09-04",
+    "date_matches": true,
+    "died": null,
+    "death_cause": null,
+    "age_at_death": null,
+    "events": [
+      {
+        "year": 2024,
+        "what": "A debate with Christian apologist Wes Huff went viral and drew wide criticism of his claims"
+      }
+    ],
+    "flags": [
+      "founder"
+    ],
+    "fame": 3,
+    "checked": true,
+    "sources": [
+      "https://wikitia.com/wiki/Billy_Carson",
+      "https://famousbirthdays.com/people/billy-carson.html",
+      "https://aalbc.com/authors/Billy+Carson"
+    ],
+    "note": "The 2024 debate event is from my own knowledge, not from the search results."
+  },
+  {
+    "title": "Eddie Bravo",
+    "kind": "person",
+    "known_as": "Eddie Bravo",
+    "summary": "American jiu-jitsu teacher who founded 10th Planet Jiu-Jitsu, known for beating Royler Gracie in 2003 and for promoting conspiracy theories.",
+    "fields": [
+      "combat_sports",
+      "conspiracy",
+      "podcast"
+    ],
+    "roles": [
+      "jiu-jitsu instructor",
+      "grappler",
+      "podcaster"
+    ],
+    "country": "US",
+    "born": "1970-05-15",
+    "date_matches": true,
+    "died": null,
+    "death_cause": null,
+    "age_at_death": null,
+    "events": [
+      {
+        "year": 2003,
+        "date": "2003-05-17",
+        "what": "Submitted Royler Gracie at the ADCC championship in a famous upset"
+      },
+      {
+        "year": 2003,
+        "what": "Received his black belt and founded 10th Planet Jiu-Jitsu in Los Angeles"
+      },
+      {
+        "year": 2014,
+        "date": "2014-03-29",
+        "what": "Rematch with Royler Gracie ended in a draw; launched the Eddie Bravo Invitational"
+      }
+    ],
+    "flags": [
+      "founder"
+    ],
+    "fame": 3,
+    "checked": true,
+    "sources": [
+      "https://en.wikipedia.org/wiki/Eddie_Bravo",
+      "https://en.wikipedia.org/wiki/10th_Planet_Jiu_Jitsu"
+    ],
+    "note": "Born Edgar Cano, later Bravo, which fits the two names in the batch. Birth date confirmed."
+  },
+  {
+    "title": "Kevin Hodge · Hodgetwins",
+    "kind": "person",
+    "known_as": "Kevin Hodge (Hodgetwins)",
+    "summary": "American YouTuber and comedian, one half of the Hodgetwins, known for fitness videos and conservative political commentary.",
+    "fields": [
+      "youtube",
+      "comedy",
+      "commentary"
+    ],
+    "roles": [
+      "youtuber",
+      "comedian",
+      "political commentator"
+    ],
+    "country": "US",
+    "born": "1975-09-17",
+    "date_matches": true,
+    "died": null,
+    "death_cause": null,
+    "age_at_death": null,
+    "events": [
+      {
+        "year": 2008,
+        "what": "Started the Hodgetwins YouTube channel with twin brother Keith"
+      }
+    ],
+    "flags": [
+      "military_service"
+    ],
+    "fame": 3,
+    "checked": true,
+    "sources": [
+      "https://briefly.co.za/facts-lifehacks/celebrities-biographies/232624-the-hodgetwins-parents-wives-early-life-virginia-facts-keith-kevins-background",
+      "https://en.wikipedia.org/wiki/Hodgetwins"
+    ],
+    "note": "Birth date and Marine Corps service confirmed by one profile site only (briefly.co.za)."
+  },
+  {
+    "title": "Rulon Jeffs",
+    "kind": "person",
+    "known_as": "Rulon Jeffs",
+    "summary": "President and prophet of the polygamist Fundamentalist Church of Jesus Christ of Latter-Day Saints from 1986 until his death; father of Warren Jeffs.",
+    "fields": [
+      "religion",
+      "cult"
+    ],
+    "roles": [
+      "religious leader",
+      "church president"
+    ],
+    "country": "US",
+    "born": "1909-12-06",
+    "date_matches": true,
+    "died": "2002-09-08",
+    "death_cause": "natural",
+    "age_at_death": 92,
+    "events": [
+      {
+        "year": 1986,
+        "date": "1986-11-25",
+        "what": "Became president of the FLDS Church"
+      },
+      {
+        "year": 2002,
+        "date": "2002-09-08",
+        "what": "Died; his son Warren Jeffs took over the church"
+      }
+    ],
+    "flags": [
+      "religious_leader"
+    ],
+    "fame": 3,
+    "checked": true,
+    "sources": [
+      "https://www.deseret.com/2002/9/10/19676494/obituary-president-rulon-t-jeffs/",
+      "https://en.wikipedia.org/wiki/Rulon_Jeffs"
+    ],
+    "note": null
+  },
+  {
+    "title": "Whistlin Diesel",
+    "kind": "person",
+    "known_as": "WhistlinDiesel",
+    "summary": "American YouTuber known for extreme durability tests and destruction of trucks, cars and expensive vehicles.",
+    "fields": [
+      "youtube",
+      "influencer"
+    ],
+    "roles": [
+      "youtuber",
+      "automotive content creator"
+    ],
+    "country": "US",
+    "born": "1998-07-18",
+    "date_matches": true,
+    "died": null,
+    "death_cause": null,
+    "age_at_death": null,
+    "events": [
+      {
+        "year": 2015,
+        "what": "Started the WhistlinDiesel YouTube channel"
+      },
+      {
+        "year": 2020,
+        "what": "Truck durability test videos brought millions of subscribers"
+      },
+      {
+        "year": 2025,
+        "date": "2025-11",
+        "what": "Arrested in Tennessee and charged with tax evasion over the purchase of a Ferrari"
+      },
+      {
+        "year": 2025,
+        "date": "2025-11",
+        "what": "Indicted and arrested in Williamson County, Tennessee, on a felony charge of evading state tax on a Ferrari registered in Montana; pleads innocent"
+      }
+    ],
+    "flags": [
+      "charged_crime"
+    ],
+    "fame": 3,
+    "checked": true,
+    "sources": [
+      "https://www.cleveland19.com/2025/11/14/popular-youtuber-accused-tax-evasion-over-ferrari-purchase/",
+      "https://www.yahoo.com/entertainment/celebrity/articles/youtuber-whistlindiesel-charged-tax-evasion-110243809.html",
+      "https://en.wikipedia.org/wiki/WhistlinDiesel"
+    ],
+    "note": "The Nov 2025 charge is confirmed; no outcome found (latest reports say the case is ongoing). Birth date was not confirmed by the search (from the first pass)."
+  },
+  {
+    "title": "Jon Zherka",
+    "kind": "person",
+    "known_as": "Jon Zherka",
+    "summary": "Albanian-Canadian live streamer, formerly on Twitch and later on Kick, known for confrontational IRL content and repeated platform bans.",
+    "fields": [
+      "streaming",
+      "influencer"
+    ],
+    "roles": [
+      "live streamer",
+      "online personality"
+    ],
+    "country": "CA",
+    "born": null,
+    "date_matches": null,
+    "died": null,
+    "death_cause": null,
+    "age_at_death": null,
+    "events": [
+      {
+        "year": 2023,
+        "date": "2023-10-30",
+        "what": "Got into a filmed fight after being accused of racism; widely covered controversy"
+      }
+    ],
+    "flags": [
+      "cancelled_or_banned"
+    ],
+    "fame": 2,
+    "checked": true,
+    "sources": [
+      "https://sportskeeda.com/esports/why-jon-zherka-considered-controversial-personality-exploring-kick-streamer-s-career",
+      "https://wikitia.com/wiki/Jon_Zherka",
+      "https://www.gfinityesports.com/article/kick-bans-zherka-after-violent-street-fight"
+    ],
+    "note": "Birth date not reliably sourced: the only page giving a full date (Wikitia) says 23 Feb 1995, the batch says 1994. Kick banned him after a street fight with another streamer (year not confirmed)."
+  },
+  {
+    "title": "Aldous Huxley",
+    "kind": "person",
+    "known_as": "Aldous Huxley",
+    "summary": "English writer and philosopher, author of Brave New World and The Doors of Perception.",
+    "fields": [
+      "writing"
+    ],
+    "roles": [
+      "novelist",
+      "essayist",
+      "philosopher"
+    ],
+    "country": "GB",
+    "born": "1894-07-26",
+    "date_matches": true,
+    "died": "1963-11-22",
+    "death_cause": "illness",
+    "age_at_death": 69,
+    "events": [
+      {
+        "year": 1932,
+        "what": "Published Brave New World"
+      },
+      {
+        "year": 1937,
+        "what": "Moved to the United States"
+      },
+      {
+        "year": 1954,
+        "what": "Published The Doors of Perception about his mescaline experience"
+      },
+      {
+        "year": 1962,
+        "what": "Published his last novel, Island"
+      },
+      {
+        "year": 1963,
+        "date": "1963-11-22",
+        "what": "Died of laryngeal cancer"
+      }
+    ],
+    "flags": [],
+    "fame": 5,
+    "checked": true,
+    "sources": [
+      "https://www.britannica.com/biography/Aldous-Huxley",
+      "https://sf-encyclopedia.com/entry/huxley_aldous",
+      "https://en.wikipedia.org/wiki/Aldous_Huxley"
+    ],
+    "note": null
+  },
+  {
+    "title": "Hells Angels",
+    "kind": "group",
+    "known_as": "Hells Angels Motorcycle Club",
+    "summary": "Worldwide outlaw motorcycle club founded in Fontana, California, which several governments class as an organized crime group.",
+    "fields": [
+      "crime",
+      "other"
+    ],
+    "roles": [
+      "motorcycle club"
+    ],
+    "country": "US",
+    "born": "1948-03-17",
+    "date_matches": true,
+    "died": null,
+    "death_cause": null,
+    "age_at_death": null,
+    "events": [
+      {
+        "year": 1948,
+        "date": "1948-03-17",
+        "what": "Founded in Fontana, California"
+      },
+      {
+        "year": 1957,
+        "what": "Oakland chapter formed, later led by Sonny Barger"
+      },
+      {
+        "year": 1961,
+        "what": "First chapter outside the US, in Auckland, New Zealand"
+      },
+      {
+        "year": 1969,
+        "date": "1969-12-06",
+        "what": "Members acting as security at the Altamont concert; a spectator was stabbed to death"
+      },
+      {
+        "year": 1994,
+        "what": "Start of the Quebec Biker War with the Rock Machine, which ran to 2002"
+      }
+    ],
+    "flags": [],
+    "fame": 5,
+    "checked": true,
+    "sources": [
+      "https://en.wikipedia.org/wiki/Hells_Angels",
+      "https://www.britannica.com/facts/Hells-Angels-motorcycle-club"
+    ],
+    "note": "17 March 1948 in Fontana is the usual founding date; Wikipedia notes the early history is unclear and another account gives 1951 in San Bernardino."
+  },
+  {
+    "title": "Nikola Tesla",
+    "kind": "person",
+    "known_as": "Nikola Tesla",
+    "summary": "Serbian-American inventor and electrical engineer whose work made alternating-current power systems possible.",
+    "fields": [
+      "science",
+      "tech"
+    ],
+    "roles": [
+      "inventor",
+      "electrical engineer"
+    ],
+    "country": "US",
+    "born": "1856-07-10",
+    "date_matches": true,
+    "died": "1943-01-07",
+    "death_cause": "natural",
+    "age_at_death": 86,
+    "events": [
+      {
+        "year": 1884,
+        "date": "1884-06",
+        "what": "Emigrated to the United States"
+      },
+      {
+        "year": 1888,
+        "date": "1888-05",
+        "what": "Patented the AC induction motor; licensed to Westinghouse"
+      },
+      {
+        "year": 1893,
+        "date": "1893-05-01",
+        "what": "AC system lit the Chicago World's Fair"
+      },
+      {
+        "year": 1899,
+        "what": "Colorado Springs high-voltage experiments"
+      },
+      {
+        "year": 1901,
+        "date": "1901-03",
+        "what": "Began Wardenclyffe Tower, later abandoned for lack of funds"
+      },
+      {
+        "year": 1943,
+        "date": "1943-01-07",
+        "what": "Died alone in a New York hotel room"
+      }
+    ],
+    "flags": [],
+    "fame": 5,
+    "checked": true,
+    "sources": [
+      "https://www.britannica.com/biography/Nikola-Tesla",
+      "https://www.biography.com/inventors/nikola-tesla",
+      "https://lemelson.mit.edu/resources/nikola-tesla",
+      "https://en.wikipedia.org/wiki/Nikola_Tesla"
+    ],
+    "note": "Born around midnight: Britannica gives July 9/10, 1856, one source July 9; most use July 10, as the chart does."
+  },
+  {
+    "title": "World Economic Forum",
+    "kind": "group",
+    "known_as": "World Economic Forum",
+    "summary": "Swiss-based international organization that brings business and political leaders together, best known for its annual meeting in Davos.",
+    "fields": [
+      "business",
+      "politics"
+    ],
+    "roles": [
+      "international organization"
+    ],
+    "country": "CH",
+    "born": "1971-01-24",
+    "date_matches": true,
+    "died": null,
+    "death_cause": null,
+    "age_at_death": null,
+    "events": [
+      {
+        "year": 1971,
+        "date": "1971-01-24",
+        "what": "Founded by Klaus Schwab as the European Management Forum"
+      },
+      {
+        "year": 1987,
+        "what": "Renamed the World Economic Forum"
+      },
+      {
+        "year": 2025,
+        "date": "2025-04-21",
+        "what": "Founder Klaus Schwab stepped down as chairman"
+      },
+      {
+        "year": 2025,
+        "date": "2025-08",
+        "what": "Board investigated whistleblower allegations against Schwab; André Hoffmann and Larry Fink became interim co-chairs"
+      }
+    ],
+    "flags": [],
+    "fame": 5,
+    "checked": true,
+    "sources": [
+      "https://www.weforum.org/press/2025/08/news-release/",
+      "https://www.weforum.org/media/world-economic-forum-announces-governance-transition/",
+      "https://www.yahoo.com/news/world-economic-forum-probes-allegations-132828869.html",
+      "https://en.wikipedia.org/wiki/World_Economic_Forum"
+    ],
+    "note": "The name typed in the batch is misspelled (\"Economilc\")."
+  },
+  {
+    "title": "Candace Owens",
+    "kind": "person",
+    "known_as": "Candace Owens",
+    "summary": "American conservative political commentator, author and podcast host, formerly of Turning Point USA and The Daily Wire.",
+    "fields": [
+      "commentary",
+      "podcast",
+      "politics"
+    ],
+    "roles": [
+      "political commentator",
+      "podcaster",
+      "author"
+    ],
+    "country": "US",
+    "born": "1989-04-29",
+    "date_matches": true,
+    "died": null,
+    "death_cause": null,
+    "age_at_death": null,
+    "events": [
+      {
+        "year": 2017,
+        "what": "Rose to notice with her Red Pill Black videos; became communications director of Turning Point USA"
+      },
+      {
+        "year": 2018,
+        "date": "2018-10",
+        "what": "Launched the Blexit campaign"
+      },
+      {
+        "year": 2021,
+        "date": "2021-03",
+        "what": "Joined The Daily Wire with her own show"
+      },
+      {
+        "year": 2024,
+        "date": "2024-03",
+        "what": "Left The Daily Wire after a public dispute and started an independent show"
+      },
+      {
+        "year": 2025,
+        "date": "2025-07-23",
+        "what": "Sued for defamation in Delaware by Emmanuel and Brigitte Macron"
+      },
+      {
+        "year": 2026,
+        "what": "A Delaware judge ruled the court had no jurisdiction over her personally (her companies remain defendants); the Macrons filed a new federal suit in Tennessee"
+      }
+    ],
+    "flags": [],
+    "fame": 4,
+    "checked": true,
+    "sources": [
+      "https://www.thestar.com.my/news/world/2026/10/28/us-judge-narrows-french-president-macron039s-defamation-lawsuit-against-podcaster",
+      "https://thegrio.com/2026/11/11/candace-owens-lawsuit-macrons-tennessee-2026/",
+      "https://en.wikipedia.org/wiki/Candace_Owens"
+    ],
+    "note": "The Macron suits have not been decided on the merits."
+  },
+  {
+    "title": "Hasbulla",
+    "kind": "person",
+    "known_as": "Hasbulla",
+    "summary": "Russian social media personality from Dagestan who went viral in 2021 and is linked with UFC fighters.",
+    "fields": [
+      "influencer",
+      "combat_sports"
+    ],
+    "roles": [
+      "social media personality"
+    ],
+    "country": "RU",
+    "born": "2002-07-07",
+    "date_matches": true,
+    "died": null,
+    "death_cause": null,
+    "age_at_death": null,
+    "events": [
+      {
+        "year": 2021,
+        "what": "Went viral on TikTok and Instagram"
+      },
+      {
+        "year": 2022,
+        "date": "2022-09",
+        "what": "Signed a promotional deal with the UFC"
+      },
+      {
+        "year": 2023,
+        "date": "2023-05",
+        "what": "Detained in Dagestan over traffic violations"
+      }
+    ],
+    "flags": [],
+    "fame": 4,
+    "checked": true,
+    "sources": [
+      "https://en.wikipedia.org/wiki/Hasbulla",
+      "https://www.iheart.com/content/2023-05-08-viral-internet-star-hasbulla-arrested-report",
+      "https://www.lowkickmma.com/hasbulla-signs-with-the-ufc/"
+    ],
+    "note": "Wikipedia gives 7 July 2002, matching the chart (some sources give 2003)."
+  },
+  {
+    "title": "Matt Walsh",
+    "kind": "person",
+    "known_as": "Matt Walsh",
+    "summary": "American conservative commentator and Daily Wire host, known for the films What Is a Woman? and Am I Racist?",
+    "fields": [
+      "commentary",
+      "podcast",
+      "film_tv"
+    ],
+    "roles": [
+      "political commentator",
+      "podcast host",
+      "author"
+    ],
+    "country": "US",
+    "born": "1986-06-18",
+    "date_matches": true,
+    "died": null,
+    "death_cause": null,
+    "age_at_death": null,
+    "events": [
+      {
+        "year": 2017,
+        "date": "2017-10",
+        "what": "Joined The Daily Wire"
+      },
+      {
+        "year": 2022,
+        "date": "2022-06-01",
+        "what": "Released the documentary What Is a Woman?"
+      },
+      {
+        "year": 2024,
+        "date": "2024-09-13",
+        "what": "Released Am I Racist?, the year's top-grossing documentary in the US"
+      }
+    ],
+    "flags": [],
+    "fame": 4,
+    "checked": true,
+    "sources": [
+      "https://www.dailywire.com/topic/matt-walsh",
+      "https://www.mediaite.com/tag/matt-walsh/",
+      "https://en.wikipedia.org/wiki/Matt_Walsh_(political_commentator)"
+    ],
+    "note": null
+  },
+  {
+    "title": "Trisha Paytas",
+    "kind": "person",
+    "known_as": "Trisha Paytas",
+    "summary": "American YouTuber, podcaster and singer, on YouTube since 2007 and known for vlogs, internet feuds and the Frenemies podcast.",
+    "fields": [
+      "youtube",
+      "podcast",
+      "music"
+    ],
+    "roles": [
+      "youtuber",
+      "podcaster",
+      "singer"
+    ],
+    "country": "US",
+    "born": "1988-05-08",
+    "date_matches": true,
+    "died": null,
+    "death_cause": null,
+    "age_at_death": null,
+    "events": [
+      {
+        "year": 2007,
+        "what": "Started the YouTube channel blndsundoll4mj"
+      },
+      {
+        "year": 2017,
+        "what": "Appeared on Celebrity Big Brother in the UK"
+      },
+      {
+        "year": 2020,
+        "date": "2020-09",
+        "what": "Started the Frenemies podcast with Ethan Klein; left it in 2021"
+      },
+      {
+        "year": 2023,
+        "date": "2023-07",
+        "what": "Started the Just Trish podcast"
+      },
+      {
+        "year": 2025,
+        "date": "2025-02",
+        "what": "Broadway debut: a one-night benefit show in February, then Maxine Dean in Beetlejuice from October"
+      }
+    ],
+    "flags": [],
+    "fame": 4,
+    "checked": true,
+    "sources": [
+      "https://www.rollingstone.com/culture/culture-features/trisha-paytas-interview-beetlejuice-youtube-broadway-1235468118/",
+      "https://www.newyorktheatreguide.com/stars-on-stage/trisha-paytas",
+      "https://www.broadwayworld.com/people/Trisha-Paytas/",
+      "https://en.wikipedia.org/wiki/Trisha_Paytas"
+    ],
+    "note": null
+  },
+  {
+    "title": "Brian Atlas · Whatever Podcast",
+    "kind": "person",
+    "known_as": "Brian Atlas",
+    "summary": "American YouTuber who hosts the Whatever podcast, a dating-talk debate show.",
+    "fields": [
+      "podcast",
+      "youtube"
+    ],
+    "roles": [
+      "podcast host",
+      "youtuber"
+    ],
+    "country": "US",
+    "born": "1990-07-07",
+    "date_matches": true,
+    "died": null,
+    "death_cause": null,
+    "age_at_death": null,
+    "events": [
+      {
+        "year": 2022,
+        "what": "Turned his former prank YouTube channel into the Whatever dating-talk podcast"
+      }
+    ],
+    "flags": [],
+    "fame": 3,
+    "checked": true,
+    "sources": [
+      "https://www.famousbirthdays.com/people/whatever-clips.html",
+      "https://knowyourmeme.com/memes/subcultures/whatever-podcast"
+    ],
+    "note": "Birth date 7 July 1990 rests on Famous Birthdays alone; another biography says his exact birth date is unknown."
+  },
+  {
+    "title": "Danny Duncan",
+    "kind": "person",
+    "known_as": "Danny Duncan",
+    "summary": "American YouTuber known for prank and skateboarding videos and the \"Virginity Rocks\" clothing line.",
+    "fields": [
+      "youtube",
+      "influencer",
+      "business"
+    ],
+    "roles": [
+      "youtuber",
+      "prankster"
+    ],
+    "country": "US",
+    "born": "1992-07-27",
+    "date_matches": true,
+    "died": null,
+    "death_cause": null,
+    "age_at_death": null,
+    "events": [
+      {
+        "year": 2014,
+        "what": "Started his YouTube channel"
+      },
+      {
+        "year": 2017,
+        "what": "Launched the \"Virginity Rocks\" merchandise line"
+      }
+    ],
+    "flags": [],
+    "fame": 3,
+    "checked": true,
+    "sources": [
+      "https://en.wikipedia.org/wiki/Danny_Duncan_(YouTuber)"
+    ],
+    "note": "Birth date confirmed (Wikipedia). Event years are from the first pass, not re-checked."
+  },
+  {
+    "title": "Harland Williams",
+    "kind": "person",
+    "known_as": "Harland Williams",
+    "summary": "Canadian-American comedian and actor known for Dumb and Dumber, RocketMan, Half Baked and There's Something About Mary.",
+    "fields": [
+      "comedy",
+      "acting",
+      "podcast"
+    ],
+    "roles": [
+      "stand-up comedian",
+      "actor",
+      "podcast host"
+    ],
+    "country": "CA",
+    "born": "1962-11-14",
+    "date_matches": true,
+    "died": null,
+    "death_cause": null,
+    "age_at_death": null,
+    "events": [
+      {
+        "year": 1994,
+        "what": "Film debut as the state trooper in Dumb and Dumber"
+      },
+      {
+        "year": 1997,
+        "what": "Starred in RocketMan"
+      },
+      {
+        "year": 1998,
+        "what": "Appeared in Half Baked and There's Something About Mary"
+      }
+    ],
+    "flags": [],
+    "fame": 3,
+    "checked": true,
+    "sources": [
+      "https://en.wikipedia.org/wiki/Harland_Williams",
+      "https://encyclopedia.com/education/news-wires-white-papers-and-books/williams-harland-1962"
+    ],
+    "note": "Born in Toronto; Canadian and American. Most sources give 14 Nov 1962; Encyclopedia.com notes some give 10 December."
+  },
+  {
+    "title": "Lil Mabu",
+    "kind": "person",
+    "known_as": "Lil Mabu",
+    "summary": "American drill rapper from Manhattan, New York, who broke through as a teenager with Mathematical Disrespect.",
+    "fields": [
+      "rapper",
+      "music"
+    ],
+    "roles": [
+      "rapper"
+    ],
+    "country": "US",
+    "born": "2005-04-04",
+    "date_matches": true,
+    "died": null,
+    "death_cause": null,
+    "age_at_death": null,
+    "events": [
+      {
+        "year": 2023,
+        "date": "2023-05",
+        "what": "Mathematical Disrespect goes viral and reaches the Billboard Hot 100"
+      }
+    ],
+    "flags": [],
+    "fame": 3,
+    "checked": true,
+    "sources": [
+      "https://en.wikipedia.org/wiki/Lil_Mabu"
+    ],
+    "note": null
+  },
+  {
+    "title": "Patty Mayo",
+    "kind": "person",
+    "known_as": "Patty Mayo",
+    "summary": "American YouTuber known for staged bounty hunter and sheriff's deputy videos.",
+    "fields": [
+      "youtube",
+      "acting"
+    ],
+    "roles": [
+      "youtuber",
+      "actor"
+    ],
+    "country": "US",
+    "born": "1987-07-06",
+    "date_matches": true,
+    "died": null,
+    "death_cause": null,
+    "age_at_death": null,
+    "events": [
+      {
+        "year": 2017,
+        "what": "Bounty hunter series made his YouTube channel popular"
+      }
+    ],
+    "flags": [],
+    "fame": 3,
+    "checked": true,
+    "sources": [
+      "https://iiab.live/kiwix/content/wikipedia_en_all_maxi_2023-05/A/Patty_Mayo",
+      "https://www.legit.ng/1236885-what-happened-patty-mayo-a-real-fake-bounty-hunter.html"
+    ],
+    "note": "The 2017 year is from general knowledge, not from the sources."
+  },
+  {
+    "title": "Shirley Phelps-Roper · Westboro",
+    "kind": "person",
+    "known_as": "Shirley Phelps-Roper",
+    "summary": "American lawyer and longtime spokesperson of the Westboro Baptist Church in Topeka, Kansas, known for its funeral pickets.",
+    "fields": [
+      "religion",
+      "activism"
+    ],
+    "roles": [
+      "church spokesperson",
+      "lawyer",
+      "picketer"
+    ],
+    "country": "US",
+    "born": "1957-10-31",
+    "date_matches": true,
+    "died": null,
+    "death_cause": null,
+    "age_at_death": null,
+    "events": [
+      {
+        "year": 2007,
+        "what": "Featured in Louis Theroux's BBC documentary The Most Hated Family in America"
+      },
+      {
+        "year": 2011,
+        "date": "2011-03-02",
+        "what": "US Supreme Court ruled for the church in Snyder v. Phelps, protecting its funeral protests as free speech"
+      },
+      {
+        "year": 2014,
+        "what": "Her role as the church's spokesperson was reduced after a power struggle"
+      }
+    ],
+    "flags": [],
+    "fame": 3,
+    "checked": true,
+    "sources": [
+      "https://en.wikipedia.org/wiki/Shirley_Phelps-Roper"
+    ],
+    "note": null
+  },
+  {
+    "title": "Tommy G",
+    "kind": "person",
+    "known_as": "Tommy G",
+    "summary": "Milwaukee-based YouTuber (Tommy McGee) who makes documentaries about crime, poverty and subcultures; his Kia Boys documentary went viral.",
+    "fields": [
+      "youtube",
+      "film_tv"
+    ],
+    "roles": [
+      "youtuber",
+      "documentary maker"
+    ],
+    "country": "US",
+    "born": "1993-10-12",
+    "date_matches": true,
+    "died": null,
+    "death_cause": null,
+    "age_at_death": null,
+    "events": [
+      {
+        "year": 2022,
+        "what": "Kia Boys documentary went viral"
+      }
+    ],
+    "flags": [],
+    "fame": 3,
+    "checked": true,
+    "sources": [
+      "https://www.famousbirthdays.com/people/tommy-g.html",
+      "https://www.thefamouspeople.com/profiles/tommy-g-154064.php"
+    ],
+    "note": null
+  },
+  {
+    "title": "Fred Beyer",
+    "kind": "person",
+    "known_as": "Fred Beyer",
+    "summary": "American YouTuber known for prank videos on strangers in public, with over a million subscribers.",
+    "fields": [
+      "youtube",
+      "comedy"
+    ],
+    "roles": [
+      "youtuber",
+      "prankster"
+    ],
+    "country": "US",
+    "born": "2002-02-25",
+    "date_matches": true,
+    "died": null,
+    "death_cause": null,
+    "age_at_death": null,
+    "events": [
+      {
+        "year": 2021,
+        "what": "Started his YouTube channel"
+      }
+    ],
+    "flags": [],
+    "fame": 2,
+    "checked": true,
+    "sources": [
+      "https://es.famousbirthdays.com/people/fred-beyer.html",
+      "https://thefamouspeople.com/profiles/fred-beyer-146077.php",
+      "https://vidiq.com/youtube-stats/channel/UC8jFPZS-p9MmVRCZi8giNcw"
+    ],
+    "note": "Birth date comes from biography sites only."
+  },
+  {
+    "title": "Lofe",
+    "kind": "person",
+    "known_as": "Lofe",
+    "summary": "American YouTuber known for prank videos and vlogs, with over a million subscribers.",
+    "fields": [
+      "youtube"
+    ],
+    "roles": [
+      "youtuber",
+      "prankster"
+    ],
+    "country": "US",
+    "born": "2000-06-07",
+    "date_matches": true,
+    "died": null,
+    "death_cause": null,
+    "age_at_death": null,
+    "events": [
+      {
+        "year": 2019,
+        "what": "First YouTube video"
+      }
+    ],
+    "flags": [],
+    "fame": 2,
+    "checked": true,
+    "sources": [
+      "https://wiki.sportskeeda.com/youtube/lofes-net-worth",
+      "https://www.sportskeeda.com/pop-culture/how-tall-is-lofe-the-youtuber"
+    ],
+    "note": "Birth date comes from biography sites only, no authoritative source."
+  },
+  {
+    "title": "Savannah Craven",
+    "kind": "person",
+    "known_as": "Savannah Craven Antao",
+    "summary": "American pro-life activist and street interviewer behind the Her Patriot Voice YouTube channel.",
+    "fields": [
+      "activism",
+      "youtube",
+      "commentary"
+    ],
+    "roles": [
+      "pro-life activist",
+      "youtuber",
+      "street interviewer"
+    ],
+    "country": "US",
+    "born": null,
+    "date_matches": null,
+    "died": null,
+    "death_cause": null,
+    "age_at_death": null,
+    "events": [
+      {
+        "year": 2025,
+        "date": "2025-04-03",
+        "what": "Punched in the face during a street interview in Harlem for Live Action"
+      },
+      {
+        "year": 2025,
+        "date": "2025-07",
+        "what": "Assault case against the woman was dismissed after prosecutors missed a deadline"
+      },
+      {
+        "year": 2025,
+        "what": "Filed a civil lawsuit against the woman"
+      }
+    ],
+    "flags": [],
+    "fame": 2,
+    "checked": true,
+    "sources": [
+      "https://www.foxnews.com/media/pro-life-influencer-attacked-nyc-files-lawsuit-after-da-alvin-bragg-drops-case",
+      "https://www.ibtimes.co.uk/youtuber-her-patriot-voice-sucker-punched-nyc-interview-activist-files-lawsuit-after-da-drops-1757053",
+      "https://wrno.iheart.com/content/2025-11-21-conservative-influencer-sues-woman-who-punched-her-in-face-during-interview"
+    ],
+    "note": "Birth date could not be checked (the web search limit for this run was reached)."
+  },
+  {
+    "title": "Joshua Johnson · Bricks and Minifigs",
+    "kind": "person",
+    "known_as": "Joshua Johnson",
+    "summary": "Former co-owner of the Salem, Oregon Bricks & Minifigs LEGO store, named in the 2026 dispute over a collector's consigned LEGO collection.",
+    "fields": [
+      "business"
+    ],
+    "roles": [
+      "store franchise owner"
+    ],
+    "country": "US",
+    "born": null,
+    "date_matches": null,
+    "died": null,
+    "death_cause": null,
+    "age_at_death": null,
+    "events": [
+      {
+        "year": 2026,
+        "what": "Named in the viral dispute over a $200,000 consigned LEGO collection and YouTuber Reckless Ben's investigation; the company later parted ways with the Salem franchise owners"
+      }
+    ],
+    "flags": [],
+    "fame": 1,
+    "checked": true,
+    "sources": [
+      "https://tribune.com.pk/story/2610876/who-is-joshua-johnson-mormon-mafia-trends-as-bricks-minifigs-backlash-intensifies-over-reckless-ben?amp=1",
+      "https://bricksandminifigs.com/blog/"
+    ],
+    "note": "No birth date on the chart to check against; identified from the title only. Known only through this 2026 controversy; reporting says he has not been charged with any crime."
+  }
+]
