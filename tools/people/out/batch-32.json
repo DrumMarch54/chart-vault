@@ -1,0 +1,2821 @@
+[
+  {
+    "title": "Diddy",
+    "kind": "person",
+    "known_as": "Sean \"Diddy\" Combs",
+    "summary": "American rapper and record executive who founded Bad Boy Records; convicted in 2025 on federal prostitution-related charges.",
+    "fields": [
+      "rapper",
+      "music",
+      "business"
+    ],
+    "roles": [
+      "rapper",
+      "record producer",
+      "record executive"
+    ],
+    "country": "US",
+    "born": "1969-11-04",
+    "date_matches": true,
+    "died": null,
+    "death_cause": null,
+    "age_at_death": null,
+    "events": [
+      {
+        "year": 1993,
+        "what": "Founded Bad Boy Records"
+      },
+      {
+        "year": 1997,
+        "date": "1997-07-22",
+        "what": "Debut album No Way Out, later a Grammy winner"
+      },
+      {
+        "year": 2023,
+        "date": "2023-11-16",
+        "what": "Sued by Cassie Ventura alleging abuse; settled the next day"
+      },
+      {
+        "year": 2024,
+        "date": "2024-09-16",
+        "what": "Arrested on federal racketeering and sex trafficking charges"
+      },
+      {
+        "year": 2025,
+        "date": "2025-07-02",
+        "what": "Acquitted of racketeering and sex trafficking; convicted on two counts of transportation to engage in prostitution"
+      },
+      {
+        "year": 2025,
+        "date": "2025-10-03",
+        "what": "Sentenced to 50 months in federal prison"
+      }
+    ],
+    "flags": [
+      "convicted_crime",
+      "charged_crime",
+      "prison",
+      "major_scandal",
+      "founder",
+      "self_made_wealth",
+      "major_award"
+    ],
+    "fame": 5,
+    "checked": true,
+    "sources": [
+      "https://wtop.com/national/2025/10/sean-diddy-combs-sentenced-to-4-years-and-2-months-in-prison-in-case-involving-sex-workers-violence-and-freak-offs",
+      "https://abc7.com/post/sean-diddy-combs-prison-release-date-moved-records-show/19601392/",
+      "https://en.wikipedia.org/wiki/Sean_Combs"
+    ],
+    "note": "In prison at FCI Fort Dix as of mid-2026; reported release date early 2028; appeal pending."
+  },
+  {
+    "title": "Warren Jeffs",
+    "kind": "person",
+    "known_as": "Warren Jeffs",
+    "summary": "Leader of the polygamist FLDS Church, serving life in a Texas prison for sexually assaulting girls he took as wives.",
+    "fields": [
+      "cult",
+      "religion",
+      "crime"
+    ],
+    "roles": [
+      "religious leader",
+      "church president"
+    ],
+    "country": "US",
+    "born": "1955-12-03",
+    "date_matches": true,
+    "died": null,
+    "death_cause": null,
+    "age_at_death": null,
+    "events": [
+      {
+        "year": 2002,
+        "what": "Became president of the FLDS Church after his father died"
+      },
+      {
+        "year": 2006,
+        "date": "2006-05-06",
+        "what": "Placed on the FBI's Ten Most Wanted list and arrested in Nevada"
+      },
+      {
+        "year": 2007,
+        "date": "2007-09-25",
+        "what": "Convicted in Utah as an accomplice to rape (overturned in 2010)"
+      },
+      {
+        "year": 2011,
+        "date": "2011-08-09",
+        "what": "Convicted in Texas of sexual assault of two children; sentenced to life plus 20 years"
+      }
+    ],
+    "flags": [
+      "convicted_crime",
+      "violent_crime",
+      "prison",
+      "religious_leader",
+      "cult_leader",
+      "major_scandal"
+    ],
+    "fame": 4,
+    "checked": true,
+    "sources": [
+      "https://www.axios.com/local/salt-lake-city/2026/08/10/warren-jeffs-sentence-polygamy-sex-abuse-texas-utah",
+      "https://www.kuer.org/race-religion-social-justice/2026-01-30/hildale-and-colorado-city-emerge-from-court-supervision-and-warren-jeffs-shadow",
+      "https://www.biography.com/crime/warren-jeffs",
+      "https://en.wikipedia.org/wiki/Warren_Jeffs"
+    ],
+    "note": null
+  },
+  {
+    "title": "Patrick Crusius",
+    "kind": "person",
+    "known_as": "Patrick Crusius",
+    "summary": "Gunman who killed 23 people at a Walmart in El Paso, Texas, in 2019 in an attack aimed at Hispanic people.",
+    "fields": [
+      "mass_violence",
+      "crime"
+    ],
+    "roles": [
+      "mass shooter"
+    ],
+    "country": "US",
+    "born": "1998-07-27",
+    "date_matches": true,
+    "died": null,
+    "death_cause": null,
+    "age_at_death": null,
+    "events": [
+      {
+        "year": 2019,
+        "date": "2019-08-03",
+        "what": "Shot and killed 23 people at a Walmart in El Paso on 3 August and was arrested"
+      },
+      {
+        "year": 2023,
+        "date": "2023-02-08",
+        "what": "Pleaded guilty to federal hate crime charges; sentenced to 90 consecutive life terms"
+      },
+      {
+        "year": 2025,
+        "date": "2025-04-21",
+        "what": "Pleaded guilty to capital murder in Texas state court; life without parole"
+      }
+    ],
+    "flags": [
+      "convicted_crime",
+      "charged_crime",
+      "violent_crime",
+      "killed_someone",
+      "prison"
+    ],
+    "fame": 4,
+    "checked": true,
+    "sources": [
+      "https://www.pbs.org/newshour/nation/gunman-who-killed-23-in-a-racist-attack-at-a-walmart-in-el-paso-pleads-guilty-to-capital-murder-in-state-case",
+      "https://www.cbsnews.com/news/el-paso-walmart-shooting-gunman-guilty-plea",
+      "https://www.nbcnews.com/news/us-news/gunman-killed-23-racist-attack-walmart-el-paso-pleads-guilty-capital-m-rcna202161",
+      "https://en.wikipedia.org/wiki/Patrick_Crusius"
+    ],
+    "note": "The owner's tag says \"schoolshooter\"; the shooting was at a Walmart store, not a school. The search confirmed the cases (state plea 21 April 2025) and his age, not the exact birth day."
+  },
+  {
+    "title": "George Floyd",
+    "kind": "person",
+    "known_as": "George Floyd",
+    "summary": "African-American man murdered by Minneapolis police officer Derek Chauvin in 2020; his death set off worldwide protests against police brutality.",
+    "fields": [
+      "other"
+    ],
+    "roles": [
+      "victim of police killing"
+    ],
+    "country": "US",
+    "born": "1973-10-14",
+    "date_matches": true,
+    "died": "2020-05-25",
+    "death_cause": "killed_by_police",
+    "age_at_death": 46,
+    "events": [
+      {
+        "year": 2009,
+        "what": "Sentenced to five years in prison in Texas after pleading guilty to aggravated robbery (2007 offense)"
+      },
+      {
+        "year": 2014,
+        "what": "Moved from Houston to Minneapolis"
+      },
+      {
+        "year": 2020,
+        "date": "2020-05-25",
+        "what": "Killed during an arrest when an officer knelt on his neck for over nine minutes; global protests followed"
+      },
+      {
+        "year": 2021,
+        "date": "2021-04-20",
+        "what": "Derek Chauvin convicted of his murder"
+      }
+    ],
+    "flags": [
+      "convicted_crime",
+      "violent_crime",
+      "prison",
+      "murdered"
+    ],
+    "fame": 5,
+    "checked": true,
+    "sources": [
+      "https://www.npr.org/987777911",
+      "https://www.pbs.org/wgbh/frontline/article/derek-chauvin-convicted-george-floyd",
+      "https://en.wikipedia.org/wiki/George_Floyd"
+    ],
+    "note": null
+  },
+  {
+    "title": "Rihanna",
+    "kind": "person",
+    "known_as": "Rihanna",
+    "summary": "Barbadian singer and businesswoman, one of the best-selling music artists ever and founder of Fenty Beauty.",
+    "fields": [
+      "music",
+      "business",
+      "fashion"
+    ],
+    "roles": [
+      "singer",
+      "entrepreneur"
+    ],
+    "country": "BB",
+    "born": "1988-02-20",
+    "date_matches": true,
+    "died": null,
+    "death_cause": null,
+    "age_at_death": null,
+    "events": [
+      {
+        "year": 2005,
+        "date": "2005-05-25",
+        "what": "Debut single Pon de Replay and first album"
+      },
+      {
+        "year": 2007,
+        "what": "Umbrella became a worldwide number one; first Grammy followed"
+      },
+      {
+        "year": 2017,
+        "date": "2017-09-08",
+        "what": "Launched Fenty Beauty"
+      },
+      {
+        "year": 2021,
+        "date": "2021-08",
+        "what": "Declared a billionaire by Forbes; named National Hero of Barbados"
+      },
+      {
+        "year": 2023,
+        "date": "2023-02-12",
+        "what": "Headlined the Super Bowl halftime show"
+      }
+    ],
+    "flags": [
+      "billionaire",
+      "self_made_wealth",
+      "founder",
+      "major_award"
+    ],
+    "fame": 5,
+    "checked": true,
+    "sources": [
+      "https://www.ktvu.com/news/rihanna-asap-rocky-third-child-birth",
+      "https://www.nme.com/news/music/it-looks-like-rihanna-has-been-recording-her-new-album-3931974",
+      "https://en.wikipedia.org/wiki/Rihanna"
+    ],
+    "note": "Checked 2026-12-04: her ninth album is still unreleased; no new turning point."
+  },
+  {
+    "title": "Kodak Black",
+    "kind": "person",
+    "known_as": "Kodak Black",
+    "summary": "American rapper from Pompano Beach, Florida, known for hits like Tunnel Vision and Zeze and for repeated legal trouble.",
+    "fields": [
+      "rapper",
+      "music"
+    ],
+    "roles": [
+      "rapper",
+      "singer"
+    ],
+    "country": "US",
+    "born": "1997-06-11",
+    "date_matches": true,
+    "died": null,
+    "death_cause": null,
+    "age_at_death": null,
+    "events": [
+      {
+        "year": 2014,
+        "what": "Broke through with the single No Flockin"
+      },
+      {
+        "year": 2017,
+        "date": "2017-02-17",
+        "what": "Tunnel Vision reached the top ten"
+      },
+      {
+        "year": 2019,
+        "what": "Sentenced to 46 months in federal prison for false statements on gun purchase forms"
+      },
+      {
+        "year": 2021,
+        "date": "2021-01-19",
+        "what": "Sentence commuted by President Trump"
+      },
+      {
+        "year": 2021,
+        "date": "2021-04-28",
+        "what": "Pleaded guilty to first-degree assault and battery in South Carolina"
+      },
+      {
+        "year": 2026,
+        "date": "2026-05",
+        "what": "Arrested in Florida on an MDMA trafficking charge (pleaded not guilty), then again on a fleeing charge"
+      }
+    ],
+    "flags": [
+      "convicted_crime",
+      "charged_crime",
+      "violent_crime",
+      "prison"
+    ],
+    "fame": 4,
+    "checked": true,
+    "sources": [
+      "https://www.goodmorningamerica.com/news/story/rapper-kodak-black-arrested-drug-trafficking-charge-132744926",
+      "https://www.local10.com/news/local/2026/05/15/rapper-kodak-black-arrested-in-broward-accused-of-trying-to-evade-law-enforcement/",
+      "https://en.wikipedia.org/wiki/Kodak_Black"
+    ],
+    "note": "Born Dieuson Octave; legally changed his name to Bill Kapri. The May 2026 charges were still open in the latest coverage found."
+  },
+  {
+    "title": "David Berg · Children of God",
+    "kind": "person",
+    "known_as": "David Berg (\"Moses David\")",
+    "summary": "American preacher who founded and led the Children of God, later The Family International, widely described as a cult.",
+    "fields": [
+      "cult",
+      "religion"
+    ],
+    "roles": [
+      "cult leader",
+      "preacher"
+    ],
+    "country": "US",
+    "born": "1919-02-18",
+    "date_matches": true,
+    "died": "1994-10-01",
+    "death_cause": "natural",
+    "age_at_death": 75,
+    "events": [
+      {
+        "year": 1968,
+        "what": "Founded the Children of God in Huntington Beach, California"
+      },
+      {
+        "year": 1974,
+        "what": "Introduced 'flirty fishing', using sex to recruit members"
+      },
+      {
+        "year": 1978,
+        "what": "Reorganized the group as the Family of Love"
+      },
+      {
+        "year": 1994,
+        "what": "Died in Portugal while in hiding"
+      },
+      {
+        "year": 1994,
+        "what": "Died in Costa de Caparica, Portugal, while in hiding"
+      }
+    ],
+    "flags": [
+      "cult_leader",
+      "religious_leader",
+      "founder",
+      "major_scandal"
+    ],
+    "fame": 3,
+    "checked": true,
+    "sources": [
+      "https://en.wikipedia.org/wiki/David_Berg",
+      "https://en.wikipedia.org/wiki/The_Family_International"
+    ],
+    "note": null
+  },
+  {
+    "title": "Gypsy Crusader",
+    "kind": "person",
+    "known_as": "GypsyCrusader (Paul Miller)",
+    "summary": "American white supremacist livestreamer known for racist rants at strangers on Omegle, often dressed as the Joker.",
+    "fields": [
+      "streaming",
+      "commentary"
+    ],
+    "roles": [
+      "livestreamer",
+      "former muay thai fighter"
+    ],
+    "country": "US",
+    "born": "1988-08-11",
+    "date_matches": true,
+    "died": null,
+    "death_cause": null,
+    "age_at_death": null,
+    "events": [
+      {
+        "year": 2020,
+        "what": "Became known for racist Omegle livestreams; banned from mainstream platforms"
+      },
+      {
+        "year": 2021,
+        "date": "2021-03-02",
+        "what": "Arrested by the FBI in Florida; pleaded guilty to federal gun charges and was sentenced to 41 months"
+      },
+      {
+        "year": 2021,
+        "date": "2021-03-02",
+        "what": "Arrested by the FBI in Florida; sentenced to 41 months in federal prison on firearms charges"
+      },
+      {
+        "year": 2023,
+        "date": "2023-01-31",
+        "what": "Released from federal prison"
+      }
+    ],
+    "flags": [
+      "convicted_crime",
+      "charged_crime",
+      "prison",
+      "cancelled_or_banned"
+    ],
+    "fame": 2,
+    "checked": true,
+    "sources": [
+      "https://en.wikipedia.org/wiki/GypsyCrusader",
+      "https://www.justice.gov/usao-sdfl/pr/florida-man-who-called-race-based-civil-war-sentenced-multiple-firearms-offenses"
+    ],
+    "note": "Release in early 2023 is from less reliable sites."
+  },
+  {
+    "title": "Benjamin Netanyahu",
+    "kind": "person",
+    "known_as": "Benjamin Netanyahu",
+    "summary": "Israel's longest-serving prime minister and leader of the Likud party, in office during the Gaza war that began in 2023.",
+    "fields": [
+      "politics",
+      "military"
+    ],
+    "roles": [
+      "prime minister",
+      "party leader"
+    ],
+    "country": "IL",
+    "born": "1949-10-21",
+    "date_matches": true,
+    "died": null,
+    "death_cause": null,
+    "age_at_death": null,
+    "events": [
+      {
+        "year": 1996,
+        "date": "1996-05-29",
+        "what": "First elected prime minister of Israel"
+      },
+      {
+        "year": 2009,
+        "date": "2009-03-31",
+        "what": "Returned as prime minister, serving until 2021"
+      },
+      {
+        "year": 2019,
+        "date": "2019-11-21",
+        "what": "Indicted on charges of bribery, fraud and breach of trust; trial opened in 2020"
+      },
+      {
+        "year": 2022,
+        "date": "2022-11-01",
+        "what": "Won the election and became prime minister again"
+      },
+      {
+        "year": 2024,
+        "date": "2024-11-21",
+        "what": "International Criminal Court issued an arrest warrant for alleged war crimes in Gaza"
+      },
+      {
+        "year": 2026,
+        "date": "2026-10-27",
+        "what": "October election was reported as inconclusive; he was projected to stay on as caretaker prime minister"
+      }
+    ],
+    "flags": [
+      "charged_crime",
+      "elected_office",
+      "military_service"
+    ],
+    "fame": 5,
+    "checked": true,
+    "sources": [
+      "https://www.koreatimes.co.kr/world/20261029/netanyahu-set-to-remain-caretaker-after-inconclusive-israeli-election",
+      "https://www.aljazeera.com/news/2026/10/28/netanyahu-outlines-achievements-future-plans-as-likud-leads-polls",
+      "https://en.wikipedia.org/wiki/Benjamin_Netanyahu"
+    ],
+    "note": "The October 2026 election result comes from election-night reports; nothing dated after 29 October 2026 was found, so whether a government has been formed is not confirmed."
+  },
+  {
+    "title": "Joe Biden",
+    "kind": "person",
+    "known_as": "Joe Biden",
+    "summary": "46th President of the United States (2021-2025), earlier vice president under Barack Obama and a senator from Delaware for 36 years.",
+    "fields": [
+      "politics"
+    ],
+    "roles": [
+      "president",
+      "vice president",
+      "senator"
+    ],
+    "country": "US",
+    "born": "1942-11-20",
+    "date_matches": true,
+    "died": null,
+    "death_cause": null,
+    "age_at_death": null,
+    "events": [
+      {
+        "year": 1972,
+        "date": "1972-11-07",
+        "what": "Elected US senator from Delaware at 29"
+      },
+      {
+        "year": 2008,
+        "date": "2008-11-04",
+        "what": "Elected vice president"
+      },
+      {
+        "year": 2020,
+        "date": "2020-11-03",
+        "what": "Elected president, defeating Donald Trump"
+      },
+      {
+        "year": 2024,
+        "date": "2024-07-21",
+        "what": "Withdrew from his re-election campaign"
+      },
+      {
+        "year": 2025,
+        "date": "2025-01-20",
+        "what": "Left office"
+      },
+      {
+        "year": 2026,
+        "date": "2026-11",
+        "what": "Memoir Promise Me, America scheduled for release in November"
+      }
+    ],
+    "flags": [
+      "elected_office",
+      "head_of_state",
+      "major_award"
+    ],
+    "fame": 5,
+    "checked": true,
+    "sources": [
+      "https://www.aarp.org/health/conditions-treatments/joe-biden-prostate-cancer-update/",
+      "https://www.hawaiinewsnow.com/2026/09/09/biden-shares-update-about-his-battle-with-prostate-cancer-while-urging-men-get-checked/",
+      "https://en.wikipedia.org/wiki/Joe_Biden"
+    ],
+    "note": "A serious illness announced by his office in 2025 is widely reported; left out of the record under the no-health rule."
+  },
+  {
+    "title": "Sam Altman",
+    "kind": "person",
+    "known_as": "Sam Altman",
+    "summary": "American entrepreneur, chief executive of OpenAI, the company behind ChatGPT, and former president of Y Combinator.",
+    "fields": [
+      "tech",
+      "business"
+    ],
+    "roles": [
+      "chief executive",
+      "entrepreneur",
+      "investor"
+    ],
+    "country": "US",
+    "born": "1985-04-22",
+    "date_matches": true,
+    "died": null,
+    "death_cause": null,
+    "age_at_death": null,
+    "events": [
+      {
+        "year": 2005,
+        "what": "Left Stanford and co-founded the location app Loopt"
+      },
+      {
+        "year": 2014,
+        "date": "2014-02",
+        "what": "Became president of Y Combinator"
+      },
+      {
+        "year": 2015,
+        "what": "Co-founded OpenAI"
+      },
+      {
+        "year": 2022,
+        "date": "2022-11-30",
+        "what": "OpenAI released ChatGPT"
+      },
+      {
+        "year": 2023,
+        "date": "2023-11-17",
+        "what": "Fired by OpenAI's board and reinstated five days later"
+      },
+      {
+        "year": 2026,
+        "date": "2026-05-18",
+        "what": "A jury ruled for OpenAI and Altman in Elon Musk's lawsuit, finding it was filed too late"
+      }
+    ],
+    "flags": [
+      "billionaire",
+      "self_made_wealth",
+      "founder"
+    ],
+    "fame": 5,
+    "checked": true,
+    "sources": [
+      "https://techcrunch.com/2026/05/18/elon-musk-has-lost-his-lawsuit-against-sam-altman-and-openai/",
+      "https://www.aljazeera.com/amp/news/2026/5/19/musk-vs-altman-what-to-know-about-the-openai-verdict",
+      "https://en.wikipedia.org/wiki/Sam_Altman"
+    ],
+    "note": null
+  },
+  {
+    "title": "Dave Ramsey",
+    "kind": "person",
+    "known_as": "Dave Ramsey",
+    "summary": "American radio host and author who teaches getting out of debt, host of The Ramsey Show.",
+    "fields": [
+      "finance",
+      "business",
+      "writing"
+    ],
+    "roles": [
+      "radio host",
+      "author",
+      "businessman"
+    ],
+    "country": "US",
+    "born": "1960-09-03",
+    "date_matches": true,
+    "died": null,
+    "death_cause": null,
+    "age_at_death": null,
+    "events": [
+      {
+        "year": 1988,
+        "what": "Filed for personal bankruptcy after his real estate business failed"
+      },
+      {
+        "year": 1992,
+        "what": "Started his radio show and published Financial Peace"
+      },
+      {
+        "year": 2003,
+        "what": "Published the bestseller The Total Money Makeover"
+      },
+      {
+        "year": 2015,
+        "what": "Inducted into the National Radio Hall of Fame"
+      },
+      {
+        "year": 2023,
+        "date": "2023-04-28",
+        "what": "Sued for $150 million by former listeners over his endorsement of a timeshare-exit company (civil case; no outcome found)"
+      }
+    ],
+    "flags": [
+      "bankruptcy",
+      "founder",
+      "self_made_wealth"
+    ],
+    "fame": 4,
+    "checked": true,
+    "sources": [
+      "https://www.cbsnews.com/amp/news/dave-ramsey-getting-sued-150-million-lawsuit-timeshare-exit",
+      "https://religionnews.com/2023/12/22/cult-like-lawsuit-against-dave-ramsey-dismissed-but-class-action-timeshare-suit-moves-forward/",
+      "https://en.wikipedia.org/wiki/Dave_Ramsey"
+    ],
+    "note": null
+  },
+  {
+    "title": "Alex Karp",
+    "kind": "person",
+    "known_as": "Alex Karp",
+    "summary": "American billionaire, co-founder and chief executive of the data analytics and defense software company Palantir Technologies.",
+    "fields": [
+      "tech",
+      "business"
+    ],
+    "roles": [
+      "chief executive",
+      "company co-founder"
+    ],
+    "country": "US",
+    "born": "1967-10-02",
+    "date_matches": true,
+    "died": null,
+    "death_cause": null,
+    "age_at_death": null,
+    "events": [
+      {
+        "year": 2002,
+        "what": "Earned a doctorate in social theory from Goethe University Frankfurt"
+      },
+      {
+        "year": 2004,
+        "what": "Became chief executive of Palantir, co-founded with Peter Thiel and others"
+      },
+      {
+        "year": 2020,
+        "what": "Took Palantir public on the New York Stock Exchange"
+      },
+      {
+        "year": 2025,
+        "date": "2025-02",
+        "what": "Published the book The Technological Republic"
+      }
+    ],
+    "flags": [
+      "founder",
+      "billionaire",
+      "self_made_wealth"
+    ],
+    "fame": 3,
+    "checked": true,
+    "sources": [
+      "https://en.wikipedia.org/wiki/Alex_Karp",
+      "https://www.fortune.com/2026/07/17/palantir-ceo-alex-karp-artifical-intelligence-wealth-inequality-problem-billionaire-net-worth-surge-but-middle-class-left-behind/"
+    ],
+    "note": "Birth date and billionaire status confirmed (about $15 billion per Fortune, July 2026). Sources give 2003 or 2004 for Palantir's founding."
+  },
+  {
+    "title": "Patrick Bet-David",
+    "kind": "person",
+    "known_as": "Patrick Bet-David",
+    "summary": "Iranian-American entrepreneur and media host who founded PHP Agency and the Valuetainment media company and hosts the PBD Podcast.",
+    "fields": [
+      "business",
+      "podcast",
+      "commentary"
+    ],
+    "roles": [
+      "entrepreneur",
+      "podcast host",
+      "author"
+    ],
+    "country": "US",
+    "born": "1978-10-18",
+    "date_matches": true,
+    "died": null,
+    "death_cause": null,
+    "age_at_death": null,
+    "events": [
+      {
+        "year": 1989,
+        "what": "Family left Iran; later settled in the United States"
+      },
+      {
+        "year": 2009,
+        "what": "Founded the insurance marketing firm PHP Agency"
+      },
+      {
+        "year": 2012,
+        "date": "2012-11-09",
+        "what": "Started Valuetainment on YouTube"
+      },
+      {
+        "year": 2013,
+        "what": "Started Valuetainment on YouTube"
+      },
+      {
+        "year": 2022,
+        "date": "2022-07",
+        "what": "PHP Agency acquired by Integrity Marketing Group"
+      }
+    ],
+    "flags": [
+      "founder",
+      "self_made_wealth",
+      "military_service"
+    ],
+    "fame": 3,
+    "checked": true,
+    "sources": [
+      "https://en.wikipedia.com/wiki/Patrick_Bet-David",
+      "https://valuetainment.com/?p=19258",
+      "https://en.wikipedia.org/wiki/Patrick_Bet-David"
+    ],
+    "note": "Birth date confirmed. US Army service (101st Airborne) per profile sources."
+  },
+  {
+    "title": "Cardi B",
+    "kind": "person",
+    "known_as": "Cardi B",
+    "summary": "American rapper known for \"Bodak Yellow\" and \"WAP\", the first solo woman to win the Grammy for Best Rap Album.",
+    "fields": [
+      "rapper",
+      "music",
+      "film_tv"
+    ],
+    "roles": [
+      "rapper",
+      "songwriter",
+      "television personality"
+    ],
+    "country": "US",
+    "born": "1992-10-11",
+    "date_matches": true,
+    "died": null,
+    "death_cause": null,
+    "age_at_death": null,
+    "events": [
+      {
+        "year": 2015,
+        "what": "Joined the reality show Love & Hip Hop: New York"
+      },
+      {
+        "year": 2017,
+        "date": "2017-09",
+        "what": "\"Bodak Yellow\" reached number one in the US"
+      },
+      {
+        "year": 2019,
+        "date": "2019-02-10",
+        "what": "Won the Grammy for Best Rap Album for Invasion of Privacy"
+      },
+      {
+        "year": 2020,
+        "date": "2020-08-07",
+        "what": "Released \"WAP\" with Megan Thee Stallion"
+      },
+      {
+        "year": 2022,
+        "what": "Pleaded guilty to two misdemeanors over a 2018 strip club fight"
+      },
+      {
+        "year": 2025,
+        "date": "2025-09-19",
+        "what": "Released second album Am I the Drama?"
+      }
+    ],
+    "flags": [
+      "major_award",
+      "convicted_crime"
+    ],
+    "fame": 5,
+    "checked": true,
+    "sources": [
+      "https://tribune.com.pk/story/2567210/cardi-b-announces-2026-little-miss-drama-arena-tour-ahead-of-new-album-release",
+      "https://tribune.com.pk/story/2594526/cardi-b-proves-the-doubters-wrong-with-sold-out-tour-just-three-months-after-giving-birth",
+      "https://en.wikipedia.org/wiki/Cardi_B"
+    ],
+    "note": "Not added to the six events: her first headlining arena tour, Little Miss Drama, began in February 2026."
+  },
+  {
+    "title": "Johnny Depp",
+    "kind": "person",
+    "known_as": "Johnny Depp",
+    "summary": "American actor known for Edward Scissorhands and as Jack Sparrow in the Pirates of the Caribbean films.",
+    "fields": [
+      "acting",
+      "music"
+    ],
+    "roles": [
+      "actor",
+      "producer",
+      "musician"
+    ],
+    "country": "US",
+    "born": "1963-06-09",
+    "date_matches": true,
+    "died": null,
+    "death_cause": null,
+    "age_at_death": null,
+    "events": [
+      {
+        "year": 1987,
+        "what": "Became a teen idol on the TV series 21 Jump Street"
+      },
+      {
+        "year": 1990,
+        "what": "Edward Scissorhands, first film with Tim Burton"
+      },
+      {
+        "year": 2003,
+        "what": "Pirates of the Caribbean makes him one of the world's top-paid stars"
+      },
+      {
+        "year": 2016,
+        "date": "2016-05-23",
+        "what": "Amber Heard files for divorce and accuses him of domestic abuse"
+      },
+      {
+        "year": 2020,
+        "date": "2020-11-02",
+        "what": "Lost his UK libel case against The Sun"
+      },
+      {
+        "year": 2022,
+        "date": "2022-06-01",
+        "what": "Won his US defamation case against Amber Heard"
+      }
+    ],
+    "flags": [
+      "major_award",
+      "major_scandal"
+    ],
+    "fame": 5,
+    "checked": true,
+    "sources": [
+      "https://www.npr.org/tags/131974292/johnny-depp",
+      "https://en.wikipedia.org/wiki/Johnny_Depp"
+    ],
+    "note": "A search for 2025-2026 news found nothing major."
+  },
+  {
+    "title": "Sigmund Freud",
+    "kind": "person",
+    "known_as": "Sigmund Freud",
+    "summary": "Austrian neurologist who founded psychoanalysis and wrote The Interpretation of Dreams.",
+    "fields": [
+      "science",
+      "medicine",
+      "writing"
+    ],
+    "roles": [
+      "neurologist",
+      "psychoanalyst",
+      "author"
+    ],
+    "country": "AT",
+    "born": "1856-05-06",
+    "date_matches": true,
+    "died": "1939-09-23",
+    "death_cause": "illness",
+    "age_at_death": 83,
+    "events": [
+      {
+        "year": 1899,
+        "what": "Published The Interpretation of Dreams"
+      },
+      {
+        "year": 1923,
+        "what": "Diagnosed with cancer of the jaw; published The Ego and the Id"
+      },
+      {
+        "year": 1930,
+        "what": "Awarded the Goethe Prize"
+      },
+      {
+        "year": 1938,
+        "date": "1938-06-04",
+        "what": "Fled Vienna for London after Nazi Germany annexed Austria"
+      },
+      {
+        "year": 1939,
+        "date": "1939-09-23",
+        "what": "Died in London of cancer, after asking his doctor for morphine"
+      }
+    ],
+    "flags": [
+      "founder",
+      "major_award"
+    ],
+    "fame": 5,
+    "checked": true,
+    "sources": [
+      "https://www.britannica.com/biography/Sigmund-Freud",
+      "https://www.Wikipedia.org/wiki/Freud",
+      "https://en.wikipedia.org/wiki/Sigmund_Freud"
+    ],
+    "note": null
+  },
+  {
+    "title": "Bonnie Blue",
+    "kind": "person",
+    "known_as": "Bonnie Blue",
+    "summary": "English adult content creator known for publicity stunts involving large numbers of men and the controversies around them.",
+    "fields": [
+      "influencer",
+      "other"
+    ],
+    "roles": [
+      "adult content creator",
+      "online personality"
+    ],
+    "country": "GB",
+    "born": "1999-05-14",
+    "date_matches": true,
+    "died": null,
+    "death_cause": null,
+    "age_at_death": null,
+    "events": [
+      {
+        "year": 2025,
+        "date": "2025-01-11",
+        "what": "Claimed a record stunt with more than 1,000 men in one day"
+      },
+      {
+        "year": 2025,
+        "date": "2025-06",
+        "what": "Banned from OnlyFans over extreme challenge content"
+      },
+      {
+        "year": 2025,
+        "date": "2025-12",
+        "what": "Arrested in a police raid in Bali, Indonesia, and deported"
+      },
+      {
+        "year": 2026,
+        "what": "Announced a pregnancy she later admitted was a hoax"
+      },
+      {
+        "year": 2026,
+        "date": "2026-03-16",
+        "what": "Charged in the UK with outraging public decency over a video"
+      }
+    ],
+    "flags": [
+      "charged_crime",
+      "cancelled_or_banned"
+    ],
+    "fame": 4,
+    "checked": true,
+    "sources": [
+      "https://www.ladbible.com/news/bonnie-blue-charged-outraging-public-indecency-783010-20260317",
+      "https://www.yahoo.com/entertainment/celebrity/articles/adult-content-creator-bonnie-blue-171744587.html",
+      "https://www.aol.com/articles/adult-content-creator-bonnie-blue-215339728.html",
+      "https://en.wikipedia.org/wiki/Bonnie_Blue_(actress)"
+    ],
+    "note": "Birth date is from what I already knew (the search only gave her age, which fits 1999). Outcome of the 2026 UK charge not found."
+  },
+  {
+    "title": "Kai Cenat",
+    "kind": "person",
+    "known_as": "Kai Cenat",
+    "summary": "American live streamer and YouTuber from New York, the most-subscribed streamer on Twitch.",
+    "fields": [
+      "streaming",
+      "youtube",
+      "influencer"
+    ],
+    "roles": [
+      "twitch streamer",
+      "youtuber"
+    ],
+    "country": "US",
+    "born": "2001-12-16",
+    "date_matches": true,
+    "died": null,
+    "death_cause": null,
+    "age_at_death": null,
+    "events": [
+      {
+        "year": 2021,
+        "date": "2021-02",
+        "what": "Moved from YouTube to Twitch and joined the group AMP"
+      },
+      {
+        "year": 2023,
+        "date": "2023-02-28",
+        "what": "Broke Twitch's record for paid subscribers with a month-long stream"
+      },
+      {
+        "year": 2023,
+        "date": "2023-08",
+        "what": "Charged with inciting a riot after a giveaway in Union Square, New York, drew thousands"
+      },
+      {
+        "year": 2024,
+        "date": "2024-05-07",
+        "what": "Prosecutors dropped the riot case after he paid restitution and apologized"
+      },
+      {
+        "year": 2025,
+        "date": "2025-09",
+        "what": "Became the first Twitch streamer to pass one million paid subscribers"
+      },
+      {
+        "year": 2026,
+        "date": "2026-01-13",
+        "what": "Stepped back from streaming after an \"I Quit\" video in January, started a clothing brand, and returned in July streaming on Twitch and YouTube at once"
+      }
+    ],
+    "flags": [
+      "charged_crime",
+      "major_award"
+    ],
+    "fame": 4,
+    "checked": true,
+    "sources": [
+      "https://hypebeast.com/2026/7/kai-cenat-after-nine-month-haitus-history-making-dual-streamer-univeristy-return",
+      "https://www.guinnessworldrecords.com/world-records/376813-most-followers-on-twitch-for-a-video-games-broadcaster",
+      "https://www.tubefilter.com/2026/01/14/kai-cenat-streaming-update-clothing-brand-vivet/",
+      "https://en.wikipedia.org/wiki/Kai_Cenat"
+    ],
+    "note": "The award is the Streamy Awards' Streamer of the Year (from the first pass; this search did not show it)."
+  },
+  {
+    "title": "Steve-O",
+    "kind": "person",
+    "known_as": "Steve-O",
+    "summary": "American stunt performer and comedian, a star of MTV's Jackass, later known for stand-up, a podcast and his public sobriety.",
+    "fields": [
+      "film_tv",
+      "comedy",
+      "podcast"
+    ],
+    "roles": [
+      "stunt performer",
+      "comedian",
+      "podcaster"
+    ],
+    "country": "US",
+    "born": "1974-06-13",
+    "date_matches": true,
+    "died": null,
+    "death_cause": null,
+    "age_at_death": null,
+    "events": [
+      {
+        "year": 2000,
+        "what": "Jackass premieres on MTV"
+      },
+      {
+        "year": 2002,
+        "what": "Jackass: The Movie"
+      },
+      {
+        "year": 2008,
+        "date": "2008-03",
+        "what": "Friends stage an intervention; he enters rehab and gets sober"
+      },
+      {
+        "year": 2015,
+        "date": "2015-08-09",
+        "what": "Arrested after climbing a crane in Los Angeles to protest SeaWorld; sentenced to 30 days in jail"
+      },
+      {
+        "year": 2020,
+        "date": "2020-03-19",
+        "what": "Launches the podcast Steve-O's Wild Ride!"
+      },
+      {
+        "year": 2026,
+        "what": "Jackass: Best and Last, billed as the franchise's final film, premiered in Los Angeles"
+      }
+    ],
+    "flags": [
+      "addiction_public",
+      "convicted_crime"
+    ],
+    "fame": 4,
+    "checked": true,
+    "sources": [
+      "https://www.tmz.com/person/steve-o/",
+      "https://www.nbcpalmsprings.com/manny-the-movie-guy/2026/08/14/manny-the-movie-guy-talks-jackass-best-and-last-with-steveo",
+      "https://en.wikipedia.org/wiki/Steve-O"
+    ],
+    "note": null
+  },
+  {
+    "title": "Jack Doherty",
+    "kind": "person",
+    "known_as": "Jack Doherty",
+    "summary": "American YouTuber and livestreamer known for prank and stunt videos and for confrontations filmed in public.",
+    "fields": [
+      "youtube",
+      "streaming",
+      "influencer"
+    ],
+    "roles": [
+      "youtuber",
+      "livestreamer"
+    ],
+    "country": "US",
+    "born": "2003-10-08",
+    "date_matches": true,
+    "died": null,
+    "death_cause": null,
+    "age_at_death": null,
+    "events": [
+      {
+        "year": 2024,
+        "what": "Crashed his McLaren while livestreaming in Miami; banned from the streaming platform Kick"
+      },
+      {
+        "year": 2025,
+        "date": "2025-11",
+        "what": "Arrested in Miami Beach; charged with drug possession and resisting arrest"
+      },
+      {
+        "year": 2026,
+        "what": "Accepted into a drug pre-trial diversion program, per reports"
+      },
+      {
+        "year": 2026,
+        "date": "2026-09-04",
+        "what": "Arrested in Fort Lauderdale, Florida, according to the Broward County Sheriff's Office"
+      }
+    ],
+    "flags": [
+      "charged_crime",
+      "cancelled_or_banned"
+    ],
+    "fame": 3,
+    "checked": true,
+    "sources": [
+      "https://www.aol.com/lifestyle/youtuber-jack-doherty-arrested-miami-182115932.html",
+      "https://www.complex.com/pop-culture/a/shawn-setaro/jack-doherty-faces-maximum-seven-years-prison-recent-arrest",
+      "https://www.fox9.com/news/influencer-jack-doherty-arrested-fort-lauderdale-florida-police-say",
+      "https://en.wikipedia.org/wiki/Jack_Doherty_(YouTuber)"
+    ],
+    "note": "The sources give his age (22 in late 2025), not the birth date; 8 Oct 2003 is the commonly listed date and fits. Charges for the September 2026 Fort Lauderdale arrest were not found."
+  },
+  {
+    "title": "Tiffany Henyard",
+    "kind": "person",
+    "known_as": "Tiffany Henyard",
+    "summary": "American politician, mayor of Dolton, Illinois from 2021 to 2025, whose spending in office drew federal and local investigations.",
+    "fields": [
+      "politics"
+    ],
+    "roles": [
+      "mayor",
+      "township supervisor"
+    ],
+    "country": "US",
+    "born": "1983-06-18",
+    "date_matches": true,
+    "died": null,
+    "death_cause": null,
+    "age_at_death": null,
+    "events": [
+      {
+        "year": 2021,
+        "date": "2021-04-06",
+        "what": "Elected mayor of Dolton, Illinois"
+      },
+      {
+        "year": 2022,
+        "date": "2022-03-03",
+        "what": "Also became Thornton Township supervisor"
+      },
+      {
+        "year": 2024,
+        "what": "FBI subpoenas showed she and her allies were a focus of a federal investigation; two aides indicted on bankruptcy fraud charges"
+      },
+      {
+        "year": 2025,
+        "date": "2025-02-25",
+        "what": "Lost her bid for re-election as mayor and left office"
+      }
+    ],
+    "flags": [
+      "elected_office",
+      "major_scandal"
+    ],
+    "fame": 3,
+    "checked": true,
+    "sources": [
+      "https://www.foxnews.com/politics/police-ally-scandal-ridden-mayor-tiffany-henyard-indicted-bankruptcy-fraud-charges",
+      "https://www.yahoo.com/news/subpoenas-reveal-tiffany-henyard-her-023502059.html",
+      "https://en.wikipedia.org/wiki/Tiffany_Henyard"
+    ],
+    "note": "The search found no criminal charge against Henyard herself as of the results seen; worth a fresh check. Birth date is from what I already knew, not from the search."
+  },
+  {
+    "title": "Bruce Jenner",
+    "kind": "person",
+    "known_as": "Caitlyn Jenner",
+    "summary": "American Olympic decathlon champion of 1976 and reality television personality from Keeping Up with the Kardashians.",
+    "fields": [
+      "sports",
+      "film_tv",
+      "politics"
+    ],
+    "roles": [
+      "decathlete",
+      "reality tv personality",
+      "political candidate"
+    ],
+    "country": "US",
+    "born": "1949-10-28",
+    "date_matches": true,
+    "died": null,
+    "death_cause": null,
+    "age_at_death": null,
+    "events": [
+      {
+        "year": 1976,
+        "date": "1976-07-30",
+        "what": "Won Olympic gold in the decathlon in Montreal with a world record"
+      },
+      {
+        "year": 2007,
+        "date": "2007-10-14",
+        "what": "Keeping Up with the Kardashians began"
+      },
+      {
+        "year": 2015,
+        "date": "2015-02",
+        "what": "Involved in a fatal multi-car crash in Malibu; no criminal charges were filed"
+      },
+      {
+        "year": 2015,
+        "date": "2015-06-01",
+        "what": "Publicly took the name Caitlyn Jenner; docuseries I Am Cait aired"
+      },
+      {
+        "year": 2021,
+        "date": "2021-09-14",
+        "what": "Ran for governor of California in the recall election and lost"
+      },
+      {
+        "year": 2022,
+        "what": "Joined Fox News as a contributor"
+      }
+    ],
+    "flags": [
+      "major_award"
+    ],
+    "fame": 5,
+    "checked": true,
+    "sources": [
+      "https://www.foxnews.com/person/j/caitlyn-jenner",
+      "https://www.yahoo.com/entertainment/caitlyn-jenner-joins-fox-news-160110902.html",
+      "https://en.wikipedia.org/wiki/Caitlyn_Jenner"
+    ],
+    "note": "The chart is under the birth name William Bruce Jenner; publicly known as Caitlyn Jenner since 2015."
+  },
+  {
+    "title": "Jimmy Fallon",
+    "kind": "person",
+    "known_as": "Jimmy Fallon",
+    "summary": "American comedian and television host, a former Saturday Night Live cast member who hosts The Tonight Show.",
+    "fields": [
+      "comedy",
+      "film_tv"
+    ],
+    "roles": [
+      "talk show host",
+      "comedian",
+      "actor"
+    ],
+    "country": "US",
+    "born": "1974-09-19",
+    "date_matches": true,
+    "died": null,
+    "death_cause": null,
+    "age_at_death": null,
+    "events": [
+      {
+        "year": 1998,
+        "date": "1998-09",
+        "what": "Joined the cast of Saturday Night Live"
+      },
+      {
+        "year": 2009,
+        "date": "2009-03-02",
+        "what": "Became host of Late Night"
+      },
+      {
+        "year": 2014,
+        "date": "2014-02-17",
+        "what": "Took over The Tonight Show"
+      }
+    ],
+    "flags": [
+      "major_award"
+    ],
+    "fame": 5,
+    "checked": true,
+    "sources": [
+      "https://www.thewrap.com/media-platforms/politics/jimmy-fallon-november-2026-song-recap/",
+      "https://www.nbcuniversal.com/article/tonight-show-goes-gold-special-post-olympic-opening-ceremony-episode-friday-feb-6",
+      "https://en.wikipedia.org/wiki/Jimmy_Fallon"
+    ],
+    "note": null
+  },
+  {
+    "title": "Nvidia",
+    "kind": "company",
+    "known_as": "Nvidia",
+    "summary": "American chip maker whose graphics processors became the main hardware for artificial intelligence, making it one of the most valuable companies in the world.",
+    "fields": [
+      "tech",
+      "business"
+    ],
+    "roles": [
+      "chip maker"
+    ],
+    "country": "US",
+    "born": "1993-04-05",
+    "date_matches": true,
+    "died": null,
+    "death_cause": null,
+    "age_at_death": null,
+    "events": [
+      {
+        "year": 1993,
+        "date": "1993-04-05",
+        "what": "Founded by Jensen Huang, Chris Malachowsky and Curtis Priem"
+      },
+      {
+        "year": 1999,
+        "date": "1999-01-22",
+        "what": "Went public and released the GeForce 256 graphics processor"
+      },
+      {
+        "year": 2023,
+        "date": "2023-05",
+        "what": "Market value passed one trillion dollars on demand for AI chips"
+      },
+      {
+        "year": 2025,
+        "date": "2025-07-10",
+        "what": "First company to pass four trillion dollars in market value"
+      },
+      {
+        "year": 2025,
+        "date": "2025-10-29",
+        "what": "First company to pass five trillion dollars in market value (29 October)"
+      }
+    ],
+    "flags": [
+      "founder"
+    ],
+    "fame": 5,
+    "checked": true,
+    "sources": [
+      "https://fortune.com/2025/10/29/nvidia-first-5-trillion-company-ceo-jensen-huang-500-billion-revenue-blackwell-rubin-gpus-china/?source_type=web",
+      "https://www.zacks.com/stock/news/2783266/nvidia-hits-5t-market-cap-mark-can-the-stock-sustain-momentum",
+      "https://en.wikipedia.org/wiki/Nvidia"
+    ],
+    "note": null
+  },
+  {
+    "title": "Whoopi Goldberg",
+    "kind": "person",
+    "known_as": "Whoopi Goldberg",
+    "summary": "American actress, comedian and co-host of The View; one of the few people to win an Emmy, Grammy, Oscar and Tony.",
+    "fields": [
+      "acting",
+      "comedy",
+      "film_tv"
+    ],
+    "roles": [
+      "actress",
+      "comedian",
+      "talk show host"
+    ],
+    "country": "US",
+    "born": "1955-11-13",
+    "date_matches": true,
+    "died": null,
+    "death_cause": null,
+    "age_at_death": null,
+    "events": [
+      {
+        "year": 1985,
+        "what": "Film breakthrough in The Color Purple"
+      },
+      {
+        "year": 1991,
+        "date": "1991-03-25",
+        "what": "Won the Academy Award for Best Supporting Actress for Ghost"
+      },
+      {
+        "year": 2002,
+        "what": "Completed the EGOT with a Tony Award"
+      },
+      {
+        "year": 2007,
+        "date": "2007-09-04",
+        "what": "Became moderator of The View"
+      },
+      {
+        "year": 2022,
+        "date": "2022-02-01",
+        "what": "Suspended from The View for two weeks over remarks about the Holocaust"
+      }
+    ],
+    "flags": [
+      "major_award"
+    ],
+    "fame": 5,
+    "checked": true,
+    "sources": [
+      "https://www.newsweek.com/entertainment/after-nearly-20-years-whoopi-goldberg-seems-over-the-view-12468359",
+      "https://soaps.sheknows.com/soaps/news/845035/why-whoopi-goldberg-wasnt-on-the-view-replacement-cohosts/",
+      "https://en.wikipedia.org/wiki/Whoopi_Goldberg"
+    ],
+    "note": null
+  },
+  {
+    "title": "David Miscavige · Scientology",
+    "kind": "person",
+    "known_as": "David Miscavige",
+    "summary": "Leader of the Church of Scientology since L. Ron Hubbard's death in 1986, as chairman of the Religious Technology Center.",
+    "fields": [
+      "religion",
+      "cult"
+    ],
+    "roles": [
+      "church leader",
+      "scientology chairman"
+    ],
+    "country": "US",
+    "born": "1960-04-30",
+    "date_matches": true,
+    "died": null,
+    "death_cause": null,
+    "age_at_death": null,
+    "events": [
+      {
+        "year": 1986,
+        "date": "1986-01",
+        "what": "Took over leadership of Scientology after L. Ron Hubbard died"
+      },
+      {
+        "year": 1987,
+        "what": "Became chairman of the board of the Religious Technology Center"
+      },
+      {
+        "year": 1993,
+        "date": "1993-10-01",
+        "what": "The IRS granted the Church of Scientology tax-exempt status"
+      }
+    ],
+    "flags": [
+      "religious_leader"
+    ],
+    "fame": 4,
+    "checked": true,
+    "sources": [
+      "https://tonyortega.org/2026/02/22/dave-blinks-scientology-pauses-its-uk-expansion-plans-in-the-face-of-so-much-opposition/",
+      "https://www.theblaze.com/news/leah-remini-sues-church-of-scientology-over-alleged-stalking-harassment-tax-exempt-cult-using-mob-style-tactics",
+      "https://en.wikipedia.org/wiki/David_Miscavige"
+    ],
+    "note": "Not charged with any crime. He is named in civil suits by former members (a federal human trafficking suit, where a judge found he was evading service, and Leah Remini's harassment suit); the church denies the claims."
+  },
+  {
+    "title": "Jason Aldean",
+    "kind": "person",
+    "known_as": "Jason Aldean",
+    "summary": "American country music singer with many number-one country hits, including Dirt Road Anthem and Try That in a Small Town.",
+    "fields": [
+      "music"
+    ],
+    "roles": [
+      "country singer"
+    ],
+    "country": "US",
+    "born": "1977-02-28",
+    "date_matches": true,
+    "died": null,
+    "death_cause": null,
+    "age_at_death": null,
+    "events": [
+      {
+        "year": 2005,
+        "what": "Debut album and first hit, Hicktown"
+      },
+      {
+        "year": 2010,
+        "date": "2010-11-02",
+        "what": "My Kinda Party makes him a top country star"
+      },
+      {
+        "year": 2017,
+        "date": "2017-10-01",
+        "what": "Was on stage when the Las Vegas Route 91 festival shooting began"
+      },
+      {
+        "year": 2019,
+        "what": "Named ACM Artist of the Decade"
+      },
+      {
+        "year": 2023,
+        "date": "2023-07",
+        "what": "Try That in a Small Town video controversy; the song reaches number one on the Hot 100"
+      },
+      {
+        "year": 2026,
+        "date": "2026-04-24",
+        "what": "Released his twelfth album, Songs About Us, and toured it"
+      }
+    ],
+    "flags": [
+      "major_award"
+    ],
+    "fame": 4,
+    "checked": true,
+    "sources": [
+      "https://music.apple.com/us/artist/63684710",
+      "https://news.pollstar.com/2026/02/27/jason-aldean-announces-songs-about-us-2026-summer-tour/",
+      "https://en.wikipedia.org/wiki/Jason_Aldean"
+    ],
+    "note": null
+  },
+  {
+    "title": "Miranda Cosgrove",
+    "kind": "person",
+    "known_as": "Miranda Cosgrove",
+    "summary": "American actress and singer, star of Nickelodeon's iCarly and Drake & Josh and of the film School of Rock.",
+    "fields": [
+      "acting",
+      "music"
+    ],
+    "roles": [
+      "actress",
+      "singer"
+    ],
+    "country": "US",
+    "born": "1993-05-14",
+    "date_matches": true,
+    "died": null,
+    "death_cause": null,
+    "age_at_death": null,
+    "events": [
+      {
+        "year": 2003,
+        "what": "Film debut in School of Rock"
+      },
+      {
+        "year": 2004,
+        "what": "Cast in Drake & Josh"
+      },
+      {
+        "year": 2007,
+        "date": "2007-09-08",
+        "what": "iCarly begins; becomes one of the highest-paid child stars on TV"
+      },
+      {
+        "year": 2010,
+        "date": "2010-07",
+        "what": "Voice of Margo in Despicable Me; debut album Sparks Fly"
+      },
+      {
+        "year": 2021,
+        "date": "2021-06",
+        "what": "iCarly revival begins on Paramount+"
+      },
+      {
+        "year": 2025,
+        "what": "Starred in and executive produced the Netflix romantic comedy The Wrong Paris; confirmed an iCarly movie is being written"
+      }
+    ],
+    "flags": [
+      "child_star"
+    ],
+    "fame": 4,
+    "checked": true,
+    "sources": [
+      "https://foxbaltimore.com/news/entertainment/the-wrong-paris-miranda-cosgrove-pierce-fode-reunite-in-texas-rom-com-with-twist",
+      "https://www.aol.com/articles/icarly-movie-coming-miranda-cosgrove-130717285.html",
+      "https://en.wikipedia.org/wiki/Miranda_Cosgrove"
+    ],
+    "note": null
+  },
+  {
+    "title": "Waka Flocka",
+    "kind": "person",
+    "known_as": "Waka Flocka Flame",
+    "summary": "Atlanta rapper who helped popularize trap music with hits such as Hard in da Paint and No Hands.",
+    "fields": [
+      "rapper",
+      "music",
+      "film_tv"
+    ],
+    "roles": [
+      "rapper",
+      "reality tv personality"
+    ],
+    "country": "US",
+    "born": "1986-05-31",
+    "date_matches": true,
+    "died": null,
+    "death_cause": null,
+    "age_at_death": null,
+    "events": [
+      {
+        "year": 2009,
+        "date": "2009-04",
+        "what": "Breakthrough single O Let's Do It"
+      },
+      {
+        "year": 2010,
+        "date": "2010-01-19",
+        "what": "Shot during a robbery in Atlanta; released debut album Flockaveli the same year"
+      },
+      {
+        "year": 2011,
+        "date": "2011-01-03",
+        "what": "Surrendered in Georgia on drug and gun charges"
+      },
+      {
+        "year": 2014,
+        "what": "Joined the reality show Love & Hip Hop: Atlanta"
+      },
+      {
+        "year": 2014,
+        "date": "2014-10-10",
+        "what": "Arrested at Atlanta airport over a loaded handgun in his luggage; later acquitted at trial"
+      }
+    ],
+    "flags": [
+      "charged_crime"
+    ],
+    "fame": 4,
+    "checked": true,
+    "sources": [
+      "https://www.cbsnews.com/news/waka-flocka-flame-arrested-after-gun-found-in-bag-at-airport",
+      "https://en.wikipedia.org/wiki/Waka_Flocka_Flame"
+    ],
+    "note": "No arrest or other news from 2025-2026 found."
+  },
+  {
+    "title": "Bob Larson",
+    "kind": "person",
+    "known_as": "Bob Larson",
+    "summary": "American radio and television evangelist, pastor of Spiritual Freedom Church in Phoenix, known for public exorcisms.",
+    "fields": [
+      "religion"
+    ],
+    "roles": [
+      "evangelist",
+      "exorcist",
+      "radio host",
+      "pastor"
+    ],
+    "country": "US",
+    "born": "1944-05-28",
+    "date_matches": true,
+    "died": null,
+    "death_cause": null,
+    "age_at_death": null,
+    "events": [
+      {
+        "year": 1967,
+        "what": "Published Rock & Roll: The Devil's Diversion, the first of his books against rock music"
+      },
+      {
+        "year": 1982,
+        "what": "Began the call-in radio show Talk Back"
+      }
+    ],
+    "flags": [
+      "religious_leader"
+    ],
+    "fame": 3,
+    "checked": true,
+    "sources": [
+      "https://en.wikipedia.org/wiki/Bob_Larson"
+    ],
+    "note": "The two event years are from memory, not from the search."
+  },
+  {
+    "title": "Edward Kelley",
+    "kind": "person",
+    "known_as": "Edward Kelley",
+    "summary": "English Renaissance occultist and alchemist who worked as John Dee's spirit medium and later served Emperor Rudolf II in Bohemia.",
+    "fields": [
+      "occult"
+    ],
+    "roles": [
+      "alchemist",
+      "spirit medium",
+      "scryer"
+    ],
+    "country": "GB",
+    "born": "1555-08-01",
+    "date_matches": true,
+    "died": "1597",
+    "death_cause": "accident",
+    "age_at_death": 42,
+    "events": [
+      {
+        "year": 1582,
+        "what": "Began working as John Dee's scryer, receiving the Enochian angel communications"
+      },
+      {
+        "year": 1583,
+        "date": "1583-09",
+        "what": "Left England with Dee for Poland and Bohemia"
+      },
+      {
+        "year": 1589,
+        "what": "Parted from Dee and stayed in Bohemia as an alchemist; knighted by Rudolf II about this time"
+      },
+      {
+        "year": 1590,
+        "date": "1590-02-23",
+        "what": "Knighted by Emperor Rudolf II"
+      },
+      {
+        "year": 1591,
+        "date": "1591-05",
+        "what": "Imprisoned by Rudolf II"
+      },
+      {
+        "year": 1591,
+        "date": "1591-05",
+        "what": "Arrested on Rudolf II's orders and imprisoned"
+      },
+      {
+        "year": 1597,
+        "what": "Died in Bohemia, by tradition from injuries suffered trying to escape imprisonment"
+      }
+    ],
+    "flags": [
+      "prison"
+    ],
+    "fame": 3,
+    "checked": true,
+    "sources": [
+      "https://en.wikipedia.org/wiki/Edward_Kelley",
+      "https://drc.usask.ca/projects/ark/public/public_person.php?id=3109"
+    ],
+    "note": "The birth date 1 Aug 1555 comes from a horoscope John Dee drew up. Death is given as 1597 or 1598 (one source: 1 Nov 1597); the escape-injury story is tradition, so cause and age are approximate."
+  },
+  {
+    "title": "Kyle Forgeard · NELK",
+    "kind": "person",
+    "known_as": "Kyle Forgeard",
+    "summary": "Canadian YouTuber, co-founder of the prank group NELK, the Full Send brand and Happy Dad hard seltzer.",
+    "fields": [
+      "youtube",
+      "business",
+      "podcast"
+    ],
+    "roles": [
+      "youtuber",
+      "entrepreneur",
+      "podcast host"
+    ],
+    "country": "CA",
+    "born": "1994-07-12",
+    "date_matches": true,
+    "died": null,
+    "death_cause": null,
+    "age_at_death": null,
+    "events": [
+      {
+        "year": 2010,
+        "what": "Co-founded NELK"
+      },
+      {
+        "year": 2021,
+        "date": "2021-06",
+        "what": "Launched Happy Dad hard seltzer and the Full Send Podcast"
+      },
+      {
+        "year": 2022,
+        "date": "2022-03",
+        "what": "Full Send Podcast interviewed Donald Trump; YouTube removed the episode"
+      }
+    ],
+    "flags": [
+      "founder"
+    ],
+    "fame": 3,
+    "checked": true,
+    "sources": [
+      "https://en.wikipedia.org/wiki/Nelk",
+      "https://www.thefamouspeople.com/profiles/kyle-forgeard-123127.php"
+    ],
+    "note": null
+  },
+  {
+    "title": "Ryan Upchurch",
+    "kind": "person",
+    "known_as": "Upchurch",
+    "summary": "Tennessee country rapper and comedian who built a large independent following through YouTube.",
+    "fields": [
+      "music",
+      "rapper",
+      "youtube"
+    ],
+    "roles": [
+      "country rapper",
+      "singer",
+      "comedian"
+    ],
+    "country": "US",
+    "born": "1991-05-24",
+    "date_matches": true,
+    "died": null,
+    "death_cause": null,
+    "age_at_death": null,
+    "events": [
+      {
+        "year": 2014,
+        "what": "Began posting comedy videos as Upchurch the Redneck"
+      },
+      {
+        "year": 2016,
+        "what": "Debut album Heart of America reached the country charts"
+      },
+      {
+        "year": 2018,
+        "date": "2018-08",
+        "what": "Album Supernatural peaked at No. 6 on Top Country Albums"
+      },
+      {
+        "year": 2026,
+        "date": "2026-05-18",
+        "what": "A federal jury ordered him to pay $17.5 million for defaming the family of a missing teenager"
+      }
+    ],
+    "flags": [
+      "major_scandal"
+    ],
+    "fame": 3,
+    "checked": true,
+    "sources": [
+      "https://en.wikipedia.org/wiki/Upchurch_(musician)",
+      "https://www.celebritynetworth.com/richest-celebrities/richest-rappers/upchurch-net-worth/"
+    ],
+    "note": "The 2026 verdict is a civil case, not a crime."
+  },
+  {
+    "title": "Woah Vicky",
+    "kind": "person",
+    "known_as": "Woah Vicky",
+    "summary": "American social media personality who went viral in 2017 and is known for online feuds and stunts.",
+    "fields": [
+      "influencer"
+    ],
+    "roles": [
+      "social media personality"
+    ],
+    "country": "US",
+    "born": "2000-03-07",
+    "date_matches": true,
+    "died": null,
+    "death_cause": null,
+    "age_at_death": null,
+    "events": [
+      {
+        "year": 2017,
+        "what": "Went viral on Instagram"
+      },
+      {
+        "year": 2018,
+        "date": "2018-02",
+        "what": "Arrested at a North Carolina mall"
+      },
+      {
+        "year": 2019,
+        "date": "2019-10",
+        "what": "Public fight with Bhad Bhabie"
+      },
+      {
+        "year": 2025,
+        "what": "Admitted she faked her own kidnapping during a trip to Nigeria"
+      }
+    ],
+    "flags": [
+      "major_scandal"
+    ],
+    "fame": 3,
+    "checked": true,
+    "sources": [
+      "https://tribune.com.pk/story/2519065/influencer-woah-vickys-fake-kidnapper-in-a-foreign-country-revealed-as-her-brother",
+      "https://www.premiumtimesng.com/entertainment/naija-fashion/764799-american-influencer-who-faked-own-kidnap-in-nigeria-under-fire-over-tweets.html",
+      "https://en.wikipedia.org/wiki/Woah_Vicky"
+    ],
+    "note": "Only the Nigeria hoax was checked online; birth date and earlier events are from general knowledge. The 2018 arrest charges were not verified."
+  },
+  {
+    "title": "Kanel Joseph",
+    "kind": "person",
+    "known_as": "Kanel Joseph",
+    "summary": "American YouTuber known for public prank and stunt videos.",
+    "fields": [
+      "youtube"
+    ],
+    "roles": [
+      "youtuber",
+      "prankster"
+    ],
+    "country": "US",
+    "born": "2000-09-21",
+    "date_matches": false,
+    "died": null,
+    "death_cause": null,
+    "age_at_death": null,
+    "events": [
+      {
+        "year": 2025,
+        "date": "2025-01",
+        "what": "Suspended indefinitely by Twitch in January; back on the platform in April"
+      },
+      {
+        "year": 2026,
+        "what": "Announced a break from making content, then returned"
+      }
+    ],
+    "flags": [
+      "cancelled_or_banned"
+    ],
+    "fame": 2,
+    "checked": true,
+    "sources": [
+      "https://www.sportskeeda.com/us/streamers/news-kanel-joseph-s-twitch-channel-reinstated-indefinitely-banned-recording-people-against-will",
+      "https://www.famousbirthdays.com/people/kanel-joseph.html",
+      "https://win.gg/kanel-joseph-quitting-streaming/"
+    ],
+    "note": "Sources give 2000-09-21, one year before the batch's 2001-09-21; the middle name is spelled Dominic there."
+  },
+  {
+    "title": "Baba Vanga",
+    "kind": "person",
+    "known_as": "Baba Vanga",
+    "summary": "Blind Bulgarian mystic and healer famous for her claimed clairvoyance and prophecies.",
+    "fields": [
+      "spirituality",
+      "occult"
+    ],
+    "roles": [
+      "mystic",
+      "clairvoyant",
+      "healer"
+    ],
+    "country": "BG",
+    "born": "1911-10-03",
+    "date_matches": true,
+    "died": "1996-08-11",
+    "death_cause": "illness",
+    "age_at_death": 84,
+    "events": [
+      {
+        "year": 1923,
+        "what": "Lost her sight as a child after being caught in a storm"
+      },
+      {
+        "year": 1941,
+        "what": "Became widely known in Bulgaria as a seer during the Second World War"
+      },
+      {
+        "year": 1967,
+        "what": "Put on the Bulgarian state payroll as a seer"
+      },
+      {
+        "year": 1994,
+        "date": "1994-10-14",
+        "what": "A church she financed was consecrated at Rupite"
+      },
+      {
+        "year": 1996,
+        "date": "1996-08-11",
+        "what": "Died in Sofia"
+      }
+    ],
+    "flags": [],
+    "fame": 5,
+    "checked": true,
+    "sources": [
+      "https://www.encyclopedia.com/women/encyclopedias-almanacs-transcripts-and-maps/gushterova-vangelia-1911-1996",
+      "https://www.wikiwand.com/en/articles/Baba_Vanga",
+      "https://en.wikipedia.org/wiki/Baba_Vanga"
+    ],
+    "note": "Usually listed under her married name, Vangeliya Pandeva Gushterova; Surcheva is the birth surname. Birth and death dates confirmed by the search (cause: breast cancer)."
+  },
+  {
+    "title": "HP Lovecraft",
+    "kind": "person",
+    "known_as": "H. P. Lovecraft",
+    "summary": "American writer of weird and horror fiction, creator of the Cthulhu Mythos, who became famous only after his death.",
+    "fields": [
+      "writing"
+    ],
+    "roles": [
+      "horror writer",
+      "author"
+    ],
+    "country": "US",
+    "born": "1890-08-20",
+    "date_matches": true,
+    "died": "1937-03-15",
+    "death_cause": "illness",
+    "age_at_death": 46,
+    "events": [
+      {
+        "year": 1923,
+        "what": "Began publishing in Weird Tales magazine"
+      },
+      {
+        "year": 1924,
+        "date": "1924-03-03",
+        "what": "Married Sonia Greene and moved to New York; the marriage failed and he returned to Providence"
+      },
+      {
+        "year": 1928,
+        "date": "1928-02",
+        "what": "The Call of Cthulhu published"
+      },
+      {
+        "year": 1936,
+        "what": "At the Mountains of Madness and The Shadow over Innsmouth published"
+      },
+      {
+        "year": 1937,
+        "date": "1937-03-15",
+        "what": "Died of intestinal cancer in Providence, poor and little known"
+      }
+    ],
+    "flags": [],
+    "fame": 5,
+    "checked": true,
+    "sources": [
+      "https://britannica.com/biography/H-P-Lovecraft",
+      "https://www.biography.com/authors-writers/hp-lovecraft",
+      "https://en.wikipedia.org/wiki/H._P._Lovecraft"
+    ],
+    "note": null
+  },
+  {
+    "title": "Ohio",
+    "kind": "place",
+    "known_as": "Ohio",
+    "summary": "US state in the Midwest, the 17th state admitted to the Union.",
+    "fields": [
+      "other"
+    ],
+    "roles": [
+      "us state"
+    ],
+    "country": "US",
+    "born": "1803-03-01",
+    "date_matches": false,
+    "died": null,
+    "death_cause": null,
+    "age_at_death": null,
+    "events": [
+      {
+        "year": 1803,
+        "date": "1803-02-19",
+        "what": "Congress approved Ohio's constitution and boundaries (19 February); statehood dated 1 March 1803"
+      },
+      {
+        "year": 1953,
+        "date": "1953-08-07",
+        "what": "Congress formally declared 1 March 1803 as the date of admission, retroactively"
+      }
+    ],
+    "flags": [],
+    "fame": 5,
+    "checked": true,
+    "sources": [
+      "https://www.britannica.com/place/list-of-US-states-by-date-of-admission-to-the-Union-2130026",
+      "https://www.everycrsreport.com/files/2026-01-06_R47747_3953c5c92f2090c240242b5d4ddff8c6863ca1cd.html"
+    ],
+    "note": "The batch date, 19 February 1803, is the day of an act of Congress about Ohio (the search describes it as extending federal law to the new state; the first pass called it the act approving the constitution). Neither 1803 act set a statehood date; Congress fixed 1 March 1803 as the official date in 1953. Both dates are used."
+  },
+  {
+    "title": "X",
+    "kind": "company",
+    "known_as": "X (X Corp.)",
+    "summary": "Social media platform formerly called Twitter, owned by Elon Musk's X Corp., which was incorporated in Nevada in March 2023.",
+    "fields": [
+      "tech",
+      "business"
+    ],
+    "roles": [
+      "social media platform"
+    ],
+    "country": "US",
+    "born": "2023-03-09",
+    "date_matches": true,
+    "died": null,
+    "death_cause": null,
+    "age_at_death": null,
+    "events": [
+      {
+        "year": 2006,
+        "date": "2006-03-21",
+        "what": "Began as Twitter (first tweet 21 March 2006)"
+      },
+      {
+        "year": 2022,
+        "date": "2022-10-27",
+        "what": "Twitter acquired by Elon Musk for $44 billion"
+      },
+      {
+        "year": 2023,
+        "date": "2023-03-09",
+        "what": "X Corp. incorporated on 9 March; Twitter, Inc. merged into it; platform rebranded X in July"
+      },
+      {
+        "year": 2025,
+        "date": "2025-03-28",
+        "what": "X Corp. was acquired by Musk's AI company xAI"
+      },
+      {
+        "year": 2026,
+        "date": "2026-02",
+        "what": "SpaceX acquired xAI in February, making X part of Elon Musk's SpaceX"
+      }
+    ],
+    "flags": [],
+    "fame": 5,
+    "checked": true,
+    "sources": [
+      "https://finance.yahoo.com/news/elon-musk-merges-spacex-artificial-233427458.html",
+      "https://siliconangle.com/2026/02/02/elon-musk-confirms-spacex-acquired-xai-accelerate-space-based-data-center-plans/",
+      "https://www.aol.com/articles/elon-musk-spacex-acquires-elon-121011959.html"
+    ],
+    "note": "Both batch dates fit: 9 March 2023 is X Corp.'s incorporation, 21 March 2006 is Twitter's first tweet. The search confirmed the 2025 and 2026 ownership changes but did not show the incorporation date."
+  },
+  {
+    "title": "Criss Angel",
+    "kind": "person",
+    "known_as": "Criss Angel",
+    "summary": "American magician and illusionist, star of the TV series Mindfreak and long-running Las Vegas stage shows.",
+    "fields": [
+      "film_tv",
+      "other"
+    ],
+    "roles": [
+      "magician",
+      "illusionist"
+    ],
+    "country": "US",
+    "born": "1967-12-19",
+    "date_matches": true,
+    "died": null,
+    "death_cause": null,
+    "age_at_death": null,
+    "events": [
+      {
+        "year": 2005,
+        "date": "2005-07-20",
+        "what": "Criss Angel Mindfreak premieres on A&E"
+      },
+      {
+        "year": 2008,
+        "date": "2008-09-26",
+        "what": "Opens Believe with Cirque du Soleil at the Luxor, Las Vegas"
+      },
+      {
+        "year": 2018,
+        "date": "2018-12",
+        "what": "Moves his Mindfreak show to Planet Hollywood, Las Vegas"
+      }
+    ],
+    "flags": [],
+    "fame": 4,
+    "checked": true,
+    "sources": [
+      "https://www.ticketmaster.com/crissangel",
+      "https://concerts.vegas/tickets/criss-angel-mindfreak/",
+      "https://en.wikipedia.org/wiki/Criss_Angel"
+    ],
+    "note": "Still performing Mindfreak at the Criss Angel Theater, Planet Hollywood, through 2026; nothing new to add."
+  },
+  {
+    "title": "Howie Mandel",
+    "kind": "person",
+    "known_as": "Howie Mandel",
+    "summary": "Canadian comedian and TV host, known for Deal or No Deal and as a judge on America's Got Talent.",
+    "fields": [
+      "comedy",
+      "film_tv",
+      "acting"
+    ],
+    "roles": [
+      "comedian",
+      "tv host",
+      "talent show judge",
+      "actor"
+    ],
+    "country": "CA",
+    "born": "1955-11-29",
+    "date_matches": true,
+    "died": null,
+    "death_cause": null,
+    "age_at_death": null,
+    "events": [
+      {
+        "year": 1982,
+        "what": "Joins the cast of the drama St. Elsewhere"
+      },
+      {
+        "year": 1990,
+        "what": "Creates the animated series Bobby's World"
+      },
+      {
+        "year": 2005,
+        "date": "2005-12-19",
+        "what": "Becomes host of Deal or No Deal"
+      },
+      {
+        "year": 2010,
+        "what": "Joins America's Got Talent as a judge"
+      }
+    ],
+    "flags": [],
+    "fame": 4,
+    "checked": true,
+    "sources": [
+      "https://kfiam640.iheart.com/content/2026-01-18-howie-mandel-on-finding-the-next-comedy-star-on-agt/",
+      "https://cnycentral.com/news/entertainment/howie-mandel-shares-agt-wisdom-after-21-seasons-no-such-thing-as-too-late-a-message-for-comedians-auditioning-to-compete",
+      "https://en.wikipedia.org/wiki/Howie_Mandel"
+    ],
+    "note": "Confirmed who he is and that he is still an America's Got Talent judge in 2026; the search results did not show the birth date."
+  },
+  {
+    "title": "Minneapolis",
+    "kind": "place",
+    "known_as": "Minneapolis",
+    "summary": "Largest city in the US state of Minnesota, on the Mississippi River, twin city of Saint Paul.",
+    "fields": [
+      "other"
+    ],
+    "roles": [
+      "city"
+    ],
+    "country": "US",
+    "born": null,
+    "date_matches": null,
+    "died": null,
+    "death_cause": null,
+    "age_at_death": null,
+    "events": [
+      {
+        "year": 1867,
+        "what": "Incorporated as a city"
+      },
+      {
+        "year": 1872,
+        "what": "Merged with the city of St. Anthony"
+      },
+      {
+        "year": 2007,
+        "date": "2007-08-01",
+        "what": "I-35W Mississippi River bridge collapsed"
+      },
+      {
+        "year": 2020,
+        "date": "2020-05-25",
+        "what": "Murder of George Floyd set off worldwide protests"
+      }
+    ],
+    "flags": [],
+    "fame": 4,
+    "checked": true,
+    "sources": [
+      "https://en.wikipedia.org/wiki/Minneapolis",
+      "https://www.britannica.com/place/Minneapolis",
+      "https://www.revisor.mn.gov/laws/1867/0/Special+Laws/Chapter/19/"
+    ],
+    "note": "Incorporated as a city in 1867 (confirmed, Minnesota's 1867 special laws hold the act); the exact day (batch says February 6) was not shown by the search."
+  },
+  {
+    "title": "Alex O'Connor",
+    "kind": "person",
+    "known_as": "Alex O'Connor (formerly CosmicSkeptic)",
+    "summary": "English YouTuber and podcaster who discusses philosophy, ethics and religion and hosts the podcast Within Reason.",
+    "fields": [
+      "youtube",
+      "podcast",
+      "education"
+    ],
+    "roles": [
+      "youtuber",
+      "podcaster",
+      "public debater"
+    ],
+    "country": "GB",
+    "born": "1999-03-27",
+    "date_matches": true,
+    "died": null,
+    "death_cause": null,
+    "age_at_death": null,
+    "events": [
+      {
+        "year": 2016,
+        "what": "Started the YouTube channel CosmicSkeptic"
+      },
+      {
+        "year": 2019,
+        "what": "Started his podcast, first called The Cosmic Skeptic Podcast, later Within Reason"
+      },
+      {
+        "year": 2021,
+        "what": "Graduated from Oxford in philosophy and theology"
+      },
+      {
+        "year": 2023,
+        "what": "Dropped the CosmicSkeptic name and renamed his podcast Within Reason"
+      }
+    ],
+    "flags": [],
+    "fame": 3,
+    "checked": true,
+    "sources": [
+      "https://en.wikipedia.org/wiki/Alex_O%27Connor"
+    ],
+    "note": "Birth date confirmed. The 2016 and 2021 years are from the first pass."
+  },
+  {
+    "title": "Bryce Crawford",
+    "kind": "person",
+    "known_as": "Bryce Crawford",
+    "summary": "American Gen Z Christian evangelist, street preacher and podcaster with a large social media following.",
+    "fields": [
+      "religion",
+      "influencer",
+      "podcast"
+    ],
+    "roles": [
+      "evangelist",
+      "street preacher",
+      "podcaster"
+    ],
+    "country": "US",
+    "born": "2003-10-22",
+    "date_matches": true,
+    "died": null,
+    "death_cause": null,
+    "age_at_death": null,
+    "events": [
+      {
+        "year": 2021,
+        "what": "Says an encounter with Jesus at 17 turned him to evangelism"
+      },
+      {
+        "year": 2026,
+        "date": "2026-01",
+        "what": "Married in January"
+      }
+    ],
+    "flags": [],
+    "fame": 3,
+    "checked": true,
+    "sources": [
+      "https://religionnews.com/2026/05/20/can-virality-create-revival-gen-z-evangelist-bryce-crawford-has-faith/",
+      "https://www.thecityceleb.com/biography/personality/content-creator/bryce-crawford-biography-age-net-worth-wife-religion-parents-height-youtube-ethnicity/",
+      "https://churchleaders.com/news/2212134-bryce-crawford-jesus-loves-you-isnt-gospel.html"
+    ],
+    "note": "The birth date comes from one low-quality biography site; news articles only confirm he was 22 in 2026. The 2021 year is worked out from \"age 17\"."
+  },
+  {
+    "title": "Dean Withers",
+    "kind": "person",
+    "known_as": "Dean Withers",
+    "summary": "American liberal political commentator and live streamer on TikTok and YouTube, known for debating conservatives online.",
+    "fields": [
+      "commentary",
+      "streaming",
+      "influencer"
+    ],
+    "roles": [
+      "political commentator",
+      "tiktok streamer",
+      "debater"
+    ],
+    "country": "US",
+    "born": "2004-09-01",
+    "date_matches": true,
+    "died": null,
+    "death_cause": null,
+    "age_at_death": null,
+    "events": [
+      {
+        "year": 2023,
+        "what": "Gained prominence debating conservative viewpoints in live streams and clips"
+      },
+      {
+        "year": 2024,
+        "what": "Appeared in political debates on Jubilee Media's YouTube series Surrounded"
+      }
+    ],
+    "flags": [],
+    "fame": 3,
+    "checked": true,
+    "sources": [
+      "https://wiki.krisyotam.com/content/wikipedia_en_all_nopic_2026-03/Dean_Withers",
+      "https://beacons.ai/i/blog/dean-withers-bio"
+    ],
+    "note": "The year of the Surrounded appearance is from memory; the sources found (Wikipedia copies) confirm the appearance and the birth date."
+  },
+  {
+    "title": "Janek Rubeš · Honest Guide",
+    "kind": "person",
+    "known_as": "Janek Rubeš",
+    "summary": "Czech reporter and vlogger whose YouTube series Honest Guide warns visitors about tourist traps and scams in Prague.",
+    "fields": [
+      "youtube",
+      "journalism",
+      "film_tv"
+    ],
+    "roles": [
+      "youtuber",
+      "reporter",
+      "documentarist"
+    ],
+    "country": "CZ",
+    "born": "1987-12-24",
+    "date_matches": true,
+    "died": null,
+    "death_cause": null,
+    "age_at_death": null,
+    "events": [
+      {
+        "year": 2016,
+        "what": "Starts Honest Guide with cameraman Honza Mikulka"
+      },
+      {
+        "year": 2020,
+        "what": "Leaves the Czech media company Seznam with Mikulka to run their own YouTube channels"
+      },
+      {
+        "year": 2026,
+        "date": "2026-01-13",
+        "what": "Receives the Czech Ď Award as a moral role model"
+      }
+    ],
+    "flags": [],
+    "fame": 3,
+    "checked": true,
+    "sources": [
+      "https://en.wikipedia.org/wiki/Janek_Rube%C5%A1",
+      "https://cc.cz/2020/11/janek-rubes-a-honza-mikulka-odchazi-ze-seznamu-oblibene-duo-z-prahy-se-s-novym-kanalem-na-youtube-vraci-ke-korenum/"
+    ],
+    "note": null
+  },
+  {
+    "title": "Marilyn vos Savant",
+    "kind": "person",
+    "known_as": "Marilyn vos Savant",
+    "summary": "American columnist once listed by Guinness for the highest recorded IQ, author of the \"Ask Marilyn\" column in Parade magazine.",
+    "fields": [
+      "writing"
+    ],
+    "roles": [
+      "columnist",
+      "author"
+    ],
+    "country": "US",
+    "born": "1946-08-11",
+    "date_matches": true,
+    "died": null,
+    "death_cause": null,
+    "age_at_death": null,
+    "events": [
+      {
+        "year": 1985,
+        "what": "Listed in the Guinness Book of World Records for highest IQ"
+      },
+      {
+        "year": 1986,
+        "what": "Started the \"Ask Marilyn\" column in Parade"
+      },
+      {
+        "year": 1990,
+        "date": "1990-09-09",
+        "what": "Her Monty Hall problem answer drew thousands of letters and proved correct"
+      }
+    ],
+    "flags": [],
+    "fame": 3,
+    "checked": true,
+    "sources": [
+      "https://en.wikipedia.org/wiki/Marilyn_vos_Savant"
+    ],
+    "note": "Born Marilyn Mach, which fits the first chart name. Birth date confirmed."
+  },
+  {
+    "title": "Peter Santenello",
+    "kind": "person",
+    "known_as": "Peter Santenello",
+    "summary": "American YouTuber and independent documentarian who films everyday life inside little-seen communities in the US and abroad.",
+    "fields": [
+      "youtube",
+      "journalism"
+    ],
+    "roles": [
+      "youtuber",
+      "documentarian",
+      "author"
+    ],
+    "country": "US",
+    "born": "1977-09-27",
+    "date_matches": true,
+    "died": null,
+    "death_cause": null,
+    "age_at_death": null,
+    "events": [
+      {
+        "year": 2026,
+        "date": "2026-08",
+        "what": "Became a New York Times bestselling author"
+      }
+    ],
+    "flags": [],
+    "fame": 3,
+    "checked": true,
+    "sources": [
+      "https://en.wikipedia.org/wiki/Peter_Santenello"
+    ],
+    "note": null
+  },
+  {
+    "title": "ShoeOnHead",
+    "kind": "person",
+    "known_as": "ShoeOnHead",
+    "summary": "American YouTuber known for satirical commentary videos on politics and internet culture.",
+    "fields": [
+      "youtube",
+      "commentary"
+    ],
+    "roles": [
+      "youtuber",
+      "political commentator"
+    ],
+    "country": "US",
+    "born": "1991-06-22",
+    "date_matches": true,
+    "died": null,
+    "death_cause": null,
+    "age_at_death": null,
+    "events": [
+      {
+        "year": 2014,
+        "what": "Channel grew quickly with commentary videos during the Gamergate period"
+      }
+    ],
+    "flags": [],
+    "fame": 3,
+    "checked": true,
+    "sources": [
+      "https://es.famousbirthdays.com/people/shoe0nhead.html",
+      "https://en.wikipedia.com/wiki/Shoe0nHead"
+    ],
+    "note": "Birth date from a birthday site only."
+  },
+  {
+    "title": "Ammon Hillman",
+    "kind": "person",
+    "known_as": "Ammon Hillman",
+    "summary": "American classicist and author of The Chemical Muse who runs the YouTube channel Lady Babylon about drugs in ancient texts.",
+    "fields": [
+      "education",
+      "youtube",
+      "writing"
+    ],
+    "roles": [
+      "classicist",
+      "author",
+      "youtuber"
+    ],
+    "country": "US",
+    "born": null,
+    "date_matches": null,
+    "died": null,
+    "death_cause": null,
+    "age_at_death": null,
+    "events": [
+      {
+        "year": 2008,
+        "what": "Published The Chemical Muse: Drug Use and the Roots of Western Civilization"
+      }
+    ],
+    "flags": [],
+    "fame": 2,
+    "checked": true,
+    "sources": [
+      "https://en.wikipedia.org/wiki/Ammon_Hillman"
+    ],
+    "note": "Sources give the birth year 1971 (same year as the batch) but not the day and month."
+  },
+  {
+    "title": "Jake Munro",
+    "kind": "person",
+    "known_as": "Jake Munro",
+    "summary": "British YouTuber listed as the creator of the Metal Ass Gaming channel, started in 2014.",
+    "fields": [
+      "youtube"
+    ],
+    "roles": [
+      "youtuber",
+      "gaming creator"
+    ],
+    "country": "GB",
+    "born": "1991-05-11",
+    "date_matches": true,
+    "died": null,
+    "death_cause": null,
+    "age_at_death": null,
+    "events": [
+      {
+        "year": 2014,
+        "what": "Started his YouTube channel"
+      }
+    ],
+    "flags": [],
+    "fame": 2,
+    "checked": true,
+    "sources": [
+      "https://www.thefamouspeople.com/profiles/jake-munro-145667.php"
+    ],
+    "note": "Rests on one weak biography site that gives this name and birth date; please check this is the Jake Munro you meant."
+  },
+  {
+    "title": "Marko Terzo",
+    "kind": "person",
+    "known_as": "MARKO",
+    "summary": "American YouTuber and social media personality who runs the channel MARKO, started in December 2017.",
+    "fields": [
+      "youtube",
+      "influencer"
+    ],
+    "roles": [
+      "youtuber",
+      "social media personality"
+    ],
+    "country": "US",
+    "born": "2002-04-26",
+    "date_matches": true,
+    "died": null,
+    "death_cause": null,
+    "age_at_death": null,
+    "events": [
+      {
+        "year": 2017,
+        "what": "Created his YouTube channel MARKO"
+      }
+    ],
+    "flags": [],
+    "fame": 2,
+    "checked": true,
+    "sources": [
+      "https://www.famousbirthdays.com/people/marko-terzo.html",
+      "https://www.thefamouspeople.com/profiles/marko-terzo-129669.php"
+    ],
+    "note": "Birth date comes from celebrity-listing sites only, no primary source."
+  },
+  {
+    "title": "Shanin Blake",
+    "kind": "person",
+    "known_as": "Shanin Blake",
+    "summary": "American pop singer and online creator who went viral on TikTok for her spiritual, psychedelic-themed songs and image.",
+    "fields": [
+      "music",
+      "influencer"
+    ],
+    "roles": [
+      "singer",
+      "tiktok creator",
+      "model"
+    ],
+    "country": "US",
+    "born": "1994-10-31",
+    "date_matches": true,
+    "died": null,
+    "death_cause": null,
+    "age_at_death": null,
+    "events": [
+      {
+        "year": 2018,
+        "what": "Released the song Stop, Wait a Minute"
+      },
+      {
+        "year": 2024,
+        "what": "Viral TikTok fame and backlash; profiled by Rolling Stone"
+      }
+    ],
+    "flags": [],
+    "fame": 2,
+    "checked": true,
+    "sources": [
+      "https://en.wikipedia.org/wiki/Shanin_Blake",
+      "https://rollingstone.com/culture/culture-features/shanin-blake-tiktok-interview-1235089109/"
+    ],
+    "note": null
+  }
+]
