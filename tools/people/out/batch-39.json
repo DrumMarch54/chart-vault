@@ -1,0 +1,71 @@
+[
+ {
+  "title": "Warren Buffett",
+  "kind": "person",
+  "known_as": "Warren Buffett",
+  "summary": "American investor who built Berkshire Hathaway into one of the world's largest companies; known as the Oracle of Omaha.",
+  "fields": [
+   "finance",
+   "business"
+  ],
+  "roles": [
+   "investor",
+   "chief executive",
+   "philanthropist"
+  ],
+  "country": "US",
+  "born": "1930-08-30",
+  "date_matches": true,
+  "died": "2026-12-01",
+  "death_cause": "unknown",
+  "age_at_death": 96,
+  "events": [
+   {
+    "year": 1965,
+    "what": "Took control of Berkshire Hathaway"
+   },
+   {
+    "year": 1970,
+    "what": "Became chairman of Berkshire Hathaway"
+   },
+   {
+    "year": 2006,
+    "what": "Pledged most of his fortune to charity, chiefly the Gates Foundation",
+    "date": "2006-06"
+   },
+   {
+    "year": 2025,
+    "what": "Announced at the annual meeting that he would step down as chief executive, naming Greg Abel",
+    "date": "2025-05-03"
+   },
+   {
+    "year": 2026,
+    "what": "Retired as chief executive of Berkshire Hathaway on January 1, aged 95",
+    "date": "2026-01-01"
+   },
+   {
+    "year": 2026,
+    "what": "Stepped down as chairman in September; his son Howard took the post",
+    "date": "2026-09-18"
+   },
+   {
+    "year": 2026,
+    "what": "Died at 96",
+    "date": "2026-12-01"
+   }
+  ],
+  "flags": [
+   "billionaire",
+   "self_made_wealth"
+  ],
+  "fame": 5,
+  "checked": true,
+  "sources": [
+   "https://www.npr.org/2026/01/01/nx-s1-5661491/warren-buffett-officially-retires-as-berkshire-hathways-ceo",
+   "https://www.opb.org/article/2026/09/18/warren-buffett-berkshire-hathaway/",
+   "https://www.cbsnews.com/news/greg-abel-berkshire-hathaway-warren-buffett-successor",
+   "https://en.wikipedia.org/wiki/Warren_Buffett"
+  ],
+  "note": "Death 2026-12-01 at 96 from Wikipedia (batch 35 reader); cause not recorded."
+ }
+]
