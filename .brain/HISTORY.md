@@ -1160,6 +1160,19 @@ another chart, any other heading = a similar spot); This Spot shows a green / am
 top, three wide ones (five were scrunched in the mockup); folds replaced by screens of their own (the owner had to scroll
 back up to close a fold). Path to Integration on day pages removed (owner asked another chat; never done).
 
+## 2026-12-04 Picking numbers by hand: press and hold, then Interpret
+Owner: "What if we did something where I press and hold something for a long press and then it highlights it? Then I
+select another number and it would pop something up interpreting both of them? And then I could do like three of them
+at the same time, or maybe four." Before, a combination was four steps (tap, tap, Connections, the neighbor's row) and
+only the pairs the app counted as close. Answers in the design talk: any two numbers, far apart too ("I still want to
+interpret it"); diamonds too ("two different diamonds"); "do whatever you think best" on how diamonds are added (the
+tray offers the ones the picked numbers help make, and a full list); Fable writes it (about 35 to 45 cents, judged
+better than Opus on 2026-11-27); "I don't think that much is actually written in general so I'm not even worried about that".
+Built: `public/picks.js` (tray, rings, Add a Diamond), `server/picks.js` (key, diamonds), set cards in
+`server/combo-write.js` (three to six numbers, data/combo-sets.json). Two picked numbers use the SAME key and stores as
+With Its Neighbors, so a card written either way shows in both. The zoom box (`zoomable`) got `hold` and `tapZoomed`.
+No mockup was shown first (owner: "just do it"); set cards are NOT yet graded by the owner (combinations.md 2026-12-04).
+
 ## 2026-12-04: screens with unreadable colors (owner: "all white the text was white the background was white")
 Every screen and pop-up was opened in all five looks and every text measured against its ground
 (`tools/look-audit/`). Found and fixed, all one cause: a box with a FIXED pale ground whose words take the look's

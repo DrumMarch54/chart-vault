@@ -16,7 +16,9 @@ import { chartLabel } from './positions.js';
 import { spotWhat } from './spot-what.js';
 import { knowledgeIndex } from './knowledge.js';
 import { validKey } from './combo-notes.js';
-import { appCards, saveAppCard } from './combo-store.js';
+import { appCards, saveAppCard, appSets, saveAppSet } from './combo-store.js';
+import { PAIRS } from './neighbors.js';
+import { MADE_BY, DIAMOND_PARTS } from './connections.js';
 
 const ROOT = new URL('../', import.meta.url);
 const read = (rel) => { try { return fs.readFileSync(new URL(rel, ROOT), 'utf8'); } catch { return ''; } };
@@ -50,8 +52,8 @@ const SCHEMA = {
   },
 };
 
-const parseKey = (key) => key.split('|').map((side) => { const [spot, sum] = side.split('='); const [chart, position] = spot.split('.'); return { spot, chart, position, sum: Number(sum) }; });
-const sideName = (x) => `${chartLabel(x.chart).replace(/ chart$/i, ' Chart')} ${shortLabel(x.chart, x.position)} ${fmt(x.sum)}`;
+export const parseKey = (key) => key.split('|').map((side) => { const [spot, sum] = side.split('='); const [chart, position] = spot.split('.'); return { spot, chart, position, sum: Number(sum) }; });
+export const sideName = (x) => `${chartLabel(x.chart).replace(/ chart$/i, ' Chart')} ${shortLabel(x.chart, x.position)} ${fmt(x.sum)}`;
 
 // The course's words on the two numbers together, by family ("6 and 11/2", "12/3 + 9"), from the combination sources.
 function pairWords(a, b) {
@@ -74,46 +76,118 @@ function numberIn(x) {
   if (g) lines.push(`  The number in general: ${g.name}${g.alt ? ` (${g.alt})` : ''}. ${String(g.intro || '').replace(/\*\*/g, '').slice(0, 600)}`, ...(g.groups || []).slice(0, 4).map((x) => `  ${x.title}: ${x.points.slice(0, 5).join(' | ').replace(/\*\*/g, '').slice(0, 700)}`));
   return lines.join('\n');
 }
+// How two picked spots hang together on the chart, in words the model can use; '' = they are not next to each other.
+const KIND = { circle: 'sit in the same center (main and sub vibration)', 'center-aura': 'are a center and the aura beside it', 'aura-name': 'are an aura and the name at its side',
+  diamond: 'are the two parts of one diamond', primary: 'are two primary positions', 'heart-personality': 'are the little personality number and the little heart\'s desire',
+  'psyche-stack': 'are a psyche chart\'s mental strategies and its life expression diamond', 'psyche-twins': 'are the same spot in the two psyche charts' };
+export function tie(a, b) {
+  const p = PAIRS.find(([x, y]) => (x === a.spot && y === b.spot) || (x === b.spot && y === a.spot));
+  if (p) return KIND[p[2]] || 'sit close together';
+  if (a.chart === b.chart && ['first', 'middle', 'last'].includes(a.position) && ['first', 'middle', 'last'].includes(b.position)) return 'are names on the same name line';
+  return '';
+}
+// One picked number that the chart builds from two others that were picked too ("c is what a and b add up to").
+function builtFrom(x, sides) {
+  const has = (c, k) => sides.find((s) => s !== x && s.chart === c && s.position === k);
+  const d = DIAMOND_PARTS.find((q) => q.chart === x.chart && q.position === x.position);
+  if (d) { const parts = d.parts.map(([c, k]) => has(c, k)); if (parts.every(Boolean)) return { parts, how: 'written side by side (their digit sums)' }; }
+  const made = MADE_BY[x.position] && DIAMOND_PARTS.find((q) => q.chart === x.chart && q.position === MADE_BY[x.position]);
+  if (made) { const parts = made.parts.map(([c, k]) => has(c, k)); if (parts.every(Boolean)) return { parts, how: 'added together' }; }
+  return null;
+}
+// The owner picks any numbers by hand (long press on the chart, owner 2026-12-04: "when I click two numbers that are far
+// apart I still want to interpret it"): the playbook's "never two far apart" is about what the app OFFERS, not this.
+const FAR = 'THE OWNER PICKED THESE BY HAND on the chart (press and hold). They do not sit next to each other and make no diamond or center together; the playbook\'s "never two far apart" does not apply to a hand pick. Read them as two forces in one person: what each spot is for the person, then how the one area of life meets the other. Do not invent a position relation they do not have.';
+
 export function cardRequest(key) {
   const [a, b] = parseKey(key);
-  const user = [`THE PAIR: ${sideName(a)} (a) + ${sideName(b)} (b).`, '', 'EACH NUMBER IN ITS SPOT (the course\'s short points, then the number in general):', numberIn(a), numberIn(b), '',
+  const user = [`THE PAIR: ${sideName(a)} (a) + ${sideName(b)} (b).`, ...(tie(a, b) ? [] : [FAR]), '', 'EACH NUMBER IN ITS SPOT (the course\'s short points, then the number in general):', numberIn(a), numberIn(b), '',
     'THE COURSE ON THESE TWO NUMBERS TOGETHER (by family; it may be written for another place: say which in "about"):', pairWords(a.sum, b.sum) || '(nothing found)'].join('\n');
   return { a, b, user };
 }
+// --- a SET: three to six numbers picked by hand, one card for all of them (owner 2026-12-04) ---
+const LETTERS = 'abcdef';
+const SET_SCHEMA = {
+  type: 'object', additionalProperties: false,
+  required: ['phrases', 'reading', 'share', 'course', 'best', 'worst', 'order'],
+  properties: {
+    phrases: SCHEMA.properties.phrases, reading: SCHEMA.properties.reading, share: SCHEMA.properties.share, course: SCHEMA.properties.course,
+    best: { type: 'string' }, worst: { type: 'string' },
+    order: { type: 'array', items: { type: 'string', enum: LETTERS.split('') } },
+  },
+};
+export function setRequest(key) {
+  const sides = parseKey(key);
+  const L = (x) => `(${LETTERS[sides.indexOf(x)]})`;
+  const ties = [];
+  for (const x of sides) { const b = builtFrom(x, sides); if (b) ties.push(`${L(x)} is ${L(b.parts[0])} and ${L(b.parts[1])} ${b.how}: the chart builds it from those two, so read the three in one line, the two parents then what they make.`); }
+  for (let i = 0; i < sides.length; i++) for (let j = i + 1; j < sides.length; j++) { const t = tie(sides[i], sides[j]); if (t) ties.push(`${L(sides[i])} and ${L(sides[j])} ${t}.`); }
+  const together = [];
+  for (let i = 0; i < sides.length; i++) for (let j = i + 1; j < sides.length; j++) {
+    const w = pairWords(sides[i].sum, sides[j].sum).split('\n').filter(Boolean).slice(0, 4);
+    if (w.length) together.push(`${fmt(sides[i].sum)} with ${fmt(sides[j].sum)}:`, ...w);
+  }
+  const user = [
+    `THE SET: ${sides.length} numbers the owner picked by hand on one chart (press and hold), to be read TOGETHER: ${sides.map((x) => `${sideName(x)} ${L(x)}`).join(' + ')}.`,
+    `THIS CARD IS FOR ${sides.length} NUMBERS, not two (owner 2026-12-04: "most times it's going to be just two but I want the ability to do three or four"). The brief's "two numbers a card" does not apply; every other rule holds. THE READING: one short plain paragraph for each number in its spot, the most dominant position first, then one or two paragraphs on what the person actually does because ALL of them are there: one picture, never the pairs in turn. Every claim carries its number in brackets. Say a named set from the playbook (the money triad, the world conqueror, the Hollywood combination) when the digits fit. phrases: three short phrases that hold the whole set. share: only what ALL of them share, or what sets one apart from the rest. order: every letter once, the most dominant position first.`,
+    'HOW THEY HANG TOGETHER ON THE CHART:', ...(ties.length ? ties : ['None of them sit next to each other.']),
+    'Spots that are not tied above were picked from different parts of the chart: read each as its own area of life in the same person; do not invent a position relation they do not have.', '',
+    'EACH NUMBER IN ITS SPOT (the course\'s short points, then the number in general):', ...sides.map(numberIn), '',
+    'THE COURSE ON EACH TWO OF THEM TOGETHER (by family; it may be written for another place: say which in "about"):', ...(together.length ? together : ['(nothing found)']),
+  ].join('\n');
+  return { sides, user };
+}
+
+const isSet = (key) => key.split('|').length > 2;
 export function cardEstimate(key) {
-  const { user } = cardRequest(key);
+  const set = isSet(key);
+  const { user } = set ? setRequest(key) : cardRequest(key);
   // the playbook is cached after the first card in five minutes; the first one pays for writing it
-  return Math.round((estimate('card', { inputChars: system().length * 1.25 + user.length, outputTokens: 4500 })) * 100) / 100;
+  return Math.round((estimate('card', { inputChars: system().length * 1.25 + user.length, outputTokens: set ? 4500 + 900 * (key.split('|').length - 2) : 4500 })) * 100) / 100;
 }
 
 let WRITING = 0; // cards being written now: the deploy waits (a restart mid-call throws the paid work away)
 export const cardsWriting = () => WRITING;
+export const writtenFor = (key) => (isSet(key) ? appSets()[key] : appCards()[key]) || null;
 export async function writeCard(key, opts = {}) {
   if (!validKey(key)) throw new AiError('That pair is not one the app knows.');
-  if (appCards()[key]) return appCards()[key];
+  if (writtenFor(key)) return writtenFor(key);
   WRITING++;
-  try { return await write(key, opts); } finally { WRITING--; }
+  try { return await (isSet(key) ? writeSet(key, opts) : write(key, opts)); } finally { WRITING--; }
 }
-async function write(key, { label = '' } = {}) {
-  const { a, b, user } = cardRequest(key);
+async function ask(key, user, schema, label) {
   const { message, usd, seconds, model } = await callModel('card', {
     max_tokens: 16000,
-    output_config: { effort: 'medium', format: { type: 'json_schema', schema: SCHEMA } },
+    output_config: { effort: 'medium', format: { type: 'json_schema', schema } },
     system: [{ type: 'text', text: system(), cache_control: { type: 'ephemeral' } }],
     messages: [{ role: 'user', content: user }],
   }, { estimateUsd: cardEstimate(key), what: `combo card ${label || key}` });
   if (message.stop_reason === 'refusal') throw new AiError('The AI declined to write this card. Nothing else was charged after the decline.');
   let j;
   try { j = JSON.parse(textOf(message)); } catch { throw new AiError(`The AI's answer could not be read (it was charged $${usd.toFixed(2)}). Try again.`); }
-  const [first, second] = j.primary === 'b' ? [b, a] : [a, b];
-  const card = {
-    a: { spot: first.spot, sum: first.sum }, b: { spot: second.spot, sum: second.sum },
+  const body = {
     phrases: (j.phrases || []).filter(Boolean).slice(0, 3), reading: (j.reading || []).filter(Boolean),
     ...(j.share && j.share.title && j.share.text ? { share: { title: /Apart/.test(j.share.title) ? 'What Sets Them Apart' : 'What They Share', text: j.share.text } } : {}),
     ...(j.course && j.course.text ? { course: { about: j.course.about || '', text: j.course.text } } : {}),
     best: j.best, worst: j.worst, ...(j.made ? { made: j.made } : {}),
-    v: '1.1', by: 'app', model: model.label, usd, seconds, written: new Date().toISOString().slice(0, 10),
   };
+  return { j, body, stamp: { v: '1.1', by: 'app', model: model.label, usd, seconds, written: new Date().toISOString().slice(0, 10) } };
+}
+async function write(key, { label = '' } = {}) {
+  const { a, b, user } = cardRequest(key);
+  const { j, body, stamp } = await ask(key, user, SCHEMA, label);
+  const [first, second] = j.primary === 'b' ? [b, a] : [a, b];
+  const card = { a: { spot: first.spot, sum: first.sum }, b: { spot: second.spot, sum: second.sum }, ...body, ...stamp };
   saveAppCard(key, card);
+  return card;
+}
+async function writeSet(key, { label = '' } = {}) {
+  const { sides, user } = setRequest(key);
+  const { j, body, stamp } = await ask(key, user, SET_SCHEMA, label);
+  // the model's order, most dominant first; a letter it left out or said twice keeps its place at the end
+  const order = [...new Set((j.order || []).map((l) => LETTERS.indexOf(l)).filter((i) => i >= 0 && i < sides.length))];
+  for (let i = 0; i < sides.length; i++) if (!order.includes(i)) order.push(i);
+  const card = { spots: order.map((i) => ({ spot: sides[i].spot, sum: sides[i].sum })), ...body, ...stamp };
+  saveAppSet(key, card);
   return card;
 }

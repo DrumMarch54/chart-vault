@@ -2,6 +2,7 @@
 // tools/report.mjs. Never includes the password or the cookie secret.
 import fs from 'node:fs';
 import path from 'node:path';
+import os from 'node:os';
 import { config, paths } from './config.js';
 import { statusReport, getImage, usageReport } from './queries.js';
 import { recentLogs } from './logbuf.js';
@@ -65,6 +66,7 @@ export function snapshot(db, { scope = 'full', id = null, commit = 'unknown', bu
   const g = deployGuard({ logLines: scope === 'short' ? 3 : 15 });
   line(`auto-update: ${g.state} (${g.installed_path}), last check ${g.last_check_seconds_ago === null ? 'never' : `${g.last_check_seconds_ago}s ago`}. ${g.note}`);
   for (const l of g.log_tail) line('  deploy log: ', blank(l));
+  line(`memory: this copy ${fmtB(process.memoryUsage().rss)}; server ${fmtB(os.freemem())} free of ${fmtB(os.totalmem())}`);
   if (s.disk) line(`disk free ${fmtB(s.disk.free_bytes)} of ${fmtB(s.disk.total_bytes)}`);
   const me = getMyChart();
   line(`My chart: ${me.day ? `${me.name || '(no name)'} ${me.day}.${me.month}.${me.year}` : 'not set'}`);

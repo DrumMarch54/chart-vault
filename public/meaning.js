@@ -221,7 +221,8 @@
         $send.disabled = false;
       };
       return h('div', { class: 'nc-card' },
-        h('div', { class: 'nc-head' }, chip(c.a), h('span', { class: 'nc-plus' }, '+'), chip(c.b), tag),
+        // two sides, or a set picked by hand on the chart (public/picks.js): three to six chips
+        h('div', { class: 'nc-head' }, ...(c.spots || [c.a, c.b]).flatMap((x, i) => (i ? [h('span', { class: 'nc-plus' }, '+'), chip(x)] : [chip(x)])), tag),
         h('div', { class: 'nc-phr' }, h('span', { class: 'main' }, c.phrases[0]), c.phrases.length > 1 ? h('span', { class: 'alt' }, c.phrases.slice(1).join(' · ')) : null),
         // v1.1 (owner 2026-11-30): The Reading, plain paragraphs, in place of By Position and My Reasoning
         c.reading && c.reading.length ? ncPart('The Reading', h('div', { class: 'nc-read' }, ...c.reading.map((t) => h('p', {}, ...withNums(t))))) : null,
@@ -470,7 +471,7 @@
       try { inputs = svg && svg.getAttribute('data-inputs') ? JSON.parse(svg.getAttribute('data-inputs')) : null; } catch { inputs = null; }
       return { chart, position, sum: Number(el.getAttribute('data-num')), pair, rel, n: Number(el.getAttribute('data-n')) || 0, at: el.getAttribute('data-at') || null, inputs };
     };
-    return { open, fromEl, openDoc };
+    return { open, fromEl, openDoc, comboCard, subScreen };
   }
   root.Meaning = { install };
 })(window);
