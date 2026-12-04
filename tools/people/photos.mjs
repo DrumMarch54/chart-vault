@@ -142,6 +142,7 @@ for (const titles of chunks([...byFile.keys()], 50)) {
 const kept = out.filter((x) => {
   if (!x.license) { skipped.push([x.title, 'picture has no licence on file']); return false; }
   if (!/^image\/(jpeg|png|webp|gif|tiff|svg\+xml)$/.test(x.mime || '')) { skipped.push([x.title, `not a photo (${x.mime})`]); return false; }
+  if (/(^|[^a-z])(logo|icon|signature)([^a-z]|$)|\.svg$/i.test(x.file)) { skipped.push([x.title, `not a photo of the person (${x.file})`]); return false; }
   delete x.mime; return true;
 }).sort((a, b) => a.title.localeCompare(b.title));
 
