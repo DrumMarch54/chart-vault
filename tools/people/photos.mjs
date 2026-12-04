@@ -38,7 +38,7 @@ const norm = (s) => String(s || '').normalize('NFKD').replace(/[̀-ͯ]/g, '').to
 const stripHtml = (s) => String(s || '').replace(/<[^>]*>/g, ' ').replace(/&amp;/g, '&').replace(/&quot;/g, '"').replace(/&#039;/g, "'").replace(/&nbsp;/g, ' ').replace(/\s+/g, ' ').trim();
 
 const people = JSON.parse(fs.readFileSync(new URL('server/chart-people.json', ROOT), 'utf8')).filter((p) => p.kind === 'person' && p.title);
-const out = [], skipped = [];
+const out = [], skipped = [], noP18 = [];
 
 // The birth dates a person may carry: the one the research found online, and the date on each of their charts
 // (the owner's own find, server/chart-inputs.json by filename, joined to the person by the chart's name).
@@ -94,8 +94,32 @@ for (const p of people) {
   if (hits.length !== 1) { skipped.push([p.title, hits.length ? `${hits.length} people with this name and date` : 'nobody with this name and birth date']); continue; }
   const [qid, e] = hits[0];
   const file = vals(e, 'P18')[0];
-  if (!file) { skipped.push([p.title, `${qid} has no photo`]); continue; }
+  if (!file) { noP18.push({ title: p.title, qid }); continue; }
   out.push({ title: p.title, qid, file });
+}
+
+// 2b. The same person (same Wikidata item, so the same name-and-birth-date check) with no picture in Wikidata:
+// the lead picture of their English Wikipedia article, only when it is a free one (step 3 keeps it only if it is
+// a Commons file with a licence on file).
+const WIKI = 'https://en.wikipedia.org/w/api.php';
+for (const group of chunks(noP18, 50)) {
+  const b = await get(`${API}?action=wbgetentities&format=json&props=sitelinks&sitefilter=enwiki&ids=${group.map((x) => x.qid).join('|')}`);
+  for (const x of group) x.page = (((b.entities || {})[x.qid] || {}).sitelinks || {}).enwiki ? b.entities[x.qid].sitelinks.enwiki.title : null;
+  await sleep(150);
+}
+for (const group of chunks(noP18.filter((x) => x.page), 50)) {
+  const b = await get(`${WIKI}?action=query&format=json&prop=pageimages&piprop=name&pilicense=free&redirects=1&titles=${encodeURIComponent(group.map((x) => x.page).join('|'))}`);
+  const back = new Map([...(b.query.normalized || []), ...(b.query.redirects || [])].map((n) => [n.to, n.from]));
+  for (const pg of Object.values(b.query.pages || {})) {
+    let t = pg.title; for (let i = 0; i < 3 && back.has(t); i++) t = back.get(t);
+    const x = group.find((g) => g.page === t || g.page === pg.title);
+    if (x && pg.pageimage) x.file = pg.pageimage;
+  }
+  await sleep(150);
+}
+for (const x of noP18) {
+  if (x.file) out.push({ title: x.title, qid: x.qid, file: x.file });
+  else skipped.push([x.title, `${x.qid} has no photo${x.page ? ' in Wikidata or on its Wikipedia page' : ''}`]);
 }
 
 // 3. Who made each picture and under which licence (shown under the photo; most Commons licences require it).

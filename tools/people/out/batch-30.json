@@ -1,0 +1,1918 @@
+[
+  {
+    "title": "Jonathan Douglas Sapirman",
+    "ids": [
+      782,
+      769
+    ],
+    "kind": "person",
+    "known_as": "Jonathan Sapirman",
+    "summary": "Gunman who shot three people dead at Greenwood Park Mall in Indiana in July 2022 before an armed bystander killed him.",
+    "fields": [
+      "mass_violence"
+    ],
+    "roles": [
+      "mass shooter"
+    ],
+    "country": "US",
+    "born": "2001-11-30",
+    "date_matches": true,
+    "died": "2022-07-17",
+    "death_cause": "homicide",
+    "age_at_death": 20,
+    "events": [
+      {
+        "year": 2022,
+        "what": "Opened fire in the food court of Greenwood Park Mall, Indiana, killing three people and wounding two"
+      },
+      {
+        "year": 2022,
+        "what": "Shot dead at the scene by an armed bystander, Elisjsha Dicken"
+      }
+    ],
+    "flags": [
+      "violent_crime",
+      "killed_someone",
+      "died_young"
+    ],
+    "fame": 2,
+    "checked": true,
+    "sources": [
+      "https://Www.Wikipedia.org/wiki/Greenwood_Park_Mall_shooting",
+      "https://www.npr.org/2022/07/17/1111973024/3-people-fatally-shot-indiana-mall",
+      "https://www.whas11.com/article/news/local/indiana/greenwood-park-mall-shooting-one-year-indiana-elisjsha-dicken-investigation-timeline-victims-suspect/531-6cb02854-7bff-4167-8be5-91adb8ebf4e8"
+    ],
+    "note": "The owner's tag says schoolshooter; the shooting was at a shopping mall, not a school. He was shot by an armed civilian, recorded as homicide (the list has no closer word). The surname is Sapirman; Saperman is a misspelling."
+  },
+  {
+    "title": "Guy Bartkus",
+    "ids": [
+      766
+    ],
+    "kind": "person",
+    "known_as": "Guy Edward Bartkus",
+    "summary": "Man from Twentynine Palms, California, whom the FBI named as the bomber of a Palm Springs fertility clinic in May 2025; he died in the blast.",
+    "fields": [
+      "mass_violence",
+      "crime"
+    ],
+    "roles": [
+      "bomber"
+    ],
+    "country": "US",
+    "born": null,
+    "date_matches": null,
+    "died": "2025-05-17",
+    "death_cause": "unknown",
+    "age_at_death": 25,
+    "events": [
+      {
+        "year": 2025,
+        "what": "Set off a car bomb outside the American Reproductive Centers fertility clinic in Palm Springs; four people injured"
+      },
+      {
+        "year": 2025,
+        "what": "Died in the explosion; the FBI called it an act of domestic terrorism and said he left anti-natalist writings"
+      }
+    ],
+    "flags": [
+      "violent_crime",
+      "died_young"
+    ],
+    "fame": 2,
+    "checked": true,
+    "sources": [
+      "https://www.npr.org/2025/05/18/nx-s1-5402806/palm-springs-explosion-fertility-clinic-terrorism-person-of-interest",
+      "https://www.pbs.org/newshour/nation/authorities-say-suspect-in-california-fertility-clinic-car-bombing-left-behind-anti-pro-life-writings",
+      "https://www.yahoo.com/news/know-guy-bartkus-suspect-palm-195113431.html"
+    ],
+    "note": "The search gave no birth date, only his age (25 in May 2025), which fits the batch's 1999-09-23. He died in his own blast; whether to call it suicide was not stated in the results, so the cause is left unknown."
+  },
+  {
+    "title": "Jelly Roll",
+    "ids": [
+      1000,
+      27
+    ],
+    "kind": "person",
+    "known_as": "Jelly Roll",
+    "summary": "American singer and rapper from Nashville who moved from hip hop to country and rock after years in and out of jail.",
+    "fields": [
+      "music",
+      "rapper"
+    ],
+    "roles": [
+      "singer",
+      "rapper",
+      "songwriter"
+    ],
+    "country": "US",
+    "born": "1984-12-04",
+    "date_matches": true,
+    "died": null,
+    "death_cause": null,
+    "age_at_death": null,
+    "events": [
+      {
+        "year": 2001,
+        "what": "Charged as a teenager with aggravated robbery; later convicted and jailed"
+      },
+      {
+        "year": 2021,
+        "what": "Breaks through on rock and country radio with Dead Man Walking and Son of a Sinner"
+      },
+      {
+        "year": 2023,
+        "what": "Releases Whitsitt Chapel; wins CMA New Artist of the Year"
+      },
+      {
+        "year": 2024,
+        "what": "Testifies to the US Senate on fentanyl; Beautifully Broken tops the Billboard 200"
+      },
+      {
+        "year": 2025,
+        "what": "Pardoned by Tennessee governor Bill Lee for his robbery and drug convictions"
+      }
+    ],
+    "flags": [
+      "convicted_crime",
+      "prison",
+      "addiction_public",
+      "major_award"
+    ],
+    "fame": 4,
+    "checked": true,
+    "sources": [
+      "https://www.cbsnews.com/news/jelly-roll-pardoned-tennessee-governor",
+      "https://fortune.com/2025/12/18/jelly-roll-country-rap-superstar-pardoned-tennessee-governor/"
+    ],
+    "note": "The December 2025 pardon is confirmed. The search did not confirm any Grammy win in 2026."
+  },
+  {
+    "title": "Bobby Lee",
+    "ids": [
+      980,
+      97
+    ],
+    "kind": "person",
+    "known_as": "Bobby Lee",
+    "summary": "American stand-up comedian and actor, a MADtv cast member and host of the TigerBelly and Bad Friends podcasts.",
+    "fields": [
+      "comedy",
+      "podcast",
+      "acting"
+    ],
+    "roles": [
+      "comedian",
+      "actor",
+      "podcast host"
+    ],
+    "country": "US",
+    "born": "1971-09-17",
+    "date_matches": true,
+    "died": null,
+    "death_cause": null,
+    "age_at_death": null,
+    "events": [
+      {
+        "year": 2001,
+        "what": "Joined the cast of MADtv"
+      },
+      {
+        "year": 2015,
+        "what": "Started the TigerBelly podcast"
+      },
+      {
+        "year": 2020,
+        "what": "Started the Bad Friends podcast with Andrew Santino"
+      },
+      {
+        "year": 2025,
+        "what": "First stand-up special, Bobby Lee: Finally, on Hulu"
+      },
+      {
+        "year": 2026,
+        "what": "First headline tour, The Finally Tour"
+      }
+    ],
+    "flags": [],
+    "fame": 4,
+    "checked": true,
+    "sources": [
+      "https://en.wikipedia.org/wiki/Bobby_Lee",
+      "https://www.thedailybeast.com/obsessed/comedian-bobby-lee-reveals-why-he-tried-to-get-fired-from-hit-show",
+      "https://www.iconvsicon.com/2026/03/10/bobby-lee-finally-tour-2026/"
+    ],
+    "note": ""
+  },
+  {
+    "title": "Mike Rowe",
+    "ids": [
+      921,
+      258
+    ],
+    "kind": "person",
+    "known_as": "Mike Rowe",
+    "summary": "American television host and narrator best known for Dirty Jobs and for promoting skilled trades through his mikeroweWORKS Foundation.",
+    "fields": [
+      "film_tv",
+      "podcast",
+      "commentary"
+    ],
+    "roles": [
+      "tv host",
+      "narrator",
+      "podcaster"
+    ],
+    "country": "US",
+    "born": "1962-03-18",
+    "date_matches": true,
+    "died": null,
+    "death_cause": null,
+    "age_at_death": null,
+    "events": [
+      {
+        "year": 2005,
+        "what": "Dirty Jobs premiered on Discovery Channel; also became narrator of Deadliest Catch"
+      },
+      {
+        "year": 2008,
+        "what": "Founded the mikeroweWORKS Foundation for trade scholarships"
+      },
+      {
+        "year": 2016,
+        "what": "Launched the podcast The Way I Heard It"
+      },
+      {
+        "year": 2026,
+        "what": "His foundation announced $10 million in trade school scholarships"
+      }
+    ],
+    "flags": [
+      "founder"
+    ],
+    "fame": 4,
+    "checked": true,
+    "sources": [
+      "https://en.wikipedia.com/wiki/Mike_Rowe",
+      "https://www.fortune.com/2026/04/14/mike-rowe-foundation-scholarship-10-million-trade-school-ai-automation/"
+    ],
+    "note": ""
+  },
+  {
+    "title": "Dr Phil",
+    "ids": [
+      887,
+      357
+    ],
+    "kind": "person",
+    "known_as": "Dr. Phil (Phil McGraw)",
+    "summary": "American television host and former psychologist who became famous on Oprah and hosted the talk show Dr. Phil for 21 years.",
+    "fields": [
+      "film_tv",
+      "writing",
+      "business"
+    ],
+    "roles": [
+      "talk show host",
+      "author",
+      "former psychologist"
+    ],
+    "country": "US",
+    "born": "1950-09-01",
+    "date_matches": true,
+    "died": null,
+    "death_cause": null,
+    "age_at_death": null,
+    "events": [
+      {
+        "year": 1998,
+        "what": "Began regular appearances on The Oprah Winfrey Show"
+      },
+      {
+        "year": 2002,
+        "what": "Launched his own daily talk show, Dr. Phil"
+      },
+      {
+        "year": 2023,
+        "what": "Dr. Phil ended after 21 seasons"
+      },
+      {
+        "year": 2024,
+        "what": "Launched the TV network Merit Street Media"
+      },
+      {
+        "year": 2025,
+        "what": "Merit Street Media filed for bankruptcy"
+      },
+      {
+        "year": 2025,
+        "what": "Formed a new venture, Envoy Media, as Merit Street went into bankruptcy; a judge later ordered Merit Street liquidated"
+      }
+    ],
+    "flags": [
+      "founder"
+    ],
+    "fame": 4,
+    "checked": true,
+    "sources": [
+      "https://www.cbsnews.com/news/bankruptcy-dr-phil-merit-street-media-trinity-broadcast-lawsuit",
+      "https://www.bloomberg.com/news/articles/2025-07-02/dr-phil-s-media-company-files-for-bankruptcy-amid-dispute",
+      "https://www.yahoo.com/news/articles/dr-phil-ordered-liquidate-media-135401581.html"
+    ],
+    "note": "The 2025 bankruptcy was his company's, not a personal one. A judge converted it to a liquidation; the search did not give the date of that order."
+  },
+  {
+    "title": "Logic",
+    "ids": [
+      858,
+      857,
+      439
+    ],
+    "kind": "person",
+    "known_as": "Logic",
+    "summary": "American rapper and producer known for the suicide-prevention song \"1-800-273-8255\".",
+    "fields": [
+      "rapper",
+      "music",
+      "writing"
+    ],
+    "roles": [
+      "rapper",
+      "record producer",
+      "author"
+    ],
+    "country": "US",
+    "born": "1990-01-22",
+    "date_matches": true,
+    "died": null,
+    "death_cause": null,
+    "age_at_death": null,
+    "events": [
+      {
+        "year": 2014,
+        "what": "Released debut album Under Pressure"
+      },
+      {
+        "year": 2017,
+        "what": "\"1-800-273-8255\" became a top-three US hit"
+      },
+      {
+        "year": 2019,
+        "what": "Published the novel Supermarket"
+      },
+      {
+        "year": 2020,
+        "what": "Announced his retirement from music"
+      },
+      {
+        "year": 2021,
+        "what": "Returned to music"
+      },
+      {
+        "year": 2025,
+        "what": "Wrote, directed and starred in his first film, Paradise Records, premiered at the Tribeca Film Festival"
+      }
+    ],
+    "flags": [],
+    "fame": 4,
+    "checked": true,
+    "sources": [
+      "https://tribecafilm.com/festival/archive/paradise-records-2025",
+      "https://www.aol.com/logic-explains-therapy-j-j-213854577.html"
+    ],
+    "note": ""
+  },
+  {
+    "title": "Waka Flocka",
+    "ids": [
+      808,
+      608
+    ],
+    "kind": "person",
+    "known_as": "Waka Flocka Flame",
+    "summary": "Atlanta rapper who helped popularize trap music with hits such as Hard in da Paint and No Hands.",
+    "fields": [
+      "rapper",
+      "music",
+      "film_tv"
+    ],
+    "roles": [
+      "rapper",
+      "reality tv personality"
+    ],
+    "country": "US",
+    "born": "1986-05-31",
+    "date_matches": true,
+    "died": null,
+    "death_cause": null,
+    "age_at_death": null,
+    "events": [
+      {
+        "year": 2009,
+        "what": "Breakthrough single O Let's Do It"
+      },
+      {
+        "year": 2010,
+        "what": "Shot during a robbery in Atlanta; released debut album Flockaveli the same year"
+      },
+      {
+        "year": 2011,
+        "what": "Surrendered in Georgia on drug and gun charges"
+      },
+      {
+        "year": 2014,
+        "what": "Joined the reality show Love & Hip Hop: Atlanta"
+      },
+      {
+        "year": 2014,
+        "what": "Arrested at Atlanta airport over a loaded handgun in his luggage; later acquitted at trial"
+      }
+    ],
+    "flags": [
+      "charged_crime"
+    ],
+    "fame": 4,
+    "checked": true,
+    "sources": [
+      "https://www.wikipedia.org/wiki/Juaquin James Malphurs",
+      "https://www.cbsnews.com/news/waka-flocka-flame-arrested-after-gun-found-in-bag-at-airport"
+    ],
+    "note": "No arrest or other news from 2025-2026 found."
+  },
+  {
+    "title": "James Holmes",
+    "ids": [
+      756
+    ],
+    "kind": "person",
+    "known_as": "James Holmes",
+    "summary": "Convicted of the 2012 Aurora, Colorado movie theater shooting that killed 12 people; serving life without parole.",
+    "fields": [
+      "mass_violence"
+    ],
+    "roles": [
+      "mass shooter"
+    ],
+    "country": "US",
+    "born": "1987-12-13",
+    "date_matches": true,
+    "died": null,
+    "death_cause": null,
+    "age_at_death": null,
+    "events": [
+      {
+        "year": 2012,
+        "what": "Shot 82 people, killing 12, at a midnight film screening in Aurora, Colorado"
+      },
+      {
+        "year": 2015,
+        "what": "Convicted of murder; sentenced to 12 life terms plus 3,318 years"
+      },
+      {
+        "year": 2017,
+        "what": "Moved out of Colorado to a federal prison in Pennsylvania"
+      }
+    ],
+    "flags": [
+      "convicted_crime",
+      "violent_crime",
+      "killed_someone",
+      "prison"
+    ],
+    "fame": 4,
+    "checked": true,
+    "sources": [
+      "https://www.Wikipedia.com/wiki/James_Eagan_Holmes",
+      "https://www.cpr.org/2017/09/28/aurora-theater-shooter-james-holmes-moved-to-pennsylvania-prison"
+    ],
+    "note": "The owner's tag says schoolshooter; this was a shooting at a movie theater, not a school."
+  },
+  {
+    "title": "Louis Theroux",
+    "ids": [
+      658
+    ],
+    "kind": "person",
+    "known_as": "Louis Theroux",
+    "summary": "British-American documentary maker and broadcaster known for BBC films on fringe subcultures and controversial figures.",
+    "fields": [
+      "film_tv",
+      "journalism",
+      "podcast"
+    ],
+    "roles": [
+      "documentary maker",
+      "broadcaster",
+      "author"
+    ],
+    "country": "GB",
+    "born": "1970-05-20",
+    "date_matches": true,
+    "died": null,
+    "death_cause": null,
+    "age_at_death": null,
+    "events": [
+      {
+        "year": 1998,
+        "what": "Louis Theroux's Weird Weekends began on the BBC"
+      },
+      {
+        "year": 2000,
+        "what": "When Louis Met Jimmy, his film on Jimmy Savile"
+      },
+      {
+        "year": 2015,
+        "what": "My Scientology Movie released"
+      },
+      {
+        "year": 2025,
+        "what": "BBC documentary The Settlers, on Israeli settlers in the West Bank"
+      },
+      {
+        "year": 2026,
+        "what": "Louis Theroux: Inside the Manosphere, his first feature-length Netflix documentary"
+      }
+    ],
+    "flags": [
+      "major_award"
+    ],
+    "fame": 4,
+    "checked": true,
+    "sources": [
+      "https://www.nme.com/reviews/louis-theroux-inside-the-manosphere-review-netflix-3933995",
+      "https://www.netflix.com/gb/title/81920687"
+    ],
+    "note": ""
+  },
+  {
+    "title": "Jennette McCurdy",
+    "ids": [
+      531
+    ],
+    "kind": "person",
+    "known_as": "Jennette McCurdy",
+    "summary": "American former child actress from iCarly and Sam & Cat, now a writer, author of the memoir I'm Glad My Mom Died.",
+    "fields": [
+      "acting",
+      "writing",
+      "film_tv"
+    ],
+    "roles": [
+      "actress",
+      "author",
+      "director"
+    ],
+    "country": "US",
+    "born": "1992-06-26",
+    "date_matches": true,
+    "died": null,
+    "death_cause": null,
+    "age_at_death": null,
+    "events": [
+      {
+        "year": 2007,
+        "what": "Became famous as Sam Puckett on Nickelodeon's iCarly"
+      },
+      {
+        "year": 2013,
+        "what": "Starred in the spin-off Sam & Cat"
+      },
+      {
+        "year": 2017,
+        "what": "Quit acting"
+      },
+      {
+        "year": 2022,
+        "what": "Memoir I'm Glad My Mom Died became a number one bestseller"
+      },
+      {
+        "year": 2026,
+        "what": "Published her first novel, Half His Age"
+      }
+    ],
+    "flags": [
+      "child_star"
+    ],
+    "fame": 4,
+    "checked": true,
+    "sources": [
+      "https://www.npr.org/2026/01/21/nx-s1-5520805/jennette-mccurdy-follows-up-bestselling-memoir-with-half-his-age-her-fiction-debut",
+      "https://www.penguinrandomhouse.com/books/735278/half-his-age-by-jennette-mccurdy/"
+    ],
+    "note": ""
+  },
+  {
+    "title": "BlackRock",
+    "ids": [
+      442
+    ],
+    "kind": "company",
+    "known_as": "BlackRock",
+    "summary": "American investment company, the world's largest asset manager.",
+    "fields": [
+      "finance",
+      "business"
+    ],
+    "roles": [
+      "asset manager"
+    ],
+    "country": "US",
+    "born": "1988",
+    "date_matches": false,
+    "died": null,
+    "death_cause": null,
+    "age_at_death": null,
+    "events": [
+      {
+        "year": 1988,
+        "what": "Founded by Larry Fink and partners"
+      },
+      {
+        "year": 1999,
+        "what": "Went public on the New York Stock Exchange"
+      },
+      {
+        "year": 2009,
+        "what": "Bought Barclays Global Investors, including iShares"
+      },
+      {
+        "year": 2024,
+        "what": "Launched a spot bitcoin fund"
+      }
+    ],
+    "flags": [],
+    "fame": 4,
+    "checked": true,
+    "sources": [
+      "https://www.blackrock.com/corporate/about-us/who-we-are/history",
+      "https://careers.blackrock.com/en/who-we-are"
+    ],
+    "note": "Founded in 1988. The batch date 1999-10-01 is the day its shares began trading on the New York Stock Exchange (IPO), not the founding; both confirmed on BlackRock's own pages."
+  },
+  {
+    "title": "David Icke",
+    "ids": [
+      295
+    ],
+    "kind": "person",
+    "known_as": "David Icke",
+    "summary": "English conspiracy theorist and author, a former footballer and BBC sports presenter, known for claiming reptilian beings secretly rule the world.",
+    "fields": [
+      "conspiracy",
+      "writing",
+      "sports"
+    ],
+    "roles": [
+      "conspiracy theorist",
+      "author",
+      "former sports broadcaster"
+    ],
+    "country": "GB",
+    "born": "1952-04-29",
+    "date_matches": true,
+    "died": null,
+    "death_cause": null,
+    "age_at_death": null,
+    "events": [
+      {
+        "year": 1973,
+        "what": "Arthritis ended his career as a professional goalkeeper; he moved into sports broadcasting"
+      },
+      {
+        "year": 1991,
+        "what": "Widely ridiculed after a BBC Wogan interview in which he called himself a son of the Godhead"
+      },
+      {
+        "year": 1999,
+        "what": "Published The Biggest Secret, setting out his reptilian theory"
+      },
+      {
+        "year": 2020,
+        "what": "Removed from YouTube and Facebook over Covid-19 misinformation"
+      },
+      {
+        "year": 2022,
+        "what": "Banned from entering the Netherlands and most of the European Union"
+      }
+    ],
+    "flags": [
+      "cancelled_or_banned"
+    ],
+    "fame": 4,
+    "checked": true,
+    "sources": [
+      "https://www.euronews.com/2022/11/04/david-icke-uk-conspiracy-theorist-banned-from-dozens-of-european-countries",
+      "https://bbc.in/3aYfop8"
+    ],
+    "note": "The 2020 and 2022 bans are confirmed. The search returned no page stating his birth date and nothing new from 2025-2026."
+  },
+  {
+    "title": "Thomas Crooks",
+    "ids": [
+      240
+    ],
+    "kind": "person",
+    "known_as": "Thomas Matthew Crooks",
+    "summary": "American man who shot at Donald Trump at a rally in Butler, Pennsylvania, in July 2024, killing one spectator.",
+    "fields": [
+      "crime"
+    ],
+    "roles": [
+      "attempted assassin"
+    ],
+    "country": "US",
+    "born": "2003-09-20",
+    "date_matches": true,
+    "died": "2024-07-13",
+    "death_cause": "killed_by_police",
+    "age_at_death": 20,
+    "events": [
+      {
+        "year": 2024,
+        "what": "Fired on Donald Trump's rally in Butler, Pennsylvania; wounded Trump and two others, killed Corey Comperatore"
+      },
+      {
+        "year": 2024,
+        "what": "Shot dead at the scene by a Secret Service counter-sniper"
+      },
+      {
+        "year": 2025,
+        "what": "FBI concluded after its investigation that he acted alone, with no motive established"
+      }
+    ],
+    "flags": [
+      "violent_crime",
+      "killed_someone",
+      "died_young"
+    ],
+    "fame": 4,
+    "checked": true,
+    "sources": [
+      "https://m.washingtontimes.com/news/2025/nov/22/fbi-says-no-motive-would-trump-assassin-crooks/",
+      "https://www.foxnews.com/politics/exclusive-fbi-concludes-trump-shooter-thomas-crooks-acted-alone-after-unprecedented-global-investigation"
+    ],
+    "note": "The owner's tag says school shooter; the shooting was at a political rally, not a school. Killed by a Secret Service sniper (recorded as killed_by_police). The search did not return a page stating his birth date."
+  },
+  {
+    "title": "Kenneth Copeland",
+    "ids": [
+      123
+    ],
+    "kind": "person",
+    "known_as": "Kenneth Copeland",
+    "summary": "American televangelist and prosperity gospel preacher, founder of Kenneth Copeland Ministries in Texas.",
+    "fields": [
+      "religion"
+    ],
+    "roles": [
+      "televangelist",
+      "pastor",
+      "author"
+    ],
+    "country": "US",
+    "born": "1936-12-06",
+    "date_matches": true,
+    "died": null,
+    "death_cause": null,
+    "age_at_death": null,
+    "events": [
+      {
+        "year": 1967,
+        "what": "Founded Kenneth Copeland Ministries"
+      },
+      {
+        "year": 1979,
+        "what": "Began the Believer's Voice of Victory television broadcast"
+      },
+      {
+        "year": 2007,
+        "what": "His ministry was one of six examined in a US Senate inquiry into televangelists' finances"
+      },
+      {
+        "year": 2020,
+        "what": "Videos of him \"blowing away\" COVID-19 went viral"
+      }
+    ],
+    "flags": [
+      "religious_leader",
+      "founder"
+    ],
+    "fame": 4,
+    "checked": true,
+    "sources": [
+      "https://en.wikipedia.org/wiki/Kenneth_Copeland",
+      "https://churchleaders.com/christianity/471010-kenneth-copeland-televangelist-controversies.html"
+    ],
+    "note": ""
+  },
+  {
+    "title": "Eric Andre",
+    "ids": [
+      42
+    ],
+    "kind": "person",
+    "known_as": "Eric André",
+    "summary": "American comedian and actor, creator and host of the surreal Adult Swim talk show The Eric Andre Show.",
+    "fields": [
+      "comedy",
+      "acting",
+      "film_tv"
+    ],
+    "roles": [
+      "comedian",
+      "actor",
+      "tv host"
+    ],
+    "country": "US",
+    "born": "1983-04-04",
+    "date_matches": null,
+    "died": null,
+    "death_cause": null,
+    "age_at_death": null,
+    "events": [
+      {
+        "year": 2012,
+        "what": "The Eric Andre Show premieres on Adult Swim"
+      },
+      {
+        "year": 2021,
+        "what": "Hidden-camera film Bad Trip released on Netflix"
+      },
+      {
+        "year": 2024,
+        "what": "Won an Emmy Award for The Eric Andre Show"
+      }
+    ],
+    "flags": [
+      "major_award"
+    ],
+    "fame": 4,
+    "checked": true,
+    "sources": [
+      "https://www.wikiwand.com/en/articles/Eric_Andre",
+      "https://www.howardstern.com/news/2026/06/23/video-eric-andre-returns-to-the-stern-show/"
+    ],
+    "note": ""
+  },
+  {
+    "title": "Joe Biden",
+    "ids": [
+      973,
+      114
+    ],
+    "kind": "person",
+    "known_as": "Joe Biden",
+    "summary": "46th President of the United States (2021-2025), earlier vice president under Barack Obama and a senator from Delaware for 36 years.",
+    "fields": [
+      "politics"
+    ],
+    "roles": [
+      "president",
+      "vice president",
+      "senator"
+    ],
+    "country": "US",
+    "born": "1942-11-20",
+    "date_matches": true,
+    "died": null,
+    "death_cause": null,
+    "age_at_death": null,
+    "events": [
+      {
+        "year": 1972,
+        "what": "Elected US senator from Delaware at 29"
+      },
+      {
+        "year": 2008,
+        "what": "Elected vice president"
+      },
+      {
+        "year": 2020,
+        "what": "Elected president, defeating Donald Trump"
+      },
+      {
+        "year": 2024,
+        "what": "Withdrew from his re-election campaign"
+      },
+      {
+        "year": 2025,
+        "what": "Left office"
+      },
+      {
+        "year": 2026,
+        "what": "Memoir Promise Me, America scheduled for release in November"
+      }
+    ],
+    "flags": [
+      "elected_office",
+      "head_of_state",
+      "major_award"
+    ],
+    "fame": 5,
+    "checked": true,
+    "sources": [
+      "https://www.aarp.org/health/conditions-treatments/joe-biden-prostate-cancer-update/",
+      "https://www.hawaiinewsnow.com/2026/09/09/biden-shares-update-about-his-battle-with-prostate-cancer-while-urging-men-get-checked/"
+    ],
+    "note": "A serious illness announced by his office in 2025 is widely reported; left out of the record under the no-health rule."
+  },
+  {
+    "title": "Ted Bundy",
+    "ids": [
+      954,
+      162
+    ],
+    "kind": "person",
+    "known_as": "Ted Bundy",
+    "summary": "American serial killer who confessed to murdering 30 young women and girls across several states in the 1970s.",
+    "fields": [
+      "crime"
+    ],
+    "roles": [
+      "serial killer"
+    ],
+    "country": "US",
+    "born": "1946-11-24",
+    "date_matches": true,
+    "died": "1989-01-24",
+    "death_cause": "executed",
+    "age_at_death": 42,
+    "events": [
+      {
+        "year": 1974,
+        "what": "His known murders began in Washington state"
+      },
+      {
+        "year": 1975,
+        "what": "First arrested in Utah"
+      },
+      {
+        "year": 1976,
+        "what": "Convicted of kidnapping in Utah"
+      },
+      {
+        "year": 1977,
+        "what": "Escaped from custody in Colorado twice"
+      },
+      {
+        "year": 1978,
+        "what": "Killed two women at a Florida sorority house and a 12-year-old girl; arrested"
+      },
+      {
+        "year": 1989,
+        "what": "Executed in the electric chair in Florida"
+      }
+    ],
+    "flags": [
+      "convicted_crime",
+      "violent_crime",
+      "killed_someone",
+      "prison"
+    ],
+    "fame": 5,
+    "checked": true,
+    "sources": [
+      "https://www.britannica.com/biography/Ted-Bundy",
+      "https://en.Wikipedia.com/wiki/Ted_Bundy"
+    ],
+    "note": "Born Theodore Robert Cowell; Bundy is his stepfather's surname."
+  },
+  {
+    "title": "Sam Altman",
+    "ids": [
+      927,
+      237
+    ],
+    "kind": "person",
+    "known_as": "Sam Altman",
+    "summary": "American entrepreneur, chief executive of OpenAI, the company behind ChatGPT, and former president of Y Combinator.",
+    "fields": [
+      "tech",
+      "business"
+    ],
+    "roles": [
+      "chief executive",
+      "entrepreneur",
+      "investor"
+    ],
+    "country": "US",
+    "born": "1985-04-22",
+    "date_matches": true,
+    "died": null,
+    "death_cause": null,
+    "age_at_death": null,
+    "events": [
+      {
+        "year": 2005,
+        "what": "Left Stanford and co-founded the location app Loopt"
+      },
+      {
+        "year": 2014,
+        "what": "Became president of Y Combinator"
+      },
+      {
+        "year": 2015,
+        "what": "Co-founded OpenAI"
+      },
+      {
+        "year": 2022,
+        "what": "OpenAI released ChatGPT"
+      },
+      {
+        "year": 2023,
+        "what": "Fired by OpenAI's board and reinstated five days later"
+      },
+      {
+        "year": 2026,
+        "what": "A jury ruled for OpenAI and Altman in Elon Musk's lawsuit, finding it was filed too late"
+      }
+    ],
+    "flags": [
+      "billionaire",
+      "self_made_wealth",
+      "founder"
+    ],
+    "fame": 5,
+    "checked": true,
+    "sources": [
+      "https://techcrunch.com/2026/05/18/elon-musk-has-lost-his-lawsuit-against-sam-altman-and-openai/",
+      "https://www.aljazeera.com/amp/news/2026/5/19/musk-vs-altman-what-to-know-about-the-openai-verdict"
+    ],
+    "note": ""
+  },
+  {
+    "title": "Tony Robbins",
+    "ids": [
+      859,
+      438
+    ],
+    "kind": "person",
+    "known_as": "Tony Robbins",
+    "summary": "American motivational speaker, author and business coach known for his self-help seminars and books.",
+    "fields": [
+      "business",
+      "writing",
+      "other"
+    ],
+    "roles": [
+      "motivational speaker",
+      "author",
+      "coach"
+    ],
+    "country": "US",
+    "born": "1960-02-29",
+    "date_matches": true,
+    "died": null,
+    "death_cause": null,
+    "age_at_death": null,
+    "events": [
+      {
+        "year": 1986,
+        "what": "Published Unlimited Power"
+      },
+      {
+        "year": 1991,
+        "what": "Published Awaken the Giant Within"
+      },
+      {
+        "year": 2019,
+        "what": "BuzzFeed News reported accusations of sexual misconduct, which he denied"
+      },
+      {
+        "year": 2025,
+        "what": "Sued an AI chatbot platform over unauthorized bots using his name and persona"
+      }
+    ],
+    "flags": [],
+    "fame": 5,
+    "checked": true,
+    "sources": [
+      "https://theweek.com/speedreads/842222/selfhelp-guru-tony-robbins-accused-sexual-misconduct-yearlong-investigation",
+      "https://usaherald.com/tony-robbins-files-federal-lawsuit-against-yeschat-ai-over-unauthorized-ai-chatbot-replicas/"
+    ],
+    "note": "The 2019 accusations and his denial are confirmed. The search returned no page stating his birth date."
+  },
+  {
+    "title": "Future",
+    "ids": [
+      835,
+      834,
+      530
+    ],
+    "kind": "person",
+    "known_as": "Future",
+    "summary": "American rapper from Atlanta, a pioneer of melodic trap music.",
+    "fields": [
+      "rapper",
+      "music"
+    ],
+    "roles": [
+      "rapper",
+      "singer",
+      "songwriter"
+    ],
+    "country": "US",
+    "born": "1983-11-20",
+    "date_matches": true,
+    "died": null,
+    "death_cause": null,
+    "age_at_death": null,
+    "events": [
+      {
+        "year": 2012,
+        "what": "Debut album Pluto"
+      },
+      {
+        "year": 2015,
+        "what": "DS2 and the Drake collaboration What a Time to Be Alive both reached number one"
+      },
+      {
+        "year": 2019,
+        "what": "Won his first Grammy, for King's Dead"
+      },
+      {
+        "year": 2024,
+        "what": "Number one albums We Don't Trust You and We Still Don't Trust You with Metro Boomin"
+      },
+      {
+        "year": 2026,
+        "what": "Released The Real Me, his tenth studio album; performed at the FIFA World Cup opening ceremony"
+      }
+    ],
+    "flags": [
+      "major_award"
+    ],
+    "fame": 5,
+    "checked": true,
+    "sources": [
+      "https://music.apple.com/ca/artist/future/128050210",
+      "https://www.xxlmag.com/future-album-the-real-me/",
+      "https://www.spinmagazine.com/2026/06/future-new-album/"
+    ],
+    "note": "Most sources give his legal name as Nayvadius DeMun Wilburn (born Cash)."
+  },
+  {
+    "title": "Sigmund Freud",
+    "ids": [
+      775,
+      298
+    ],
+    "kind": "person",
+    "known_as": "Sigmund Freud",
+    "summary": "Austrian neurologist who founded psychoanalysis and wrote The Interpretation of Dreams.",
+    "fields": [
+      "science",
+      "medicine",
+      "writing"
+    ],
+    "roles": [
+      "neurologist",
+      "psychoanalyst",
+      "author"
+    ],
+    "country": "AT",
+    "born": "1856-05-06",
+    "date_matches": true,
+    "died": "1939-09-23",
+    "death_cause": "illness",
+    "age_at_death": 83,
+    "events": [
+      {
+        "year": 1899,
+        "what": "Published The Interpretation of Dreams"
+      },
+      {
+        "year": 1923,
+        "what": "Diagnosed with cancer of the jaw; published The Ego and the Id"
+      },
+      {
+        "year": 1930,
+        "what": "Awarded the Goethe Prize"
+      },
+      {
+        "year": 1938,
+        "what": "Fled Vienna for London after Nazi Germany annexed Austria"
+      },
+      {
+        "year": 1939,
+        "what": "Died in London of cancer, after asking his doctor for morphine"
+      }
+    ],
+    "flags": [
+      "founder",
+      "major_award"
+    ],
+    "fame": 5,
+    "checked": true,
+    "sources": [
+      "https://www.britannica.com/biography/Sigmund-Freud",
+      "https://www.Wikipedia.org/wiki/Freud"
+    ],
+    "note": ""
+  },
+  {
+    "title": "Volodymyr Zelensky",
+    "ids": [
+      745
+    ],
+    "kind": "person",
+    "known_as": "Volodymyr Zelensky",
+    "summary": "President of Ukraine since 2019, a former comedian and actor who has led the country through Russia's invasion.",
+    "fields": [
+      "politics",
+      "comedy",
+      "acting"
+    ],
+    "roles": [
+      "president",
+      "former comedian",
+      "actor"
+    ],
+    "country": "UA",
+    "born": "1978-01-25",
+    "date_matches": true,
+    "died": null,
+    "death_cause": null,
+    "age_at_death": null,
+    "events": [
+      {
+        "year": 2003,
+        "what": "Co-founded the production company Kvartal 95"
+      },
+      {
+        "year": 2015,
+        "what": "Played a teacher who becomes president in the TV series Servant of the People"
+      },
+      {
+        "year": 2019,
+        "what": "Elected president of Ukraine with 73 percent of the vote"
+      },
+      {
+        "year": 2022,
+        "what": "Stayed in Kyiv and led the country when Russia invaded; named Time Person of the Year"
+      },
+      {
+        "year": 2026,
+        "what": "Offered to hold elections if Russia agreed to a two-month ceasefire, amid US-led peace talks"
+      }
+    ],
+    "flags": [
+      "head_of_state",
+      "elected_office",
+      "founder"
+    ],
+    "fame": 5,
+    "checked": true,
+    "sources": [
+      "https://www.axios.com/2026/02/07/zelensky-trump-russia-ukraine-peace-deal",
+      "https://www.pravda.com.ua/eng/news/2026/10/11/8057475/",
+      "https://www.npr.org/2025/12/12/nx-s1-5639804/the-latest-in-ukraine-peace-talks-and-war-time-elections"
+    ],
+    "note": "Still president and the war still unsettled as of the latest results (October 2026)."
+  },
+  {
+    "title": "Microsoft",
+    "ids": [
+      669,
+      389
+    ],
+    "kind": "company",
+    "known_as": "Microsoft",
+    "summary": "American technology company founded by Bill Gates and Paul Allen, maker of Windows, Office, Xbox and the Azure cloud.",
+    "fields": [
+      "tech",
+      "business"
+    ],
+    "roles": [
+      "software company",
+      "cloud provider"
+    ],
+    "country": "US",
+    "born": "1975-04-04",
+    "date_matches": true,
+    "died": null,
+    "death_cause": null,
+    "age_at_death": null,
+    "events": [
+      {
+        "year": 1975,
+        "what": "Founded by Bill Gates and Paul Allen in Albuquerque, New Mexico"
+      },
+      {
+        "year": 1981,
+        "what": "MS-DOS shipped with the IBM PC"
+      },
+      {
+        "year": 1985,
+        "what": "First version of Windows released"
+      },
+      {
+        "year": 1986,
+        "what": "Went public"
+      },
+      {
+        "year": 2001,
+        "what": "Settled the US government's antitrust case"
+      },
+      {
+        "year": 2014,
+        "what": "Satya Nadella became chief executive"
+      }
+    ],
+    "flags": [],
+    "fame": 5,
+    "checked": true,
+    "sources": [
+      "https://fortune.com/2025/03/31/microsoft-50-world-second-largest-company-ai",
+      "https://www.thestar.com.my/tech/tech-news/2025/04/02/computer-pioneer-microsoft-turns-50-in-the-age-of-ai"
+    ],
+    "note": "Founding date 4 April 1975 confirmed (50th anniversary marked 4 April 2025)."
+  },
+  {
+    "title": "Hells Angels",
+    "ids": [
+      612
+    ],
+    "kind": "group",
+    "known_as": "Hells Angels Motorcycle Club",
+    "summary": "Worldwide outlaw motorcycle club founded in Fontana, California, which several governments class as an organized crime group.",
+    "fields": [
+      "crime",
+      "other"
+    ],
+    "roles": [
+      "motorcycle club"
+    ],
+    "country": "US",
+    "born": "1948-03-17",
+    "date_matches": true,
+    "died": null,
+    "death_cause": null,
+    "age_at_death": null,
+    "events": [
+      {
+        "year": 1948,
+        "what": "Founded in Fontana, California"
+      },
+      {
+        "year": 1957,
+        "what": "Oakland chapter formed, later led by Sonny Barger"
+      },
+      {
+        "year": 1961,
+        "what": "First chapter outside the US, in Auckland, New Zealand"
+      },
+      {
+        "year": 1969,
+        "what": "Members acting as security at the Altamont concert; a spectator was stabbed to death"
+      },
+      {
+        "year": 1994,
+        "what": "Start of the Quebec Biker War with the Rock Machine, which ran to 2002"
+      }
+    ],
+    "flags": [],
+    "fame": 5,
+    "checked": true,
+    "sources": [
+      "https://en.wikipedia.org/wiki/Hells_Angels",
+      "https://www.britannica.com/facts/Hells-Angels-motorcycle-club"
+    ],
+    "note": "17 March 1948 in Fontana is the usual founding date; Wikipedia notes the early history is unclear and another account gives 1951 in San Bernardino."
+  },
+  {
+    "title": "Roblox",
+    "ids": [
+      535
+    ],
+    "kind": "company",
+    "known_as": "Roblox",
+    "summary": "American online game platform where users build and play each other's games, hugely popular with children.",
+    "fields": [
+      "tech",
+      "business"
+    ],
+    "roles": [],
+    "country": "US",
+    "born": "2006-09-01",
+    "date_matches": false,
+    "died": null,
+    "death_cause": null,
+    "age_at_death": null,
+    "events": [
+      {
+        "year": 2004,
+        "what": "Roblox Corporation founded by David Baszucki and Erik Cassel"
+      },
+      {
+        "year": 2006,
+        "what": "Roblox platform released to the public on September 1"
+      },
+      {
+        "year": 2021,
+        "what": "Went public on the New York Stock Exchange by direct listing"
+      },
+      {
+        "year": 2026,
+        "what": "Made facial age checks compulsory for chat"
+      },
+      {
+        "year": 2026,
+        "what": "Sued by several US states over child safety; settled with Nevada for $12 million"
+      }
+    ],
+    "flags": [],
+    "fame": 5,
+    "checked": true,
+    "sources": [
+      "https://thenextweb.com/news/roblox-age-gated-account-tiers-kids-select-child-safety",
+      "https://www.malwarebytes.com/blog/news/2026/04/roblox-clamps-down-on-chats-and-age-checks-as-legal-pressure-builds",
+      "https://www.thestar.com.my/tech/tech-news/2026/11/23/roblox-faces-another-lawsuit-alleging-failures-to-protect-minors"
+    ],
+    "note": "The company was founded in 2004 and the platform opened to the public in 2006; the search did not return a page giving the exact launch day (1 September 2006, from memory), so the batch date is not confirmed online."
+  },
+  {
+    "title": "James Hetfield · Metallica",
+    "ids": [
+      504
+    ],
+    "kind": "person",
+    "known_as": "James Hetfield",
+    "summary": "American musician, co-founder, lead singer and rhythm guitarist of the heavy metal band Metallica.",
+    "fields": [
+      "music"
+    ],
+    "roles": [
+      "singer",
+      "guitarist",
+      "songwriter"
+    ],
+    "country": "US",
+    "born": "1963-08-03",
+    "date_matches": true,
+    "died": null,
+    "death_cause": null,
+    "age_at_death": null,
+    "events": [
+      {
+        "year": 1981,
+        "what": "Co-founded Metallica with Lars Ulrich in Los Angeles"
+      },
+      {
+        "year": 1991,
+        "what": "Metallica (the Black Album) made the band a worldwide mainstream success"
+      },
+      {
+        "year": 1992,
+        "what": "Badly burned by stage pyrotechnics during a concert in Montreal"
+      },
+      {
+        "year": 2001,
+        "what": "Entered rehab for alcoholism, halting the band's recording"
+      },
+      {
+        "year": 2009,
+        "what": "Inducted into the Rock and Roll Hall of Fame with Metallica"
+      },
+      {
+        "year": 2019,
+        "what": "Returned to rehab; tour dates cancelled"
+      }
+    ],
+    "flags": [
+      "founder",
+      "addiction_public",
+      "major_award"
+    ],
+    "fame": 5,
+    "checked": true,
+    "sources": [
+      "https://en.wikipedia.org/wiki/James_Hetfield"
+    ],
+    "note": "No news from 2025-2026 found."
+  },
+  {
+    "title": "IShowSpeed",
+    "ids": [
+      467,
+      466,
+      256
+    ],
+    "kind": "person",
+    "known_as": "IShowSpeed (Speed)",
+    "summary": "American YouTuber and live streamer known for loud, high-energy streams, soccer fandom and world tour broadcasts.",
+    "fields": [
+      "streaming",
+      "youtube",
+      "music"
+    ],
+    "roles": [
+      "youtube streamer",
+      "internet personality"
+    ],
+    "country": "US",
+    "born": "2005-01-21",
+    "date_matches": true,
+    "died": null,
+    "death_cause": null,
+    "age_at_death": null,
+    "events": [
+      {
+        "year": 2021,
+        "what": "Streams went viral and his channel grew rapidly"
+      },
+      {
+        "year": 2021,
+        "what": "Banned from Twitch"
+      },
+      {
+        "year": 2022,
+        "what": "Won Breakout Streamer at the Streamy Awards"
+      },
+      {
+        "year": 2024,
+        "what": "Named Streamer of the Year at the Streamer Awards"
+      },
+      {
+        "year": 2025,
+        "what": "Streamed a widely watched tour of China"
+      },
+      {
+        "year": 2026,
+        "what": "Finished a 28-day livestreamed tour of about 20 African countries; passed 50 million YouTube subscribers"
+      }
+    ],
+    "flags": [
+      "cancelled_or_banned"
+    ],
+    "fame": 5,
+    "checked": true,
+    "sources": [
+      "https://www.yahoo.com/entertainment/celebrity/articles/streamer-ishowspeed-samples-food-learns-070141990.html",
+      "https://www.ewn.co.za/2026/02/06/american-influencer-ishowspeed-shares-another-africa-on-tour"
+    ],
+    "note": "The Africa tour is confirmed. The search did not return the awards, the Twitch ban or his birth date; those stay as the first pass wrote them."
+  },
+  {
+    "title": "Twitter",
+    "ids": [
+      402,
+      401
+    ],
+    "kind": "company",
+    "known_as": "Twitter",
+    "summary": "American social media company and microblogging platform, bought by Elon Musk in 2022 and renamed X in 2023.",
+    "fields": [
+      "tech",
+      "business"
+    ],
+    "roles": [
+      "social media platform"
+    ],
+    "country": "US",
+    "born": "2006-03-21",
+    "date_matches": false,
+    "died": null,
+    "death_cause": null,
+    "age_at_death": null,
+    "events": [
+      {
+        "year": 2006,
+        "what": "Created by Jack Dorsey, Noah Glass, Biz Stone and Evan Williams; first tweet 21 March, public launch 15 July"
+      },
+      {
+        "year": 2013,
+        "what": "Went public on the New York Stock Exchange"
+      },
+      {
+        "year": 2021,
+        "what": "Permanently suspended Donald Trump's account after the Capitol attack"
+      },
+      {
+        "year": 2022,
+        "what": "Acquired by Elon Musk for $44 billion"
+      },
+      {
+        "year": 2023,
+        "what": "Twitter, Inc. merged into X Corp.; the platform was renamed X"
+      },
+      {
+        "year": 2025,
+        "what": "X was acquired by Elon Musk's xAI in an all-stock deal"
+      }
+    ],
+    "flags": [
+      "founder"
+    ],
+    "fame": 5,
+    "checked": true,
+    "sources": [
+      "https://Www.Britannica.Com/money/Twitter",
+      "https://techcrunch.com/2026/03/21/its-been-20-years-since-the-first-tweet/"
+    ],
+    "note": "The batch date, 15 July 2006, is the public launch; the first tweet (usually given as the founding) was 21 March 2006."
+  },
+  {
+    "title": "Joseph Stalin",
+    "ids": [
+      363
+    ],
+    "kind": "person",
+    "known_as": "Joseph Stalin",
+    "summary": "Ruler of the Soviet Union from the 1920s until 1953, who industrialized it, led it through the Second World War and killed millions through terror.",
+    "fields": [
+      "politics"
+    ],
+    "roles": [
+      "dictator",
+      "communist party leader",
+      "revolutionary"
+    ],
+    "country": "SU",
+    "born": "1878-12-18",
+    "date_matches": true,
+    "died": "1953-03-05",
+    "death_cause": "illness",
+    "age_at_death": 74,
+    "events": [
+      {
+        "year": 1917,
+        "what": "Took part in the Bolshevik seizure of power"
+      },
+      {
+        "year": 1922,
+        "what": "Became General Secretary of the Communist Party"
+      },
+      {
+        "year": 1929,
+        "what": "Sole ruler; began forced collectivization and rapid industrialization"
+      },
+      {
+        "year": 1937,
+        "what": "The Great Purge: mass arrests and executions"
+      },
+      {
+        "year": 1945,
+        "what": "Soviet victory over Nazi Germany"
+      },
+      {
+        "year": 1953,
+        "what": "Died after a stroke"
+      }
+    ],
+    "flags": [
+      "head_of_state",
+      "prison"
+    ],
+    "fame": 5,
+    "checked": true,
+    "sources": [
+      "https://www.britannica.com/biography/Joseph-Stalin",
+      "https://www.britannica.com/place/Gori"
+    ],
+    "note": "18 December 1878 is the church-record date (6 December old style); he himself used 21 December 1879. His birth name was Ioseb Besarionis dze Jughashvili; Stalin is an adopted name, so the batch name is not the birth name. He led the government and the party; he was not formally head of state."
+  },
+  {
+    "title": "Kim Jong Un",
+    "ids": [
+      300
+    ],
+    "kind": "person",
+    "known_as": "Kim Jong Un",
+    "summary": "Supreme leader of North Korea since 2011, the third generation of the Kim family to rule the country.",
+    "fields": [
+      "politics",
+      "military"
+    ],
+    "roles": [
+      "supreme leader",
+      "party general secretary"
+    ],
+    "country": "KP",
+    "born": "1983-01-08",
+    "date_matches": true,
+    "died": null,
+    "death_cause": null,
+    "age_at_death": null,
+    "events": [
+      {
+        "year": 2011,
+        "what": "Became leader of North Korea after the death of his father Kim Jong Il"
+      },
+      {
+        "year": 2013,
+        "what": "Had his uncle Jang Song-thaek executed"
+      },
+      {
+        "year": 2017,
+        "what": "North Korea tested its most powerful nuclear device and intercontinental missiles"
+      },
+      {
+        "year": 2018,
+        "what": "Met US President Donald Trump in Singapore, the first such summit"
+      },
+      {
+        "year": 2019,
+        "what": "Second summit with Trump in Hanoi ended without a deal"
+      },
+      {
+        "year": 2026,
+        "what": "South Korean intelligence said he is preparing to designate his daughter as successor"
+      }
+    ],
+    "flags": [
+      "head_of_state"
+    ],
+    "fame": 5,
+    "checked": true,
+    "sources": [
+      "https://www.aljazeera.com/news/2026/2/12/north-koreas-kim-jong-un-sets-stage-for-daughter-as-his-successor-seoul"
+    ],
+    "note": "His birth year is disputed: 8 January is agreed, but the year is given as 1982 (North Korea), 1983 (South Korea) or 1984 (United States). The batch's 1983 is one of the accepted versions; the search did not return a page on it."
+  },
+  {
+    "title": "Mark Zuckerberg",
+    "ids": [
+      232
+    ],
+    "kind": "person",
+    "known_as": "Mark Zuckerberg",
+    "summary": "American billionaire who co-founded Facebook and is chairman and chief executive of Meta Platforms.",
+    "fields": [
+      "tech",
+      "business"
+    ],
+    "roles": [
+      "chief executive",
+      "programmer",
+      "entrepreneur"
+    ],
+    "country": "US",
+    "born": "1984-05-14",
+    "date_matches": true,
+    "died": null,
+    "death_cause": null,
+    "age_at_death": null,
+    "events": [
+      {
+        "year": 2004,
+        "what": "Launched Facebook from his Harvard dormitory"
+      },
+      {
+        "year": 2012,
+        "what": "Facebook went public; bought Instagram"
+      },
+      {
+        "year": 2014,
+        "what": "Bought WhatsApp"
+      },
+      {
+        "year": 2018,
+        "what": "Testified before the US Congress over the Cambridge Analytica data scandal"
+      },
+      {
+        "year": 2021,
+        "what": "Renamed the company Meta"
+      },
+      {
+        "year": 2025,
+        "what": "A federal judge ruled Meta is not a monopoly, ending the FTC's bid to split off Instagram and WhatsApp"
+      }
+    ],
+    "flags": [
+      "billionaire",
+      "self_made_wealth",
+      "founder"
+    ],
+    "fame": 5,
+    "checked": true,
+    "sources": [
+      "https://www.npr.org/2025/11/18/nx-s1-5495626/meta-ftc-instagram-whatsapp-antitrust-ruling",
+      "https://www.aljazeera.com/economy/2025/11/18/meta-prevails-in-existential-challenge-as-court-rules-its-not-a-monopoly"
+    ],
+    "note": ""
+  },
+  {
+    "title": "Donald Trump",
+    "ids": [
+      158
+    ],
+    "kind": "person",
+    "known_as": "Donald Trump",
+    "summary": "American businessman and television personality who is the 45th and 47th president of the United States.",
+    "fields": [
+      "politics",
+      "business",
+      "film_tv"
+    ],
+    "roles": [
+      "president",
+      "real estate developer",
+      "tv host"
+    ],
+    "country": "US",
+    "born": "1946-06-14",
+    "date_matches": true,
+    "died": null,
+    "death_cause": null,
+    "age_at_death": null,
+    "events": [
+      {
+        "year": 2004,
+        "what": "Became a TV star as host of The Apprentice"
+      },
+      {
+        "year": 2016,
+        "what": "Elected 45th president"
+      },
+      {
+        "year": 2021,
+        "what": "Impeached a second time after the January 6 Capitol attack; acquitted by the Senate"
+      },
+      {
+        "year": 2024,
+        "what": "Convicted in New York of 34 felony counts of falsifying business records"
+      },
+      {
+        "year": 2024,
+        "what": "Survived an assassination attempt and was elected president again"
+      },
+      {
+        "year": 2025,
+        "what": "Inaugurated as 47th president"
+      }
+    ],
+    "flags": [
+      "convicted_crime",
+      "charged_crime",
+      "billionaire",
+      "major_scandal",
+      "cancelled_or_banned",
+      "elected_office",
+      "head_of_state"
+    ],
+    "fame": 5,
+    "checked": true,
+    "sources": [
+      "https://www.wsbtv.com/news/trending/election-2026-democrats-capture-both-houses-congress/5ILOWTVABVDPZFYP7VBBCX4EWE/?outputType=amp",
+      "https://www.washingtonexaminer.com/news/campaigns/4791815/takeaways-2026-midterm-elections/"
+    ],
+    "note": "Not added to events (six already): in the November 2026 midterm elections the Democrats won both chambers of Congress, ending the Republican hold on Washington for his last two years."
+  },
+  {
+    "title": "Jordan Peterson",
+    "ids": [
+      61
+    ],
+    "kind": "person",
+    "known_as": "Jordan Peterson",
+    "summary": "Canadian psychologist, author of 12 Rules for Life and widely followed commentator on culture and politics.",
+    "fields": [
+      "commentary",
+      "writing",
+      "education"
+    ],
+    "roles": [
+      "psychologist",
+      "author",
+      "professor",
+      "podcaster"
+    ],
+    "country": "CA",
+    "born": "1962-06-12",
+    "date_matches": true,
+    "died": null,
+    "death_cause": null,
+    "age_at_death": null,
+    "events": [
+      {
+        "year": 1999,
+        "what": "Publishes Maps of Meaning"
+      },
+      {
+        "year": 2016,
+        "what": "Videos opposing Canada's Bill C-16 bring him wide attention"
+      },
+      {
+        "year": 2018,
+        "what": "12 Rules for Life becomes an international bestseller"
+      },
+      {
+        "year": 2022,
+        "what": "Suspended from Twitter for several months; joins The Daily Wire"
+      },
+      {
+        "year": 2023,
+        "what": "Ontario court upholds regulator's order that he take social media training"
+      }
+    ],
+    "flags": [
+      "cancelled_or_banned"
+    ],
+    "fame": 5,
+    "checked": false,
+    "sources": [],
+    "note": "Not web-checked (search limit reached); nothing from 2025-2026 is included."
+  }
+]

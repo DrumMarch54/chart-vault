@@ -1,0 +1,1875 @@
+[
+ {
+  "title": "Daniel Larson",
+  "ids": [
+   1006
+  ],
+  "kind": "person",
+  "known_as": "Daniel Larson",
+  "summary": "American TikTok personality and singer-songwriter from Denver who pleaded guilty in a federal case over online bomb threats.",
+  "fields": [
+   "influencer",
+   "music"
+  ],
+  "roles": [
+   "tiktok personality",
+   "singer-songwriter"
+  ],
+  "country": "US",
+  "born": null,
+  "date_matches": null,
+  "died": null,
+  "death_cause": null,
+  "age_at_death": null,
+  "events": [
+   {
+    "year": 2023,
+    "what": "Began posting the online threats later charged, on TikTok and YouTube (July 2023 to March 2024)"
+   },
+   {
+    "year": 2024,
+    "what": "Arrested in Denver on seven federal counts over fake bomb threats; held in federal custody"
+   },
+   {
+    "year": 2024,
+    "what": "Court ordered a competency hearing in the federal case"
+   },
+   {
+    "year": 2026,
+    "what": "Pleaded guilty to one count in federal court; the other six were to be dropped"
+   },
+   {
+    "year": 2026,
+    "what": "Released from federal custody after a time-served sentence"
+   }
+  ],
+  "flags": [
+   "charged_crime",
+   "convicted_crime",
+   "prison"
+  ],
+  "fame": 2,
+  "sources": [
+   "https://tribune.com.pk/story/2602075/tiktoker-daniel-larson-faces-prison-after-guilty-plea-in-federal-case",
+   "https://www.dexerto.com/tiktok/tiktoker-daniel-larson-released-from-prison-after-time-served-sentence-3389883/",
+   "https://www.legit.ng/ask-legit/biographies/1681624-inside-daniel-larsons-wild-ride-tiktok-infamy"
+  ],
+  "note": "The search did not show his birth date, so the chart's 15 Nov 1998 is not confirmed online. The guilty plea and the release are reported by entertainment sites, not a court record; 2026 is the year of those reports, the exact dates were not seen.",
+  "checked": true
+ },
+ {
+  "title": "Stephan Sterns",
+  "ids": [
+   770
+  ],
+  "kind": "person",
+  "known_as": "Stephan Sterns",
+  "summary": "Florida man serving life without parole for the 2024 rape and murder of Madeline Soto, his girlfriend's 13-year-old daughter.",
+  "fields": [
+   "crime"
+  ],
+  "roles": [
+   "convicted murderer"
+  ],
+  "country": "US",
+  "born": null,
+  "date_matches": null,
+  "died": null,
+  "death_cause": null,
+  "age_at_death": null,
+  "events": [
+   {
+    "year": 2024,
+    "what": "Madeline Soto, 13, was killed in Florida; he was arrested and charged with sex crimes and then first-degree murder"
+   },
+   {
+    "year": 2025,
+    "what": "Pleaded guilty under a deal that avoided the death penalty; sentenced to life without parole for the murder plus life terms for the sex crimes"
+   }
+  ],
+  "flags": [
+   "convicted_crime",
+   "violent_crime",
+   "killed_someone",
+   "prison"
+  ],
+  "fame": 2,
+  "sources": [
+   "https://en.wikipedia.org/wiki/Murder_of_Madeline_Soto",
+   "https://www.cbsnews.com/miami/news/madeline-soto-florida-murder-case-stephan-sterns-sentenced",
+   "https://www.nbcnews.com/news/us-news/man-21-life-sentences-death-madeline-soto-rcna220141"
+  ],
+  "note": "The search did not show his birth date, so the chart's 25 Apr 1986 is not confirmed online.",
+  "checked": true
+ },
+ {
+  "title": "Johannes Ehvass",
+  "ids": [
+   101
+  ],
+  "kind": "person",
+  "known_as": "Johannes Ehvass",
+  "summary": "Numerologist and author of the Numerologist PRO books, including Superdates Cosmic Calendar and Marketing Numerology.",
+  "fields": [
+   "spirituality",
+   "writing",
+   "business"
+  ],
+  "roles": [
+   "numerologist",
+   "author"
+  ],
+  "country": "DK",
+  "born": null,
+  "date_matches": null,
+  "died": null,
+  "death_cause": null,
+  "age_at_death": null,
+  "events": [],
+  "flags": [],
+  "fame": 2,
+  "checked": true,
+  "sources": [
+   "https://groups.google.com/g/tensorflow-max/c/604dB8riC8g"
+  ],
+  "note": "Searched a third time: the only page naming him is a promotional post (June 2024) calling him a numerologist and software developer behind NumerologistPro and its YouTube channel Numerologist PRO TV, working with Chaldean numerology. No independent profile found. Identified from the course books in this repo (knowledge/raw/biz-superdates-cosmic-calendar.md, biz-marketing-numerology.md). Birth date and country (Denmark, from memory) not confirmed."
+ },
+ {
+  "title": "Lil Peep",
+  "ids": [
+   987,
+   81
+  ],
+  "kind": "person",
+  "known_as": "Lil Peep",
+  "summary": "American rapper and singer who helped shape emo rap; died of an accidental overdose at 21.",
+  "fields": [
+   "rapper",
+   "music"
+  ],
+  "roles": [
+   "rapper",
+   "singer"
+  ],
+  "country": "US",
+  "born": "1996-11-01",
+  "date_matches": true,
+  "died": "2017-11-15",
+  "death_cause": "overdose",
+  "age_at_death": 21,
+  "events": [
+   {
+    "year": 2015,
+    "what": "Began releasing music online"
+   },
+   {
+    "year": 2017,
+    "what": "Released debut album Come Over When You're Sober, Pt. 1"
+   },
+   {
+    "year": 2017,
+    "what": "Died on his tour bus in Tucson of an accidental fentanyl and Xanax overdose"
+   },
+   {
+    "year": 2018,
+    "what": "Posthumous hit \"Falling Down\" with XXXTentacion"
+   },
+   {
+    "year": 2023,
+    "what": "His mother settled her wrongful death lawsuit against his management company First Access Entertainment; his music went to the family's care"
+   }
+  ],
+  "flags": [
+   "overdose",
+   "died_young"
+  ],
+  "fame": 4,
+  "checked": true,
+  "sources": [
+   "https://hypebeast.com/2023/2/lil-peep-mother-wrongful-death-lawsuit-settlement",
+   "https://www.rollingstone.com/music/music-news/lil-peep-lawsuit-nearing-global-settlement-trial-looms-1234667516/"
+  ],
+  "note": ""
+ },
+ {
+  "title": "Nick Fuentes",
+  "ids": [
+   923,
+   246
+  ],
+  "kind": "person",
+  "known_as": "Nick Fuentes",
+  "summary": "American far-right political commentator and livestreamer who hosts the show America First and leads the Groyper movement.",
+  "fields": [
+   "commentary",
+   "streaming",
+   "politics"
+  ],
+  "roles": [
+   "livestreamer",
+   "political commentator"
+  ],
+  "country": "US",
+  "born": "1998-08-18",
+  "date_matches": true,
+  "died": null,
+  "death_cause": null,
+  "age_at_death": null,
+  "events": [
+   {
+    "year": 2017,
+    "what": "Attended the Unite the Right rally in Charlottesville; left Boston University and started America First"
+   },
+   {
+    "year": 2020,
+    "what": "Permanently banned from YouTube; held the first America First Political Action Conference"
+   },
+   {
+    "year": 2022,
+    "what": "Dined with Donald Trump and Ye at Mar-a-Lago, drawing wide condemnation"
+   },
+   {
+    "year": 2024,
+    "what": "Charged with misdemeanor battery in Illinois after an incident at his front door"
+   },
+   {
+    "year": 2025,
+    "what": "Interview with Tucker Carlson set off a dispute among US conservatives"
+   },
+   {
+    "year": 2026,
+    "what": "Turned publicly against Donald Trump, saying he wanted to bring him down, and attacked Vivek Ramaswamy's run for Ohio governor"
+   }
+  ],
+  "flags": [
+   "cancelled_or_banned",
+   "charged_crime"
+  ],
+  "fame": 4,
+  "checked": true,
+  "sources": [
+   "https://www.adl.org/resources/backgrounder/nicholas-j-fuentes",
+   "https://www.splcenter.org/resources/extremist-files/nick-fuentes/",
+   "https://www.lalibre.be/international/amerique/2026/03/09/il-dejeunait-autrefois-avec-donald-trump-a-mar-a-lago-le-tres-controverse-nick-fuentes-reve-a-present-de-le-faire-tomber-WMJTSTUNCVB55HPIXMWFA5QYWA/"
+  ],
+  "note": "The search did not show how the 2024 battery charge ended."
+ },
+ {
+  "title": "Lil Pump",
+  "ids": [
+   906,
+   304
+  ],
+  "kind": "person",
+  "known_as": "Lil Pump",
+  "summary": "American rapper from Miami who rose from SoundCloud as a teenager with the 2017 hit \"Gucci Gang\".",
+  "fields": [
+   "rapper",
+   "music"
+  ],
+  "roles": [
+   "rapper",
+   "songwriter"
+  ],
+  "country": "US",
+  "born": "2000-08-17",
+  "date_matches": true,
+  "died": null,
+  "death_cause": null,
+  "age_at_death": null,
+  "events": [
+   {
+    "year": 2017,
+    "what": "\"Gucci Gang\" reached number 3 on the Billboard Hot 100; debut album released"
+   },
+   {
+    "year": 2018,
+    "what": "\"I Love It\" with Kanye West became a worldwide hit"
+   },
+   {
+    "year": 2018,
+    "what": "Arrested three times: for firing a gun in his Los Angeles home, for driving without a license in Miami, and for disorderly conduct at Miami airport"
+   },
+   {
+    "year": 2019,
+    "what": "Released the album Harverd Dropout"
+   }
+  ],
+  "flags": [],
+  "fame": 4,
+  "checked": true,
+  "sources": [
+   "https://www.cbsnews.com/miami/news/rapper-lil-pump-arrested-miami",
+   "https://www.xxlmag.com/lil-pump-arrested-driving-without-valid-drivers-license/",
+   "https://www.revolt.tv/article/2018-12-14/94457/lil-pump-arrested-for-disorderly-conduct-in-miami-after-incident-in-airport"
+  ],
+  "note": "The search showed only the 2018 arrests (how each ended was not shown) and nothing from 2025-2026."
+ },
+ {
+  "title": "Jesse Ventura",
+  "ids": [
+   871,
+   409
+  ],
+  "kind": "person",
+  "known_as": "Jesse Ventura",
+  "summary": "American former professional wrestler, actor and Navy veteran who served as governor of Minnesota from 1999 to 2003.",
+  "fields": [
+   "politics",
+   "sports",
+   "acting"
+  ],
+  "roles": [
+   "governor",
+   "professional wrestler",
+   "actor",
+   "commentator"
+  ],
+  "country": "US",
+  "born": "1951-07-15",
+  "date_matches": true,
+  "died": null,
+  "death_cause": null,
+  "age_at_death": null,
+  "events": [
+   {
+    "year": 1969,
+    "what": "Joined the US Navy; served in an underwater demolition team during the Vietnam War era"
+   },
+   {
+    "year": 1975,
+    "what": "Began a professional wrestling career as Jesse \"The Body\" Ventura"
+   },
+   {
+    "year": 1987,
+    "what": "Acted in the films Predator and The Running Man"
+   },
+   {
+    "year": 1990,
+    "what": "Elected mayor of Brooklyn Park, Minnesota"
+   },
+   {
+    "year": 1998,
+    "what": "Elected governor of Minnesota as the Reform Party candidate"
+   },
+   {
+    "year": 2014,
+    "what": "Won a defamation verdict against the estate of Chris Kyle; later overturned on appeal"
+   }
+  ],
+  "flags": [
+   "elected_office",
+   "military_service"
+  ],
+  "fame": 4,
+  "checked": true,
+  "sources": [
+   "https://www.startribune.com/former-gov-jesse-ventura-speaks-out-against-ice-in-minnesota-hints-may-run-again/601561043",
+   "https://www.yahoo.com/news/articles/jesse-ventura-calls-trump-coward-171105005.html"
+  ],
+  "note": "January 2026 (not added to the six events): he spoke out against the federal immigration raids in Minnesota and hinted he may run for governor again; no run was confirmed in the search."
+ },
+ {
+  "title": "Steve-O",
+  "ids": [
+   831,
+   547
+  ],
+  "kind": "person",
+  "known_as": "Steve-O",
+  "summary": "American stunt performer and comedian, a star of MTV's Jackass, later known for stand-up, a podcast and his public sobriety.",
+  "fields": [
+   "film_tv",
+   "comedy",
+   "podcast"
+  ],
+  "roles": [
+   "stunt performer",
+   "comedian",
+   "podcaster"
+  ],
+  "country": "US",
+  "born": "1974-06-13",
+  "date_matches": true,
+  "died": null,
+  "death_cause": null,
+  "age_at_death": null,
+  "events": [
+   {
+    "year": 2000,
+    "what": "Jackass premieres on MTV"
+   },
+   {
+    "year": 2002,
+    "what": "Jackass: The Movie"
+   },
+   {
+    "year": 2008,
+    "what": "Friends stage an intervention; he enters rehab and gets sober"
+   },
+   {
+    "year": 2015,
+    "what": "Arrested after climbing a crane in Los Angeles to protest SeaWorld; sentenced to 30 days in jail"
+   },
+   {
+    "year": 2020,
+    "what": "Launches the podcast Steve-O's Wild Ride!"
+   },
+   {
+    "year": 2026,
+    "what": "Jackass: Best and Last, billed as the franchise's final film, premiered in Los Angeles"
+   }
+  ],
+  "flags": [
+   "addiction_public",
+   "convicted_crime"
+  ],
+  "fame": 4,
+  "checked": true,
+  "sources": [
+   "https://www.tmz.com/person/steve-o/",
+   "https://www.nbcpalmsprings.com/manny-the-movie-guy/2026/08/14/manny-the-movie-guy-talks-jackass-best-and-last-with-steveo"
+  ],
+  "note": ""
+ },
+ {
+  "title": "Lil Baby",
+  "ids": [
+   788,
+   688
+  ],
+  "kind": "person",
+  "known_as": "Lil Baby",
+  "summary": "American rapper from Atlanta, known for the albums Harder Than Ever and My Turn and the song \"The Bigger Picture\".",
+  "fields": [
+   "rapper",
+   "music"
+  ],
+  "roles": [
+   "rapper",
+   "songwriter"
+  ],
+  "country": "US",
+  "born": "1994-12-03",
+  "date_matches": true,
+  "died": null,
+  "death_cause": null,
+  "age_at_death": null,
+  "events": [
+   {
+    "year": 2014,
+    "what": "Imprisoned for about two years on drug and gun charges"
+   },
+   {
+    "year": 2017,
+    "what": "Began rapping after release; signed with Quality Control Music"
+   },
+   {
+    "year": 2018,
+    "what": "Broke through with Harder Than Ever and \"Drip Too Hard\""
+   },
+   {
+    "year": 2020,
+    "what": "My Turn became one of the year's best-selling albums in the US"
+   },
+   {
+    "year": 2022,
+    "what": "Won a Grammy Award for \"Hurricane\" with Kanye West and The Weeknd"
+   },
+   {
+    "year": 2024,
+    "what": "Arrested in Las Vegas on a charge of carrying a concealed weapon without a permit; released on bail"
+   }
+  ],
+  "flags": [
+   "convicted_crime",
+   "prison",
+   "major_award",
+   "charged_crime"
+  ],
+  "fame": 4,
+  "checked": true,
+  "sources": [
+   "https://abcnews.go.com/US/wireStory/rapper-lil-baby-arrested-las-vegas-suspicion-concealed-113193997",
+   "https://www.xxlmag.com/lil-baby-lawyer-arrest-rumor-murder-blame/"
+  ],
+  "note": "Also from the search: the album WHAM debuted at number 1 in January 2025; in February 2025 he denied rumors of a federal arrest. Nothing later was shown."
+ },
+ {
+  "title": "John McAfee",
+  "ids": [
+   697
+  ],
+  "kind": "person",
+  "known_as": "John McAfee",
+  "summary": "British-American software entrepreneur who founded the McAfee antivirus company, later a fugitive and cryptocurrency promoter.",
+  "fields": [
+   "tech",
+   "business",
+   "politics"
+  ],
+  "roles": [
+   "software entrepreneur",
+   "antivirus founder",
+   "cryptocurrency promoter"
+  ],
+  "country": "US",
+  "born": "1945-09-18",
+  "date_matches": true,
+  "died": "2021-06-23",
+  "death_cause": "suicide",
+  "age_at_death": 75,
+  "events": [
+   {
+    "year": 1987,
+    "what": "Founded McAfee Associates"
+   },
+   {
+    "year": 2012,
+    "what": "Named a person of interest in his neighbor's killing in Belize and fled the country; never charged"
+   },
+   {
+    "year": 2016,
+    "what": "Sought the Libertarian Party presidential nomination"
+   },
+   {
+    "year": 2020,
+    "what": "Arrested in Spain on US tax evasion charges"
+   },
+   {
+    "year": 2021,
+    "what": "Found dead in his Spanish prison cell after a court approved extradition; ruled suicide"
+   }
+  ],
+  "flags": [
+   "charged_crime",
+   "prison",
+   "suicide",
+   "founder",
+   "self_made_wealth",
+   "major_scandal"
+  ],
+  "fame": 4,
+  "checked": true,
+  "sources": [
+   "https://www.pbs.org/newshour/politics/mcafee-antivirus-software-creator-dead-in-spanish-prison",
+   "https://www.bloomberg.com/news/articles/2021-06-23/john-mcafee-antivirus-software-pioneer-found-dead-in-prison"
+  ],
+  "note": ""
+ },
+ {
+  "title": "Bryan Johnson",
+  "ids": [
+   536
+  ],
+  "kind": "person",
+  "known_as": "Bryan Johnson",
+  "summary": "American tech entrepreneur who sold Braintree to PayPal and now runs the anti-aging project Blueprint (\"Don't Die\").",
+  "fields": [
+   "business",
+   "tech",
+   "influencer"
+  ],
+  "roles": [
+   "entrepreneur",
+   "longevity advocate"
+  ],
+  "country": "US",
+  "born": "1977-08-22",
+  "date_matches": true,
+  "died": null,
+  "death_cause": null,
+  "age_at_death": null,
+  "events": [
+   {
+    "year": 2007,
+    "what": "Founded the payments company Braintree"
+   },
+   {
+    "year": 2013,
+    "what": "Braintree sold to PayPal for $800 million"
+   },
+   {
+    "year": 2016,
+    "what": "Founded the brain-interface company Kernel"
+   },
+   {
+    "year": 2021,
+    "what": "Began Project Blueprint, his public anti-aging regimen"
+   },
+   {
+    "year": 2025,
+    "what": "Netflix documentary Don't Die: The Man Who Wants to Live Forever"
+   },
+   {
+    "year": 2025,
+    "what": "Said he would hire a CEO to run Blueprint so he could focus on his Don't Die movement"
+   }
+  ],
+  "flags": [
+   "founder",
+   "self_made_wealth"
+  ],
+  "fame": 4,
+  "checked": true,
+  "sources": [
+   "https://fortune.com/2025/07/24/bryan-johnson-hiring-ceo-blueprint-dont-die-protocol/",
+   "https://www.axios.com/2026/10/08/bryan-johnson-live-forever-longevity"
+  ],
+  "note": ""
+ },
+ {
+  "title": "Minneapolis",
+  "ids": [
+   460,
+   459,
+   445
+  ],
+  "kind": "place",
+  "known_as": "Minneapolis",
+  "summary": "Largest city in the US state of Minnesota, on the Mississippi River, twin city of Saint Paul.",
+  "fields": [
+   "other"
+  ],
+  "roles": [
+   "city"
+  ],
+  "country": "US",
+  "born": null,
+  "date_matches": null,
+  "died": null,
+  "death_cause": null,
+  "age_at_death": null,
+  "events": [
+   {
+    "year": 1867,
+    "what": "Incorporated as a city"
+   },
+   {
+    "year": 1872,
+    "what": "Merged with the city of St. Anthony"
+   },
+   {
+    "year": 2007,
+    "what": "I-35W Mississippi River bridge collapsed"
+   },
+   {
+    "year": 2020,
+    "what": "Murder of George Floyd set off worldwide protests"
+   }
+  ],
+  "flags": [],
+  "fame": 4,
+  "checked": true,
+  "sources": [
+   "https://en.wikipedia.org/wiki/Minneapolis",
+   "https://www.britannica.com/place/Minneapolis",
+   "https://www.revisor.mn.gov/laws/1867/0/Special+Laws/Chapter/19/"
+  ],
+  "note": "Incorporated as a city in 1867 (confirmed, Minnesota's 1867 special laws hold the act); the exact day (batch says February 6) was not shown by the search."
+ },
+ {
+  "title": "Dylan Mulvaney",
+  "ids": [
+   375
+  ],
+  "kind": "person",
+  "known_as": "Dylan Mulvaney",
+  "summary": "American actress and TikTok creator known for her \"Days of Girlhood\" series documenting her gender transition.",
+  "fields": [
+   "influencer",
+   "acting"
+  ],
+  "roles": [
+   "tiktok creator",
+   "actress",
+   "author"
+  ],
+  "country": "US",
+  "born": "1996-12-29",
+  "date_matches": true,
+  "died": null,
+  "death_cause": null,
+  "age_at_death": null,
+  "events": [
+   {
+    "year": 2022,
+    "what": "Began the daily TikTok series \"Days of Girlhood\" and gained millions of followers"
+   },
+   {
+    "year": 2022,
+    "what": "Interviewed President Joe Biden at the White House"
+   },
+   {
+    "year": 2023,
+    "what": "A Bud Light promotion with her set off a nationwide boycott of the beer"
+   },
+   {
+    "year": 2025,
+    "what": "Published the memoir Paper Doll"
+   },
+   {
+    "year": 2026,
+    "what": "Cast as Anne Boleyn in the Broadway musical Six"
+   }
+  ],
+  "flags": [],
+  "fame": 4,
+  "checked": true,
+  "sources": [
+   "https://www.foxnews.com/media/dylan-mulvaney-calls-broadway-role-miracle-after-backlash-over-anne-boleyn-casting.print",
+   "https://www.cbsnews.com/news/dylan-mulvaney-bud-light-fallout-trans-rights"
+  ],
+  "note": ""
+ },
+ {
+  "title": "Peter Thiel",
+  "ids": [
+   268
+  ],
+  "kind": "person",
+  "known_as": "Peter Thiel",
+  "summary": "German-American billionaire investor who co-founded PayPal and Palantir and was the first outside investor in Facebook.",
+  "fields": [
+   "business",
+   "tech",
+   "finance"
+  ],
+  "roles": [
+   "venture capitalist",
+   "entrepreneur",
+   "political donor"
+  ],
+  "country": "US",
+  "born": "1967-10-11",
+  "date_matches": true,
+  "died": null,
+  "death_cause": null,
+  "age_at_death": null,
+  "events": [
+   {
+    "year": 1998,
+    "what": "Co-founded the company that became PayPal"
+   },
+   {
+    "year": 2002,
+    "what": "PayPal sold to eBay for about $1.5 billion"
+   },
+   {
+    "year": 2003,
+    "what": "Co-founded Palantir Technologies"
+   },
+   {
+    "year": 2004,
+    "what": "Became the first outside investor in Facebook"
+   },
+   {
+    "year": 2016,
+    "what": "Revealed as the funder of Hulk Hogan's lawsuit against Gawker; spoke at the Republican National Convention"
+   }
+  ],
+  "flags": [
+   "billionaire",
+   "self_made_wealth",
+   "founder"
+  ],
+  "fame": 4,
+  "checked": true,
+  "sources": [
+   "https://ballotpedia.org/Peter_Thiel",
+   "https://www.fastcompany.com/section/peter-thiel"
+  ],
+  "note": ""
+ },
+ {
+  "title": "Alan Watts",
+  "ids": [
+   129
+  ],
+  "kind": "person",
+  "known_as": "Alan Watts",
+  "summary": "British-born writer and speaker who popularized Zen Buddhism and Eastern philosophy for Western audiences.",
+  "fields": [
+   "writing",
+   "spirituality"
+  ],
+  "roles": [
+   "writer",
+   "speaker",
+   "philosopher"
+  ],
+  "country": "US",
+  "born": "1915-01-06",
+  "date_matches": true,
+  "died": "1973-11-16",
+  "death_cause": "natural",
+  "age_at_death": 58,
+  "events": [
+   {
+    "year": 1936,
+    "what": "Published The Spirit of Zen"
+   },
+   {
+    "year": 1938,
+    "what": "Moved from England to the United States"
+   },
+   {
+    "year": 1945,
+    "what": "Ordained an Episcopal priest; left the ministry in 1950"
+   },
+   {
+    "year": 1957,
+    "what": "Published The Way of Zen"
+   },
+   {
+    "year": 1973,
+    "what": "Died in his sleep at his home in California"
+   }
+  ],
+  "flags": [],
+  "fame": 4,
+  "checked": true,
+  "sources": [
+   "https://www.britannica.com/biography/Alan-Watts",
+   "https://www.encyclopedia.com/science/encyclopedias-almanacs-transcripts-and-maps/watts-alan-wilson-1915-1973"
+  ],
+  "note": ""
+ },
+ {
+  "title": "Adam Savage",
+  "ids": [
+   60
+  ],
+  "kind": "person",
+  "known_as": "Adam Savage",
+  "summary": "American special effects designer and TV host, co-host of MythBusters and the face of the Tested YouTube channel.",
+  "fields": [
+   "film_tv",
+   "youtube",
+   "science"
+  ],
+  "roles": [
+   "tv host",
+   "special effects designer",
+   "maker"
+  ],
+  "country": "US",
+  "born": "1967-07-15",
+  "date_matches": true,
+  "died": null,
+  "death_cause": null,
+  "age_at_death": null,
+  "events": [
+   {
+    "year": 2003,
+    "what": "MythBusters premieres on Discovery Channel"
+   },
+   {
+    "year": 2012,
+    "what": "Joined the website Tested, later renamed Adam Savage's Tested, as its editor-in-chief"
+   },
+   {
+    "year": 2016,
+    "what": "Original MythBusters run ends"
+   },
+   {
+    "year": 2019,
+    "what": "Hosts Savage Builds"
+   }
+  ],
+  "flags": [],
+  "fame": 4,
+  "checked": true,
+  "sources": [
+   "https://wikiwand.com/en/articles/Adam_Savage",
+   "https://www.wikiwand.com/en/articles/Tested.com"
+  ],
+  "note": ""
+ },
+ {
+  "title": "MGK",
+  "ids": [
+   989,
+   988,
+   73
+  ],
+  "kind": "person",
+  "known_as": "MGK (Machine Gun Kelly)",
+  "summary": "American rapper turned pop-punk musician and actor, known for Tickets to My Downfall and a feud with Eminem.",
+  "fields": [
+   "music",
+   "rapper",
+   "acting"
+  ],
+  "roles": [
+   "rapper",
+   "singer",
+   "actor"
+  ],
+  "country": "US",
+  "born": "1990-04-22",
+  "date_matches": true,
+  "died": null,
+  "death_cause": null,
+  "age_at_death": null,
+  "events": [
+   {
+    "year": 2012,
+    "what": "Debut album Lace Up"
+   },
+   {
+    "year": 2018,
+    "what": "Diss track \"Rap Devil\" in a feud with Eminem"
+   },
+   {
+    "year": 2020,
+    "what": "Pop-punk album Tickets to My Downfall reached number one in the US"
+   },
+   {
+    "year": 2025,
+    "what": "Released the album Lost Americana"
+   }
+  ],
+  "flags": [],
+  "fame": 5,
+  "checked": true,
+  "sources": [
+   "https://www.axios.com/local/cleveland/2025/08/10/mgk-machine-gun-kelly-lost-americana-album-review",
+   "https://www.complex.com/music/a/markelibert/mgk-says-new-album-lost-americana-first-recorded-completely-sober"
+  ],
+  "note": ""
+ },
+ {
+  "title": "Bill Gates",
+  "ids": [
+   960,
+   144
+  ],
+  "kind": "person",
+  "known_as": "Bill Gates",
+  "summary": "Co-founder of Microsoft, for years the richest person in the world, later a philanthropist through the Gates Foundation.",
+  "fields": [
+   "tech",
+   "business"
+  ],
+  "roles": [
+   "software entrepreneur",
+   "philanthropist"
+  ],
+  "country": "US",
+  "born": "1955-10-28",
+  "date_matches": true,
+  "died": null,
+  "death_cause": null,
+  "age_at_death": null,
+  "events": [
+   {
+    "year": 1975,
+    "what": "Co-founded Microsoft with Paul Allen"
+   },
+   {
+    "year": 1995,
+    "what": "Windows 95 released; became the richest person in the world"
+   },
+   {
+    "year": 2000,
+    "what": "Stepped down as Microsoft CEO; started the Bill & Melinda Gates Foundation"
+   },
+   {
+    "year": 2020,
+    "what": "Left the Microsoft board"
+   },
+   {
+    "year": 2021,
+    "what": "Divorced from Melinda French Gates"
+   },
+   {
+    "year": 2026,
+    "what": "Newly released Jeffrey Epstein files brought scrutiny of his ties to Epstein; he denied wrongdoing ('I was foolish') and a review found he and foundation staff met Epstein about 30 times"
+   }
+  ],
+  "flags": [
+   "billionaire",
+   "self_made_wealth",
+   "founder",
+   "major_award",
+   "major_scandal"
+  ],
+  "fame": 5,
+  "checked": true,
+  "sources": [
+   "https://www.pbs.org/newshour/politics/what-to-know-about-bill-gates-relationship-with-jeffrey-epstein-as-he-is-interviewed-in-house-probe",
+   "https://www.bostonglobe.com/2026/07/21/business/gates-foundation-met-with-epstein-about-30-times-despite-staff-concerns-an-external-review-says/",
+   "https://aljazeera.com/news/2026/1/31/bill-gates-elon-musk-howard-lutnick-face-new-scrutiny-over-epstein-ties"
+  ],
+  "note": "The Epstein matter: he has not been accused of a crime by Epstein's victims, and the foundation's review found nothing illegal."
+ },
+ {
+  "title": "David Bowie",
+  "ids": [
+   933,
+   210
+  ],
+  "kind": "person",
+  "known_as": "David Bowie",
+  "summary": "English singer-songwriter and actor, one of the most influential musicians of the 20th century.",
+  "fields": [
+   "music",
+   "acting"
+  ],
+  "roles": [
+   "singer",
+   "songwriter",
+   "actor"
+  ],
+  "country": "GB",
+  "born": "1947-01-08",
+  "date_matches": true,
+  "died": "2016-01-10",
+  "death_cause": "illness",
+  "age_at_death": 69,
+  "events": [
+   {
+    "year": 1969,
+    "what": "First hit with \"Space Oddity\""
+   },
+   {
+    "year": 1972,
+    "what": "Broke through with the Ziggy Stardust album and persona"
+   },
+   {
+    "year": 1983,
+    "what": "Biggest commercial success with Let's Dance"
+   },
+   {
+    "year": 1996,
+    "what": "Inducted into the Rock and Roll Hall of Fame"
+   },
+   {
+    "year": 2016,
+    "what": "Released Blackstar and died of liver cancer two days later"
+   }
+  ],
+  "flags": [
+   "major_award",
+   "addiction_public"
+  ],
+  "fame": 5,
+  "checked": true,
+  "sources": [
+   "https://en.wikipedia.org/wiki/Death_of_David_Bowie",
+   "https://www.npr.org/sections/thetwo-way/2016/01/11/462625874/rock-icon-david-bowie-dead-at-69"
+  ],
+  "note": ""
+ },
+ {
+  "title": "Baba Vanga",
+  "ids": [
+   876,
+   384
+  ],
+  "kind": "person",
+  "known_as": "Baba Vanga",
+  "summary": "Blind Bulgarian mystic and healer famous for her claimed clairvoyance and prophecies.",
+  "fields": [
+   "spirituality",
+   "occult"
+  ],
+  "roles": [
+   "mystic",
+   "clairvoyant",
+   "healer"
+  ],
+  "country": "BG",
+  "born": "1911-10-03",
+  "date_matches": true,
+  "died": "1996-08-11",
+  "death_cause": "illness",
+  "age_at_death": 84,
+  "events": [
+   {
+    "year": 1923,
+    "what": "Lost her sight as a child after being caught in a storm"
+   },
+   {
+    "year": 1941,
+    "what": "Became widely known in Bulgaria as a seer during the Second World War"
+   },
+   {
+    "year": 1967,
+    "what": "Put on the Bulgarian state payroll as a seer"
+   },
+   {
+    "year": 1994,
+    "what": "A church she financed was consecrated at Rupite"
+   },
+   {
+    "year": 1996,
+    "what": "Died in Sofia"
+   }
+  ],
+  "flags": [],
+  "fame": 5,
+  "checked": true,
+  "sources": [
+   "https://www.encyclopedia.com/women/encyclopedias-almanacs-transcripts-and-maps/gushterova-vangelia-1911-1996",
+   "https://www.wikiwand.com/en/articles/Baba_Vanga"
+  ],
+  "note": "Usually listed under her married name, Vangeliya Pandeva Gushterova; Surcheva is the birth surname. Birth and death dates confirmed by the search (cause: breast cancer)."
+ },
+ {
+  "title": "Lady Gaga",
+  "ids": [
+   843,
+   510
+  ],
+  "kind": "person",
+  "known_as": "Lady Gaga",
+  "summary": "American pop singer, songwriter and actress, one of the best-selling music artists in the world.",
+  "fields": [
+   "music",
+   "acting"
+  ],
+  "roles": [
+   "singer",
+   "songwriter",
+   "actress"
+  ],
+  "country": "US",
+  "born": "1986-03-28",
+  "date_matches": true,
+  "died": null,
+  "death_cause": null,
+  "age_at_death": null,
+  "events": [
+   {
+    "year": 2008,
+    "what": "Debut album The Fame with \"Just Dance\" and \"Poker Face\""
+   },
+   {
+    "year": 2011,
+    "what": "Album Born This Way debuted at number 1"
+   },
+   {
+    "year": 2017,
+    "what": "Headlined the Super Bowl halftime show"
+   },
+   {
+    "year": 2018,
+    "what": "Starred in A Star Is Born"
+   },
+   {
+    "year": 2019,
+    "what": "Won the Academy Award for Best Original Song for \"Shallow\""
+   },
+   {
+    "year": 2025,
+    "what": "Released the album Mayhem"
+   }
+  ],
+  "flags": [
+   "major_award"
+  ],
+  "fame": 5,
+  "checked": true,
+  "sources": [
+   "https://www.rollingstone.com/music/music-news/lady-gaga-2026-grammys-performance-1235507597/",
+   "https://www.aol.com/articles/lady-gaga-wins-best-pop-030329505.html"
+  ],
+  "note": "2026 (not added to the six events): Mayhem won the Grammy for Best Pop Vocal Album at the 68th Grammy Awards."
+ },
+ {
+  "title": "Jeff Bezos",
+  "ids": [
+   803,
+   627
+  ],
+  "kind": "person",
+  "known_as": "Jeff Bezos",
+  "summary": "Founder of Amazon and the space company Blue Origin, owner of The Washington Post, one of the richest people in the world.",
+  "fields": [
+   "business",
+   "tech"
+  ],
+  "roles": [
+   "entrepreneur",
+   "amazon founder",
+   "investor"
+  ],
+  "country": "US",
+  "born": "1964-01-12",
+  "date_matches": true,
+  "died": null,
+  "death_cause": null,
+  "age_at_death": null,
+  "events": [
+   {
+    "year": 1994,
+    "what": "Founded Amazon"
+   },
+   {
+    "year": 2000,
+    "what": "Founded Blue Origin"
+   },
+   {
+    "year": 2013,
+    "what": "Bought The Washington Post"
+   },
+   {
+    "year": 2019,
+    "what": "Divorce from MacKenzie Scott announced"
+   },
+   {
+    "year": 2021,
+    "what": "Stepped down as Amazon CEO and flew to space on Blue Origin's first crewed flight"
+   },
+   {
+    "year": 2025,
+    "what": "Married Lauren Sánchez in Venice amid local protests"
+   }
+  ],
+  "flags": [
+   "billionaire",
+   "self_made_wealth",
+   "founder"
+  ],
+  "fame": 5,
+  "checked": true,
+  "sources": [
+   "https://www.newsweek.com/topic/jeff-bezos",
+   "https://www.fastcompany.com/section/jeff-bezos"
+  ],
+  "note": ""
+ },
+ {
+  "title": "Democrat 17",
+  "ids": [
+   749
+  ],
+  "kind": "group",
+  "known_as": "Democratic Party (United States)",
+  "summary": "One of the two major political parties of the United States, founded in 1828 around Andrew Jackson.",
+  "fields": [
+   "politics"
+  ],
+  "roles": [
+   "political party"
+  ],
+  "country": "US",
+  "born": "1828-01-08",
+  "date_matches": true,
+  "died": null,
+  "death_cause": null,
+  "age_at_death": null,
+  "events": [
+   {
+    "year": 1828,
+    "what": "Founded; Andrew Jackson elected president"
+   }
+  ],
+  "flags": [],
+  "fame": 5,
+  "checked": true,
+  "sources": [
+   "https://en.wikipedia.org/wiki/Democratic_Party_(United_States)",
+   "https://www.history.com/topics/us-government/democratic-party"
+  ],
+  "note": "Taken to be the US Democratic Party from the tag and the 1828-01-08 founding date; what the '17' in the title means is not known."
+ },
+ {
+  "title": "Jeffrey Dahmer",
+  "ids": [
+   698
+  ],
+  "kind": "person",
+  "known_as": "Jeffrey Dahmer",
+  "summary": "American serial killer who murdered 17 men and boys between 1978 and 1991, mostly in Milwaukee.",
+  "fields": [
+   "crime"
+  ],
+  "roles": [
+   "serial killer"
+  ],
+  "country": "US",
+  "born": "1960-05-21",
+  "date_matches": true,
+  "died": "1994-11-28",
+  "death_cause": "homicide",
+  "age_at_death": 34,
+  "events": [
+   {
+    "year": 1978,
+    "what": "Committed his first murder in Ohio"
+   },
+   {
+    "year": 1979,
+    "what": "Enlisted in the US Army; discharged in 1981"
+   },
+   {
+    "year": 1991,
+    "what": "Arrested in Milwaukee; confessed to 17 killings"
+   },
+   {
+    "year": 1992,
+    "what": "Convicted and sentenced to consecutive life terms"
+   },
+   {
+    "year": 1994,
+    "what": "Beaten to death by a fellow inmate in prison"
+   }
+  ],
+  "flags": [
+   "convicted_crime",
+   "violent_crime",
+   "killed_someone",
+   "prison",
+   "died_young",
+   "murdered",
+   "military_service"
+  ],
+  "fame": 5,
+  "checked": true,
+  "sources": [
+   "https://www.britannica.com/biography/Jeffrey-Dahmer",
+   "https://www.history.com/this-day-in-history/jeffrey-dahmer-murdered-in-prison"
+  ],
+  "note": ""
+ },
+ {
+  "title": "Democratic Party",
+  "ids": [
+   648,
+   440
+  ],
+  "kind": "group",
+  "known_as": "Democratic Party",
+  "summary": "One of the two major political parties of the United States and the oldest active party in the world, founded in 1828.",
+  "fields": [
+   "politics"
+  ],
+  "roles": [
+   "political party"
+  ],
+  "country": "US",
+  "born": "1828-01-08",
+  "date_matches": true,
+  "died": null,
+  "death_cause": null,
+  "age_at_death": null,
+  "events": [
+   {
+    "year": 1828,
+    "what": "Founded by supporters of Andrew Jackson, who won the presidency that year"
+   }
+  ],
+  "flags": [],
+  "fame": 5,
+  "checked": true,
+  "sources": [
+   "https://en.wikipedia.org/wiki/Democratic_Party_(United_States)",
+   "https://en.wikipedia.org/wiki/History_of_the_Democratic_Party_(United_States)"
+  ],
+  "note": "8 January 1828 is the commonly cited founding date. The owner's tags on these charts include both \"Democrat\" and \"Republican\"."
+ },
+ {
+  "title": "Michael Jackson",
+  "ids": [
+   558,
+   365,
+   72
+  ],
+  "kind": "person",
+  "known_as": "Michael Jackson",
+  "summary": "American singer, songwriter and dancer, the \"King of Pop\", whose album Thriller is the best-selling of all time.",
+  "fields": [
+   "music"
+  ],
+  "roles": [
+   "singer",
+   "songwriter",
+   "dancer"
+  ],
+  "country": "US",
+  "born": "1958-08-29",
+  "date_matches": true,
+  "died": "2009-06-25",
+  "death_cause": "overdose",
+  "age_at_death": 50,
+  "events": [
+   {
+    "year": 1969,
+    "what": "Rose to fame as a child with the Jackson 5"
+   },
+   {
+    "year": 1982,
+    "what": "Released Thriller, the best-selling album ever"
+   },
+   {
+    "year": 1993,
+    "what": "Accused of child sexual abuse; civil case settled in 1994, no charges"
+   },
+   {
+    "year": 2003,
+    "what": "Charged with child molestation"
+   },
+   {
+    "year": 2005,
+    "what": "Acquitted on all counts at trial"
+   },
+   {
+    "year": 2009,
+    "what": "Died of acute propofol intoxication; ruled a homicide, his doctor convicted of involuntary manslaughter in 2011"
+   }
+  ],
+  "flags": [
+   "child_star",
+   "major_award",
+   "major_scandal",
+   "charged_crime",
+   "overdose"
+  ],
+  "fame": 5,
+  "checked": true,
+  "sources": [
+   "https://www.hollywoodreporter.com/movies/movie-news/michael-jackson-biopic-spring-2026-release-1236327611",
+   "https://www.thewrap.com/michael-jackson-biopic-april-release-date/"
+  ],
+  "note": "Death cause: a drug overdose given by his doctor; the coroner ruled it a homicide, so \"homicide\" also fits. The estate-backed biopic Michael was set for release on 24 April 2026 (the search did not show the opening itself)."
+ },
+ {
+  "title": "Macaulay Culkin",
+  "ids": [
+   514
+  ],
+  "kind": "person",
+  "known_as": "Macaulay Culkin",
+  "summary": "American actor who became one of the most famous child stars ever as Kevin in Home Alone.",
+  "fields": [
+   "acting",
+   "film_tv"
+  ],
+  "roles": [
+   "actor"
+  ],
+  "country": "US",
+  "born": "1980-08-26",
+  "date_matches": true,
+  "died": null,
+  "death_cause": null,
+  "age_at_death": null,
+  "events": [
+   {
+    "year": 1990,
+    "what": "Starred in Home Alone, a worldwide box office hit"
+   },
+   {
+    "year": 1994,
+    "what": "Stepped away from acting after Richie Rich"
+   },
+   {
+    "year": 2004,
+    "what": "Arrested in Oklahoma City on drug possession charges"
+   },
+   {
+    "year": 2023,
+    "what": "Received a star on the Hollywood Walk of Fame"
+   },
+   {
+    "year": 2026,
+    "what": "Presented at the Golden Globes for the first time in 35 years; confirmed a new Home Alone sequel"
+   }
+  ],
+  "flags": [
+   "child_star",
+   "charged_crime"
+  ],
+  "fame": 5,
+  "checked": true,
+  "sources": [
+   "https://www.nbcnewyork.com/entertainment/entertainment-news/macaulay-culkin-returns-to-golden-globes-for-first-time-in-35-years/6442433/",
+   "https://www.scrippsnews.com/entertainment/more-than-3-decades-later-macaulay-culkin-confirms-home-alone-sequel"
+  ],
+  "note": ""
+ },
+ {
+  "title": "Hawaii",
+  "ids": [
+   471
+  ],
+  "kind": "place",
+  "known_as": "Hawaii",
+  "summary": "Pacific island state of the United States, admitted as the 50th state on August 21, 1959.",
+  "fields": [
+   "other"
+  ],
+  "roles": [
+   "us state"
+  ],
+  "country": "US",
+  "born": "1959-08-21",
+  "date_matches": true,
+  "died": null,
+  "death_cause": null,
+  "age_at_death": null,
+  "events": [
+   {
+    "year": 1893,
+    "what": "Kingdom of Hawaii overthrown"
+   },
+   {
+    "year": 1898,
+    "what": "Annexed by the United States"
+   },
+   {
+    "year": 1941,
+    "what": "Attack on Pearl Harbor"
+   },
+   {
+    "year": 1959,
+    "what": "Became the 50th US state"
+   },
+   {
+    "year": 2023,
+    "what": "Maui wildfires destroyed Lahaina"
+   }
+  ],
+  "flags": [],
+  "fame": 5,
+  "checked": true,
+  "sources": [
+   "https://www.archives.gov/legislative/features/hawaii/index.html",
+   "https://www.history.com/this-day-in-history/august-21/hawaii-becomes-50th-state"
+  ],
+  "note": ""
+ },
+ {
+  "title": "Ohio",
+  "ids": [
+   413,
+   412
+  ],
+  "kind": "place",
+  "known_as": "Ohio",
+  "summary": "US state in the Midwest, the 17th state admitted to the Union.",
+  "fields": [
+   "other"
+  ],
+  "roles": [
+   "us state"
+  ],
+  "country": "US",
+  "born": "1803-03-01",
+  "date_matches": false,
+  "died": null,
+  "death_cause": null,
+  "age_at_death": null,
+  "events": [
+   {
+    "year": 1803,
+    "what": "Congress approved Ohio's constitution and boundaries (19 February); statehood dated 1 March 1803"
+   },
+   {
+    "year": 1953,
+    "what": "Congress formally declared 1 March 1803 as the date of admission, retroactively"
+   }
+  ],
+  "flags": [],
+  "fame": 5,
+  "checked": true,
+  "sources": [
+   "https://www.britannica.com/place/list-of-US-states-by-date-of-admission-to-the-Union-2130026",
+   "https://www.everycrsreport.com/files/2026-01-06_R47747_3953c5c92f2090c240242b5d4ddff8c6863ca1cd.html"
+  ],
+  "note": "The batch date, 19 February 1803, is the day of an act of Congress about Ohio (the search describes it as extending federal law to the new state; the first pass called it the act approving the constitution). Neither 1803 act set a statehood date; Congress fixed 1 March 1803 as the official date in 1953. Both dates are used."
+ },
+ {
+  "title": "Nvidia",
+  "ids": [
+   388
+  ],
+  "kind": "company",
+  "known_as": "Nvidia",
+  "summary": "American chip maker whose graphics processors became the main hardware for artificial intelligence, making it one of the most valuable companies in the world.",
+  "fields": [
+   "tech",
+   "business"
+  ],
+  "roles": [
+   "chip maker"
+  ],
+  "country": "US",
+  "born": "1993-04-05",
+  "date_matches": true,
+  "died": null,
+  "death_cause": null,
+  "age_at_death": null,
+  "events": [
+   {
+    "year": 1993,
+    "what": "Founded by Jensen Huang, Chris Malachowsky and Curtis Priem"
+   },
+   {
+    "year": 1999,
+    "what": "Went public and released the GeForce 256 graphics processor"
+   },
+   {
+    "year": 2023,
+    "what": "Market value passed one trillion dollars on demand for AI chips"
+   },
+   {
+    "year": 2025,
+    "what": "First company to pass four trillion dollars in market value"
+   },
+   {
+    "year": 2025,
+    "what": "First company to pass five trillion dollars in market value (29 October)"
+   }
+  ],
+  "flags": [
+   "founder"
+  ],
+  "fame": 5,
+  "checked": true,
+  "sources": [
+   "https://fortune.com/2025/10/29/nvidia-first-5-trillion-company-ceo-jensen-huang-500-billion-revenue-blackwell-rubin-gpus-china/?source_type=web",
+   "https://www.zacks.com/stock/news/2783266/nvidia-hits-5t-market-cap-mark-can-the-stock-sustain-momentum"
+  ],
+  "note": ""
+ },
+ {
+  "title": "Sacha Baron Cohen",
+  "ids": [
+   321
+  ],
+  "kind": "person",
+  "known_as": "Sacha Baron Cohen",
+  "summary": "British comedian and actor who created the satirical characters Ali G, Borat and Brüno.",
+  "fields": [
+   "comedy",
+   "acting",
+   "film_tv"
+  ],
+  "roles": [
+   "comedian",
+   "actor",
+   "writer"
+  ],
+  "country": "GB",
+  "born": "1971-10-13",
+  "date_matches": true,
+  "died": null,
+  "death_cause": null,
+  "age_at_death": null,
+  "events": [
+   {
+    "year": 2000,
+    "what": "Da Ali G Show premiered on Channel 4"
+   },
+   {
+    "year": 2006,
+    "what": "Borat became a worldwide hit; Golden Globe for Best Actor"
+   },
+   {
+    "year": 2020,
+    "what": "Released Borat Subsequent Moviefilm and starred in The Trial of the Chicago 7"
+   },
+   {
+    "year": 2024,
+    "what": "Announced his divorce from Isla Fisher after 14 years of marriage"
+   }
+  ],
+  "flags": [
+   "major_award"
+  ],
+  "fame": 5,
+  "checked": true,
+  "sources": [
+   "https://www.nbcnews.com/news/amp/rcna146625",
+   "https://www.goodmorningamerica.com/culture/story/isla-fisher-sacha-baron-cohen-announce-filed-divorce-108902106"
+  ],
+  "note": ""
+ },
+ {
+  "title": "Bruce Jenner",
+  "ids": [
+   266
+  ],
+  "kind": "person",
+  "known_as": "Caitlyn Jenner",
+  "summary": "American Olympic decathlon champion of 1976 and reality television personality from Keeping Up with the Kardashians.",
+  "fields": [
+   "sports",
+   "film_tv",
+   "politics"
+  ],
+  "roles": [
+   "decathlete",
+   "reality tv personality",
+   "political candidate"
+  ],
+  "country": "US",
+  "born": "1949-10-28",
+  "date_matches": true,
+  "died": null,
+  "death_cause": null,
+  "age_at_death": null,
+  "events": [
+   {
+    "year": 1976,
+    "what": "Won Olympic gold in the decathlon in Montreal with a world record"
+   },
+   {
+    "year": 2007,
+    "what": "Keeping Up with the Kardashians began"
+   },
+   {
+    "year": 2015,
+    "what": "Involved in a fatal multi-car crash in Malibu; no criminal charges were filed"
+   },
+   {
+    "year": 2015,
+    "what": "Publicly took the name Caitlyn Jenner; docuseries I Am Cait aired"
+   },
+   {
+    "year": 2021,
+    "what": "Ran for governor of California in the recall election and lost"
+   },
+   {
+    "year": 2022,
+    "what": "Joined Fox News as a contributor"
+   }
+  ],
+  "flags": [
+   "major_award"
+  ],
+  "fame": 5,
+  "checked": true,
+  "sources": [
+   "https://www.foxnews.com/person/j/caitlyn-jenner",
+   "https://www.yahoo.com/entertainment/caitlyn-jenner-joins-fox-news-160110902.html"
+  ],
+  "note": "The chart is under the birth name William Bruce Jenner; publicly known as Caitlyn Jenner since 2015."
+ },
+ {
+  "title": "Prince",
+  "ids": [
+   179,
+   71
+  ],
+  "kind": "person",
+  "known_as": "Prince",
+  "summary": "American singer, songwriter and multi-instrumentalist, one of the best-selling musicians ever, known for Purple Rain.",
+  "fields": [
+   "music",
+   "acting"
+  ],
+  "roles": [
+   "singer",
+   "songwriter",
+   "guitarist",
+   "producer"
+  ],
+  "country": "US",
+  "born": "1958-06-07",
+  "date_matches": true,
+  "died": "2016-04-21",
+  "death_cause": "overdose",
+  "age_at_death": 57,
+  "events": [
+   {
+    "year": 1978,
+    "what": "Released his first album, For You"
+   },
+   {
+    "year": 1984,
+    "what": "Purple Rain album and film made him a worldwide star"
+   },
+   {
+    "year": 1993,
+    "what": "Changed his name to a symbol during a dispute with Warner Bros."
+   },
+   {
+    "year": 2004,
+    "what": "Inducted into the Rock and Roll Hall of Fame"
+   },
+   {
+    "year": 2007,
+    "what": "Played the Super Bowl halftime show"
+   },
+   {
+    "year": 2016,
+    "what": "Died of an accidental fentanyl overdose at Paisley Park"
+   }
+  ],
+  "flags": [
+   "overdose",
+   "major_award"
+  ],
+  "fame": 5,
+  "checked": true,
+  "sources": [
+   "https://www.npr.org/2016/06/03/480564725/autopsy-report-prince-died-of-accidental-overdose",
+   "https://www.history.com/this-day-in-history/april-21/music-legend-prince-dies"
+  ],
+  "note": ""
+ },
+ {
+  "title": "Jared Leto",
+  "ids": [
+   91
+  ],
+  "kind": "person",
+  "known_as": "Jared Leto",
+  "summary": "American actor and lead singer of Thirty Seconds to Mars; won an Oscar for Dallas Buyers Club.",
+  "fields": [
+   "acting",
+   "music"
+  ],
+  "roles": [
+   "actor",
+   "singer"
+  ],
+  "country": "US",
+  "born": "1971-12-26",
+  "date_matches": true,
+  "died": null,
+  "death_cause": null,
+  "age_at_death": null,
+  "events": [
+   {
+    "year": 1994,
+    "what": "Broke through in the TV series My So-Called Life"
+   },
+   {
+    "year": 1998,
+    "what": "Formed the band Thirty Seconds to Mars"
+   },
+   {
+    "year": 2000,
+    "what": "Starred in Requiem for a Dream"
+   },
+   {
+    "year": 2014,
+    "what": "Won the Academy Award for Best Supporting Actor for Dallas Buyers Club"
+   },
+   {
+    "year": 2025,
+    "what": "Accused of sexual misconduct by nine women in an Air Mail report; he denied it"
+   },
+   {
+    "year": 2025,
+    "what": "Starred in Disney's Tron: Ares, released months after the allegations"
+   }
+  ],
+  "flags": [
+   "major_award"
+  ],
+  "fame": 5,
+  "checked": true,
+  "sources": [
+   "https://au.variety.com/2025/film/news/jared-leto-sexual-misconduct-allegations-tron-ares-23666",
+   "https://www.fox13news.com/news/jared-leto-accused-sexual-misconduct-teen-girls-report-says"
+  ],
+  "note": "The allegations: no criminal charges or civil suits were reported; he denied them all."
+ }
+]
