@@ -48,7 +48,7 @@
     'screen.home': 'Home Screen', 'screen.chart': 'Chart Viewer', 'screen.settings': 'Settings', 'settings.search': 'Settings: search', 'settings.look': 'Settings: change the look', 'screen.quick': 'Quick Chart',
     'screen.tags': 'All Tags', 'screen.upload': 'Upload Screenshots', 'screen.import': 'Import Tags', 'screen.status': 'Status and backup',
     'viewer.add_tag': 'Add a tag to a chart', 'quick.save': 'Save a quick chart', 'quick.full_screen': 'Quick Chart full screen',
-    'quick.year_rows': 'Year Rows and Day Vibrations', 'rows.on_date': 'Year Rows: pick a date', 'rows.life_event': 'Year Rows: a life event tapped', 'rows.meaning': 'Year Rows: tap a number for its meaning', 'quick.show_parts': 'Show and Hide Parts', 'quick.augment': 'Augmentation On or Off', 'status.backup': 'Back up now', 'status.logout': 'Log out',
+    'quick.year_rows': 'Year Rows and Day Vibrations', 'rows.on_date': 'Year Rows: pick a date', 'rows.life_event': 'Year Rows: a life event tapped', 'rows.day_charts': 'Year Rows: charts of a date opened', 'rows.day_open': 'Year Rows: Day Vibrations opened', 'rows.meaning': 'Year Rows: tap a number for its meaning', 'quick.show_parts': 'Show and Hide Parts', 'quick.augment': 'Augmentation On or Off', 'status.backup': 'Back up now', 'status.logout': 'Log out',
     'screen.position': 'Search by Position', 'home.quick': 'Home → Quick Chart', 'home.recent_all': 'Home → Recently Opened: Show All', 'app.back_to_start': 'Back to the home screen after a while away', 'home.position': 'Home → Search by Position', 'viewer.fix_inputs': 'Fix a chart\'s name or date', 'status.recompute': 'Recompute chart numbers',
     'viewer.show_screenshot': 'See the original screenshot', 'viewer.show_drawn': 'Back to the drawn chart', 'viewer.name_tap': 'Tap a name on a chart', 'viewer.year_rows': 'Year Rows from a chart',
     'position.add_more': 'Tap + Another number', 'reading.show_number': 'Most Often → ring a number on the chart', 'viewer.whole_pyramid': 'Whole Name Pyramid from a chart', 'viewer.share': 'Share Picture from a chart', 'quick.share': 'Share Picture from the Quick Chart', 'quick.whole_pyramid': 'Whole Name Pyramid from the Quick Chart',
@@ -935,12 +935,8 @@
     // chart's own name and date; the same popup as the Quick Chart's. Needs the whole birth date.
     $rows.onclick = () => {
       $menu.classList.add('hidden');
-      const inp = img.inputs;
-      if (!inp || !(inp.day && inp.month && inp.year)) { toast('This chart has no full birth date yet. Swipe up, tap More, then Edit Name and Date.', true); return; }
       count('viewer.year_rows');
-      const open = (events) => openForecast({ day: inp.day, month: inp.month, year: inp.year, name: inp.name || '', augment: true }, { events });
-      // A known person's life events go beside the rows; without them (a friend, or the server not answering) the popup is as before.
-      api(`/api/images/${img.id}/person`).then((r) => open((r.person && r.person.events) || []), () => open([]));
+      yearRowsFor(img);
     };
     // The pyramid of every name run together, from the chart's own name (also a button in the sheet).
     const wholePyramid = () => {
@@ -2377,114 +2373,123 @@
       cell(p.main, `ps num ${now}${c('ps.main')}`, plain, p.vertical), cell(p.aura, `ps aura ${now}${c('ps.aura')}`), cell(p.shadow, `ps ${now}${c('ps.shadow')}`, plain, p.verticalShadow)]; };
     return h('div', { class: 'yrows' }, ...head(), ...rows.flatMap((x, i) => {
       const m = mark ? mark(x, i) || '' : '', n = typeof m === 'string' ? m : m.row || '', hit = typeof m === 'string' ? [] : m.cells || [];
-      return [h('div', { class: `ydate ${n}` }, /\bnow\b/.test(n) ? h('i', { class: 'nowtag' }, /\bevrow\b/.test(n) ? 'Event' : 'Now') : null, h('b', {}, label(x)), h('span', {}, FORMULA_WORDS[x.source])), ...six(x, n, hit, i)]; }));
+      return [h('div', { class: `ydate ${n}` }, /\bnow\b/.test(n) ? h('i', { class: 'nowtag' }, /\bevrow\b/.test(n) ? 'Event' : /\bdaterow\b/.test(n) ? 'Date' : 'Now') : null, h('b', {}, label(x)), h('span', {}, FORMULA_WORDS[x.source])), ...six(x, n, hit, i)]; }));
   }
   // Life events (owner 2026-12-04): a known person's turning points beside their year rows. A dated event moves the whole
   // popup to its day (period, year row, day rows); a month-only one marks the rows of that month; a year-only one opens the year.
   const evDate = (ev) => { const m = /^(\d{4})-(\d{2})(?:-(\d{2}))?$/.exec(ev.date || ''); return m ? { y: Number(m[1]), m: Number(m[2]), d: m[3] ? Number(m[3]) : null } : { y: ev.year, m: null, d: null }; };
   const evLabel = (ev) => { const t = evDate(ev); return t.d ? `${MON[t.m - 1]} ${t.d}, ${t.y}` : t.m ? `${MON[t.m - 1]} ${t.y}` : String(t.y || ''); };
+  // Year Rows for a vault chart: its own name and date, the person's life events beside the rows (none for a friend, or
+  // when the server does not answer), and, from a tapped life event, straight to that moment.
+  function yearRowsFor(img, event = null) {
+    const inp = img && img.inputs;
+    if (!inp || !(inp.day && inp.month && inp.year)) { toast('This chart has no full birth date yet. Swipe up, tap More, then Edit Name and Date.', true); return; }
+    const open = (events) => openForecast({ day: inp.day, month: inp.month, year: inp.year, name: inp.name || '', augment: true }, { events, event });
+    api(`/api/images/${img.id}/person`).then((r) => open((r.person && r.person.events) || []), () => open([]));
+  }
   function openForecast(input, opts = {}) {
     const e = Numeroscope.essence(input.day, input.month, input.year);
     if (!(e.day && e.month && e.year)) { toast('Type the whole birth date first: day, month and year.', true); return; }
     const birthYear = Number(input.year);
     const now = nowIn(TZ);
     let year = Math.max(now.y, birthYear);
-    let date = { y: now.y, m: now.m, d: now.d };
+    let date = { y: now.y, m: now.m, d: now.d }; // the day the year rows and day vibrations are marked at
     const close = () => { $pop.remove(); untrackOverlay($pop); document.body.classList.remove('noscroll'); window.removeEventListener('keydown', keys); };
     const keys = (ev) => { if (ev.key === 'Escape') close(); };
-    const $periods = h('div', { class: 'periods' }), $yearTitle = h('div', { class: 'wlabel' }), $yearNote = h('p', { class: 'muted small ynote' }), $year = h('div', {});
-    const $dayTitle = h('div', { class: 'wlabel' }), $dayNote = h('p', { class: 'muted small ynote', style: 'padding:0 2px 6px' }), $day = h('div', {});
-    const $date = h('input', { type: 'date', class: 'datebox', value: `${date.y}-${String(date.m).padStart(2, '0')}-${String(date.d).padStart(2, '0')}` });
-    // On a Date (owner 2026-11-07): any date, past or coming, moves the whole popup there: the destiny period, the
-    // year row the date falls in (marked) and the day vibrations, with one summary line of what the person was in.
-    const $onDate = h('div', { class: 'ondate' });
+    const iso = (d) => `${d.y}-${String(d.m).padStart(2, '0')}-${String(d.d).padStart(2, '0')}`;
     const longDay = (d) => `${MON[d.m - 1]} ${d.d}, ${d.y}`;
+    const ageOn = (d) => d.y - birthYear - (d.m < e.month.sum || (d.m === e.month.sum && (d.d || 31) < e.day.sum) ? 1 : 0);
+    const periods = Numeroscope.destinyPeriods(birthYear, 12);
+    const periodOf = (y) => periods.find((p) => y >= p.start && y <= p.end);
+    const planet = (p) => (window.DestinyWords && DestinyWords.periods[p.number] ? DestinyWords.periods[p.number].planet : '');
+    // The drawn charts of a date (the same as Today's full-screen day), opened over this popup.
+    const dayCharts = (d) => { if (toolsUi && toolsUi.dayFull) { count('rows.day_charts'); toolsUi.dayFull({ y: d.y, m: d.m, d: d.d }); } };
     const inRow = (x, d) => (d.m > x.month || (d.m === x.month && d.d >= x.day)) && (d.m < x.until.month || (d.m === x.until.month && d.d <= x.until.day));
     // A row that touches a month (an event known only to the month): it starts before the month ends and ends after it starts.
-    const inMonth = (x, y, m) => (x.month < m || x.month === m) && (x.until.month > m || x.until.month === m);
+    const inMonth = (x, m) => x.month <= m && x.until.month >= m;
+    // Life events (owner 2026-12-04, "what destiny rhythm was he in, what was the situation in the yearly rows"): a tap goes
+    // straight to the destiny period and the year rows of that moment, the row marked Event; the day's drawn charts are one tap.
     const events = (opts.events || []).filter((ev) => ev.year && ev.year >= birthYear);
-    let evPick = null; // the event tapped: its date, a month (rows of that month marked) or a year
-    const eventsOn = (d) => events.filter((ev) => { const t = evDate(ev); return t.y === d.y && t.m === d.m && t.d === d.d; });
-    const drawOnDate = () => {
-      if (date.y < birthYear || (date.y === birthYear && (date.m < e.month.sum || (date.m === e.month.sum && date.d < e.day.sum)))) { fill($onDate, h('p', { class: 'muted small', style: 'margin:0' }, `${longDay(date)} is before the birth date.`)); return; }
-      const p = Numeroscope.destinyPeriods(birthYear, 12).find((x) => date.y >= x.start && date.y <= x.end);
-      const r = Numeroscope.yearRows(input, date.y);
-      const x = r && r.rows.find((row) => inRow(row, date));
-      // A row's numbers open the same sheet as the table (read down and across); the period and the vertical keep the short one.
-      const xi = x ? r.rows.indexOf(x) : -1;
-      const num = (v, vert, plain = true, at = null) => (v ? h('button', { type: 'button', class: 'onum', onclick: () => (at ? rowSheet(r.rows, xi, at[0], at[1], yearRowLabel) : meaningSheet(v, vert)) }, plain ? rowText(v) : v.text) : h('span', { class: 'muted' }, '–'));
-      const line = (label, a, b) => h('div', { class: 'onrow' }, h('span', { class: 'muted small' }, label), ...a.flatMap((v, i) => [i ? h('span', { class: 'muted small' }, b[i]) : null, v]));
-      fill($onDate,
-        h('div', { class: 'onhead' }, longDay(date), h('span', { class: 'muted small' }, ` · age ${date.y - birthYear - (date.m < e.month.sum || (date.m === e.month.sum && date.d < e.day.sum) ? 1 : 0)}`)),
-        ...eventsOn(date).map((ev) => h('div', { class: 'onevent' }, ev.what)),
-        p ? line('Destiny period', [h('button', { type: 'button', class: 'onum', onclick: () => destinySheet(p, birthYear, date.y) }, String(p.number)), h('span', { class: 'muted small' }, `${window.DestinyWords ? DestinyWords.periods[p.number].planet : ''} · ${p.start}–${p.end}`)], ['', '']) : null,
-        x ? h('div', { class: 'muted small', style: 'margin:6px 0 2px' }, `Year row ${yearRowLabel(x)} · ${FORMULA_WORDS[x.source]}`) : null,
-        x ? line('Human self', [num(x.main, x.vertical, x.source !== 'sum', ['human', 'main']), num(x.aura, null, false, ['human', 'aura']), num(x.shadow, x.verticalShadow, x.source !== 'sum', ['human', 'shadow'])], ['', 'aura', 'shadow']) : null,
-        x && x.vertical ? line('With the two rows above', [num(x.vertical, null, false)], []) : null,
-        x ? line('Psychic self', [num(x.psyche.main, x.psyche.vertical, x.source !== 'sum', ['psychic', 'main']), num(x.psyche.aura, null, false, ['psychic', 'aura']), num(x.psyche.shadow, x.psyche.verticalShadow, x.source !== 'sum', ['psychic', 'shadow'])], ['', 'aura', 'shadow']) : null,
-        h('p', { class: 'muted small', style: 'margin:6px 0 0' }, 'Tap a number for what it means. The rows below are marked at this date.'));
+    let evPick = null;
+    const $periods = h('div', { class: 'periods' }), $yearTitle = h('div', { class: 'wlabel' }), $yearNote = h('p', { class: 'muted small ynote' }), $year = h('div', {});
+    const $evBanner = h('div', { class: 'evbanner hidden' });
+    const drawBanner = () => {
+      if (!evPick) { $evBanner.classList.add('hidden'); return; }
+      const t = evPick, p = periodOf(t.y), when = t.d ? longDay(t) : t.m ? `${MON[t.m - 1]} ${t.y}` : String(t.y);
+      $evBanner.classList.remove('hidden');
+      fill($evBanner,
+        h('div', { class: 'evb-what' }, evPick.ev.what),
+        h('div', { class: 'evb-when' }, `${when} · age ${ageOn({ y: t.y, m: t.m || 12, d: t.d })}${p ? ` · ${p.number} ${planet(p)} period` : ''}`),
+        h('div', { class: 'muted small' }, t.d ? 'The year row of that day is marked Event.' : t.m ? `Only the month is known: every row touching ${MON[t.m - 1]} is marked Event.` : 'Only the year is known: no row is marked.'),
+        t.d ? h('button', { type: 'button', class: 'btn evb-btn', onclick: () => dayCharts(t) }, `Charts of ${longDay(t)} ›`) : null,
+        h('button', { type: 'button', class: 'linkbtn', onclick: () => { evPick = null; drawEvents(); drawBanner(); drawYear(); } }, 'Clear'));
+    };
+    const $evList = h('div', { class: 'evlist' });
+    const drawEvents = () => fill($evList, ...events.map((ev) => { const t = evDate(ev), p = periodOf(t.y), on = evPick && evPick.ev === ev;
+      return h('button', { type: 'button', class: `evrowbtn ${on ? 'on' : ''}`, onclick: () => pickEvent(ev) },
+        h('b', {}, evLabel(ev)), h('span', {}, ev.what), p ? h('i', { class: 'evper' }, `${p.number} ${planet(p)}`) : null); }));
+    const pickEvent = (ev) => {
+      count('rows.life_event');
+      const t = evDate(ev); evPick = { ...t, ev };
+      year = Math.max(t.y, birthYear);
+      if (t.d) date = { y: t.y, m: t.m, d: t.d };
+      drawEvents(); drawPeriods(); drawYear(); drawBanner(); if ($dayWrap.open) drawDay();
+      $periodsCard.scrollIntoView({ behavior: 'smooth', block: 'start' });
     };
     const drawPeriods = () => {
-      const ps = Numeroscope.destinyPeriods(birthYear, 12).filter((p) => p.start <= birthYear + 99);
+      const ps = periods.filter((p) => p.start <= birthYear + 99);
       // The period shown in the rows is gold; the one today falls in says "Now". Tapping the gold one opens its words
       // (like a number on a chart: the first tap picks, the next opens); another period moves the rows there.
       const show = (p) => { year = Math.max(p.start, birthYear); drawYear(); drawPeriods(); };
       fill($periods, ...ps.map((p) => { const on = year >= p.start && year <= p.end, cur = now.y >= p.start && now.y <= p.end;
         return h('button', { type: 'button', class: `period ${on ? 'active' : ''} ${cur ? 'cur' : ''}`, onclick: () => (on ? destinySheet(p, birthYear, now.y) : show(p)) },
           cur ? h('i', { class: 'nowtag' }, 'Now') : null,
-          events.some((ev) => ev.year >= p.start && ev.year <= p.end) ? h('i', { class: 'evdot', title: 'A life event happened in this period' }) : null,
           h('b', {}, String(p.number)), h('span', {}, p.years === 1 ? String(p.start) : `${p.start}–${p.end}`), h('span', { class: 'muted' }, p.years === 1 ? `age ${p.start - birthYear}` : `age ${p.start - birthYear}–${p.end - birthYear}`)); }),
         h('p', { class: 'muted small', style: 'margin:4px 2px 0;width:100%' }, 'Tap the gold period for what it means; tap another to see its year rows.'));
     };
     const drawYear = () => {
       const r = Numeroscope.yearRows(input, year);
-      $yearTitle.textContent = `Year rows ${year}`;
+      $yearTitle.textContent = `Year Rows ${year}`;
       if (!r) { fill($year, h('p', { class: 'muted' }, 'Before the birth year.')); $yearNote.textContent = ''; return; }
       $yearNote.textContent = `Age ${r.formula.age} · ${r.formula.words}${r.hasName ? '' : ' · type a name to fill the life expression and pillar rows'}`;
-      const isNow = (x) => year === date.y && inRow(x, date);
-      const onEvent = eventsOn(date).length > 0;
-      const inPick = (x) => evPick && !evPick.d && evPick.m && evPick.y === year && inMonth(x, evPick.y, evPick.m);
-      fill($year, rowsTable(r.rows, yearRowLabel, (x) => (inPick(x) ? 'now evrow' : isNow(x) && !(evPick && !evPick.d) ? `now${onEvent ? ' evrow' : ''}` : '')));
+      const isToday = (x) => year === now.y && inRow(x, now);
+      const isEvent = (x) => evPick && evPick.y === year && (evPick.d ? inRow(x, evPick) : evPick.m ? inMonth(x, evPick.m) : false);
+      const isDate = (x) => !evPick && year === date.y && !(date.y === now.y && date.m === now.m && date.d === now.d) && inRow(x, date);
+      fill($year, rowsTable(r.rows, yearRowLabel, (x) => (isEvent(x) ? 'now evrow' : isDate(x) ? 'now daterow' : !evPick && isToday(x) ? 'now' : '')));
     };
+    // Day vibrations and charts for any date: folded, opened on a tap (owner 2026-12-04: "rarely use ... adding to the confusion").
+    const $dayTitle = h('div', { class: 'wlabel' }), $dayNote = h('p', { class: 'muted small ynote', style: 'padding:0 2px 6px' }), $day = h('div', {});
     const drawDay = () => {
       const r = Numeroscope.dayRows(input, date.y, date.m, date.d);
-      $dayTitle.textContent = `Day vibrations ${MON[date.m - 1]} ${date.d}, ${date.y}`;
+      $dayTitle.textContent = `Day Vibrations ${longDay(date)}`;
       const today = date.y === now.y && date.m === now.m && date.d === now.d;
       fill($dayNote, today ? `Now ${clock(now.minutes)} in Arizona · ` : '', r.fulfillment ? h('span', { onclick: () => meaningSheet(r.fulfillment), style: 'cursor:pointer' }, `Fulfillment number ${rowText(r.fulfillment)}`) : 'Type a name to fill the life expression row and the fulfillment number');
       fill($day, rowsTable(r.rows, (x) => span(x.from, x.until), (x) => (today && now.minutes >= x.from && now.minutes < x.until ? 'now' : '')));
     };
-    const drawAll = () => { drawYear(); drawDay(); };
-    // A new date moves everything: the year shown follows it (when it is after the birth year).
-    const setDate = (d) => { date = d; $date.value = `${date.y}-${String(date.m).padStart(2, '0')}-${String(date.d).padStart(2, '0')}`; if (date.y >= birthYear && date.y !== year) { year = date.y; drawPeriods(); } drawYear(); drawDay(); drawOnDate(); };
-    const shiftDay = (by) => { evPick = null; drawEvents(); const dt = new Date(date.y, date.m - 1, date.d + by); setDate({ y: dt.getFullYear(), m: dt.getMonth() + 1, d: dt.getDate() }); };
-    $date.addEventListener('change', () => { const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec($date.value); if (m) { count('rows.on_date'); evPick = null; drawEvents(); setDate({ y: Number(m[1]), m: Number(m[2]), d: Number(m[3]) }); } });
+    const $dayWrap = h('details', { class: 'wcard fold' }, h('summary', { onclick: () => { count('rows.day_open'); setTimeout(() => { if ($dayWrap.open) drawDay(); }); } }, 'Day Vibrations'), $dayTitle, $dayNote, $day,
+      h('p', { class: 'muted small', style: 'margin:8px 0 0' }, 'Arizona time. Nine periods of 2 h 40 min from midnight, as in the course book.'));
+    const $date = h('input', { type: 'date', class: 'datebox', value: iso(date) });
+    const pickDate = () => { const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec($date.value); if (!m) return null; return { y: Number(m[1]), m: Number(m[2]), d: Number(m[3]) }; };
+    $date.addEventListener('change', () => { const d = pickDate(); if (!d) return; count('rows.on_date'); date = d; evPick = null; if (d.y >= birthYear) year = d.y; drawEvents(); drawBanner(); drawPeriods(); drawYear(); if ($dayWrap.open) drawDay(); });
+    const $dateWrap = h('details', { class: 'wcard fold' }, h('summary', {}, 'Any Date'),
+      h('div', { class: 'row', style: 'gap:8px;align-items:center;flex-wrap:wrap' }, $date,
+        h('button', { type: 'button', class: 'btn', onclick: () => { const d = pickDate(); if (d) dayCharts(d); } }, 'Open Its Charts ›')),
+      h('p', { class: 'muted small', style: 'margin:6px 2px 0' }, 'A date also moves the destiny periods and the year rows above to it (marked Date).'));
     const name = String(input.name || '').trim();
-    const $evNote = h('p', { class: 'muted small', style: 'margin:6px 2px 0' }, 'Tap an event to see what this person was in when it happened.');
-    const $evList = h('div', { class: 'evlist' });
-    const drawEvents = () => fill($evList, ...events.map((ev) => { const t = evDate(ev), on = evPick && evPick.ev === ev;
-      return h('button', { type: 'button', class: `evrowbtn ${on ? 'on' : ''}`, onclick: () => pickEvent(ev) }, h('b', {}, evLabel(ev)), h('span', {}, ev.what), t.d ? null : h('i', { class: 'muted small' }, t.m ? 'Day not known' : 'Only the year is known')); }));
-    const pickEvent = (ev) => {
-      count('rows.life_event');
-      const t = evDate(ev); evPick = { ...t, ev };
-      if (t.d) { setDate({ y: t.y, m: t.m, d: t.d }); $evNote.textContent = 'The whole popup is at this day: the period, the year row (marked Event) and the day rows.'; }
-      else { year = Math.max(t.y, birthYear); drawPeriods(); drawYear(); $evNote.textContent = t.m ? `Only the month is known: the year rows in ${MON[t.m - 1]} ${t.y} are marked Event.` : `Only the year is known: the year rows of ${t.y} are shown below.`; }
-      drawEvents();
-      ($pop.querySelector(t.d ? '.ondate' : '.yrows') || $pop).scrollIntoView({ behavior: 'smooth', block: 'center' });
-    };
-    drawEvents();
+    const $periodsCard = h('div', { class: 'wcard' }, h('div', { class: 'wlabel' }, 'Destiny Periods'), $periods);
     const $pop = h('div', { class: 'wordpop' },
       h('div', { class: 'pagetop' }, h('button', { type: 'button', class: 'btn iconbtn', 'aria-label': 'Close', onclick: close }, '‹'), h('h1', {}, name || 'Year Rows'), h('span', { class: 'muted small' }, `${e.day.sum} ${MON[e.month.sum - 1]} ${birthYear}`)),
-      events.length ? h('div', { class: 'wcard' }, h('div', { class: 'wlabel' }, 'Life Events'), $evList, $evNote) : null,
-      h('div', { class: 'wcard' }, h('div', { class: 'wlabel' }, 'On a Date'), h('div', { class: 'row ynav' }, h('button', { type: 'button', class: 'cbtn', 'aria-label': 'Previous day', onclick: () => shiftDay(-1) }, '‹'), $date, h('button', { type: 'button', class: 'cbtn', 'aria-label': 'Next day', onclick: () => shiftDay(1) }, '›')), $onDate),
-      h('div', { class: 'wcard' }, h('div', { class: 'wlabel' }, 'Destiny Periods'), $periods),
+      events.length ? h('div', { class: 'wcard' }, h('div', { class: 'wlabel' }, 'Life Events'), $evList, h('p', { class: 'muted small', style: 'margin:6px 2px 0' }, 'Tap one: the destiny period and the year rows below go to that moment.')) : null,
+      $evBanner,
+      $periodsCard,
       h('div', { class: 'wcard' }, $yearTitle,
         h('div', { class: 'row ynav' }, h('button', { type: 'button', class: 'cbtn', 'aria-label': 'Previous year', onclick: () => { if (year > birthYear) { year--; drawYear(); drawPeriods(); } } }, '‹'), $yearNote, h('button', { type: 'button', class: 'cbtn', 'aria-label': 'Next year', onclick: () => { year++; drawYear(); drawPeriods(); } }, '›')),
         $year, h('p', { class: 'muted small', style: 'margin:8px 0 0' }, 'Tap a number for what it means; a sum also shows the two rows above it read as one number.')),
-      h('div', { class: 'wcard' }, $dayTitle,
-        $dayNote, $day,
-        h('p', { class: 'muted small', style: 'margin:8px 0 0' }, 'Arizona time. Nine periods of 2 h 40 min from midnight, as in the course book.')));
+      $dateWrap, $dayWrap);
     trackOverlay($pop, close); document.body.append($pop); document.body.classList.add('noscroll'); window.addEventListener('keydown', keys);
-    drawPeriods(); drawAll(); drawOnDate();
+    drawEvents(); drawPeriods(); drawYear();
+    // Opened from a life event elsewhere (the chart sheet's About card): go straight to it.
+    if (opts.event) { const ev = events.find((x) => x.what === opts.event.what && x.year === opts.event.year); if (ev) setTimeout(() => pickEvent(ev), 50); }
   }
 
   // ---------- status ----------
@@ -2604,7 +2609,7 @@
   // Research a Group (a category searched on the web, the charts drawn, what the group shares): research.js.
   const researchUi = window.Research ? window.Research.install({ routes, h, fill, api, toast, count, go, swap, render, pageTop, drawnChart, chartPng, holdButton, sizeControl, groupFinds, fmtN }) : null;
   if (researchUi) Object.assign(USAGE_LABELS, researchUi.USAGE_LABELS);
-  peopleUi = window.People ? window.People.install({ routes, h, fill, api, count, go, render, pageTop, fmtN }) : null;
+  peopleUi = window.People ? window.People.install({ routes, h, fill, api, count, go, render, pageTop, fmtN, openEvent: (img, ev) => yearRowsFor(img, ev) }) : null;
   if (peopleUi) Object.assign(USAGE_LABELS, peopleUi.USAGE_LABELS);
   // Search by Position: the blank chart to tap (public/positionmap.js).
   positionUi = window.PositionMap ? window.PositionMap.install({ routes, h, sv, fill, api, toast, count, go, swap, render, pageTop, fmtN, numeroscopeSvg, loadCatalog, catalog: () => catalog, numLabel, condsOf, condsQuery, positionHash, leaveFlow, afterOverlayClosed, showPositionResults, takePositionReturn, overlay: trackOverlay, overlayGone: untrackOverlay }) : null;
