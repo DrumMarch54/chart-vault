@@ -1,0 +1,31 @@
+# Reading a chart (built 2026-10-16): facts, AI reading, Ask the Vault
+
+(Moved verbatim from CLAUDE.md on 2026-12-05 to save tokens. Same force as CLAUDE.md: these are the owner's rules.)
+
+- `server/facts.js`: the rules from the Hub, free and instant (nexus, repeated numbers, unbalanced and
+  karmic numbers by position, center balance, 4-8 tension, rarity, weaving pairs; `BALANCE` is the one
+  list; `chartScores` / `rankCharts` give "worst charts" and "most influenced by N"). No AI in it.
+- `knowledge/`: the Hub as text (`knowledge/raw/`, one file per Drive doc), indexed per number and
+  topic by `tools/build-knowledge.mjs` into `knowledge/index.json` (rebuild after adding a document).
+  `server/knowledge.js`: `coreText()` (how to read) and `contextFor(values)` (the course on this chart's
+  numbers). The AI gets course words only, cited by source; never a guessed meaning.
+- `server/reading.js`: Claude Opus 5.5 writes a reading from the numbers, the facts and the course passages;
+  stored in `readings` (migration 7) with the owner's choices: Length (Short = straight to the point /
+  Normal / In Depth), Focus (Everything, Nexus, Mind and Emotion, Pain Points, Strengths, Name Chart, Psyche,
+  Career and Money, Love, Business) and a free note. Same choices again = the stored one, free; "Write
+  Again" pays for a new one; every reading is kept. The request is cache-friendly: system (style + core)
+  and the chart block are byte-stable and marked for reuse; the choices and the question come last. Questions about
+  a chart are stored under it. `server/ask.js`: Claude Haiku 5.5 answers "Ask the Vault" with tools that run
+  the app's own searches and ranks (`find_charts`, `rank_charts`, `chart_numbers`, `find_people`,
+  `show_charts`); the answer carries the ids to show. Both go through `server/ai.js`.
+- Screens: `public/reading.js` (viewer sheet "Reading", `#/ask`, Settings → `#/ai` for the key and cap,
+  the cap banner on home). Owner's cap: $8 a month; warn in the app at 80 % and at the cap. The key is
+  shown as "ends in …xxxx" only. The dev app has a FAKE model (`tools/dev-app.mjs`); `test/ai.test.js`
+  proves the key never leaks and the cap blocks. Measured 2026-10-16: a reading about 25-40 cents (about 50k tokens in,
+  mostly course passages); a question about a chart about 3 cents while cached; a vault question about a cent. Never call the model from a test or a tool.
+
+- GEMINI (owner 2026-12-05, "switch everything over to the Neon 4"): readings, questions about a chart and Ask About This go
+  through `callGemini` (Gemini 4 Neon, KIE first, Google backup). The thinking level is ONE setting for every Gemini call,
+  Settings → AI Reading → Gemini thinking level (Low / Medium / High / Extra High, default High, `gemini_effort` in
+  data/ai.json); the price before the tap adds its thinking tokens (`THINK_TOKENS`). Ask the Vault, Look Up and Research a
+  Group stay on Claude (cost ~30x on Gemini high, and their web search is Claude's); the research summary and who-fits check too.

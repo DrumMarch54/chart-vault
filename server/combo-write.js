@@ -1,6 +1,7 @@
 // "Write It" on a combination card that is not written yet (owner 2026-11-27: "in the app, I can just click something
 // and do an API call to have it interpret ... one at a time ... use Fable on medium effort"). PAID, through the one door
-// (server/ai.js callModel, kind 'card' = Claude Fable 5.2, effort medium); the price shows on the button before the tap
+// (server/ai.js callGemini, kind 'card' = Gemini 4 Neon on high since 2026-12-05, KIE first, Google as the backup; was
+// Claude Fable 5.2 on medium); the price shows on the button before the tap
 // and on the card after it, and lands in Settings → AI Reading under "Combination Cards".
 // The model gets exactly what a writing chat reads: the playbook (.brain/numerology/combinations.md), the cards the owner
 // graded (combination-cards-graded.md) and the writing brief (tools/combo-cards/BRIEF.md) as a cached system prompt, then
@@ -10,7 +11,7 @@
 // v1.1 (owner 2026-11-30): the card is written in the plain-talk style, THE READING in place of By Position and My
 // Reasoning (combinations.md "v1.1"); it can be written beside a card a chat wrote, so both can be compared.
 import fs from 'node:fs';
-import { callModel, estimate, textOf, AiError } from './ai.js';
+import { callGemini, estimate, AiError } from './ai.js';
 import { bitsFor, guideFor, shortLabel } from './meaning.js';
 import { chartLabel } from './positions.js';
 import { spotWhat } from './spot-what.js';
@@ -142,8 +143,8 @@ const isSet = (key) => key.split('|').length > 2;
 export function cardEstimate(key) {
   const set = isSet(key);
   const { user } = set ? setRequest(key) : cardRequest(key);
-  // the playbook is cached after the first card in five minutes; the first one pays for writing it
-  return Math.round((estimate('card', { inputChars: system().length * 1.25 + user.length, outputTokens: set ? 4500 + 900 * (key.split('|').length - 2) : 4500 })) * 100) / 100;
+  // measured 2026-12-05 on high: about 23k tokens in, 7-10k out (thinking included); priced at Google's rate, the dearer route
+  return Math.round((estimate('card', { inputChars: system().length * 1.25 + user.length, outputTokens: set ? 1000 + 1500 * (key.split('|').length - 2) : 1000 })) * 100) / 100;
 }
 
 let WRITING = 0; // cards being written now: the deploy waits (a restart mid-call throws the paid work away)
@@ -156,22 +157,18 @@ export async function writeCard(key, opts = {}) {
   try { return await (isSet(key) ? writeSet(key, opts) : write(key, opts)); } finally { WRITING--; }
 }
 async function ask(key, user, schema, label) {
-  const { message, usd, seconds, model } = await callModel('card', {
-    max_tokens: 16000,
-    output_config: { effort: 'medium', format: { type: 'json_schema', schema } },
-    system: [{ type: 'text', text: system(), cache_control: { type: 'ephemeral' } }],
-    messages: [{ role: 'user', content: user }],
-  }, { estimateUsd: cardEstimate(key), what: `combo card ${label || key}` });
-  if (message.stop_reason === 'refusal') throw new AiError('The AI declined to write this card. Nothing else was charged after the decline.');
+  const { text, finish, usd, seconds, model, via, effort } = await callGemini('card', { system: system(), user, schema },
+    { estimateUsd: cardEstimate(key), what: `combo card ${label || key}` });
+  if (finish === 'content_filter') throw new AiError('The AI declined to write this card.');
   let j;
-  try { j = JSON.parse(textOf(message)); } catch { throw new AiError(`The AI's answer could not be read (it was charged $${usd.toFixed(2)}). Try again.`); }
+  try { j = JSON.parse(text.replace(/^```(?:json)?\s*|\s*```$/g, '')); } catch { throw new AiError(`The AI's answer could not be read (it was charged $${usd.toFixed(2)}). Try again.`); }
   const body = {
     phrases: (j.phrases || []).filter(Boolean).slice(0, 3), reading: (j.reading || []).filter(Boolean),
     ...(j.share && j.share.title && j.share.text ? { share: { title: /Apart/.test(j.share.title) ? 'What Sets Them Apart' : 'What They Share', text: j.share.text } } : {}),
     ...(j.course && j.course.text ? { course: { about: j.course.about || '', text: j.course.text } } : {}),
     best: j.best, worst: j.worst, ...(j.made ? { made: j.made } : {}),
   };
-  return { j, body, stamp: { v: '1.1', by: 'app', model: model.label, usd, seconds, written: new Date().toISOString().slice(0, 10) } };
+  return { j, body, stamp: { v: '1.1', by: 'app', model: model.label, via, effort, usd, seconds, written: new Date().toISOString().slice(0, 10) } };
 }
 async function write(key, { label = '' } = {}) {
   const { a, b, user } = cardRequest(key);

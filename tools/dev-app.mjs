@@ -84,8 +84,17 @@ seedPeople(db, [
 
 // A FAKE AI model: the Reading section, Ask the Vault and the AI settings can be looked at without spending
 // a cent. A fake key is stored in the throwaway data folder; answers arrive after a second, like the real thing.
-const { useClientFactory, setAiSettings } = await import('../server/ai.js');
-setAiSettings({ key: 'sk-ant-dev-fake-key-0000000000000000', cap: 8 });
+const { useClientFactory, useGeminiFetch, setAiSettings } = await import('../server/ai.js');
+setAiSettings({ key: 'sk-ant-dev-fake-key-0000000000000000', kie_key: 'kie-dev-fake-key-00000000', cap: 8 });
+// Write It on a combination card: a fake Gemini answer in the schema (the real one is Gemini 4 Neon on high, paid).
+useGeminiFetch(async (url, body) => {
+  await new Promise((r) => setTimeout(r, 1000));
+  // readings, chart questions and Ask About This: plain text (the real one is Gemini 4 Neon, paid)
+  if (!body.response_format) return { status: 200, json: { choices: [{ finish_reason: 'stop', message: { content: /THE QUESTION/.test(body.messages[1].content) ? 'A fake answer from the course words [Sub-chart Guide].' : FAKE_READING } }], usage: { prompt_tokens: 42000, completion_tokens: 700, total_tokens: 50000 } } };
+  const set = !!body.response_format.json_schema.schema.properties.order;
+  const card = { phrases: ['Fake Card One', 'Fake Card Two', 'Fake Card Three'], reading: ['A fake reading, first paragraph (a).', 'Second paragraph (b).', 'Both together (a, b).'], share: { title: 'What They Share', text: 'Nothing real (a, b).' }, course: { about: '', text: '' }, best: 'Best line (a) and (b).', worst: 'Worst line (a) and (b).', ...(set ? { order: ['a', 'b', 'c'] } : { made: '', primary: 'a' }) };
+  return { status: 200, json: { choices: [{ finish_reason: 'stop', message: { content: JSON.stringify(card) } }], usage: { prompt_tokens: 23000, completion_tokens: 600, total_tokens: 32000 } } };
+});
 const FAKE_READING = '## Nexus\nThe 19/1 day vibration with the 6/6 life path makes a 16/7 nexus: the Heavenly Prince carrying the Awakening Soul [Chart Notes].\n\n## Big Picture\nEnthusiastic (19/1) magnetism (15/6) in the outer diamond, read with the 36/9 pillar: a charismatic group leader [Main Combo Guide].\n\n## Pain Points\n- 16/7 in the mind center: fear and overthinking shut the communication down [Name Numeroscope Guide].\n- 12/3 in the love aura: misunderstandings at home [Name Chart Auras].\n\n## One Sentence\nA radiant leader whose mind must learn to trust what it already knows.';
 useClientFactory(() => ({ messages: { create: async (params) => {
   await new Promise((r) => setTimeout(r, 1000));

@@ -18,11 +18,12 @@ process.env.AUTODEPLOY_LOG = path.join(tmp, 'autodeploy.log');
 const { ensureDirs } = await import('../server/config.js');
 const { openDb } = await import('../server/db.js');
 const { createApp } = await import('../server/app.js');
-const { useClientFactory, costOf, MODELS } = await import('../server/ai.js');
+const { useClientFactory, useGeminiFetch, MODELS } = await import('../server/ai.js');
 const { parseUserTagBackup, importTags } = await import('../server/import.js');
 const { setInputs } = await import('../server/positions.js');
 
 const KEY = 'sk-ant-api03-FAKEKEYFAKEKEYFAKEKEY-abcdef';
+const GKEY = 'kie-FAKEGEMINIKEYFAKEGEMINIKEY-123456';
 let server, base, cookie, db;
 const logs = [];
 // The fake model: each call takes the next answer from the script. Every request is kept for assertions.
@@ -30,6 +31,16 @@ const script = [];
 const requests = [];
 const msg = (content, stop = 'end_turn', usage = { input_tokens: 1000, output_tokens: 200 }) => ({ content, stop_reason: stop, usage, model: 'fake' });
 useClientFactory((key) => ({ messages: { create: async (params) => { requests.push({ key, params }); const next = script.shift(); if (!next) throw new Error('no scripted answer'); if (next instanceof Error) throw next; return typeof next === 'function' ? next(params) : next; } } }));
+// Readings, chart questions and Ask About This go to Gemini (owner 2026-12-05): the same script, answered in Gemini's shape.
+useGeminiFetch(async (url, body, key) => {
+  requests.push({ key, url, gem: body, system: body.messages[0].content, user: body.messages[1].content });
+  const next = script.shift();
+  if (!next) throw new Error('no scripted answer');
+  if (next instanceof Error) return { status: next.status || 500, json: { error: { message: next.message } } };
+  const text = next.content.filter((b) => b.type === 'text').map((b) => b.text).join('\n');
+  return { status: 200, json: { choices: [{ finish_reason: 'stop', message: { content: text } }], usage: { prompt_tokens: next.usage.input_tokens, completion_tokens: next.usage.output_tokens, total_tokens: next.usage.input_tokens + next.usage.output_tokens } } };
+});
+const kieUsd = (inTok, outTok) => Math.round(((inTok * 1.2 + outTok * 6) / 1e6) * 10000) / 10000;
 
 before(async () => {
   ensureDirs();
@@ -59,17 +70,19 @@ test('no key: settings say so and a reading is refused with a screen sentence', 
   let r = await json(await api('/api/ai/settings'));
   assert.equal(r.status, 200); assert.equal(r.body.key_set, false); assert.equal(r.body.cap, 8);
   r = await json(await post('/api/images/1/reading', {}));
-  assert.equal(r.status, 400); assert.match(r.body.error, /No AI key yet/);
+  assert.equal(r.status, 400); assert.match(r.body.error, /No Gemini key yet/);
 });
 
 test('the key is stored and never comes back out', async () => {
-  let r = await json(await put('/api/ai/settings', { key: KEY, cap: '8' }));
+  let r = await json(await put('/api/ai/settings', { key: KEY, kie_key: GKEY, cap: '8' }));
   assert.equal(r.status, 200); assert.equal(r.body.key_set, true); assert.equal(r.body.key_hint, KEY.slice(-4));
-  assert.ok(!JSON.stringify(r.body).includes(KEY));
+  assert.equal(r.body.kie_set, true); assert.equal(r.body.gemini_effort, 'high', 'High unless the owner picks another');
+  assert.ok(!JSON.stringify(r.body).includes(KEY)); assert.ok(!JSON.stringify(r.body).includes(GKEY));
   for (const p of ['/api/ai/settings', '/api/ai/spend', '/api/status', '/api/debug/snapshot', '/api/debug/snapshot?id=1']) {
     const t = await (await api(p)).text();
     assert.ok(!t.includes(KEY), `${p} leaks the key`);
     assert.ok(!t.includes(KEY.slice(0, 20)), `${p} leaks part of the key`);
+    assert.ok(!t.includes(GKEY), `${p} leaks the Gemini key`);
   }
   const stored = JSON.parse(fs.readFileSync(path.join(tmp, 'data', 'ai.json'), 'utf8'));
   assert.equal(stored.key, KEY);
@@ -88,21 +101,21 @@ test('a reading is written once, stored, paid once, and shown again from the sto
   assert.equal(r.status, 200, JSON.stringify(r.body));
   assert.equal(r.body.cached, false);
   assert.match(r.body.reading.text, /Nexus/);
-  assert.equal(r.body.reading.model, MODELS.reading.id);
+  assert.equal(r.body.reading.model, MODELS.text.id);
   assert.equal(r.body.reading.build, 'aitest');
-  const usd = costOf({ input_tokens: 40000, output_tokens: 600 }, MODELS.reading);
+  const usd = kieUsd(40000, 600);
   assert.equal(r.body.reading.usd, usd);
   assert.equal(r.body.spend.spent, usd);
   // the model saw the chart's numbers, the facts and the course words, and the key was used
   const req = requests.at(-1);
-  assert.equal(req.key, KEY);
-  assert.equal(req.params.model, MODELS.reading.id);
-  const chartPart = req.params.messages[0].content[0].text;
+  assert.equal(req.key, GKEY);
+  assert.equal(req.gem.model, 'gemini-4-neon'); assert.equal(req.gem.reasoning_effort, 'high');
+  const chartPart = req.user;
   assert.match(chartPart, /THE CHART/);
   assert.match(chartPart, /Peter Jensen/);
   assert.match(chartPart, /WHAT THE RULES FOUND/);
-  assert.match(req.params.messages[0].content.at(-1).text, /450 to 800 words/, 'default length is Normal');
-  assert.ok(req.params.system.some((b) => /Nexus/.test(b.text)), 'the style block names the Nexus');
+  assert.match(req.user, /450 to 800 words/, 'default length is Normal');
+  assert.match(req.system, /Nexus/, 'the style block names the Nexus');
   // second time: no call, no charge
   const calls = requests.length;
   r = await json(await post('/api/images/1/reading', {}));
@@ -110,7 +123,7 @@ test('a reading is written once, stored, paid once, and shown again from the sto
   r = await json(await api('/api/images/1/reading'));
   assert.equal(r.status, 200); assert.match(r.body.reading.text, /Nexus/); assert.ok(r.body.estimate.possible); assert.ok(r.body.estimate.usd > 0);
   const snap = await (await api('/api/debug/snapshot?id=1')).text();
-  assert.match(snap, /ai readings: reading by claude-opus-5-5 build aitest/);
+  assert.match(snap, /ai readings: reading by gemini-4-neon build aitest/);
 });
 
 test('reading options: a different length or focus is a new reading; the same choices are free', async () => {
@@ -122,13 +135,12 @@ test('reading options: a different length or focus is a new reading; the same ch
   assert.deepEqual(r.body.reading.options, { length: 'short', focus: 'pain-points', note: 'compare the 8 and the 4' });
   assert.match(r.body.reading.label, /Short · Pain Points/);
   assert.equal(r.body.readings.length, 2, 'both readings are kept');
-  const req = requests.at(-1).params;
-  const tail = req.messages[0].content.at(-1).text;
+  const req = requests.at(-1);
+  const tail = req.user.slice(req.user.indexOf('WRITE THE READING'));
   assert.match(tail, /120 to 250 words/); assert.match(tail, /pain points only/); assert.match(tail, /compare the 8 and the 4/);
-  // the chart block and the core block are marked for reuse; the options sit after them
-  assert.ok(req.messages[0].content[0].cache_control, 'chart block cached');
-  assert.ok(req.system.at(-1).cache_control, 'core block cached');
-  assert.ok(!req.system.some((b) => /pain points only/.test(b.text)), 'options never in the system part');
+  // the chart block comes first and the options last, so the start stays the same for Gemini's caching
+  assert.match(req.user, /^THE CHART/);
+  assert.doesNotMatch(req.system, /pain points only/, 'options never in the system part');
   // same choices again (note in another case): no call
   r = await json(await post('/api/images/1/reading', { length: 'short', focus: 'pain-points', note: 'Compare the 8 and the 4' }));
   assert.equal(r.body.cached, true); assert.equal(requests.length, before + 1);
@@ -143,19 +155,20 @@ test('a question about a chart is answered and stored under the reading and stor
   let r = await json(await post('/api/images/1/ask', { question: 'What does the 16 do?', length: 'deep' }));
   assert.equal(r.status, 200, JSON.stringify(r.body));
   assert.equal(r.body.answers.length, 1); assert.equal(r.body.answers[0].question, 'What does the 16 do?');
-  const req = requests.at(-1).params;
-  assert.match(req.messages[0].content.at(-1).text, /THE READING WRITTEN EARLIER/);
-  assert.match(req.messages[0].content.at(-1).text, /250 to 600 words/);
-  // the chart part of a question is byte-identical to the chart part of a reading: the API reuses it
-  const readingReq = requests.find((x) => x.params.messages[0].content.at(-1).text.startsWith('WRITE THE READING'));
-  assert.equal(req.messages[0].content[0].text, readingReq.params.messages[0].content[0].text);
+  const req = requests.at(-1);
+  assert.match(req.user, /THE READING WRITTEN EARLIER/);
+  assert.match(req.user, /250 to 600 words/);
+  // the chart part of a question is byte-identical to the chart part of a reading: Gemini can reuse it
+  const readingReq = requests.find((x) => x.user && x.user.includes('\n\nWRITE THE READING'));
+  const chart = readingReq.user.slice(0, readingReq.user.indexOf('\n\nWRITE THE READING'));
+  assert.ok(req.user.startsWith(chart + '\n\n'));
   r = await json(await post('/api/images/1/ask', { question: '' }));
   assert.equal(r.status, 400);
 });
 
 test('the cap blocks the next call and the app is warned once', async () => {
   const spent = (await json(await api('/api/ai/spend'))).body.spent;
-  await put('/api/ai/settings', { cap: String(spent) }); // cap = what is spent: reached
+  await put('/api/ai/settings', { cap: String(Math.floor(spent * 100) / 100) }); // cap = what is spent (cents): reached
   let r = await json(await post('/api/images/2/reading', {}));
   assert.equal(r.status, 400); assert.match(r.body.error, /monthly cap of \$/);
   r = await json(await api('/api/ai/spend'));
@@ -174,7 +187,8 @@ test('a model error never shows the key and reads as a sentence', async () => {
   const err = new Error(`boom with ${KEY} inside`); err.status = 500;
   script.push(err);
   const r = await json(await post('/api/images/2/reading', {}));
-  assert.equal(r.status, 400); assert.match(r.body.error, /problem on its side/);
+  assert.equal(r.status, 400); assert.match(r.body.error, /could not write it right now \(nothing was charged\)/);
+  assert.ok(!r.body.error.includes(KEY));
   const snap = await (await api('/api/debug/snapshot?scope=short')).text();
   assert.match(snap, /FAILED status 500/); assert.ok(!snap.includes(KEY)); assert.match(snap, /\[secret\]/);
 });
@@ -214,7 +228,7 @@ test('ask the vault: find_charts by position and chart_numbers work as tools', a
 });
 
 test('facts are free and need no key', async () => {
-  await put('/api/ai/settings', { key: '' });
+  await put('/api/ai/settings', { key: '', kie_key: '' });
   const r = await json(await api('/api/images/1/facts'));
   assert.equal(r.status, 200); assert.ok(Array.isArray(r.body.facts)); assert.ok(r.body.facts.length);
   const r2 = await json(await api('/api/images/3/facts'));
@@ -223,17 +237,21 @@ test('facts are free and need no key', async () => {
 
 // Ask About This on a number's page (owner 2026-11-07): answered from the course's words for that spot only.
 test('Ask About This: the spot\'s course words go to the model, the answer comes back, empty questions are refused', async () => {
-  assert.equal((await put('/api/ai/settings', { key: KEY, cap: 1000 })).status, 200);
+  assert.equal((await put('/api/ai/settings', { key: KEY, kie_key: GKEY, cap: 1000 })).status, 200);
+  // the thinking level is the owner's pick in Settings, used by the next call; a made-up level is refused
+  assert.equal((await put('/api/ai/settings', { gemini_effort: 'medium' })).status, 200);
+  assert.equal((await put('/api/ai/settings', { gemini_effort: 'max' })).status, 400);
   script.length = 0; requests.length = 0;
   script.push(msg([{ type: 'text', text: 'The 3 here is expressive and charming [Sub-chart Guide].' }]));
   const r = await json(await post('/api/meaning/ask', { chart: 'personality', position: 'heart', sum: 3, pair: [6], question: 'What does it do in love?' }));
   assert.equal(r.status, 200, JSON.stringify(r.body));
   assert.match(r.body.text, /expressive and charming/);
-  const sent = requests.at(-1).params.messages[0].content.map((b) => b.text).join('\n');
+  assert.equal(requests.at(-1).gem.reasoning_effort, 'medium');
+  const sent = requests.at(-1).user;
   assert.match(sent, /THE SPOT: 3 as the Mind center main vibration of the Personality chart/);
   assert.match(sent, /A 3 in the heart center gives you an expansive, expressive quality/); // the spot's own course words
   assert.match(sent, /THE QUESTION\nWhat does it do in love\?/);
-  assert.doesNotMatch(JSON.stringify(requests.at(-1).params), new RegExp(KEY));
+  assert.doesNotMatch(JSON.stringify(requests.at(-1).gem), new RegExp(KEY));
   assert.equal((await json(await post('/api/meaning/ask', { chart: 'personality', position: 'heart', sum: 3, question: '  ' }))).status, 400);
   assert.equal((await json(await post('/api/meaning/ask', { chart: 'nope', position: 'heart', sum: 3, question: 'x' }))).status, 400);
   assert.equal(script.length, 0); // no call for the refused ones

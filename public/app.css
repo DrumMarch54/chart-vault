@@ -332,8 +332,22 @@ html[data-style="glass"] .pyr .n-blue, html[data-style="blueprint"] .pyr .n-blue
 .evrowbtn b { font-size: 13px; white-space: nowrap; }
 .evrowbtn i { grid-column: 2; font-style: normal; }
 .evrowbtn.on { background: rgba(240, 182, 74, .28); border-radius: 10px; }
-.evdot { position: absolute; top: 4px; right: 4px; width: 8px; height: 8px; border-radius: 50%; background: #c2410c; }
-.ondate .onevent { margin: 2px 0 6px; padding: 6px 10px; border-radius: 10px; background: rgba(240, 182, 74, .28); font-weight: 600; font-size: 14px; }
+.evrowbtn { grid-template-columns: 92px 1fr auto; }
+.evrowbtn i.evper { grid-column: 3; grid-row: 1; font-style: normal; font-size: 12px; font-weight: 700; white-space: nowrap; padding: 2px 7px; border-radius: 8px; background: #f3f4f7; color: #303030; }
+.evbanner { margin: 0 0 12px; padding: 12px 14px; border-radius: 16px; background: #fdf1d8; color: #22252e; box-shadow: inset 0 0 0 2px #e0a528; }
+.evbanner .evb-what { font-weight: 700; font-size: 16px; line-height: 1.3; }
+.evbanner .evb-when { font-size: 14px; margin: 4px 0 2px; }
+.evbanner .muted { color: #5b5f6b; }
+.evbanner .evb-btn { margin: 10px 8px 0 0; }
+.evbanner .linkbtn { margin-top: 10px; }
+details.fold > summary { cursor: pointer; font-weight: 700; font-size: 15px; min-height: 40px; display: flex; align-items: center; list-style: none; }
+details.fold > summary::-webkit-details-marker { display: none; }
+details.fold > summary::before { content: '›'; display: inline-block; width: 18px; font-size: 20px; transition: transform .15s; }
+details.fold[open] > summary::before { transform: rotate(90deg); }
+details.fold[open] > summary { margin-bottom: 8px; }
+.aevent.alink { display: flex; gap: 10px; width: 100%; text-align: left; align-items: baseline; border: 0; background: none; color: inherit; font: inherit; padding: 6px 0; min-height: 40px; }
+.aevent.alink b { flex: 0 0 auto; min-width: 104px; white-space: nowrap; }
+.aevent.alink i { margin-left: auto; font-style: normal; }
 .dpart { padding: 6px 0 2px; }
 .dpart p { margin: 2px 0 6px; line-height: 1.4; }
 .tchips .chip .count { color: inherit; opacity: .7; font-size: 13px; }
@@ -1601,6 +1615,9 @@ html[data-style="glass"] .pyr span[class*="n-r"], html[data-style="blueprint"] .
 :where(html[data-style="glass"]) .ondate .onhead, :where(html[data-style="blueprint"]) .ondate .onhead { color: var(--text); }
 :where(html[data-style="glass"]) .yrows .yv.ps.num.now, :where(html[data-style="blueprint"]) .yrows .yv.ps.num.now { background-color: rgba(219, 83, 0, 0.2); color: var(--text); }
 :where(html[data-style="glass"]) .evrowbtn, :where(html[data-style="blueprint"]) .evrowbtn { border-top: 1px solid var(--line); }
+:where(html[data-style="glass"]) .evrowbtn i.evper, :where(html[data-style="blueprint"]) .evrowbtn i.evper { background-color: var(--panel); color: var(--text); }
+:where(html[data-style="glass"]) .evbanner, :where(html[data-style="blueprint"]) .evbanner { background-color: var(--panel2); color: var(--text); }
+:where(html[data-style="glass"]) .evbanner .muted, :where(html[data-style="blueprint"]) .evbanner .muted { color: var(--text); }
 :where(html[data-style="glass"]) .tscreen, :where(html[data-style="blueprint"]) .tscreen { color: var(--text); }
 :where(html[data-style="glass"]) .ttop .btn, :where(html[data-style="glass"]) .ttop .iconbtn, :where(html[data-style="blueprint"]) .ttop .btn, :where(html[data-style="blueprint"]) .ttop .iconbtn { background-color: var(--panel); color: var(--text); }
 :where(html[data-style="glass"]) .tscreen .chip.off, :where(html[data-style="blueprint"]) .tscreen .chip.off { background-color: var(--panel); color: var(--text); }

@@ -1,9 +1,9 @@
 // Ask About This (owner's ask 2026-11-07): a question typed on a number's meaning page ("what does 12/3 here do to
 // love?"), answered by the AI from the course's words for THAT spot only: the passages and short points the page
 // shows, the number with its circle partner, the diamonds behind it, and a few more course passages on the number
-// for that position's topic. Paid, through the one door (server/ai.js callModel); never called by a test or a tool.
+// for that position's topic. Paid, through the one door (server/ai.js callGemini, Gemini 4 Neon since 2026-12-05); never called by a test or a tool.
 // Answers are not stored: the page keeps them while it is open; every call is in the snapshot's AI calls.
-import { callModel, estimate, textOf, AiError } from './ai.js';
+import { callGemini, estimate, AiError } from './ai.js';
 import { meaningFor, topicsFor } from './meaning.js';
 import { chunksFor } from './knowledge.js';
 
@@ -50,15 +50,11 @@ export async function askAboutSpot(spot, question) {
   if (q.length > MAX_QUESTION) throw new AiError(`Keep the question under ${MAX_QUESTION} characters.`);
   const ctx = spotContext(spot);
   if (!ctx) throw new AiError('That position or number is not one the app knows.');
-  const est = estimate('reading', { inputChars: SYSTEM.length + ctx.text.length + q.length, outputTokens: 700 });
-  const { message, usd, seconds } = await callModel('reading', {
-    max_tokens: 3000,
-    output_config: { effort: 'medium' },
-    system: SYSTEM,
-    messages: [{ role: 'user', content: [{ type: 'text', text: ctx.text, cache_control: { type: 'ephemeral' } }, { type: 'text', text: `THE QUESTION\n${q}` }] }],
-  }, { estimateUsd: est, what: `spot question ${spot.chart}.${spot.position} ${spot.sum}` });
-  if (message.stop_reason === 'refusal') throw new AiError('The AI declined to answer this.');
-  const text = textOf(message);
+  const est = estimate('text', { inputChars: SYSTEM.length + ctx.text.length + q.length, outputTokens: 700 });
+  const r = await callGemini('text', { system: SYSTEM, user: `${ctx.text}\n\nTHE QUESTION\n${q}` }, { estimateUsd: est, what: `spot question ${spot.chart}.${spot.position} ${spot.sum}` });
+  const { usd, seconds } = r;
+  if (r.finish === 'content_filter') throw new AiError('The AI declined to answer this.');
+  const text = r.text;
   if (!text) throw new AiError('The AI sent back an empty answer. Try again.');
   return { text, usd, seconds, about: ctx.label };
 }

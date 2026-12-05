@@ -123,10 +123,10 @@
       };
       const writeBox = (title) => {
         const $btn = h('button', { type: 'button', class: 'btn btn-primary btn-block' }, `${title} · about ${cents(r.usd)}`);
-        const $note = h('div', { class: 'muted small' }, 'Paid: written by the AI from the course and your corrections. About half a minute.');
+        const $note = h('div', { class: 'muted small' }, 'Paid: written by the AI from the course and your corrections. About a minute.');
         $btn.onclick = async () => {
           count('picks.write');
-          $btn.disabled = true; $btn.textContent = 'Writing… about half a minute';
+          $btn.disabled = true; $btn.textContent = 'Writing… about a minute';
           try {
             const w = await api('/api/picks/write', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ key: r.key, label: r.label }) });
             r.paid = w.card; show();
