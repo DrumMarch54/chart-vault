@@ -1188,3 +1188,12 @@ variables.
 - Hint text #8a8f9c on white (2.9 to 1) -> #6b7080 everywhere.
 Layout flaws seen on the way are listed, not fixed: `.brain/PLAN-look-fixes.md`.
 
+
+## 2026-12-05 — Token cleanup ("don't waste my usage")
+Owner asked what burned tokens. Measured: CLAUDE.md 59.7k chars (~15k tokens) every chat; reply-style hook 3.6k chars on
+EVERY message (piles up in a long chat); the new-app playbook (18.9k chars) written into every chat of every repo by the
+environment setup script; marketplace `enabledPlugins` loading every vendored skill/agent a second time; Context7 MCP twice,
+whose instructions push a docs lookup before any code; Trybe-only tools (ElevenLabs, video skills, design plugin) listed here.
+Fixes: feature sections moved verbatim to `.brain/features/` with an index (CLAUDE.md 21k); style note 1.4k, every rule kept;
+setup script now writes a 4-line pointer to the playbook; `enabledPlugins` and Context7 removed; ElevenLabs denied and the
+Trybe/design skills turned off in `.claude/settings.json`; stray video `generate` skill removed.
