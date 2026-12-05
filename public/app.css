@@ -1406,6 +1406,8 @@ span.ns-pill { display: inline-flex; align-items: center; background: none; padd
 .pk-radd { flex: none; color: var(--blue); font-weight: 600; font-size: 14px; }
 .pk-row.on .pk-radd { color: var(--green); }
 body.picking .vhl { display: none; }
+body.picking .viewer .vstage { bottom: var(--pk-h, 0px); }
+body.picking { padding-bottom: var(--pk-h, 0px); }
 
 /* ---------- Looks (owner 2026-11-23, to match the new icon) ----------
    html[data-style] is set by applyTheme in app.js (and index.html before the first paint): classic = the look before,

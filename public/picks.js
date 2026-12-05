@@ -11,7 +11,7 @@
     const MAX = 6;
     const cents = (usd) => (usd >= 1 ? `$${usd.toFixed(2)}` : `${Math.round(usd * 100)}¢`);
     const titleCase = (s) => String(s).replace(/(^|[\s(+])([a-z])/g, (m, pre, c) => pre + c.toUpperCase());
-    let svg = null, inputs = null, picks = [], diamonds = [], $tray = null;
+    let svg = null, inputs = null, picks = [], diamonds = [], $tray = null, trayRo = null;
     const idOf = (p) => `${p.chart}.${p.position}#${p.n || 0}`;
     const active = () => !!$tray;
 
@@ -37,7 +37,8 @@
     function clear() {
       if (svg) svg.querySelectorAll('.n-pick').forEach((r) => r.remove());
       if ($tray) $tray.remove();
-      document.body.classList.remove('picking');
+      if (trayRo) { trayRo.disconnect(); trayRo = null; }
+      document.body.classList.remove('picking'); document.body.style.removeProperty('--pk-h');
       svg = null; inputs = null; picks = []; diamonds = []; $tray = null;
     }
     const alive = () => (svg && svg.isConnected ? true : (clear(), false));
@@ -48,6 +49,9 @@
       try { inputs = svg.getAttribute('data-inputs') ? JSON.parse(svg.getAttribute('data-inputs')) : null; } catch { inputs = null; }
       $tray = h('div', { class: 'pk-tray', role: 'region', 'aria-label': 'Picked numbers' });
       document.body.append($tray); document.body.classList.add('picking');
+      // The chart moves up above the tray (owner 2026-12-05: the tray hid the lower numbers and they could not be reached).
+      trayRo = new ResizeObserver(() => { if ($tray) document.body.style.setProperty('--pk-h', $tray.offsetHeight + 'px'); });
+      trayRo.observe($tray);
       if (inputs) {
         const mine = svg;
         api('/api/picks/diamonds?' + new URLSearchParams({ name: inputs.name || '', day: inputs.day ?? '', month: inputs.month ?? '', year: inputs.year ?? '' }))
