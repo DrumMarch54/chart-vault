@@ -113,7 +113,7 @@ const W = {
   leDiamond: /name line diamond|life expression diamond/i, publicDiamond: /public diamond/i, spineDiamond: /spine diamond/i,
   first: /first name|challenge|psychic month/i, middle: /middle name/i, last: /last name|surname|family name/i,
   le: /life expression(?! diamond)|heart'?’?s desire|personality number|\bLE\b/i, big: /big (?:life expression|heart|personality)|\bBLE\b/i, pillar: /pillar/i, spine: /spine(?! diamond)/i,
-  day: /day vibration|\bDV\b/i, month: /\bmonth/i, year: /\byear/i, littleLp: /life path|\bLP\b/i, bigLp: /big life path|higher life path|\bHLP\b|\bBLP\b/i,
+  day: /day vibration|\bDV\b/i, month: /\bmonth/i, year: /\byear/i, littleLp: /(?<!big |higher )life path|\bLP\b/i, bigLp: /big life path|higher life path|\bHLP\b|\bBLP\b/i,
   outerAura: /outer aura/i, outerDiamond: /outer diamond|\bOD\b/i, innerAura: /inner aura/i, innerDiamond: /inner diamond/i,
   topAura: /dharma line|top aura|dharma number/i, dharmaDiamond: /dharma diamond/i, nexus: /nexus|\bDVLP\b|DV-LP|DV\/LP/i, target: /target/i, challengeDiamond: /challenge diamond/i,
 };
@@ -147,10 +147,15 @@ const HOME = [
   { keys: ['essence.topAura', 'essence.dharmaDiamond'], source: /^higher-self-dharma-fusion/, heading: /^Dharma Number \d+/ },
   { keys: ['essence.topAura'], source: /^nlm-dharma$/, heading: /DHARMA NUMBER IS \d+/ }, // NotebookLM's per-number dharma notes (audit 2026-11-27)
   { keys: ['essence.day'], source: /^biz-superdates-int/, heading: /^Day Vibration \d+$/ },
-  { keys: ['essence.littleLp', 'essence.bigLp'], source: /^biz-superdates-int/, heading: /^Life Path \d+$/ },
+  // Life paths (owner 2026-12-05): the Superdates book's "Life Path N" is the energy of a DAY ("This is a day for deep
+  // thought"), not a person's life path: never shown for a person's life path. The Essence book's per-number life path
+  // texts (little life path 10-27) and the paid tool's "How to Awaken Higher Life Path Number N" are.
+  { keys: ['essence.littleLp', 'essence.bigLp'], source: /^essence-book/, full: /^LIFE PATH NUMBERS > \d+\/\d: /, kindOn: ['essence.bigLp'] },
+  { keys: ['essence.bigLp'], source: /^report-higher-life-path/ },
   { keys: ['essence.nexus'], source: /^biz-superdates-int/, heading: /^DVLP \d+$/ },
 ];
-const homeOf = (chart, position, c) => HOME.some((h) => h.keys.includes(`${chart}.${position}`) && h.source.test(c.source) && (!h.heading || String(c.heading).split(' > ').some((seg) => h.heading.test(seg)))); // "Day Vibration 1 > Winner Mentality, Luck, Flow, Shine"
+const homeEntry = (chart, position, c) => HOME.find((h) => h.keys.includes(`${chart}.${position}`) && h.source.test(c.source) && (!h.full || h.full.test(String(c.heading))) && (!h.heading || String(c.heading).split(' > ').some((seg) => h.heading.test(seg))));
+const homeOf = (chart, position, c) => Boolean(homeEntry(chart, position, c)); // "Day Vibration 1 > Winner Mentality, Luck, Flow, Shine"
 
 const TWO_FORMS = /^name-numeroscopes-book/;
 
@@ -162,7 +167,8 @@ const NAME_ONLY = /^(name-chart-|name-numeroscope)/;
 export function fitOf(chart, position, c) {
   const heading = String(c.heading || '');
   if (/digit sum of/i.test(heading)) return 'kind';
-  if (homeOf(chart, position, c)) return 'exact';
+  const h = homeEntry(chart, position, c);
+  if (h) return h.kindOn && h.kindOn.includes(`${chart}.${position}`) ? 'kind' : 'exact'; // the Essence book's life path text on the BIG life path: a similar spot
   if (chart !== 'name' && NAME_ONLY.test(c.source || '')) return 'kind';
   return wordFit(position, heading) === 0 ? 'exact' : 'kind';
 }
@@ -362,7 +368,33 @@ const known = (chart, position) => { const p = BY_KEY.get(`${chart}.${position}`
 function forSpot(k, chart, position, n, taken, limit) {
   const book = take(wordsFor(chart, position, n), limit, taken);
   const listed = listedWordsFor(chart, position, n);
-  return [...book, ...forPosition(k, chart, position, n, taken, { limit: limit - book.length }), ...take(listed, listed.length, taken)];
+  const own = [...book, ...forPosition(k, chart, position, n, taken, { limit: limit - book.length })];
+  const lp = chart === 'essence' && LIFE_PATHS.has(position) && !own.some((p) => fitOf(chart, position, p) === 'exact') ? lifeLessons(k, n, taken) : [];
+  return [...own, ...lp, ...take(listed, listed.length, taken)];
+}
+// A life path with no text written for it (owner 2026-12-05, pick A: "Higher Life Path 43" is in no file): the number
+// book's own lines on the number as a life path, life lesson or birth-date (essence) number, as a similar spot. Only
+// those paragraphs of the number's own chapter; the rest of the chapter is About N in General.
+const LIFE_PATHS = new Set(['littleLp', 'bigLp']);
+const NUMBER_BOOK = /^book-(?:1-9|10-45|46-99-part-\d)$/;
+const LESSON = /life path|life lesson|as (?:an?|the|your)(?: [a-z,]+){0,3} essence number/i;
+// "Life path number: 13/4" in a famous person's entry under 48/3 is that person's life path, not 48's
+const otherLp = (t, n) => [...t.matchAll(/life path(?: number)?(?: is|:)?\s*(\d{1,2})/gi)].some((m) => Number(m[1]) !== n);
+function lifeLessons(k, n, taken) {
+  const seen = new Set(), parts = [];
+  let first = null;
+  for (const i of k.about.get(n) || []) {
+    const c = k.chunks[i];
+    const nums = String(c.heading).split(' > ').filter((seg) => !/^THE NUMBER \d+s$/i.test(seg.trim())).flatMap((seg) => headNums(seg)); // "THE NUMBER 7s" is the book's part
+    if (!NUMBER_BOOK.test(c.source) || !nums.includes(n) || nums.some((x) => x !== n)) continue;
+    for (const q of paragraphs(c.text)) {
+      const t = q.trim();
+      if (t.length < 80 || !LESSON.test(t) || /as its essence number|as a name, this vibration/i.test(t) || seen.has(t) || !fits(t, new Set([n])) || otherLp(t, n)) continue;
+      seen.add(t); parts.push(t); first = first || c;
+    }
+  }
+  if (!first) return [];
+  return take([{ id: `${first.source}#lp${n}`, source: first.source, title: first.title, heading: first.heading, text: parts.join('\n\n'), page: first.page, pageEnd: first.pageEnd }], 1, taken);
 }
 // On the vocation and personality charts the name chart's words for the same CENTER come after their own (owner:
 // "I want that information there, but the specific description takes precedence"). Not for auras: a name chart

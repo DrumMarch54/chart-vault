@@ -225,7 +225,7 @@ test('GET /api/meaning: the meaning plus how many vault charts hold the number t
 });
 
 // The position map (.brain/numerology/position-sources.md, 2026-10-20): every spot the course describes finds its words.
-test('essence: the month doc, the dharma fusion doc and the Superdates appendix (day, life path, DVLP) are the spot\'s own words', () => {
+test('essence: the month doc, the dharma fusion doc and the Superdates appendix (day, DVLP) are the spot\'s own words', () => {
   const month = meaningFor({ chart: 'essence', position: 'month', sum: 12 });
   assert.equal(month.passages[0].source, 'higher-self-month-positions'); assert.match(month.passages[0].heading, /Month Vibration 12: Expansion/);
   for (const position of ['topAura', 'dharmaDiamond']) {
@@ -239,8 +239,17 @@ test('essence: the month doc, the dharma fusion doc and the Superdates appendix 
   assert.match(day1.passages[0].heading, /Day Vibration 1 > Winner Mentality/, 'a sub-heading under the number still counts');
   const nexus = meaningFor({ chart: 'essence', position: 'nexus', sum: 22 });
   assert.equal(nexus.passages[0].source, 'biz-superdates-int'); assert.match(nexus.passages[0].heading, /DVLP 22/);
+  // Life paths (owner 2026-12-05): the Superdates "Life Path N" is a DAY's life path, never a person's
+  for (const position of ['littleLp', 'bigLp']) for (let n = 3; n <= 54; n++) for (const p of meaningFor({ chart: 'essence', position, sum: n }).passages) assert.notEqual(p.source, 'biz-superdates-int', `${position} ${n}`);
   const lp = meaningFor({ chart: 'essence', position: 'littleLp', sum: 22 });
-  assert.deepEqual(lp.passages.map((p) => p.source), ['biz-superdates-int', 'essence-book']);
+  assert.deepEqual(lp.passages.map((p) => [p.source, p.fit]), [['essence-book', 'exact']]);
+  const big = meaningFor({ chart: 'essence', position: 'bigLp', sum: 42 });
+  assert.deepEqual([big.passages[0].source, big.passages[0].fit], ['report-higher-life-path', 'exact'], 'the paid tool\'s higher life path words');
+  assert.ok(!meaningFor({ chart: 'essence', position: 'littleLp', sum: 42 }).passages.some((p) => p.source === 'report-higher-life-path'), 'never on the little life path');
+  assert.equal(meaningFor({ chart: 'essence', position: 'bigLp', sum: 22 }).passages[0].fit, 'kind', 'the Essence book on the BIG life path is a similar spot');
+  const b43 = meaningFor({ chart: 'essence', position: 'bigLp', sum: 43 }).passages;
+  assert.deepEqual(b43.map((p) => [p.source, p.fit]), [['book-10-45', 'kind']]);
+  assert.match(b43[0].text, /The life lesson revolves around/); assert.doesNotMatch(b43[0].text, /As a name, this vibration/);
   // the Superdates "Target Number" and "Outer Diamond" entries are two digits side by side, not this app's sums
   for (const position of ['target', 'outerAura']) for (const p of meaningFor({ chart: 'essence', position, sum: 12 }).passages) assert.notEqual(p.source, 'biz-superdates-int', position);
 });

@@ -80,8 +80,14 @@
 - `server/meaning.js` ranks per position and keeps context: a passage about another chart (vocation heart diamond on
   the name chart, a name chart aura on the essence), about a pair that is not this circle, about a NUMBER'S OWN
   diamond (Diamond Method, "small diamond of the number 7"), or a point-scoring table is never shown. Business
-  books are never shown as the spot's words, except the Superdates appendix sections "Day Vibration N", "Life Path N"
-  and "DVLP N" (the course's own per-number texts for the day, life path and nexus; `HOME` in meaning.js).
+  books are never shown as the spot's words, except the Superdates appendix sections "Day Vibration N" and "DVLP N"
+  (the course's own per-number texts for the day and nexus; `HOME` in meaning.js).
+- LIFE PATHS (owner 2026-12-05: "pulled from the wrong material ... pull it from a source material that specifically
+  discuss the number as a life path", pick A): the Superdates "Life Path N" is a DAY's energy, NEVER a person's life path.
+  Little life path: the Essence book's "LIFE PATH NUMBERS > N" (3-27, green). Higher life path: the paid tool's "How to
+  Awaken Higher Life Path Number N" (`knowledge/raw/report-higher-life-path.md`, from the Merged Charts reports: 14, 17,
+  21, 23, 24, 28-36, 39, 42, 45, green), then the Essence book's life path text (amber). No text for the spot: the number
+  book's own lines on the number as a life path / life lesson / essence number (`lifeLessons` in meaning.js, amber).
   `GET /api/meaning?pair=&rel=`; screen `public/meaning.js`; numbers carry `data-pos/num/pair/rel` from `numeroscopeSvg`.
 - The page's look (owner 2026-11-20, round two after "one massive blob"): each part has ITS OWN color (`c-spot/name/pair/dia/sub/ask`):
   band, outline and bullets match. Every point has ONE shape (`point`: dot + the course's words, bold words bold, a line

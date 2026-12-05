@@ -1216,3 +1216,10 @@ aura rows on the mind center's page ("I'll just back out of that screen and clic
 points in full, the combination open on the page (course points first, the AI's reading second, labeled), rows for the number in
 general, the other vibration and the diamonds. Pick B: chat-written readings hidden on this screen, every pair offers the paid one.
 Found on the way: a paid reading was not sent back when the screen reopened (server/meaning.js dropped `paid`); fixed.
+
+## 2026-12-05 Life path words came from a day forecast
+Owner tapped a Big Life Path 43/7 and saw "This is a day for deep thought ... In business, dream boldly" as "Written for
+This Exact Spot". The Superdates book's "Life Path N" (biz-superdates-int) is the life path of a DAY, mapped as the
+person's life path on 2026-10-20. Removed from both life paths; Essence book (little LP 3-27), the paid personal reports'
+"How to Awaken Higher Life Path Number N" (17 numbers, new raw file) and the number books' life-lesson lines took its place,
+and the bullets were rewritten from them. 43/7 has no text written for the higher life path in any file found (amber box).
