@@ -393,14 +393,17 @@ export function meaningFor({ chart, position, sum, pair = null, rel = null, n: r
   const pbits = partners.map((p) => pairBits(chart, position, n, p) || (twin ? pairBits('name', position, n, p) : null)).filter(Boolean);
   const pairOut = partners.length ? { with: partners.map((p) => ({ sum: p, text: fmt(p, reduce(p)) })), bits: pbits.length ? { groups: pbits.flatMap((b) => b.groups), sources: pbits.flatMap((b) => b.sources) } : null, passages: pairWords } : null;
   const related = rels.map((r) => ({ ...head(r.chart, r.position, r.sum), role: r.role, n: r.n || 0, parts: r.parts, bits: bitsFor(`${r.chart}.${r.position}:${r.sum}`), passages: withFit(r.chart, r.position, forSpot(k, r.chart, r.position, r.sum, taken, 2)) }));
-  // With Its Neighbors (owner 2026-11-27): every number this one makes a combination with, and its card when one is
-  // written. A circle partner with no card yet carries the course's words on the pair instead.
+  // With Its Neighbors (owner 2026-11-27): every number this one makes a combination with, its chat-written card and its
+  // paid one. A circle partner (the other number in the same center) also carries the course's words on the pair.
   const lab = (spot) => { const [c, q] = spot.split('.'); return { short: shortLabel(c, q), chartLabel: chartLabel(c) }; };
+  // a written card's two sides with the names the screen shows (a paid card comes back after a reopen too)
+  const named = (c) => (c ? { ...c, a: { ...c.a, ...lab(c.a.spot), text: fmt(c.a.sum, reduce(c.a.sum)) }, b: { ...c.b, ...lab(c.b.spot), text: fmt(c.b.sum, reduce(c.b.sum)) } } : null);
   const nb = inputs ? neighborsFor({ chart, position, n: Number(rep) || 0, at, inputs, sum: n }) : null;
   const neighbors = (nb || []).map((x) => ({
     kind: x.kind, chart: x.spot.chart, position: x.spot.position, n: x.spot.n, sum: x.spot.sum, text: fmt(x.spot.sum, reduce(x.spot.sum)), ...lab(`${x.spot.chart}.${x.spot.position}`), key: x.key,
-    card: x.card ? { ...x.card, a: { ...x.card.a, ...lab(x.card.a.spot), text: fmt(x.card.a.sum, reduce(x.card.a.sum)) }, b: { ...x.card.b, ...lab(x.card.b.spot), text: fmt(x.card.b.sum, reduce(x.card.b.sum)) } } : null,
-    pairWords: !x.card && x.kind === 'circle' && pairOut ? pairOut : null,
+    card: named(x.card), paid: named(x.paid),
+    // the course's words on the two numbers of one center (owner 2026-12-05: shown above the reading, card or not)
+    pairWords: x.kind === 'circle' && pairOut ? pairOut : null,
   }));
   return { ...base, bits, passages, nameChart: nameChart && nameChart.passages.length ? nameChart : null, pair: pairOut, related, neighbors };
 }

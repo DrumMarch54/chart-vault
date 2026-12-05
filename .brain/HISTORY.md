@@ -1206,3 +1206,13 @@ Cloud credits). Measured: medium ~$0.13 / 36 s, high ~$0.20 / 70-95 s (thinking 
 Owner: "we definitely want to do Gemini", then "high effort". Built: `callGemini` (KIE first, Google fallback, both
 OpenAI chat format, json_schema), keys kie_key / google_key in data/ai.json, Settings boxes. Note: Node's fetch ignores
 the cloud session's proxy; a test from a chat needs NODE_USE_ENV_PROXY=1 for a proxy-injected key.
+
+## 2026-12-05 The tapped number screen became one page
+Owner: "I don't like the way things are laid out whenever I click on a number"; the combination of a center with a sub vibration
+was "sort of hidden" behind Connections > Numbers Beside It; the bold opening phrases were hard to pick out while scrolling.
+Four rounds of mockups (.brain/mockups/number-screen-2..4.html). Rejected: a jump bar, a two-way switch, tabs named This Spot /
+With 9 / Made From; a drawing of which numbers make a diamond ("over the top ... I just need to be able to see the diamond");
+aura rows on the mind center's page ("I'll just back out of that screen and click the public aura"). Kept: one page, the spot's
+points in full, the combination open on the page (course points first, the AI's reading second, labeled), rows for the number in
+general, the other vibration and the diamonds. Pick B: chat-written readings hidden on this screen, every pair offers the paid one.
+Found on the way: a paid reading was not sent back when the screen reopened (server/meaning.js dropped `paid`); fixed.
