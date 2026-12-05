@@ -2615,7 +2615,7 @@
   positionUi = window.PositionMap ? window.PositionMap.install({ routes, h, sv, fill, api, toast, count, go, swap, render, pageTop, fmtN, numeroscopeSvg, loadCatalog, catalog: () => catalog, numLabel, condsOf, condsQuery, positionHash, leaveFlow, afterOverlayClosed, showPositionResults, takePositionReturn, overlay: trackOverlay, overlayGone: untrackOverlay }) : null;
   if (positionUi) Object.assign(USAGE_LABELS, positionUi.USAGE_LABELS);
   meaningUi = window.Meaning ? window.Meaning.install({ h, fill, api, count, go, positionHash, overlay: trackOverlay, overlayGone: untrackOverlay }) : null;
-  picksUi = window.Picks && meaningUi ? window.Picks.install({ h, sv, api, count, toast, comboCard: meaningUi.comboCard, subScreen: meaningUi.subScreen }) : null;
+  picksUi = window.Picks && meaningUi ? window.Picks.install({ h, sv, api, count, toast, comboCard: meaningUi.comboCard, subScreen: meaningUi.subScreen, askPanel: meaningUi.askPanel }) : null;
   if (picksUi) Object.assign(USAGE_LABELS, picksUi.USAGE_LABELS);
 
   // ---------- start ----------

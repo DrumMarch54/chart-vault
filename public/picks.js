@@ -7,7 +7,7 @@
    hold(el) / tap(el). */
 (function (root) {
   'use strict';
-  function install({ h, sv, api, count, toast, comboCard, subScreen }) {
+  function install({ h, sv, api, count, toast, comboCard, subScreen, askPanel }) {
     const MAX = 6;
     const cents = (usd) => (usd >= 1 ? `$${usd.toFixed(2)}` : `${Math.round(usd * 100)}¢`);
     const titleCase = (s) => String(s).replace(/(^|[\s(+])([a-z])/g, (m, pre, c) => pre + c.toUpperCase());
@@ -135,7 +135,12 @@
         return h('div', { class: 'nc-write' }, $btn, $note);
       };
       show();
-      subScreen(String(r.sides.length), r.title, r.sides.map((s) => titleCase(s.short).replace(/ Main Vibration$/, '')).join(' · '), $box);
+      // Ask About This Reading (owner 2026-12-05): questions and follow-ups about this reading, under it (server/combo-ask.js)
+      const $ask = askPanel ? askPanel({ title: 'Ask About This Reading', count: 'picks.ask', placeholder: 'Ask about these numbers together, like “how does this show up at work?”',
+        intro: 'The AI answers from this reading and the course\'s words on these numbers. Ask again to follow up: it remembers the questions before.',
+        from: 'Answered from this reading and the course',
+        send: (question, history) => api('/api/picks/ask', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ key: r.key, question, history }) }) }) : null;
+      subScreen(String(r.sides.length), r.title, r.sides.map((s) => titleCase(s.short).replace(/ Main Vibration$/, '')).join(' · '), $box, ...($ask ? [$ask] : []));
     }
 
     // Press and hold on a chart that is not inside the viewer's zoom box (the Quick Chart): 450 ms without moving.
@@ -156,7 +161,7 @@
       $el.addEventListener('contextmenu', (e) => { if (e.target.closest && e.target.closest('[data-pos]')) e.preventDefault(); });
     }
     root.addEventListener('hashchange', clear);
-    const USAGE_LABELS = { 'picks.hold': 'Press and hold a number (pick numbers)', 'picks.interpret': 'Interpret picked numbers', 'picks.write': 'Write It (picked numbers)', 'picks.offer': 'Add an offered diamond', 'picks.diamonds': 'Add a Diamond (list)' };
+    const USAGE_LABELS = { 'picks.hold': 'Press and hold a number (pick numbers)', 'picks.interpret': 'Interpret picked numbers', 'picks.write': 'Write It (picked numbers)', 'picks.offer': 'Add an offered diamond', 'picks.diamonds': 'Add a Diamond (list)', 'picks.ask': 'Ask About This Reading (picked numbers, paid)' };
     return { hold, tap, active, clear, watch, USAGE_LABELS };
   }
   root.Picks = { install };

@@ -41,7 +41,7 @@ export const GEMINI_ROUTES = [
 // "somewhere where I can go into the settings of the app and see how much I've spent on what").
 export const AREAS = [
   [/^combo card/, 'Combination Cards'], [/^reading /, 'Chart Readings'], [/^question /, 'Questions About a Chart'],
-  [/^ask turn/, 'Ask the Vault'], [/^spot question/, 'Ask About This (Number Screen)'], [/^lookup /, 'Look Up Someone'],
+  [/^ask turn/, 'Ask the Vault'], [/^spot question/, 'Ask About This (Number Screen)'], [/^combo question/, 'Ask About This Reading (Picked Numbers)'], [/^lookup /, 'Look Up Someone'],
   [/^research /, 'Research a Group'],
 ];
 export const areaOf = (what) => (AREAS.find(([re]) => re.test(String(what || ''))) || [null, 'Other'])[1];

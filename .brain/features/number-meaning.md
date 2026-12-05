@@ -52,6 +52,11 @@
   (`chartDiamonds`, server/picks.js). Interpret: two numbers = the SAME cards as With Its Neighbors (same key, same stores);
   three or more = a set card (`setRequest` / `writeCard` in combo-write.js, Fable medium, data/combo-sets.json), price on the
   button first, written once per spots + numbers. "Never two far apart" is what the app OFFERS; a hand pick is read anyway.
+- ASK ABOUT THIS READING (owner 2026-12-05: "after it spits out the reading on that screen I would like to be able to ask
+  questions"): a question box under the picked numbers' reading (`askPanel` in meaning.js, the same box as Ask About This).
+  Follow-ups: every question sends the earlier questions and answers in that box (last six), so "and in love?" works.
+  The AI reads what the card's writer read (cardRequest / setRequest) + the card(s) on the screen (`server/combo-ask.js`,
+  POST /api/picks/ask, Gemini 'text', about 2-3 cents, area "Ask About This Reading"). Works before a card is written. Not stored.
 - SPEND BY KIND (owner 2026-11-27: "see how much I've spent on what"): every paid call is booked under an area from its
   `what` label (`AREAS` in ai.js; a new paid feature needs its row there) and the last 200 calls are kept in data/ai.json;
   Settings → AI Reading shows Spent This Month on What and Recent Paid Calls with each price.

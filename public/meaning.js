@@ -174,28 +174,38 @@
       ? h('ul', {}, ...t.split('\n').map((l) => l.replace(/^[-*•]\s+/, '').trim()).filter(Boolean).map((l) => h('li', {}, ...boldParts(l))))
       : h('p', {}, ...boldParts(t.replace(/^#+\s*/, '').replace(/\n/g, ' ')))));
     function askBox(m, spot) {
-      const $q = h('textarea', { class: 'maskq', rows: 3, maxlength: 500, placeholder: `Ask about ${m.text} here, like “what does it do in love?”` });
+      return askPanel({ count: 'meaning.ask', placeholder: `Ask about ${m.text} here, like “what does it do in love?”`,
+        intro: `The AI answers from the course's words on ${m.text} here, the numbers beside it and its connected diamonds, and names its sources.`,
+        from: 'Answered from the course\'s words for this spot',
+        send: (question) => api('/api/meaning/ask', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ ...spot, question }) }) });
+    }
+    // The question box itself, shared with Ask About This Reading on picked numbers (public/picks.js, owner 2026-12-05).
+    // send(question, history) -> { text, usd }; history = the earlier questions and answers in this box, oldest first,
+    // so a follow-up knows what it is about. Answers show newest first under the box.
+    function askPanel({ title = 'Ask About This', count: countName, placeholder, intro, from, send }) {
+      const $q = h('textarea', { class: 'maskq', rows: 3, maxlength: 500, placeholder });
       const $answers = h('div', { class: 'stack' });
+      const history = [];
       const label2 = 'Ask (about 2 to 3 cents)';
       const $btn = h('button', { type: 'button', class: 'btn btn-primary btn-block' }, label2);
       $btn.onclick = async () => {
         const question = $q.value.trim();
         if (!question) { $q.focus(); return; }
-        count('meaning.ask');
+        count(countName);
         $btn.disabled = true; $btn.textContent = 'Reading the course…';
         try {
-          const r = await api('/api/meaning/ask', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ ...spot, question }) });
+          const r = await send(question, history.slice());
+          history.push({ q: question, a: r.text });
           $answers.prepend(h('div', { class: 'mbits manswer' }, h('div', { class: 'mbits-t' }, question), ...answerParts(r.text),
-            h('div', { class: 'mbits-from' }, `Answered from the course's words for this spot · $${Number(r.usd).toFixed(3)}`)));
+            h('div', { class: 'mbits-from' }, `${from} · $${Number(r.usd).toFixed(3)}`)));
           $q.value = '';
         } catch (err) {
           $answers.prepend(h('p', { class: 'err' }, err.message));
         }
         $btn.disabled = false; $btn.textContent = label2;
       };
-      return h('section', { class: 'ns-sec mask' }, label('Ask About This', 'ask'),
-        h('div', { class: 'mblk' }, h('p', { class: 'muted small', style: 'margin:0 0 8px' }, `The AI answers from the course's words on ${m.text} here, the numbers beside it and its connected diamonds, and names its sources.`),
-          $q, $btn, $answers));
+      return h('section', { class: 'ns-sec mask' }, label(title, 'ask'),
+        h('div', { class: 'mblk' }, h('p', { class: 'muted small', style: 'margin:0 0 8px' }, intro), $q, $btn, $answers));
     }
     // A combination card (owner's parts, never renamed or reordered: combinations.md "How it gets built"): the pair as
     // two chips, the phrases, By Position, What They Share / What Sets Them Apart, What the Course Says, My Reasoning
@@ -468,7 +478,7 @@
       try { inputs = svg && svg.getAttribute('data-inputs') ? JSON.parse(svg.getAttribute('data-inputs')) : null; } catch { inputs = null; }
       return { chart, position, sum: Number(el.getAttribute('data-num')), pair, rel, n: Number(el.getAttribute('data-n')) || 0, at: el.getAttribute('data-at') || null, inputs };
     };
-    return { open, fromEl, openDoc, comboCard, subScreen };
+    return { open, fromEl, openDoc, comboCard, subScreen, askPanel };
   }
   root.Meaning = { install };
 })(window);
