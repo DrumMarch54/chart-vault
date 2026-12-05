@@ -1396,7 +1396,7 @@
   function install(app) {
     A = app;
     Object.assign(A.routes, { today: todayView, coming: comingView, numberfun: numberFunView, price: priceView, relation: relationView, karmic: karmicView, mychart: myChartView, house: houseView, phone: phoneView, words: wordsView, finddate: findDateView, planrows: planRowsView, famous: famousView });
-    return { homeButtons, USAGE_LABELS, myChart: () => recall('mychart', null) };
+    return { homeButtons, USAGE_LABELS, dayFull, myChart: () => recall('mychart', null) };
   }
   root.Tools = { install, bigDiamondEl, planetScene };
 })(typeof globalThis !== 'undefined' ? globalThis : this);

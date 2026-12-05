@@ -5,8 +5,8 @@ The user works from a phone, so cloud sessions are the only sessions. A plugin i
 there is a plugin they never get. `.claude/skills/`, `.claude/agents/` and `.claude/commands/`
 DO load, everywhere — laptop and phone alike.
 
-So anything wanted on the phone is copied into this repo. `enabledPlugins` stays as it is:
-on the laptop it is what loads, and the two paths do not conflict.
+So anything wanted on the phone is copied into this repo. `enabledPlugins` was REMOVED 2026-12-05:
+the marketplace copies did load in the cloud too, so every skill and agent was listed twice (wasted tokens).
 
 ## What is vendored, and from where
 

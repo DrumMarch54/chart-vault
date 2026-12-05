@@ -9,11 +9,12 @@
   'use strict';
   const USAGE_LABELS = {
     'screen.people': 'Kinds of People', 'people.kind': 'Kinds of People: a kind opened', 'people.pill': 'Chart sheet → About: a kind opened',
-    'people.events': 'Chart sheet → About: life events opened', 'people.photo': 'Chart sheet: the photo opened or closed', 'people.to_check': 'Kinds of People → About Cards to Check', 'people.source': 'Chart sheet → About: a source opened',
+    'people.events': 'Chart sheet → About: life events opened', 'people.event_rows': 'Chart sheet → About: a life event opened in Year Rows', 'people.photo': 'Chart sheet: the photo opened or closed', 'people.to_check': 'Kinds of People → About Cards to Check', 'people.source': 'Chart sheet → About: a source opened',
   };
 
   function install(A) {
     const { h, fill, api, count, go, render, pageTop, fmtN } = A;
+    const openEvent = A.openEvent || null;
     // The words for a kind ("field:music" -> "Musicians"), learned from every answer that carries them.
     const labels = new Map();
     const learn = (list) => { for (const x of list || []) labels.set(x.who, x.label); };
@@ -77,6 +78,13 @@
     // The chart sheet's card. Draws nothing at all for a chart with no researched person (friends, family, unknowns).
     // `compact` (the tabbed sheet, owner 2026-11-26): the dates, country and roles sit in the sheet's header, so the
     // card is the summary, the kinds as pills, Life Events as one row, and what it rests on in one small line.
+    // A life event: its date as found (day, month or year) and, when the app can open Year Rows, a tap goes there at that
+    // moment (owner 2026-12-04: the events must link to the destiny period and the year rows).
+    const MONS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+    const evWhen = (e) => { const m = /^(\d{4})-(\d{2})(?:-(\d{2}))?$/.exec(e.date || ''); return m ? (m[3] ? `${MONS[m[2] - 1]} ${Number(m[3])}, ${m[1]}` : `${MONS[m[2] - 1]} ${m[1]}`) : String(e.year || ''); };
+    const eventRow = (img, e) => (openEvent && e.year
+      ? h('button', { type: 'button', class: 'aevent alink', onclick: () => { count('people.event_rows'); openEvent(img, e); } }, h('b', {}, evWhen(e)), h('span', {}, e.what), h('i', { class: 'muted' }, '›'))
+      : h('div', { class: 'aevent' }, h('b', {}, evWhen(e)), h('span', {}, e.what)));
     function section(img, { compact = false } = {}) {
       if (compact) return compactSection(img);
       const $root = h('div', { class: 'about stack hidden' });
@@ -85,7 +93,7 @@
         learn(p.field_names.map((f) => ({ who: `field:${f.value}`, label: f.label }))); learn(p.flag_names.map((f) => ({ who: `flag:${f.value}`, label: f.label })));
         const pill = (who, cls) => h('a', { class: `apill ${cls}`, href: listHash(who), onclick: () => count('people.pill') }, label(who));
         const life = [p.born ? `Born ${year(p.born)}` : null, p.died ? `died ${year(p.died)}${p.age_at_death ? ` at ${p.age_at_death}` : ''}${p.death_name ? ` (${p.death_name.toLowerCase()})` : ''}` : null, p.country].filter(Boolean).join(' · ');
-        const $events = h('div', { class: 'aevents hidden' }, ...p.events.map((e) => h('div', { class: 'aevent' }, h('b', {}, e.year || ''), h('span', {}, e.what))));
+        const $events = h('div', { class: 'aevents hidden' }, ...p.events.map((e) => eventRow(img, e)));
         const $more = p.events.length ? h('button', { type: 'button', class: 'linkbtn', onclick: () => { count('people.events'); $events.classList.toggle('hidden'); $more.textContent = $events.classList.contains('hidden') ? `Life Events (${p.events.length})` : 'Hide Life Events'; } }, `Life Events (${p.events.length})`) : null;
         fill($root,
           h('div', { class: 'row', style: 'justify-content:space-between;align-items:baseline' }, h('b', {}, 'About'), h('span', { class: 'muted small' }, life)),
@@ -113,7 +121,7 @@
         if (!p) return;
         learn(p.field_names.map((f) => ({ who: `field:${f.value}`, label: f.label }))); learn(p.flag_names.map((f) => ({ who: `flag:${f.value}`, label: f.label })));
         const pill = (who, cls) => h('a', { class: `apill ${cls}`, href: listHash(who), onclick: () => count('people.pill') }, label(who));
-        const $events = h('div', { class: 'aevents hidden' }, ...p.events.map((e) => h('div', { class: 'aevent' }, h('b', {}, e.year || ''), h('span', {}, e.what))));
+        const $events = h('div', { class: 'aevents hidden' }, ...p.events.map((e) => eventRow(img, e)));
         const $n = h('span', { class: 'lrow-n' }, `${p.events.length} ›`);
         const $row = p.events.length ? h('button', { type: 'button', class: 'lrow', onclick: () => { count('people.events'); const open = $events.classList.toggle('hidden') === false; $n.textContent = open ? 'Hide' : `${p.events.length} ›`; } }, h('span', {}, 'Life Events'), $n) : null;
         const rests = [p.checked ? 'Looked up online' : 'From memory, not looked up online yet', 'your names, dates and tags are never changed by it'].join('; ') + '.';
