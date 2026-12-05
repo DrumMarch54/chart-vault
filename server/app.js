@@ -527,8 +527,8 @@ export function createApp(db, { log = console.log } = {}) {
     try {
       const b = req.body || {};
       const str = (v) => (typeof v === 'string' ? v : undefined);
-      const out = setAiSettings({ key: str(b.key), kie_key: str(b.kie_key), google_key: str(b.google_key), cap: b.cap });
-      log(`ai settings saved: key ${out.key_set ? 'set' : 'cleared'}, KIE key ${out.kie_set ? 'set' : 'not set'}, Google key ${out.google_set ? 'set' : 'not set'}, cap $${out.cap}`);
+      const out = setAiSettings({ key: str(b.key), kie_key: str(b.kie_key), google_key: str(b.google_key), gemini_effort: str(b.gemini_effort), cap: b.cap });
+      log(`ai settings saved: key ${out.key_set ? 'set' : 'cleared'}, KIE key ${out.kie_set ? 'set' : 'not set'}, Google key ${out.google_set ? 'set' : 'not set'}, thinking ${out.gemini_effort}, cap $${out.cap}`);
       res.json(out);
     } catch (err) { if (err instanceof AiError) return res.status(400).json({ error: err.message }); next(err); }
   });

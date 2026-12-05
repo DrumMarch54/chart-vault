@@ -180,6 +180,9 @@
       const $kie = h('input', { type: 'password', placeholder: 'Paste the KIE key', autocomplete: 'off', spellcheck: 'false' });
       const $google = h('input', { type: 'password', placeholder: 'Paste the Google key (starts with AIza)', autocomplete: 'off', spellcheck: 'false' });
       const $cap = h('input', { type: 'text', inputmode: 'decimal', placeholder: '8', maxlength: 7 });
+      // How hard Gemini thinks (owner 2026-12-05): one setting for readings, questions, Ask About This and combination cards.
+      const EFFORTS = [['low', 'Low'], ['medium', 'Medium'], ['high', 'High'], ['xhigh', 'Extra High']];
+      const $effort = h('select', { class: 'pickbox', 'aria-label': 'Gemini thinking level' }, ...EFFORTS.map(([v, l]) => h('option', { value: v }, l)));
       const $msg = h('p', { class: 'muted small' }, 'Loading…');
       const $state = h('div', { class: 'card' });
       const $warn = h('div', {});
@@ -194,6 +197,7 @@
           h('div', { class: 'stat' }, h('span', {}, 'Left this month'), h('b', { class: s.level === 'over' ? 'err' : s.level === 'near' ? 'warn' : 'ok' }, money(s.remaining))),
           h('div', { class: 'stat' }, h('span', {}, 'Calls this month'), h('b', {}, String(s.calls))),
           h('div', { class: 'stat' }, h('span', {}, 'Readings written by'), h('b', { style: 'font-size:16px' }, s.model)),
+          h('div', { class: 'stat' }, h('span', {}, 'Gemini thinking level'), h('b', { style: 'font-size:16px' }, (EFFORTS.find((x) => x[0] === s.gemini_effort) || ['', s.gemini_effort])[1])),
           h('div', { class: 'stat' }, h('span', {}, 'Ask the Vault answered by'), h('b', { style: 'font-size:16px' }, s.ask_model)),
           s.card_model ? h('div', { class: 'stat' }, h('span', {}, 'Combination cards written by'), h('b', { style: 'font-size:16px' }, s.card_model)) : null);
         // Spent on what (owner 2026-11-27): this month by kind, then every paid call with its price, newest first.
@@ -207,12 +211,13 @@
             h('div', { class: 'muted small' }, `${String(x.at).slice(0, 16).replace('T', ' ')} · ${x.model} · ${x.what}`))))
             : h('p', { class: 'muted small' }, 'No paid calls kept yet. Every call from now on is listed here with its price.'));
         $cap.value = String(s.cap);
+        $effort.value = s.gemini_effort || 'high';
         fill($warn, warningNode(s.warning));
       };
       const save = async (clear = false) => {
         count('ai.save');
         try {
-          const body = { cap: $cap.value.trim() };
+          const body = { cap: $cap.value.trim(), gemini_effort: $effort.value };
           if (clear) body.key = ''; else if ($key.value.trim()) body.key = $key.value.trim();
           if (!clear && $kie.value.trim()) body.kie_key = $kie.value.trim();
           if (!clear && $google.value.trim()) body.google_key = $google.value.trim();
@@ -229,8 +234,11 @@
           h('h2', {}, 'Gemini keys, for combination cards'),
           h('p', { class: 'muted small' }, 'Combination cards are written by Gemini 4 Neon. The app asks through KIE first. When KIE is down, it asks Google instead, paid from your Google Cloud credits. One key is enough; both is safest. Leave a box empty to keep the key already saved.'),
           $kie, $google,
+          h('h2', {}, 'Gemini thinking level'),
+          h('p', { class: 'muted small' }, 'How hard Gemini thinks before it writes readings, answers and combination cards. Higher is deeper, slower and costs more: a card is about 10 cents on Medium, 20 on High, 35 on Extra High. Low is fastest and cheapest.'),
+          $effort,
           h('h2', {}, 'Monthly cap, in dollars'),
-          h('p', { class: 'muted small' }, 'Readings and questions stop when the month\'s spend reaches this. You are warned here and in the app at 80% and at the cap. A reading costs about 25 cents (Short) to 40 cents (In Depth); a question about a chart about 3 to 10 cents; an Ask the Vault question about a cent; a combination card about 10 to 25 cents. Every price shows on its button before you tap.'),
+          h('p', { class: 'muted small' }, 'Readings and questions stop when the month\'s spend reaches this. You are warned here and in the app at 80% and at the cap. A reading costs about 15 to 30 cents; a question about a chart about 3 to 10 cents; an Ask the Vault question about a cent; a combination card about 10 to 25 cents. Every price shows on its button before you tap.'),
           $cap, $msg,
           h('div', { class: 'row', style: 'flex-wrap:nowrap' }, h('button', { type: 'button', class: 'btn-primary', style: 'flex:1', onclick: () => save(false) }, 'Save'), h('button', { type: 'button', class: 'btn-danger', onclick: () => save(true) }, 'Remove key')))));
       api('/api/ai/settings').then((s) => { show(s); $msg.textContent = s.key_set ? 'Leave the key box empty to keep the current key.' : 'No key yet. Paste one and tap Save.'; }).catch((err) => { $msg.textContent = err.message; $msg.className = 'err small'; });

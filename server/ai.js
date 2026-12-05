@@ -23,8 +23,16 @@ export const MODELS = {
   // v1.1 instructions: Gemini 4 Neon, thinking level high. Asked through KIE.ai first (cheaper, often down), then Google's
   // own Gemini API (the owner's Google Cloud credits) when KIE fails. Both speak the OpenAI chat format. Prices per
   // route; thinking tokens are billed as output. `input`/`output` here = the dearer route, for the price before the tap.
-  card: { id: 'gemini-4-neon', label: 'Gemini 4 Neon', provider: 'gemini', effort: 'high', input: 3, output: 15, cacheRead: 0.3, cacheWrite: 3 },
+  card: { id: 'gemini-4-neon', label: 'Gemini 4 Neon', provider: 'gemini', input: 3, output: 15, cacheRead: 0.3, cacheWrite: 3 },
 };
+// Readings, questions about a chart and Ask About This moved to Gemini too (owner 2026-12-05: "switch everything over
+// to the Neon 4 ... high effort"; Ask the Vault, Look Up and Research a Group stay on Claude for cost and web search).
+MODELS.text = MODELS.card;
+// The thinking level for every Gemini call, picked in Settings → AI Reading (owner 2026-12-05). Thinking is billed as
+// output, so the price before the tap adds these tokens (measured on a card: high ~9k, medium ~3.5k).
+export const EFFORTS = ['low', 'medium', 'high', 'xhigh'];
+export const THINK_TOKENS = { low: 1000, medium: 4000, high: 9000, xhigh: 18000 };
+export const DEFAULT_EFFORT = 'high';
 export const GEMINI_ROUTES = [
   { via: 'KIE', keyName: 'kie_key', url: 'https://api.kie.ai/gemini-4-neon-openai/v1/chat/completions', input: 1.2, output: 6 },
   { via: 'Google', keyName: 'google_key', url: 'https://generativelanguage.googleapis.com/v1beta/openai/chat/completions', input: 3, output: 15 },
@@ -55,6 +63,7 @@ function normalize(o) {
     key: typeof o.key === 'string' ? o.key.trim() : '',
     kie_key: typeof o.kie_key === 'string' ? o.kie_key.trim() : '', // Gemini through KIE.ai (combination cards)
     google_key: typeof o.google_key === 'string' ? o.google_key.trim() : '', // Gemini through Google, the backup
+    gemini_effort: EFFORTS.includes(o.gemini_effort) ? o.gemini_effort : DEFAULT_EFFORT,
     cap: Number.isFinite(cap) && cap >= 0 ? cap : DEFAULT_CAP,
     spend: o.spend && typeof o.spend === 'object' ? o.spend : {}, // { '2026-10': { usd, calls, by: { area: { usd, calls } } } }
     log: Array.isArray(o.log) ? o.log : [], // the last paid calls: { at, area, what, model, usd, seconds }
@@ -73,11 +82,16 @@ export function aiSettings() {
   const o = load();
   return { key_set: !!o.key, key_hint: o.key ? o.key.slice(-4) : '',
     kie_set: !!o.kie_key, kie_hint: o.kie_key ? o.kie_key.slice(-4) : '', google_set: !!o.google_key, google_hint: o.google_key ? o.google_key.slice(-4) : '',
-    cap: o.cap, model: MODELS.reading.label, ask_model: MODELS.ask.label, card_model: MODELS.card.label, ...spendState(o) };
+    gemini_effort: o.gemini_effort,
+    cap: o.cap, model: MODELS.text.label, ask_model: MODELS.ask.label, card_model: MODELS.card.label, ...spendState(o) };
 }
 // Saves the key (when given; an empty string clears it) and the cap (when given).
-export function setAiSettings({ key, kie_key, google_key, cap } = {}) {
+export function setAiSettings({ key, kie_key, google_key, gemini_effort, cap } = {}) {
   const o = load();
+  if (gemini_effort !== undefined && gemini_effort !== null && gemini_effort !== '') {
+    if (!EFFORTS.includes(gemini_effort)) throw new AiError('The thinking level must be Low, Medium, High or Extra High.');
+    o.gemini_effort = gemini_effort;
+  }
   if (typeof key === 'string') o.key = key.trim();
   if (typeof kie_key === 'string') o.kie_key = kie_key.trim();
   if (typeof google_key === 'string') o.google_key = google_key.trim();
@@ -228,13 +242,15 @@ async function postJson(url, body, key) {
 }
 // One card call: { system, user, schema } in, { text, finish, usd, seconds, model, via } out. Every attempt is recorded
 // (a KIE failure too, with its error word for word); only the answer that worked is paid and booked.
+// `schema` is optional: with it the answer is JSON in that shape, without it plain text.
 export async function callGemini(kind, { system, user, schema }, { estimateUsd = 0, what = '' } = {}) {
   const m = MODELS[kind] || MODELS.card;
   const gate = canSpend(estimateUsd, { gemini: true });
   if (!gate.ok) throw new AiError(gate.reason);
   const o = load();
-  const body = { model: m.id, stream: false, reasoning_effort: m.effort,
-    response_format: { type: 'json_schema', json_schema: { name: 'card', strict: true, schema } },
+  const effort = o.gemini_effort;
+  const body = { model: m.id, stream: false, reasoning_effort: effort,
+    ...(schema ? { response_format: { type: 'json_schema', json_schema: { name: 'answer', strict: true, schema } } } : {}),
     messages: [{ role: 'system', content: system }, { role: 'user', content: user }] };
   const tried = [];
   for (const route of GEMINI_ROUTES) {
@@ -262,7 +278,7 @@ export async function callGemini(kind, { system, user, schema }, { estimateUsd =
       entry.stop = choice.finish_reason;
       record(entry);
       addSpend(usd, { what, model: `${m.label} (${route.via})`, seconds: entry.seconds });
-      return { text: String((choice.message && choice.message.content) || '').trim(), finish: choice.finish_reason, usd, seconds: entry.seconds, model: m, via: route.via };
+      return { text: String((choice.message && choice.message.content) || '').trim(), finish: choice.finish_reason, usd, seconds: entry.seconds, model: m, via: route.via, effort };
     } catch (err) {
       entry.seconds = round((Date.now() - t0) / 1000);
       entry.error = redact(err && err.message ? err.message : String(err)).slice(0, 500);
@@ -280,13 +296,14 @@ export function textOf(message) {
 // Rough price before a call, from character counts (about 4 characters per token).
 export function estimate(kind, { inputChars = 0, outputTokens = 1500, cachedChars = 0 } = {}) {
   const m = MODELS[kind] || MODELS.reading;
-  return round(((inputChars / 4) * m.input + (cachedChars / 4) * m.cacheRead + outputTokens * m.output) / 1e6);
+  const think = m.provider === 'gemini' ? THINK_TOKENS[load().gemini_effort] || 0 : 0;
+  return round(((inputChars / 4) * m.input + (cachedChars / 4) * m.cacheRead + (outputTokens + think) * m.output) / 1e6);
 }
 
 // For the snapshot: plain lines, never the key.
 export function aiReport() {
   const s = aiSettings();
-  const lines = [`AI: key ${s.key_set ? `set (…${s.key_hint})` : 'NOT SET'}   reading model ${MODELS.reading.id}   ask model ${MODELS.ask.id}   card model ${MODELS.card.id} (${MODELS.card.effort}) · KIE key ${s.kie_set ? `set (…${s.kie_hint})` : 'NOT SET'} · Google key ${s.google_set ? `set (…${s.google_hint})` : 'NOT SET'}`,
+  const lines = [`AI: key ${s.key_set ? `set (…${s.key_hint})` : 'NOT SET'}   reading model ${MODELS.reading.id}   ask model ${MODELS.ask.id}   Gemini ${MODELS.text.id} (thinking ${s.gemini_effort}) for readings, questions, Ask About This, cards · KIE key ${s.kie_set ? `set (…${s.kie_hint})` : 'NOT SET'} · Google key ${s.google_set ? `set (…${s.google_hint})` : 'NOT SET'}`,
     `spend ${s.month}: $${s.spent.toFixed(4)} of cap $${s.cap.toFixed(2)} (${s.calls} calls, level ${s.level})`];
   const calls = recentCalls(20);
   lines.push(`LAST ${calls.length} AI CALLS`);

@@ -89,6 +89,8 @@ setAiSettings({ key: 'sk-ant-dev-fake-key-0000000000000000', kie_key: 'kie-dev-f
 // Write It on a combination card: a fake Gemini answer in the schema (the real one is Gemini 4 Neon on high, paid).
 useGeminiFetch(async (url, body) => {
   await new Promise((r) => setTimeout(r, 1000));
+  // readings, chart questions and Ask About This: plain text (the real one is Gemini 4 Neon, paid)
+  if (!body.response_format) return { status: 200, json: { choices: [{ finish_reason: 'stop', message: { content: /THE QUESTION/.test(body.messages[1].content) ? 'A fake answer from the course words [Sub-chart Guide].' : FAKE_READING } }], usage: { prompt_tokens: 42000, completion_tokens: 700, total_tokens: 50000 } } };
   const set = !!body.response_format.json_schema.schema.properties.order;
   const card = { phrases: ['Fake Card One', 'Fake Card Two', 'Fake Card Three'], reading: ['A fake reading, first paragraph (a).', 'Second paragraph (b).', 'Both together (a, b).'], share: { title: 'What They Share', text: 'Nothing real (a, b).' }, course: { about: '', text: '' }, best: 'Best line (a) and (b).', worst: 'Worst line (a) and (b).', ...(set ? { order: ['a', 'b', 'c'] } : { made: '', primary: 'a' }) };
   return { status: 200, json: { choices: [{ finish_reason: 'stop', message: { content: JSON.stringify(card) } }], usage: { prompt_tokens: 23000, completion_tokens: 600, total_tokens: 32000 } } };

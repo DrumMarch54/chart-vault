@@ -11,7 +11,7 @@
 // (how to read, the course's lists) is the same for every chart; the chart part (numbers, facts, course
 // passages for those numbers) is the same for every question about that chart. Only the last block (the
 // options, the earlier reading, the question) changes, so a second question costs a fraction of the first.
-import { callModel, estimate, textOf, AiError, MODELS } from './ai.js';
+import { callGemini, estimate, AiError, MODELS } from './ai.js';
 import { COMMIT } from './build.js';
 import { getInputs, valuesFor } from './positions.js';
 import { factsFor } from './facts.js';
@@ -97,14 +97,12 @@ function chartBlock(db, imageId) {
   const text = ['THE CHART', numbers, '', 'WHAT THE RULES FOUND (computed, no AI)', factsText(factsFor(db, imageId)) || '(nothing computed)', '', 'THE COURSE ON THESE NUMBERS', ctx.text || '(no course passages found for these numbers)'].join('\n');
   return { text, ctx };
 }
-function request(core, chart, tail, len) {
-  return {
-    max_tokens: len.maxTokens,
-    output_config: { effort: len.effort },
-    system: [{ type: 'text', text: STYLE }, { type: 'text', text: core, cache_control: { type: 'ephemeral' } }],
-    messages: [{ role: 'user', content: [{ type: 'text', text: chart, cache_control: { type: 'ephemeral' } }, { type: 'text', text: tail }] }],
-  };
+// Gemini 4 Neon (owner 2026-12-05). The system part and the chart part stay byte-identical from call to call, so
+// Gemini's own implicit caching can reuse them; the choices and the question come last.
+function request(core, chart, tail) {
+  return { system: `${STYLE}\n\n${core}`, user: `${chart}\n\n${tail}` };
 }
+const said = (text) => String(text || '').replace(/^```(?:markdown)?\s*|\s*```$/g, '').trim();
 function readingTail(o) {
   const len = LENGTHS[o.length], f = FOCUSES[o.focus];
   return [`WRITE THE READING`, `Length: ${len.words}. ${len.shape}`, `Focus: ${f.ask}`, o.note ? `The owner also asks: ${o.note}` : ''].filter(Boolean).join('\n');
@@ -120,12 +118,13 @@ export async function writeReading(db, imageId, options = {}, { force = false } 
   const core = coreText();
   const len = LENGTHS[o.length];
   const tail = readingTail(o);
-  const est = estimate('reading', { inputChars: STYLE.length + core.length + block.text.length + tail.length, outputTokens: len.outTokens });
-  const { message, usd, seconds } = await callModel('reading', request(core, block.text, tail, len), { estimateUsd: est, what: `reading #${imageId} ${o.length}/${o.focus}` });
-  if (message.stop_reason === 'refusal') throw new AiError('The AI declined to write this reading.');
-  const text = textOf(message);
+  const est = estimate('text', { inputChars: STYLE.length + core.length + block.text.length + tail.length, outputTokens: len.outTokens });
+  const r = await callGemini('text', request(core, block.text, tail), { estimateUsd: est, what: `reading #${imageId} ${o.length}/${o.focus}` });
+  const { usd, seconds } = r;
+  if (r.finish === 'content_filter') throw new AiError('The AI declined to write this reading.');
+  const text = said(r.text);
   if (!text) throw new AiError('The AI sent back an empty reading. Try again.');
-  const id = db.prepare("INSERT INTO readings (image_id, kind, options, text, model, usd, build) VALUES (?, 'reading', ?, ?, ?, ?, ?)").run(imageId, JSON.stringify(o), text, MODELS.reading.id, usd, COMMIT).lastInsertRowid;
+  const id = db.prepare("INSERT INTO readings (image_id, kind, options, text, model, usd, build) VALUES (?, 'reading', ?, ?, ?, ?, ?)").run(imageId, JSON.stringify(o), text, MODELS.text.id, usd, COMMIT).lastInsertRowid;
   const after = readingFor(db, imageId);
   return { ...after, reading: after.readings.find((r) => r.id === id) || after.reading, cached: false, usd, seconds, context: { chars: block.ctx.chars, positions: (block.ctx.used || []).length } };
 }
@@ -143,12 +142,13 @@ export async function answerQuestion(db, imageId, question, options = {}) {
   const recent = have.answers.slice(-3).map((a) => `Q: ${a.question}\nA: ${a.text}`).join('\n\n');
   const tail = [have.reading ? `THE READING WRITTEN EARLIER (${have.reading.label})\n${have.reading.text}\n` : '', recent ? `EARLIER QUESTIONS ABOUT THIS CHART\n${recent}\n` : '',
     `THE QUESTION\n${q}`, '', `Answer in ${len.answer}, citing the course passages. If the passages do not cover it, say what is missing in one sentence.`].filter(Boolean).join('\n');
-  const est = estimate('reading', { inputChars: STYLE.length + core.length + block.text.length + tail.length, outputTokens: Math.round(len.outTokens / 2) });
-  const { message, usd, seconds } = await callModel('reading', request(core, block.text, tail, { ...len, maxTokens: Math.round(len.maxTokens / 2) }), { estimateUsd: est, what: `question #${imageId}` });
-  if (message.stop_reason === 'refusal') throw new AiError('The AI declined to answer this.');
-  const text = textOf(message);
+  const est = estimate('text', { inputChars: STYLE.length + core.length + block.text.length + tail.length, outputTokens: Math.round(len.outTokens / 2) });
+  const r = await callGemini('text', request(core, block.text, tail), { estimateUsd: est, what: `question #${imageId}` });
+  const { usd, seconds } = r;
+  if (r.finish === 'content_filter') throw new AiError('The AI declined to answer this.');
+  const text = said(r.text);
   if (!text) throw new AiError('The AI sent back an empty answer. Try again.');
-  db.prepare("INSERT INTO readings (image_id, kind, question, options, text, model, usd, build) VALUES (?, 'answer', ?, ?, ?, ?, ?, ?)").run(imageId, q, JSON.stringify(o), text, MODELS.reading.id, usd, COMMIT);
+  db.prepare("INSERT INTO readings (image_id, kind, question, options, text, model, usd, build) VALUES (?, 'answer', ?, ?, ?, ?, ?, ?)").run(imageId, q, JSON.stringify(o), text, MODELS.text.id, usd, COMMIT);
   return { ...readingFor(db, imageId), usd, seconds };
 }
 
@@ -159,8 +159,8 @@ export function readingEstimate(db, imageId) {
   if (!block) return { possible: false, reason: 'No name and date read yet.' };
   const inputChars = STYLE.length + coreText().length + block.text.length + 600;
   const per = {};
-  for (const [k, len] of Object.entries(LENGTHS)) per[k] = estimate('reading', { inputChars, outputTokens: len.outTokens });
-  return { possible: true, usd: per.normal, per, question: estimate('reading', { cachedChars: inputChars, outputTokens: 1000 }), passages: (block.ctx.used || []).length };
+  for (const [k, len] of Object.entries(LENGTHS)) per[k] = estimate('text', { inputChars, outputTokens: len.outTokens });
+  return { possible: true, usd: per.normal, per, question: estimate('text', { cachedChars: inputChars, outputTokens: 1000 }), passages: (block.ctx.used || []).length };
 }
 export const readingChoices = () => ({
   lengths: Object.entries(LENGTHS).map(([key, l]) => ({ key, label: l.label })),

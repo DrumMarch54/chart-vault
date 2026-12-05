@@ -144,7 +144,7 @@ export function cardEstimate(key) {
   const set = isSet(key);
   const { user } = set ? setRequest(key) : cardRequest(key);
   // measured 2026-12-05 on high: about 23k tokens in, 7-10k out (thinking included); priced at Google's rate, the dearer route
-  return Math.round((estimate('card', { inputChars: system().length * 1.25 + user.length, outputTokens: set ? 10000 + 1500 * (key.split('|').length - 2) : 10000 })) * 100) / 100;
+  return Math.round((estimate('card', { inputChars: system().length * 1.25 + user.length, outputTokens: set ? 1000 + 1500 * (key.split('|').length - 2) : 1000 })) * 100) / 100;
 }
 
 let WRITING = 0; // cards being written now: the deploy waits (a restart mid-call throws the paid work away)
@@ -157,7 +157,7 @@ export async function writeCard(key, opts = {}) {
   try { return await (isSet(key) ? writeSet(key, opts) : write(key, opts)); } finally { WRITING--; }
 }
 async function ask(key, user, schema, label) {
-  const { text, finish, usd, seconds, model, via } = await callGemini('card', { system: system(), user, schema },
+  const { text, finish, usd, seconds, model, via, effort } = await callGemini('card', { system: system(), user, schema },
     { estimateUsd: cardEstimate(key), what: `combo card ${label || key}` });
   if (finish === 'content_filter') throw new AiError('The AI declined to write this card.');
   let j;
@@ -168,7 +168,7 @@ async function ask(key, user, schema, label) {
     ...(j.course && j.course.text ? { course: { about: j.course.about || '', text: j.course.text } } : {}),
     best: j.best, worst: j.worst, ...(j.made ? { made: j.made } : {}),
   };
-  return { j, body, stamp: { v: '1.1', by: 'app', model: model.label, via, effort: model.effort, usd, seconds, written: new Date().toISOString().slice(0, 10) } };
+  return { j, body, stamp: { v: '1.1', by: 'app', model: model.label, via, effort, usd, seconds, written: new Date().toISOString().slice(0, 10) } };
 }
 async function write(key, { label = '' } = {}) {
   const { a, b, user } = cardRequest(key);

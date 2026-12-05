@@ -10,7 +10,7 @@ const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'chart-vault-combo-write-'));
 process.env.DATA_DIR = path.join(tmp, 'data');
 process.env.BACKUP_DIR = path.join(tmp, 'backups');
 process.env.WEB_TOKEN = 'test-password';
-const { useGeminiFetch, setAiSettings, spendState, spendLog, MODELS, recentCalls } = await import('../server/ai.js');
+const { useGeminiFetch, setAiSettings, spendState, spendLog, MODELS, recentCalls, aiSettings } = await import('../server/ai.js');
 const { writeCard, cardRequest, cardEstimate } = await import('../server/combo-write.js');
 
 const requests = [];
@@ -23,7 +23,7 @@ setAiSettings({ key: 'sk-ant-test-0000000000000000', kie_key: 'kie-test-key-0000
 const KEY = 'name.solar=11|name.solarExtra=6';
 
 test('the request carries the playbook, the graded cards and the pair; Gemini 4 Neon on high; a price before the tap', () => {
-  assert.equal(MODELS.card.id, 'gemini-4-neon'); assert.equal(MODELS.card.effort, 'high');
+  assert.equal(MODELS.card.id, 'gemini-4-neon'); assert.equal(aiSettings().gemini_effort, 'high', 'High unless the owner picks another');
   const { user } = cardRequest(KEY);
   assert.match(user, /Emotion center main vibration 11\/2 \(a\)/);
   assert.match(user, /6 and 11\/2 in the emotion center|difficult to say no/i, 'the course on the pair');

@@ -23,3 +23,9 @@
   shown as "ends in …xxxx" only. The dev app has a FAKE model (`tools/dev-app.mjs`); `test/ai.test.js`
   proves the key never leaks and the cap blocks. Measured 2026-10-16: a reading about 25-40 cents (about 50k tokens in,
   mostly course passages); a question about a chart about 3 cents while cached; a vault question about a cent. Never call the model from a test or a tool.
+
+- GEMINI (owner 2026-12-05, "switch everything over to the Neon 4"): readings, questions about a chart and Ask About This go
+  through `callGemini` (Gemini 4 Neon, KIE first, Google backup). The thinking level is ONE setting for every Gemini call,
+  Settings → AI Reading → Gemini thinking level (Low / Medium / High / Extra High, default High, `gemini_effort` in
+  data/ai.json); the price before the tap adds its thinking tokens (`THINK_TOKENS`). Ask the Vault, Look Up and Research a
+  Group stay on Claude (cost ~30x on Gemini high, and their web search is Claude's); the research summary and who-fits check too.
