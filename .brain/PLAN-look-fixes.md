@@ -2,6 +2,7 @@
 
 Colors fixed that day are in HISTORY 2026-12-04. These are NOT fixed: each changes a layout, so each needs a
 mockup and the owner's pick first (public/CLAUDE.md "Designing").
+DONE 2026-12-05 (plain bugs, no design needed): 1, 2, 3, 4, 9.
 
 1. Today: in the planet banner "RULER OF THE DAY" runs into "ESSENCE 8 · SATURN" (the two labels overlap).
 2. Relationship and Karmic Connections: the boxes and the text touch the screen's edges (no side margin).

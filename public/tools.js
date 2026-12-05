@@ -197,7 +197,7 @@
     const t = (x, y, str, fs, cls, anchor) => sv('text', { x, y, 'font-size': fs, class: cls, 'text-anchor': anchor || 'start' }, str);
     svg.append(t(W - 14, ey + eSize / 2 + 10, `ESSENCE ${e.lp.text} · ${e.essenceRuler.toUpperCase()}`, 9, 'sc-label', 'end'));
     if (compact) { // the banner on Today: only the ruler; the number and the rating sit in the row under it
-      svg.append(t(170, cy + 14, 'RULER OF THE DAY', 9.5, 'sc-label'), t(170, cy + 40, planet, 24, 'sc-day'));
+      svg.append(t(170, Math.max(cy + 14, ey + eSize / 2 + 30), 'RULER OF THE DAY', 9.5, 'sc-label'), t(170, Math.max(cy + 40, ey + eSize / 2 + 56), planet, 24, 'sc-day'));
       return svg;
     }
     const tx = 178, ty = cy + 30;
@@ -825,7 +825,7 @@
     for (const $f of [...a.all, ...b.all]) $f.addEventListener('input', draw);
     const useMe = async () => { try { const me = await A.api('/api/mychart'); if (!me.day) { A.toast('Set up My Chart first (Settings).', true); return; } a.$n.value = me.name.split(' ')[0] || 'Me'; a.$d.value = String(me.day); a.$m.value = String(me.month || ''); a.$y.value = String(me.year || ''); A.count('relation.use_me'); draw(); } catch (err) { A.toast(err.message, true); } };
     const col = (p) => A.h('div', {}, p.$n, A.h('div', { class: 'dmy' }, p.$d, p.$m, p.$y));
-    A.render(A.h('div', { class: 'screen qscreen tscreen' }, top('Relationship'),
+    A.render(A.h('div', { class: 'screen qscreen tscreen sidepad' }, top('Relationship'),
       A.h('div', { class: 'two-people' }, col(a), col(b)),
       A.h('div', { class: 'togglerow' }, chip('Me as the First Person', false, useMe)),
       $body));
@@ -851,7 +851,7 @@
     };
     [$me, ...$others].forEach(($f) => $f.addEventListener('input', draw));
     const useMe = async () => { try { const me = await A.api('/api/mychart'); if (!me.year) { A.toast('Set up My Chart first (Settings).', true); return; } $me.value = String(me.year); draw(); } catch (err) { A.toast(err.message, true); } };
-    A.render(A.h('div', { class: 'screen qscreen tscreen' }, top('Karmic Connections'),
+    A.render(A.h('div', { class: 'screen qscreen tscreen sidepad' }, top('Karmic Connections'),
       A.h('div', { class: 'two-people' }, A.h('div', {}, A.h('div', { class: 'muted small', style: 'padding:0 2px 4px' }, 'You'), $me), A.h('div', {}, A.h('div', { class: 'muted small', style: 'padding:0 2px 4px' }, 'Others'), ...$others)),
       A.h('div', { class: 'togglerow' }, chip('Use My Chart', false, useMe)),
       $body));

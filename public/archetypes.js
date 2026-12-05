@@ -96,7 +96,7 @@
       };
       const drawRows = () => {
         fill($rows, ...rows.map((row, i) => {
-          const $num = h('input', { type: 'text', inputmode: 'numeric', placeholder: i === 0 ? 'First number' : i === 1 ? 'Second number' : 'Third number (crown)', autocomplete: 'off', maxlength: 3, value: row.num, 'aria-label': ['The number that gives the adjective', 'The number that gives the noun', 'The crown number'][i] });
+          const $num = h('input', { type: 'text', inputmode: 'numeric', placeholder: i === 0 ? 'First' : i === 1 ? 'Second' : 'Crown', autocomplete: 'off', maxlength: 3, value: row.num, 'aria-label': ['The number that gives the adjective', 'The number that gives the noun', 'The crown number'][i] });
           $num.addEventListener('input', () => { row.num = $num.value; clearTimeout($num.t); $num.t = setTimeout(draw, 250); });
           $num.addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); $num.blur(); } });
           const $pos = h('button', { type: 'button', class: `cpos ${row.pos ? '' : 'empty'}`, onclick: () => pickPosition(row) }, h('span', { class: 't' }, row.pos ? A.posLabel(row.pos) : 'Position (optional)'), h('span', { class: 'muted' }, '›'));
