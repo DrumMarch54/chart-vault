@@ -104,7 +104,7 @@ Who they are: `.brain/USER.md`. Why a rule exists: grep `.brain/HISTORY.md`.
   `data/trash/` and its whole record in `deleted_images`; imports skip its filename; Settings →
   Deleted Charts puts it back. Possible Duplicates (same picture or same name and date) are only
   listed, never deleted by the app; "Keep Them All" hides a group (`duplicates_kept`).
-- Paid AI calls go through ONE door, `server/ai.js` (`callModel`): key, monthly cap and spend in
+- Paid AI calls go through ONE door, `server/ai.js` (`callModel`, and `callGemini` for combination cards): key, monthly cap and spend in
   `data/ai.json`, every call recorded and in the snapshot, `canSpend` refuses at the cap. No other
   outside or paid call anywhere. No user accounts; one shared password (WEB_TOKEN).
   No WEB_TOKEN = nobody gets in (503), never everyone. Sign-in link: `/?t=<password>`.
@@ -428,8 +428,10 @@ Who they are: `.brain/USER.md`. Why a rule exists: grep `.brain/HISTORY.md`.
   `tools/combo-cards/BRIEF.md` (the owner pays for none). The card's parts never change: Phrases, By Position, What They
   Share, What the Course Says, My Reasoning, At Its Best, At Its Worst, made line, This Is Off. A missing card = "Not
   Written Yet", free, noted; This Is Off notes too (`server/combo-notes.js`, snapshot COMBINATION CARDS: write those first).
-- WRITE IT (owner 2026-11-27, after judging Opus-written cards weaker than Fable's): a missing card has a paid "Write It ·
-  about 35¢" button: Claude Fable 5.2, effort medium (`MODELS.card`), through server/ai.js; the playbook, the graded cards
+- WRITE IT (owner 2026-11-27): a missing card has a paid "Write It" button. Since 2026-12-05 (owner, after a side-by-side
+  test: "we definitely want to do Gemini ... high effort") it is Gemini 4 Neon on high (`MODELS.card`, `callGemini` in
+  server/ai.js): KIE.ai first, Google's Gemini API when KIE fails (KIE is often down); both keys in Settings → AI Reading,
+  every failed try recorded word for word, only the answer paid. About 10-25¢, 1-1.5 min. Was Claude Fable 5.2 on medium; the playbook, the graded cards
   and the brief are the cached system prompt (`server/combo-write.js`). Written once per pair, kept in
   data/combo-cards-app.json (`server/combo-store.js`), marked "New · For You to Grade" with its model and cost on the card.
   v1.1 (owner 2026-11-30): the paid card is written in the plain-talk style, THE READING (paragraphs) in place of By Position

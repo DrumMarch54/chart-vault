@@ -1188,3 +1188,14 @@ variables.
 - Hint text #8a8f9c on white (2.9 to 1) -> #6b7080 everywhere.
 Layout flaws seen on the way are listed, not fixed: `.brain/PLAN-look-fixes.md`.
 
+
+
+## 2026-12-05 Combination cards move from Claude Fable to Gemini 4 Neon (high)
+Owner uses Gemini 4 Neon for video scripts and wanted it for card interpretations. Test in a chat: the app's exact v1.1
+prompt (brief + playbook + graded cards) sent to Gemini 4 Neon, compared with the two v1.1 cards Fable had written in the
+app (17/8 + 10/1 Mind Center; Day 20/2 + First Name 26/8 + Public Diamond 28/1). KIE.ai answered every request with
+HTTP 200 + {"code":500,"msg":"internal error"} that day (even "Say hi"), so the test ran on Google's Gemini API (owner's
+Cloud credits). Measured: medium ~$0.13 / 36 s, high ~$0.20 / 70-95 s (thinking ~9k tokens), Fable medium $0.31-0.37.
+Owner: "we definitely want to do Gemini", then "high effort". Built: `callGemini` (KIE first, Google fallback, both
+OpenAI chat format, json_schema), keys kie_key / google_key in data/ai.json, Settings boxes. Note: Node's fetch ignores
+the cloud session's proxy; a test from a chat needs NODE_USE_ENV_PROXY=1 for a proxy-injected key.

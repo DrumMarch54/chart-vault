@@ -397,14 +397,14 @@
           if (!x.card) return x.paid ? comboCard(x.paid, x.key, pairLabel(x)) : missingCard(x);
           const old = comboCard(x.card, x.key, pairLabel(x));
           if (x.paid) return h('div', {}, comboCard(x.paid, x.key, pairLabel(x)), h('div', { class: 'nc-before' }, 'The Card Written Before'), old);
-          return h('div', {}, writeBox(x, { title: 'Write It in the New Style', intro: 'Paid: the AI writes this pair again in the new plain style, beside the card below. About half a minute.' }), old);
+          return h('div', {}, writeBox(x, { title: 'Write It in the New Style', intro: 'Paid: the AI writes this pair again in the new plain style, beside the card below. About a minute.' }), old);
         }
         // Not written yet: noted for the writing chats (free), and Write It (owner 2026-11-27: a paid call, one card,
         // the price on the button before the tap and on the card after it; kept for every chart with this pair).
         function missingCard(x) {
           return h('div', { class: 'stack' },
             h('div', { class: 'ns-src none' }, h('i', { class: 'ns-src-i', 'aria-hidden': 'true' }), h('div', { class: 'ns-src-t' }, h('b', {}, 'No Card Written Yet'), h('span', {}, 'Opening it put it on the list for the next writing chat (free), or write it now.'))),
-            writeBox(x, { title: 'Write It', intro: 'Paid: written by the AI from the course and the card rules. About half a minute.' }),
+            writeBox(x, { title: 'Write It', intro: 'Paid: written by the AI from the course and the card rules. About a minute.' }),
             x.pairWords ? slab('What the Course Says About the Two in One Center', 'pair') : null,
             x.pairWords ? wordsBody({ bits: pairSplit(x.pairWords.bits, [m.text, x.text]), passages: x.pairWords.passages, empty: '' }) : null);
         }
@@ -415,7 +415,7 @@
           api('/api/combo/estimate?' + new URLSearchParams({ key: x.key })).then((e) => { if (!$btn.disabled) $btn.textContent = `${title} · about ${cents(e.usd)}`; }).catch(() => {});
           $btn.onclick = async () => {
             count('meaning.combo_write');
-            $btn.disabled = true; $btn.textContent = 'Writing… about half a minute';
+            $btn.disabled = true; $btn.textContent = 'Writing… about a minute';
             try {
               const r = await api('/api/combo/write', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ key: x.key, label: pairLabel(x) }) });
               x.paid = withLabels(r.card);
