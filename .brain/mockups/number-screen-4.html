@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Tapped Number Screen: Round Three</title>
+<title>Tapped Number Screen: Round Four</title>
 <style>
 
 :root {
@@ -110,6 +110,9 @@ button:focus-visible { outline: 3px solid var(--gen); outline-offset: 2px; }
 .dots i { width: 26px; height: 5px; border-radius: 3px; background: var(--panel2); } .dots i.on { background: var(--text); }
 .picker button { font-size: 13px; }
 .rowbtn { border-left: 6px solid var(--pc); }
+.sub2 { font-size: 12px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; color: var(--pc); padding: 12px 14px 0; }
+.ai { background: var(--panel2); color: var(--muted); border-radius: 6px; padding: 2px 7px; margin-left: 6px; letter-spacing: 0; text-transform: none; font-weight: 700; }
+.more.paid { background: var(--pair); color: #fff; }
 .bal { position: sticky; top: calc(var(--pick-h) + 63px); z-index: 9; display: flex; gap: 6px; background: var(--bg); padding: 8px 0; }
 .bal button { flex: 1; min-height: 46px; border: 2px solid var(--k); border-radius: 12px; background: var(--panel); color: var(--k); font-weight: 800; font-size: 14.5px; }
 .bal .ok { --k: var(--ok); } .bal .bad { --k: var(--bad); }
@@ -118,8 +121,8 @@ button:focus-visible { outline: 3px solid var(--gen); outline-offset: 2px; }
 </head>
 <body>
 <div class="picker">
-  <div class="row" id="pickOrder"><span class="lab">Order</span>
-    <button data-v="combo">Combination First</button><button data-v="rows">Rows First</button></div>
+  <div class="row" id="pickOrder"><span class="lab">Reading</span>
+    <button data-v="yes">Written</button><button data-v="no">Not Yet</button></div>
   <div class="row" id="pickTap"><span class="lab">Tapped</span>
     <button data-v="center">Mind Center 12/3</button><button data-v="aura">Public Aura 13/4</button></div>
 </div>
@@ -200,10 +203,27 @@ const sub9 = `<p class="slabel c-spot">9 as the Mind Center Sub Vibration</p><p 
   <div class="card edge c-spot">${ul(['**Shuts down energy flow** in the upper body.', 'Tendency toward **anger**.'])}<div class="src">Name Chart, Mind and Emotion Centers</div></div>
   <p class="slabel c-gen" style="margin-top:18px">9 in General</p>`;
 
+const PAIR = ['Two hard numbers: can be **harsh** and **shut down your communication**.', 'A bit **harsh, domineering, status-conscious**.', '**Clumsy with words**, oversteps others\' boundaries.',
+  '**Bossy**, wants to be in charge of everything, but it falls flat.', 'In balance: **structure, good leadership**, expansiveness, absorbs a lot of knowledge.'];
+const comboBody = () => `<div class="card edge">
+    <div class="pad" style="padding-bottom:4px"><div class="chips" style="margin:0"><div class="chip"><div class="n">12/3</div><div class="w">Main Vibration</div></div><span class="plus">+</span>
+      <div class="chip"><div class="n">9</div><div class="w">Sub Vibration</div></div></div></div>
+    <div class="sub2">What the Course Says</div>${ul(PAIR)}
+    <div class="src">The course on 3 and 9 in the mind center · Name Chart, Mind and Emotion Centers</div>
+    <button class="more" type="button">Course Words</button></div>
+  <div class="card edge" style="margin-top:10px">
+    <div class="sub2">The Reading <span class="ai">Written by the AI</span></div>` + (written === 'yes' ? `
+    <div class="pad" style="padding-top:6px"><p class="phrase">Says Too Much, Too Hard</p><p class="phrase2">Go-Getter Who Trips. Big Talker, Bruised Ego.</p>
+      <p style="margin:0">They think big, have go-getter spirit, overthink, and easily feel or look like the victim (12/3), with a tint of bluntness and force (9).</p>
+      <div class="bw"><div class="b"><h3>At Its Best</h3>Takes in a great deal of knowledge (12/3) and leads with it (9).</div>
+        <div class="w"><h3>At Its Worst</h3>Lectures people (12/3) in a tone that puts them off (9).</div></div></div>
+    <button class="more" type="button">The Whole Reading</button>` : `
+    <div class="pad" style="padding-top:6px;color:var(--muted)">Not written yet. The AI reads these two numbers together from the course and writes it once. It is kept for every chart with this pair.</div>
+    <button class="more paid" type="button">Write the Reading · About 35¢</button>`) + `</div>`;
 const TAP = {
   center: { tile: '12/3', title: 'Mind Center Main Vibration', sub: 'Name Chart · Kanye Omari West', what: ['What the Mind Center Is', 'Communication, values, thought forms, upper body health, cash flow, the brand.'],
     spot: { t: '12/3 in the Mind Center', verdict: 'Out of Balance Here', body: spotCard(ul(SPOT12), 'Name Chart, Mind and Emotion Centers · Problem Areas') },
-    combo: { t: '12/3 and 9 Together', d: 'The combination: the two numbers in this center', body: comboFull },
+    combo: { t: '12/3 and 9 Together', d: 'The combination: the two numbers in this center', body: comboBody },
     groups: [
       ['The Numbers', [
         { c: 'gen', n: '12/3', t: '12/3 in General', p: 'The Expansive Dynamo', d: 'The number itself, wherever it sits', body: guide2(G12) },
@@ -218,7 +238,7 @@ const TAP = {
       ['The Number', [{ c: 'gen', n: '13/4', t: '13/4 in General', p: 'The Transformer', d: 'The number itself, wherever it sits', body: guide2(G13) }]],
       ['The Diamond', [{ c: 'dia', n: '85/4', t: 'Public Diamond', p: 'The Strategic World Conqueror', d: 'The diamond the 13/4 comes from, in general', body: guide2(G85) }]]] },
 };
-let tap = 'center', order = 'combo', open = null;
+let tap = 'center', order = 'combo', open = null, written = 'yes';
 const $phone = document.getElementById('phone');
 const head = (T) => `<div class="head"><button class="back" type="button" aria-label="Close">‹</button><div class="band"><span class="tile">${T.tile}</span>
   <div><h1>${T.title}</h1><div class="sub">${T.sub}</div></div></div></div>`;
@@ -230,7 +250,7 @@ function draw() {
     h += `<div class="subtop c-${P.c}"><button type="button" data-back="1">‹ Back</button><span class="w">${P.n} · ${P.t}</span></div>
       <section class="sec c-${P.c}"><p class="says">${P.d}</p>${P.body}</section>`;
   } else {
-    const combo = T.combo ? `<section class="sec c-pair"><p class="slabel">${T.combo.t}</p><p class="says">${T.combo.d}</p>${T.combo.body}</section>` : '';
+    const combo = T.combo ? `<section class="sec c-pair"><p class="slabel">${T.combo.t}</p><p class="says">${T.combo.d}</p>${T.combo.body()}</section>` : '';
     const rows = T.groups.map(([name, list], gi) => `<section class="sec"><p class="slabel">${name}</p>` + list.map((P, i) =>
       `<button type="button" class="rowbtn c-${P.c}" data-open="${gi},${i}" ${i ? '' : 'style="margin-top:0"'}><span class="n">${P.n}</span><span class="t"><b>${P.t}</b><span>${P.p}</span></span><span class="go">›</span></button>`).join('') + `</section>`).join('');
     h += `<section class="sec"><p class="slabel">${T.what[0]}</p><div class="card pad what">${T.what[1]}</div></section>
@@ -240,11 +260,11 @@ function draw() {
   $phone.innerHTML = h;
   document.getElementById('about').innerHTML = tap === 'aura'
     ? '<b>A spot with no second number.</b> Same screen, no combination, fewer rows.'
-    : '<b>One page.</b> The spot and the combination are open in full, no "Read All". The gray rows open the number, the sub vibration and each diamond on a screen of their own, with Back.';
-  for (const [id, v] of [['pickOrder', order], ['pickTap', tap]]) document.getElementById(id).querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.v === v)));
+    : '<b>The combination now has two boxes.</b> First the course\'s own words about the pair, as points, with Course Words. Then the AI\'s reading, labeled as the AI\'s. Tap "Reading: Not Yet" above to see the paid button.';
+  for (const [id, v] of [['pickOrder', written], ['pickTap', tap]]) document.getElementById(id).querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.v === v)));
   window.scrollTo(0, 0);
 }
-document.getElementById('pickOrder').addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) { order = b.dataset.v; open = null; draw(); } });
+document.getElementById('pickOrder').addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) { written = b.dataset.v; open = null; draw(); } });
 document.getElementById('pickTap').addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) { tap = b.dataset.v; open = null; draw(); } });
 $phone.addEventListener('click', (e) => {
   const b = e.target.closest('button'); if (!b) return;
