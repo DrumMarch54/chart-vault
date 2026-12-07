@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tapped Number Screen: Round Four</title>
+<style>
+
+:root {
+  --bg: #f3f4f8; --panel: #fff; --panel2: #e6e8f0; --text: #1d2130; --muted: #5f6475; --accent: #f0b64a;
+  --band: #1f2533; --ok: #1d7a43; --ok-bg: #e4f4ea; --bad: #b3261e; --bad-bg: #fbe9e7;
+  --spot: #a36b00; --pair: #6d45c4; --dia: #0f7f80; --gen: #2563c9; --line: #dfe2ec;
+  --pick-h: 104px;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; background: #c9cdd9; color: var(--text); font: 16px/1.45 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; -webkit-text-size-adjust: 100%; }
+button { font: inherit; color: inherit; cursor: pointer; }
+button:focus-visible { outline: 3px solid var(--gen); outline-offset: 2px; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+
+/* the picker: not part of the app, only for choosing */
+.picker { position: sticky; top: 0; z-index: 20; background: #11141c; color: #fff; padding: 8px 10px; height: var(--pick-h); }
+.picker .row { display: flex; align-items: center; gap: 6px; max-width: 390px; margin: 0 auto 6px; }
+.picker .lab { font-size: 12px; width: 52px; flex: none; color: #b9bfd0; }
+.picker button { flex: 1; min-height: 38px; border: 0; border-radius: 9px; background: #2a3042; color: #dfe3ee; font-size: 13.5px; font-weight: 600; padding: 0 4px; }
+.picker button[aria-pressed="true"] { background: var(--accent); color: #1b1f2a; }
+.about { max-width: 390px; margin: 0 auto; padding: 10px 14px; background: #fffbe9; font-size: 14.5px; border-bottom: 1px solid #ead9a0; }
+.about b { font-weight: 700; }
+
+/* the phone */
+.phone { max-width: 390px; margin: 0 auto; background: var(--bg); min-height: 100vh; padding-bottom: 86px; position: relative; }
+.head { display: flex; gap: 8px; padding: 10px 10px 8px; align-items: stretch; }
+.back { width: 46px; flex: none; border: 0; border-radius: 12px; background: var(--panel2); font-size: 22px; }
+.band { flex: 1; background: var(--band); color: #fff; border-radius: 14px; padding: 10px 12px; display: flex; gap: 10px; align-items: center; }
+.tile { background: var(--accent); color: #1b1f2a; font-weight: 800; font-size: 19px; border-radius: 9px; padding: 5px 9px; flex: none; }
+.band h1 { margin: 0; font-size: 18px; line-height: 1.2; }
+.band .sub { font-size: 12.5px; opacity: .85; margin-top: 2px; }
+.sec { padding: 0 12px; margin-top: 18px; scroll-margin-top: calc(var(--pick-h) + 58px); }
+.slabel { font-size: 12px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; color: var(--pc, var(--muted)); margin: 0 0 7px; }
+.c-spot { --pc: var(--spot); } .c-pair { --pc: var(--pair); } .c-dia { --pc: var(--dia); } .c-gen { --pc: var(--gen); }
+.card { background: var(--panel); border-radius: 14px; overflow: hidden; }
+.card.edge { border-left: 5px solid var(--pc); }
+.pad { padding: 12px 14px; }
+.what { font-size: 15.5px; }
+.src { font-size: 12.5px; color: var(--muted); padding: 9px 14px; border-top: 1px solid var(--line); }
+.strip { color: #fff; font-size: 12px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; padding: 6px 14px; }
+.strip.ok { background: var(--ok); } .strip.bad { background: var(--bad); }
+.pts { list-style: none; margin: 0; padding: 0 14px; }
+.pts.ok { background: var(--ok-bg); --dot: var(--ok); } .pts.bad { background: var(--bad-bg); --dot: var(--bad); }
+.pts li { position: relative; padding: 11px 0 11px 18px; border-bottom: 1px solid rgba(0,0,0,.08); }
+.pts li:last-child { border-bottom: 0; }
+.pts li::before { content: ""; position: absolute; left: 0; top: 19px; width: 8px; height: 8px; border-radius: 50%; background: var(--dot, var(--pc)); }
+.more { display: block; width: 100%; min-height: 48px; border: 0; border-top: 1px solid var(--line); background: var(--panel); color: var(--pc, var(--gen)); font-weight: 700; }
+.verdict { display: inline-block; background: var(--bad); color: #fff; border-radius: 6px; font-size: 11.5px; font-weight: 800; letter-spacing: .05em; text-transform: uppercase; padding: 2px 7px; margin-left: 6px; vertical-align: 1px; }
+
+.pts b { font-weight: 800; font-size: 1.07em; color: #0d1020; }
+/* the combination */
+.chips { display: flex; align-items: center; gap: 8px; margin-bottom: 10px; }
+.chip { flex: 1; background: #f0ebfb; border-radius: 10px; padding: 7px 10px; min-width: 0; }
+.chip .n { font-weight: 800; font-size: 18px; color: var(--pair); }
+.chip .w { font-size: 12px; color: var(--muted); }
+.plus { font-weight: 800; color: var(--pair); }
+.phrase { font-size: 25px; line-height: 1.15; font-weight: 800; letter-spacing: -.01em; margin: 2px 0 6px; }
+.phrase2 { font-size: 15px; color: var(--muted); margin: 0 0 12px; }
+.part { border-top: 1px solid var(--line); padding: 11px 0; }
+.part:last-child { padding-bottom: 0; }
+.part h3 { margin: 0 0 3px; font-size: 12px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+.part p { margin: 0; }
+.quote { border-left: 3px solid var(--pair); padding-left: 10px; font-style: italic; }
+.bw { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 11px; }
+.bw div { border-radius: 10px; padding: 9px 10px; font-size: 14.5px; }
+.bw .b { background: var(--ok-bg); } .bw .w { background: var(--bad-bg); }
+.bw h3 { margin: 0 0 3px; font-size: 11.5px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; }
+.bw .b h3 { color: var(--ok); } .bw .w h3 { color: var(--bad); }
+.rowbtn { display: flex; width: 100%; align-items: center; gap: 12px; text-align: left; border: 0; background: var(--panel); border-radius: 14px; padding: 11px 14px; min-height: 60px; margin-top: 8px; }
+.rowbtn .n { font-weight: 800; font-size: 18px; color: var(--pc); width: 50px; flex: none; }
+.rowbtn .t { flex: 1; min-width: 0; } .rowbtn .t b { display: block; } .rowbtn .t span { font-size: 13px; color: var(--muted); }
+.rowbtn .go { font-size: 20px; color: var(--muted); }
+
+/* general */
+.gname { font-size: 20px; font-weight: 800; margin: 0; } .galt { font-style: italic; color: var(--muted); margin: 0 0 6px; }
+
+
+/* round two */
+.foot { position: fixed; left: 0; right: 0; bottom: 0; z-index: 15; pointer-events: none; }
+.foot div { max-width: 390px; margin: 0 auto; padding: 10px 12px 14px; background: linear-gradient(transparent, var(--bg) 35%); }
+.foot button { pointer-events: auto; width: 100%; min-height: 50px; border: 0; border-radius: 14px; background: var(--band); color: #fff; font-weight: 700; }
+[hidden] { display: none !important; }
+.sec { scroll-margin-top: calc(var(--pick-h) + 10px); }
+.says { font-size: 13.5px; color: var(--muted); margin: -3px 0 8px; }
+/* 1: the list of parts */
+.menu { display: block; width: 100%; text-align: left; border: 0; background: var(--panel); border-radius: 14px; border-left: 6px solid var(--pc); padding: 13px 40px 13px 14px; margin-top: 10px; position: relative; min-height: 76px; }
+.menu .k { display: block; font-size: 18px; font-weight: 800; }
+.menu .d { display: block; font-size: 13.5px; color: var(--muted); }
+.menu .p { display: block; font-size: 15px; margin-top: 5px; color: var(--pc); font-weight: 700; }
+.menu::after { content: "›"; position: absolute; right: 14px; top: 50%; transform: translateY(-50%); font-size: 24px; color: var(--muted); }
+.subtop { position: sticky; top: var(--pick-h); z-index: 10; background: var(--bg); padding: 8px 10px; border-bottom: 1px solid var(--line); display: flex; gap: 8px; align-items: center; }
+.subtop button { border: 0; border-radius: 12px; background: var(--panel2); min-height: 46px; padding: 0 14px; font-weight: 700; flex: none; }
+.subtop .w { font-weight: 800; font-size: 16px; color: var(--pc); line-height: 1.2; }
+/* 2: glance cards */
+.readall { display: block; width: 100%; min-height: 50px; border: 0; border-top: 1px solid var(--line); background: var(--panel); color: var(--pc); font-weight: 800; font-size: 15.5px; }
+/* 3: one part at a time */
+.pager { position: sticky; top: var(--pick-h); z-index: 10; background: var(--bg); padding: 8px 10px; border-bottom: 1px solid var(--line); display: flex; gap: 8px; align-items: stretch; }
+.pager button { width: 50px; flex: none; border: 0; border-radius: 12px; background: var(--panel2); font-size: 22px; min-height: 54px; }
+.pager button:disabled { opacity: .3; }
+.pager .mid { flex: 1; background: var(--pc); color: #fff; border-radius: 12px; padding: 6px 10px; text-align: center; display: flex; flex-direction: column; justify-content: center; }
+.pager .mid b { font-size: 16.5px; line-height: 1.2; } .pager .mid span { font-size: 12.5px; opacity: .9; }
+.dots { display: flex; gap: 6px; justify-content: center; padding: 9px 0 0; }
+.dots i { width: 26px; height: 5px; border-radius: 3px; background: var(--panel2); } .dots i.on { background: var(--text); }
+.picker button { font-size: 13px; }
+.rowbtn { border-left: 6px solid var(--pc); }
+.sub2 { font-size: 12px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; color: var(--pc); padding: 12px 14px 0; }
+.ai { background: var(--panel2); color: var(--muted); border-radius: 6px; padding: 2px 7px; margin-left: 6px; letter-spacing: 0; text-transform: none; font-weight: 700; }
+.more.paid { background: var(--pair); color: #fff; }
+.bal { position: sticky; top: calc(var(--pick-h) + 63px); z-index: 9; display: flex; gap: 6px; background: var(--bg); padding: 8px 0; }
+.bal button { flex: 1; min-height: 46px; border: 2px solid var(--k); border-radius: 12px; background: var(--panel); color: var(--k); font-weight: 800; font-size: 14.5px; }
+.bal .ok { --k: var(--ok); } .bal .bad { --k: var(--bad); }
+.bal button[aria-pressed="true"] { background: var(--k); color: #fff; }
+</style>
+</head>
+<body>
+<div class="picker">
+  <div class="row" id="pickOrder"><span class="lab">Reading</span>
+    <button data-v="yes">Written</button><button data-v="no">Not Yet</button></div>
+  <div class="row" id="pickTap"><span class="lab">Tapped</span>
+    <button data-v="center">Mind Center 12/3</button><button data-v="aura">Public Aura 13/4</button></div>
+</div>
+<div class="about" id="about"></div>
+<div class="phone" id="phone"></div>
+<div class="foot"><div><button type="button">Ask About This · About 2 to 3 Cents</button></div></div>
+
+<script>
+// Real words from the app: Kanye Omari West, 8 June 1977, name chart.
+const md = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/\*\*(.+?)\*\*/g, '<b>$1</b>');
+const ul = (a, cls) => `<ul class="pts ${cls || ''}">${a.map((s) => `<li>${md(s)}</li>`).join('')}</ul>`;
+const guide = (g) => `<div class="card edge"><div class="pad"><p class="gname">${g.name}</p><p class="galt">${g.alt}</p>${g.intro}</div>
+  <div class="strip ok">In Balance</div>${ul(g.ok, 'ok')}<button class="more" type="button">All ${g.nOk} in Balance</button>
+  <div class="strip bad">Out of Balance</div>${ul(g.bad, 'bad')}<button class="more" type="button">All ${g.nBad} Out of Balance</button></div>`;
+const guideShort = (g) => `<div class="pad"><p class="gname">${g.name}</p><p class="galt">${g.alt}</p>${g.intro}</div>`;
+
+const G12 = { name: 'The Expansive Dynamo', alt: 'The Hanged Man', nOk: 6, nBad: 6,
+  intro: 'This energy feels like a coiled spring of potential, forever seeking growth, wisdom, and the perfect conditions to thrive.',
+  ok: ['**The Perspective Shifter:** Like the Tarot\'s Hanged Man, you possess the profound ability to change your perspective entirely, freeing yourself from misunderstandings and viewing reality from angles others miss.',
+    '**Stand By Yourself:** You have learned the vital lesson of letting go of the mind\'s illusions, standing firmly in your own identity, and living your desires without being shackled by the opinions of others.'],
+  bad: ['**The Victim Mentality:** You may frequently feel trapped in others\' agendas, powerless over your own life, or feel that you are constantly sacrificing your needs for others only to be disappointed.',
+    '**Dry Spirituality:** You may accumulate vast amounts of spiritual or academic knowledge but fail to apply it practically, resulting in a static wisdom that you then try to forcefully impose on others.'] };
+const G48 = { name: 'The Paradigm Shifter', alt: 'The Revolutionary Politician', nOk: 9, nBad: 8,
+  intro: 'Unites the rebellious force of innovation with the structured power of tradition to create profound change.',
+  ok: ['**Paradigm Shifter:** Focused on demonstrating new and better ways of doing things based on deep strategic and analytical work, often dismantling old systems to build superior ones.',
+    '**Deep Digger:** Possesses an innate ability to dig to the bottom of any matter, scrutinizing and twisting every small detail to understand the underlying mechanics of a situation.'],
+  bad: ['**Internal Division:** Experiences a profound deep inner conflict, feeling pulled apart by opposing forces of tradition and rebellion, often unsure whether to stick to the known or break free.',
+    '**Gas and Brakes:** Frequently falls into a pattern of "speeding up" and "slowing down" simultaneously, like pressing the gas and brakes in a car at the same time, which kills momentum.'] };
+const G13 = { name: 'The Transformer', alt: 'Death and Transformation', nOk: 8, nBad: 5,
+  intro: 'A relentless current of radical change, where the old is constantly dismantled to make way for the groundbreaking new.',
+  ok: ['**The Reformer:** You possess the most transformative vibration of all the 4s, constantly seeking change on both inner and outer planes to improve the world.',
+    '**The Number of Immortality:** Your innovative ideas often influence others\' worldviews so profoundly that you leave an unforgettable mark, causing your legacy to be remembered long after you are gone.'],
+  bad: ['**Repeated Restarts:** You may harbor a fascination with destroying everything to start afresh, abruptly cutting ties with careers or studies just before achieving success.',
+    '**Grass is Always Greener:** A chronic sense of discontent can plague you, where nothing ever feels "just right," leading to infidelity or dissatisfaction with partners and careers.'] };
+const G85 = { name: 'The Strategic World Conqueror', alt: 'The Global Architect', nOk: 8, nBad: 7,
+  intro: 'Driven by a powerful fusion of innovation and tradition, this energy seeks to build expansive systems and conquer markets with calculated precision.',
+  ok: ['**Strategic Expander:** A more "collected" and stable version of the world conqueror energy, expanding rapidly but with meticulous planning and consideration of consequences.',
+    '**Timing Master:** Possesses an innate understanding of "divine timing," knowing exactly when to wait and when to launch a "quantum leap" for exponential growth.'],
+  bad: ['**Fear of Greatness:** Often develops a complex where they fear their own potential and the scale of their ideas, causing them to shrink back and self-sabotage just as they are on the verge of success.',
+    '**Bossy Tyrant:** Can become authoritarian, controlling, and overly serious, stepping on others\' toes and overstepping boundaries in a frustrated attempt to force things to move faster.'] };
+
+const comboFull = `<div class="card edge pad">
+  <div class="chips"><div class="chip"><div class="n">12/3</div><div class="w">Main Vibration</div></div><span class="plus">+</span>
+    <div class="chip"><div class="n">9</div><div class="w">Sub Vibration</div></div></div>
+  <p class="phrase">Says Too Much, Too Hard</p><p class="phrase2">Go-Getter Who Trips. Big Talker, Bruised Ego.</p>
+  <div class="part"><h3>The Reading</h3><p>They think big, have go-getter spirit, overthink, and easily feel or look like the victim (12/3), with a tint of bluntness and force (9).</p></div>
+  <div class="part"><h3>What They Share</h3><p>The course calls 3 and 9 both hard numbers: each pushes outward (12/3, 9).</p></div>
+  <div class="part"><h3>What the Course Says</h3><p class="quote">"There can be a tendency to be clumsy with your words and to overstep the boundaries of others."</p></div>
+  <div class="bw"><div class="b"><h3>At Its Best</h3>Takes in a great deal of knowledge (12/3) and leads with it (9).</div>
+    <div class="w"><h3>At Its Worst</h3>Lectures people (12/3) in a tone that puts them off (9).</div></div></div>`;
+const comboShort = `<div class="pad"><p class="phrase">Says Too Much, Too Hard</p>
+  <p style="margin:0">They think big, have go-getter spirit, overthink, and easily feel or look like the victim (12/3), with a tint of bluntness and force (9).</p></div>`;
+
+const SPOT12 = ['Expansive personality, **go-getter spirit**.', 'Easily **a victim of other people\'s agendas**, or seen as one.', '**Held hostage** to others\' agendas, often without realizing.',
+  '**Thinks too much**: twists and turns things endlessly.', 'Others **can\'t read you**; you don\'t read others well.', 'Doubled 12/3 here: **deeply misunderstood and victimized** in communication; total mental confusion.'];
+const AOK = ['**Genius and innovation**; an immortality number.', '**Unique charisma**: remembered, perceived as special; archetypal beauty.', 'First meeting: people find you **unique and exciting**.'];
+const ABAD = ['**Weird, black sheep, strange**; stuffier than the pure 4.', 'With hard numbers (8, 9, 18/9): **very rebellious**.', 'With 12/3: **black sheep, victim** of public or state; with 16/7: **fear of death**.', 'Public spotlight; may be seen as a **danger to society** (mostly men: aggression, violence).'];
+const spotCard = (body, src) => `<div class="card edge">${body}<div class="src">${src}</div><button class="more" type="button">Course Words</button></div>`;
+
+const G9 = { name: 'The Conqueror', alt: 'The Humanitarian Warrior', nOk: 15, nBad: 15,
+  intro: 'The energy of the 9 feels like the heat of a forging fire: intense, transformative, and undeniably powerful.',
+  ok: ['**The Compassionate Warrior:** You possess a fierce drive to fight for the underdog. You use your immense strength not to dominate, but to shield those who cannot defend themselves.',
+    '**Universal Empathy:** Having traversed the cycles of 1 through 8, you instinctively understand the struggles of every other number. You can relate to the beggar and the king with equal ease.'],
+  bad: ['**The Walking Volcano:** In the shadow, you become a pressure cooker of suppressed emotion. Without an outlet, this can explode into sudden, terrifying outbursts of rage or physical aggression.',
+    '**Chaotic Storm:** When ungrounded, your mind feels like a hurricane. You may struggle to organize your thoughts or surroundings, creating a chaotic environment that stresses you and everyone else out.'] };
+const G36 = { name: 'The Triad Manifestor', alt: 'Strength and Mental Discrimination', nOk: 8, nBad: 6,
+  intro: 'A powerhouse of energy and impact, this vibration moves through life with the force of a tidal wave and the warmth of a charismatic leader.',
+  ok: ['**The World Improver:** Driven by a profound sense of justice and a "crusader" spirit, you possess a massive drive to make the world a better place, often advocating for human rights and creating fair conditions for all.',
+    '**Lifting Together:** You carry a unique talent for fostering cohesion within groups, spreading peace and togetherness wherever you go.'],
+  bad: ['**The "Mafia Boss":** In extreme states, your leadership can turn cynical, cold, and hard, leading you to control others through manipulation, "divide and conquer" tactics, and manufactured drama.',
+    '**Arrogant Tyrant:** You may become stubborn, clinging rigidly to your own opinions while looking down on others, exhibiting traits of self-righteousness and selfishness.'] };
+// a long guide: one side at a time, the two buttons stay on top
+const guide2 = (g) => `<div class="card"><div class="pad"><p class="gname">${g.name}</p><p class="galt">${g.alt}</p>${g.intro}</div></div>
+  <div class="bal"><button type="button" class="ok" data-bal="ok" aria-pressed="true">In Balance · ${g.nOk}</button><button type="button" class="bad" data-bal="bad" aria-pressed="false">Out of Balance · ${g.nBad}</button></div>
+  <div class="card" data-balside="ok">${ul(g.ok, 'ok')}<div class="src">Mockup shows 2 of ${g.nOk}. The real screen shows every one.</div></div>
+  <div class="card" data-balside="bad" hidden>${ul(g.bad, 'bad')}<div class="src">Mockup shows 2 of ${g.nBad}. The real screen shows every one.</div></div>`;
+const sub9 = `<p class="slabel c-spot">9 as the Mind Center Sub Vibration</p><p class="says">What the course says about this number in this exact spot</p>
+  <div class="card edge c-spot">${ul(['**Shuts down energy flow** in the upper body.', 'Tendency toward **anger**.'])}<div class="src">Name Chart, Mind and Emotion Centers</div></div>
+  <p class="slabel c-gen" style="margin-top:18px">9 in General</p>`;
+
+const PAIR = ['Two hard numbers: can be **harsh** and **shut down your communication**.', 'A bit **harsh, domineering, status-conscious**.', '**Clumsy with words**, oversteps others\' boundaries.',
+  '**Bossy**, wants to be in charge of everything, but it falls flat.', 'In balance: **structure, good leadership**, expansiveness, absorbs a lot of knowledge.'];
+const comboBody = () => `<div class="card edge">
+    <div class="pad" style="padding-bottom:4px"><div class="chips" style="margin:0"><div class="chip"><div class="n">12/3</div><div class="w">Main Vibration</div></div><span class="plus">+</span>
+      <div class="chip"><div class="n">9</div><div class="w">Sub Vibration</div></div></div></div>
+    <div class="sub2">What the Course Says</div>${ul(PAIR)}
+    <div class="src">The course on 3 and 9 in the mind center · Name Chart, Mind and Emotion Centers</div>
+    <button class="more" type="button">Course Words</button></div>
+  <div class="card edge" style="margin-top:10px">
+    <div class="sub2">The Reading <span class="ai">Written by the AI</span></div>` + (written === 'yes' ? `
+    <div class="pad" style="padding-top:6px"><p class="phrase">Says Too Much, Too Hard</p><p class="phrase2">Go-Getter Who Trips. Big Talker, Bruised Ego.</p>
+      <p style="margin:0">They think big, have go-getter spirit, overthink, and easily feel or look like the victim (12/3), with a tint of bluntness and force (9).</p>
+      <div class="bw"><div class="b"><h3>At Its Best</h3>Takes in a great deal of knowledge (12/3) and leads with it (9).</div>
+        <div class="w"><h3>At Its Worst</h3>Lectures people (12/3) in a tone that puts them off (9).</div></div></div>
+    <button class="more" type="button">The Whole Reading</button>` : `
+    <div class="pad" style="padding-top:6px;color:var(--muted)">Not written yet. The AI reads these two numbers together from the course and writes it once. It is kept for every chart with this pair.</div>
+    <button class="more paid" type="button">Write the Reading · About 35¢</button>`) + `</div>`;
+const TAP = {
+  center: { tile: '12/3', title: 'Mind Center Main Vibration', sub: 'Name Chart · Kanye Omari West', what: ['What the Mind Center Is', 'Communication, values, thought forms, upper body health, cash flow, the brand.'],
+    spot: { t: '12/3 in the Mind Center', verdict: 'Out of Balance Here', body: spotCard(ul(SPOT12), 'Name Chart, Mind and Emotion Centers · Problem Areas') },
+    combo: { t: '12/3 and 9 Together', d: 'The combination: the two numbers in this center', body: comboBody },
+    groups: [
+      ['The Numbers', [
+        { c: 'gen', n: '12/3', t: '12/3 in General', p: 'The Expansive Dynamo', d: 'The number itself, wherever it sits', body: guide2(G12) },
+        { c: 'gen', n: '9', t: 'The Sub Vibration: 9', p: 'The Conqueror', d: '9 in this spot, then 9 in general', body: sub9 + guide2(G9) }]],
+      ['The Diamonds', [
+        { c: 'dia', n: '48/3', t: 'Mental Diamond', p: 'The Paradigm Shifter', d: 'The diamond the 12/3 comes from, in general', body: guide2(G48) },
+        { c: 'dia', n: '36/9', t: 'Mind Center Sub Diamond', p: 'The Triad Manifestor', d: 'The diamond the sub vibration 9 comes from, in general', body: guide2(G36) }]]] },
+  aura: { tile: '13/4', title: 'Public Aura', sub: 'Name Chart · Kanye Omari West', what: ['What the Public Aura Is', 'How strangers and the media see them; it protects the mind center.'],
+    spot: { t: '13/4 as the Public Aura', verdict: '', body: spotCard(`<div class="strip ok">In Balance</div>${ul(AOK, 'ok')}<div class="strip bad">Out of Balance</div>${ul(ABAD, 'bad')}`, 'Name Chart, Auras · Name Numeroscopes book') },
+    combo: null,
+    groups: [
+      ['The Number', [{ c: 'gen', n: '13/4', t: '13/4 in General', p: 'The Transformer', d: 'The number itself, wherever it sits', body: guide2(G13) }]],
+      ['The Diamond', [{ c: 'dia', n: '85/4', t: 'Public Diamond', p: 'The Strategic World Conqueror', d: 'The diamond the 13/4 comes from, in general', body: guide2(G85) }]]] },
+};
+let tap = 'center', order = 'combo', open = null, written = 'yes';
+const $phone = document.getElementById('phone');
+const head = (T) => `<div class="head"><button class="back" type="button" aria-label="Close">‹</button><div class="band"><span class="tile">${T.tile}</span>
+  <div><h1>${T.title}</h1><div class="sub">${T.sub}</div></div></div></div>`;
+function draw() {
+  const T = TAP[tap];
+  let h = head(T);
+  if (open) {
+    const P = T.groups[open[0]][1][open[1]];
+    h += `<div class="subtop c-${P.c}"><button type="button" data-back="1">‹ Back</button><span class="w">${P.n} · ${P.t}</span></div>
+      <section class="sec c-${P.c}"><p class="says">${P.d}</p>${P.body}</section>`;
+  } else {
+    const combo = T.combo ? `<section class="sec c-pair"><p class="slabel">${T.combo.t}</p><p class="says">${T.combo.d}</p>${T.combo.body()}</section>` : '';
+    const rows = T.groups.map(([name, list], gi) => `<section class="sec"><p class="slabel">${name}</p>` + list.map((P, i) =>
+      `<button type="button" class="rowbtn c-${P.c}" data-open="${gi},${i}" ${i ? '' : 'style="margin-top:0"'}><span class="n">${P.n}</span><span class="t"><b>${P.t}</b><span>${P.p}</span></span><span class="go">›</span></button>`).join('') + `</section>`).join('');
+    h += `<section class="sec"><p class="slabel">${T.what[0]}</p><div class="card pad what">${T.what[1]}</div></section>
+      <section class="sec c-spot"><p class="slabel">${T.spot.t}${T.spot.verdict ? ` <span class="verdict">${T.spot.verdict}</span>` : ''}</p>${T.spot.body}</section>`
+      + (order === 'combo' ? combo + rows : rows + combo);
+  }
+  $phone.innerHTML = h;
+  document.getElementById('about').innerHTML = tap === 'aura'
+    ? '<b>A spot with no second number.</b> Same screen, no combination, fewer rows.'
+    : '<b>The combination now has two boxes.</b> First the course\'s own words about the pair, as points, with Course Words. Then the AI\'s reading, labeled as the AI\'s. Tap "Reading: Not Yet" above to see the paid button.';
+  for (const [id, v] of [['pickOrder', written], ['pickTap', tap]]) document.getElementById(id).querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.v === v)));
+  window.scrollTo(0, 0);
+}
+document.getElementById('pickOrder').addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) { written = b.dataset.v; open = null; draw(); } });
+document.getElementById('pickTap').addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) { tap = b.dataset.v; open = null; draw(); } });
+$phone.addEventListener('click', (e) => {
+  const b = e.target.closest('button'); if (!b) return;
+  if (b.dataset.open) { open = b.dataset.open.split(',').map(Number); draw(); }
+  else if (b.dataset.back) { open = null; draw(); }
+  else if (b.dataset.bal) {
+    $phone.querySelectorAll('[data-bal]').forEach((x) => x.setAttribute('aria-pressed', String(x.dataset.bal === b.dataset.bal)));
+    $phone.querySelectorAll('[data-balside]').forEach((x) => { x.hidden = x.dataset.balside !== b.dataset.bal; });
+  }
+});
+draw();
+</script>
+</body>
+</html>

@@ -25,7 +25,7 @@ map: every spot finds its words"):
    back in the raw files (knowledge/README "Repaired exports"); a number followed by a colon
    ("Month Vibration 12: Expansion") now counts in `tools/build-knowledge.mjs`.
 2. **The Superdates appendix was indexed but never shown** (`biz-` prefix = business book).
-   FIXED: `HOME` in `server/meaning.js` lets its "Day Vibration N", "Life Path N" and "DVLP N"
+   FIXED: `HOME` in `server/meaning.js` lets its "Day Vibration N" and "DVLP N" (its "Life Path N" removed 2026-12-05: a day's, not a person's)
    sections through as the day's, the life path's and the nexus's own words. Its "Outer Diamond"
    and "Target Number" entries are two digits side by side (day 1, month 2 = "12"), not a sum,
    so they stay out; the target number has no per-number text in the store.
@@ -82,7 +82,8 @@ map: every spot finds its words"):
 | Target number (`essence.target`) | NU-Superdates-INT-v1 | Appendix "Target Number", action prose and Fastest Bridge | 12/3, 15/6, 24/6, 29/2 | `biz-superdates-int.md` line 2347+: entries "11 — Day 1 Dharma 1", two digits side by side, not a sum | not this app's number; nothing shown |
 | Life path (`essence.littleLp`, `essence.bigLp`) | Numbers 1-9 Chart Full Descriptions | "Life Path" under each number | 1-9 | see 7 | no |
 | | The Higher Self-Website / EssenceInterpretation-ver1 | "The Life Path Numbers", compound examples | 11/2, 12/3, 15/6, 20/2, 29/2, 38/2, 39/3, 42/6 | `essence-book.md` line 201+ ("LIFE PATH NUMBERS > 11/2: The Master Harmonizer") | yes |
-| | NU-Superdates-INT-v1 (not in the map, found on the way) | "Life Path N" | 3-99 | `biz-superdates-int.md` line 415+ | fixed (first, the essence book second) |
+| | NU-Superdates-INT-v1 (not in the map, found on the way) | "Life Path N" | 3-99 | `biz-superdates-int.md` line 415+ | REMOVED 2026-12-05: a DAY's life path, not a person's (owner) |
+| | Paid tool personal reports (Merged Charts 1-4) | "How to Awaken Higher Life Path Number N" | 14, 17, 21, 23, 24, 28-36, 39, 42, 45 | `report-higher-life-path.md` | yes, big life path (2026-12-05) |
 
 ## 2. Psyche charts (outer = `outer.*`, inner = `inner.*`)
 

@@ -1,21 +1,4 @@
 {
-  "extraKnownMarketplaces": {
-    "claude-plugins-official": {
-      "source": {
-        "source": "github",
-        "repo": "anthropics/claude-plugins-official"
-      }
-    }
-  },
-  "enabledPlugins": {
-    "superpowers@claude-plugins-official": true,
-    "frontend-design@claude-plugins-official": true,
-    "playground@claude-plugins-official": true,
-    "playwright@claude-plugins-official": true,
-    "claude-md-management@claude-plugins-official": true,
-    "pr-review-toolkit@claude-plugins-official": true,
-    "context7@claude-plugins-official": true
-  },
   "hooks": {
     "SessionStart": [
       {
@@ -48,5 +31,29 @@
         ]
       }
     ]
+  },
+  "permissions": {
+    "deny": [
+      "mcp__ElevenLabs",
+      "mcp__ElevenLabs__*"
+    ]
+  },
+  "skillOverrides": {
+    "anthropic-skills:mof": "off",
+    "anthropic-skills:mof-styles": "off",
+    "anthropic-skills:tof-selfie-hook": "off",
+    "anthropic-skills:trybe-brand-flow": "off",
+    "anthropic-skills:static-ads-slideshows": "off",
+    "anthropic-skills:judges": "off",
+    "anthropic-skills:bof-app": "off",
+    "anthropic-skills:morning": "off",
+    "watch-video:watch-video": "off",
+    "design:accessibility-review": "off",
+    "design:design-critique": "off",
+    "design:design-handoff": "off",
+    "design:design-system": "off",
+    "design:research-synthesis": "off",
+    "design:user-research": "off",
+    "design:ux-copy": "off"
   }
 }

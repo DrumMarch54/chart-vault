@@ -1188,3 +1188,38 @@ variables.
 - Hint text #8a8f9c on white (2.9 to 1) -> #6b7080 everywhere.
 Layout flaws seen on the way are listed, not fixed: `.brain/PLAN-look-fixes.md`.
 
+
+## 2026-12-05 — Token cleanup ("don't waste my usage")
+Owner asked what burned tokens. Measured: CLAUDE.md 59.7k chars (~15k tokens) every chat; reply-style hook 3.6k chars on
+EVERY message (piles up in a long chat); the new-app playbook (18.9k chars) written into every chat of every repo by the
+environment setup script; marketplace `enabledPlugins` loading every vendored skill/agent a second time; Context7 MCP twice,
+whose instructions push a docs lookup before any code; Trybe-only tools (ElevenLabs, video skills, design plugin) listed here.
+Fixes: feature sections moved verbatim to `.brain/features/` with an index (CLAUDE.md 21k); style note 1.4k, every rule kept;
+setup script now writes a 4-line pointer to the playbook; `enabledPlugins` and Context7 removed; ElevenLabs denied and the
+Trybe/design skills turned off in `.claude/settings.json`; stray video `generate` skill removed.
+## 2026-12-05 Combination cards move from Claude Fable to Gemini 4 Neon (high)
+Owner uses Gemini 4 Neon for video scripts and wanted it for card interpretations. Test in a chat: the app's exact v1.1
+prompt (brief + playbook + graded cards) sent to Gemini 4 Neon, compared with the two v1.1 cards Fable had written in the
+app (17/8 + 10/1 Mind Center; Day 20/2 + First Name 26/8 + Public Diamond 28/1). KIE.ai answered every request with
+HTTP 200 + {"code":500,"msg":"internal error"} that day (even "Say hi"), so the test ran on Google's Gemini API (owner's
+Cloud credits). Measured: medium ~$0.13 / 36 s, high ~$0.20 / 70-95 s (thinking ~9k tokens), Fable medium $0.31-0.37.
+Owner: "we definitely want to do Gemini", then "high effort". Built: `callGemini` (KIE first, Google fallback, both
+OpenAI chat format, json_schema), keys kie_key / google_key in data/ai.json, Settings boxes. Note: Node's fetch ignores
+the cloud session's proxy; a test from a chat needs NODE_USE_ENV_PROXY=1 for a proxy-injected key.
+
+## 2026-12-05 The tapped number screen became one page
+Owner: "I don't like the way things are laid out whenever I click on a number"; the combination of a center with a sub vibration
+was "sort of hidden" behind Connections > Numbers Beside It; the bold opening phrases were hard to pick out while scrolling.
+Four rounds of mockups (.brain/mockups/number-screen-2..4.html). Rejected: a jump bar, a two-way switch, tabs named This Spot /
+With 9 / Made From; a drawing of which numbers make a diamond ("over the top ... I just need to be able to see the diamond");
+aura rows on the mind center's page ("I'll just back out of that screen and click the public aura"). Kept: one page, the spot's
+points in full, the combination open on the page (course points first, the AI's reading second, labeled), rows for the number in
+general, the other vibration and the diamonds. Pick B: chat-written readings hidden on this screen, every pair offers the paid one.
+Found on the way: a paid reading was not sent back when the screen reopened (server/meaning.js dropped `paid`); fixed.
+
+## 2026-12-05 Life path words came from a day forecast
+Owner tapped a Big Life Path 43/7 and saw "This is a day for deep thought ... In business, dream boldly" as "Written for
+This Exact Spot". The Superdates book's "Life Path N" (biz-superdates-int) is the life path of a DAY, mapped as the
+person's life path on 2026-10-20. Removed from both life paths; Essence book (little LP 3-27), the paid personal reports'
+"How to Awaken Higher Life Path Number N" (17 numbers, new raw file) and the number books' life-lesson lines took its place,
+and the bullets were rewritten from them. 43/7 has no text written for the higher life path in any file found (amber box).

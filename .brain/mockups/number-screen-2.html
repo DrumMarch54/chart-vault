@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tapped Number Screen: Three Layouts</title>
+<style>
+:root {
+  --bg: #f3f4f8; --panel: #fff; --panel2: #e6e8f0; --text: #1d2130; --muted: #5f6475; --accent: #f0b64a;
+  --band: #1f2533; --ok: #1d7a43; --ok-bg: #e4f4ea; --bad: #b3261e; --bad-bg: #fbe9e7;
+  --spot: #a36b00; --pair: #6d45c4; --dia: #0f7f80; --gen: #2563c9; --line: #dfe2ec;
+  --pick-h: 104px;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; background: #c9cdd9; color: var(--text); font: 16px/1.45 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; -webkit-text-size-adjust: 100%; }
+button { font: inherit; color: inherit; cursor: pointer; }
+button:focus-visible { outline: 3px solid var(--gen); outline-offset: 2px; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+
+/* the picker: not part of the app, only for choosing */
+.picker { position: sticky; top: 0; z-index: 20; background: #11141c; color: #fff; padding: 8px 10px; height: var(--pick-h); }
+.picker .row { display: flex; align-items: center; gap: 6px; max-width: 390px; margin: 0 auto 6px; }
+.picker .lab { font-size: 12px; width: 52px; flex: none; color: #b9bfd0; }
+.picker button { flex: 1; min-height: 38px; border: 0; border-radius: 9px; background: #2a3042; color: #dfe3ee; font-size: 13.5px; font-weight: 600; padding: 0 4px; }
+.picker button[aria-pressed="true"] { background: var(--accent); color: #1b1f2a; }
+.about { max-width: 390px; margin: 0 auto; padding: 10px 14px; background: #fffbe9; font-size: 14.5px; border-bottom: 1px solid #ead9a0; }
+.about b { font-weight: 700; }
+
+/* the phone */
+.phone { max-width: 390px; margin: 0 auto; background: var(--bg); min-height: 100vh; padding-bottom: 86px; position: relative; }
+.head { display: flex; gap: 8px; padding: 10px 10px 8px; align-items: stretch; }
+.back { width: 46px; flex: none; border: 0; border-radius: 12px; background: var(--panel2); font-size: 22px; }
+.band { flex: 1; background: var(--band); color: #fff; border-radius: 14px; padding: 10px 12px; display: flex; gap: 10px; align-items: center; }
+.tile { background: var(--accent); color: #1b1f2a; font-weight: 800; font-size: 19px; border-radius: 9px; padding: 5px 9px; flex: none; }
+.band h1 { margin: 0; font-size: 18px; line-height: 1.2; }
+.band .sub { font-size: 12.5px; opacity: .85; margin-top: 2px; }
+.sec { padding: 0 12px; margin-top: 18px; scroll-margin-top: calc(var(--pick-h) + 58px); }
+.slabel { font-size: 12px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; color: var(--pc, var(--muted)); margin: 0 0 7px; }
+.c-spot { --pc: var(--spot); } .c-pair { --pc: var(--pair); } .c-dia { --pc: var(--dia); } .c-gen { --pc: var(--gen); }
+.card { background: var(--panel); border-radius: 14px; overflow: hidden; }
+.card.edge { border-left: 5px solid var(--pc); }
+.pad { padding: 12px 14px; }
+.what { font-size: 15.5px; }
+.src { font-size: 12.5px; color: var(--muted); padding: 9px 14px; border-top: 1px solid var(--line); }
+.strip { color: #fff; font-size: 12px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; padding: 6px 14px; }
+.strip.ok { background: var(--ok); } .strip.bad { background: var(--bad); }
+.pts { list-style: none; margin: 0; padding: 0 14px; }
+.pts.ok { background: var(--ok-bg); --dot: var(--ok); } .pts.bad { background: var(--bad-bg); --dot: var(--bad); }
+.pts li { position: relative; padding: 11px 0 11px 18px; border-bottom: 1px solid rgba(0,0,0,.08); }
+.pts li:last-child { border-bottom: 0; }
+.pts li::before { content: ""; position: absolute; left: 0; top: 19px; width: 8px; height: 8px; border-radius: 50%; background: var(--dot, var(--pc)); }
+.more { display: block; width: 100%; min-height: 48px; border: 0; border-top: 1px solid var(--line); background: var(--panel); color: var(--pc, var(--gen)); font-weight: 700; }
+.verdict { display: inline-block; background: var(--bad); color: #fff; border-radius: 6px; font-size: 11.5px; font-weight: 800; letter-spacing: .05em; text-transform: uppercase; padding: 2px 7px; margin-left: 6px; vertical-align: 1px; }
+
+/* bold phrases: the four ways */
+.pts b { font-weight: 600; }
+body[data-bold="line"] .pts li.lead b:first-child { display: block; font-size: 17px; font-weight: 800; color: #0d1020; margin-bottom: 2px; }
+body[data-bold="line"] .pts b { font-weight: 800; color: #0d1020; }
+body[data-bold="heavy"] .pts b { font-weight: 800; font-size: 1.07em; color: #0d1020; }
+body[data-bold="mark"] .pts b { font-weight: 700; color: #0d1020; background: #ffe27a; border-radius: 4px; padding: 1px 4px; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+
+/* the combination */
+.chips { display: flex; align-items: center; gap: 8px; margin-bottom: 10px; }
+.chip { flex: 1; background: #f0ebfb; border-radius: 10px; padding: 7px 10px; min-width: 0; }
+.chip .n { font-weight: 800; font-size: 18px; color: var(--pair); }
+.chip .w { font-size: 12px; color: var(--muted); }
+.plus { font-weight: 800; color: var(--pair); }
+.phrase { font-size: 25px; line-height: 1.15; font-weight: 800; letter-spacing: -.01em; margin: 2px 0 6px; }
+.phrase2 { font-size: 15px; color: var(--muted); margin: 0 0 12px; }
+.part { border-top: 1px solid var(--line); padding: 11px 0; }
+.part:last-child { padding-bottom: 0; }
+.part h3 { margin: 0 0 3px; font-size: 12px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+.part p { margin: 0; }
+.quote { border-left: 3px solid var(--pair); padding-left: 10px; font-style: italic; }
+.bw { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 11px; }
+.bw div { border-radius: 10px; padding: 9px 10px; font-size: 14.5px; }
+.bw .b { background: var(--ok-bg); } .bw .w { background: var(--bad-bg); }
+.bw h3 { margin: 0 0 3px; font-size: 11.5px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; }
+.bw .b h3 { color: var(--ok); } .bw .w h3 { color: var(--bad); }
+.rowbtn { display: flex; width: 100%; align-items: center; gap: 12px; text-align: left; border: 0; background: var(--panel); border-radius: 14px; padding: 11px 14px; min-height: 60px; margin-top: 8px; }
+.rowbtn .n { font-weight: 800; font-size: 18px; color: var(--pc); width: 50px; flex: none; }
+.rowbtn .t { flex: 1; min-width: 0; } .rowbtn .t b { display: block; } .rowbtn .t span { font-size: 13px; color: var(--muted); }
+.rowbtn .go { font-size: 20px; color: var(--muted); }
+
+/* diamonds: where the number comes from, drawn as a sum */
+.flow { text-align: center; }
+.flow .two { display: flex; gap: 8px; align-items: center; }
+.flow .box { flex: 1; background: #e3f3f3; border-radius: 10px; padding: 8px 6px; }
+.flow .box .n { font-weight: 800; font-size: 19px; color: var(--dia); }
+.flow .box .w { font-size: 12px; color: var(--muted); }
+.flow .box.me { background: var(--accent); } .flow .box.me .n, .flow .box.me .w { color: #1b1f2a; }
+.flow .arrow { color: var(--dia); font-size: 13.5px; font-weight: 600; padding: 7px 0; }
+.flow .arrow::before { content: "↓ "; }
+.flow .dia { background: var(--dia); color: #fff; border-radius: 10px; padding: 9px; }
+.flow .dia .n { font-weight: 800; font-size: 21px; } .flow .dia .w { font-size: 13px; opacity: .92; }
+
+/* general */
+.gname { font-size: 20px; font-weight: 800; margin: 0; } .galt { font-style: italic; color: var(--muted); margin: 0 0 6px; }
+
+/* layout 1: jump bar */
+.jump { position: sticky; top: var(--pick-h); z-index: 10; background: var(--bg); display: flex; gap: 6px; padding: 8px 10px; border-bottom: 1px solid var(--line); }
+.jump button { flex: 1; min-height: 42px; border: 0; border-radius: 10px; background: var(--panel); font-size: 13.5px; font-weight: 700; color: var(--pc); border-bottom: 3px solid var(--pc); padding: 0 2px; }
+/* layout 2: the switch */
+.sw { position: sticky; top: var(--pick-h); z-index: 10; background: var(--bg); padding: 8px 10px; border-bottom: 1px solid var(--line); }
+.sw .in { display: flex; background: var(--panel2); border-radius: 14px; padding: 4px; gap: 4px; }
+.sw button { flex: 1; border: 0; background: transparent; border-radius: 11px; min-height: 58px; padding: 4px; }
+.sw button b { display: block; font-size: 19px; font-weight: 800; } .sw button span { font-size: 12.5px; color: var(--muted); }
+.sw button[aria-pressed="true"] { background: var(--panel); box-shadow: 0 1px 4px rgba(20,25,50,.18); }
+.sw button[aria-pressed="true"] b { color: var(--pair); }
+/* layout 3: tabs */
+.tabs { position: sticky; top: var(--pick-h); z-index: 10; background: var(--bg); display: flex; border-bottom: 1px solid var(--line); }
+.tabs button { flex: 1; border: 0; background: transparent; min-height: 50px; font-size: 14px; font-weight: 700; color: var(--muted); border-bottom: 3px solid transparent; padding: 0 2px; }
+.tabs button[aria-pressed="true"] { color: var(--text); border-bottom-color: var(--accent); }
+.foot { position: fixed; left: 0; right: 0; bottom: 0; z-index: 15; pointer-events: none; }
+.foot div { max-width: 390px; margin: 0 auto; padding: 10px 12px 14px; background: linear-gradient(transparent, var(--bg) 35%); }
+.foot button { pointer-events: auto; width: 100%; min-height: 50px; border: 0; border-radius: 14px; background: var(--band); color: #fff; font-weight: 700; }
+[hidden] { display: none !important; }
+</style>
+</head>
+<body data-bold="today">
+<div class="picker">
+  <div class="row" id="pickLayout"><span class="lab">Layout</span>
+    <button data-v="1">1 · One Page</button><button data-v="2">2 · Switch</button><button data-v="3">3 · Tabs</button></div>
+  <div class="row" id="pickBold"><span class="lab">Bold</span>
+    <button data-v="today">Today</button><button data-v="line">A · Line</button><button data-v="heavy">B · Heavy</button><button data-v="mark">C · Mark</button></div>
+</div>
+<div class="about" id="about"></div>
+<div class="phone" id="phone"></div>
+<div class="foot"><div><button type="button">Ask About This · About 2 to 3 Cents</button></div></div>
+
+<script>
+// Real words from the app: Kanye Omari West, 8 June 1977, name chart, mind center 12/3 with sub vibration 9.
+const md = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/\*\*(.+?)\*\*/g, '<b>$1</b>').replace(/\*(.+?)\*/g, '<i>$1</i>');
+const li = (s) => `<li class="${/^\*\*/.test(s) ? 'lead' : ''}">${md(s)}</li>`;
+const SPOT = [
+  'Expansive personality, **go-getter spirit**.',
+  'Easily **a victim of other people\'s agendas**, or seen as one.',
+  '**Held hostage** to others\' agendas, often without realizing.',
+  '**Thinks too much**: twists and turns things endlessly.',
+  'Others **can\'t read you**; you don\'t read others well.',
+  'Doubled 12/3 here: **deeply misunderstood and victimized** in communication; total mental confusion.'];
+const OK = [
+  '**The Perspective Shifter:** Like the Tarot\'s Hanged Man, you possess the profound ability to change your perspective entirely, freeing yourself from misunderstandings and viewing reality from angles others miss.',
+  '**Stand By Yourself:** You have learned the vital lesson of letting go of the mind\'s illusions, standing firmly in your own identity, and living your desires without being shackled by the opinions of others.',
+  '**The Expansion Code:** There is a "coding" embedded deep in your psyche that drives you toward immense growth and expansion in careers, businesses, or projects; you likely possess a metaphorical (or literal) "green thumb" that makes things thrive.'];
+const BAD = [
+  '**The Victim Mentality:** You may frequently feel trapped in others\' agendas, powerless over your own life, or feel that you are constantly sacrificing your needs for others only to be disappointed.',
+  '**Dry Spirituality:** You may accumulate vast amounts of spiritual or academic knowledge but fail to apply it practically, resulting in a static wisdom that you then try to forcefully impose on others.',
+  '**The Misunderstood Martyr:** There is a strong tendency for your intentions to be misunderstood by those around you, leading to alienation and a feeling that you are constantly "on display" or being judged.'];
+
+const what = `<section class="sec" id="s-what"><p class="slabel">What the Mind Center Is</p>
+  <div class="card pad what">Communication, values, thought forms, upper body health, cash flow, the brand.</div></section>`;
+const spot = `<section class="sec c-spot" id="s-spot"><p class="slabel">12/3 in the Mind Center <span class="verdict">Out of Balance Here</span></p>
+  <div class="card edge"><ul class="pts">${SPOT.map(li).join('')}</ul>
+  <div class="src">Written for this exact spot · Name Chart, Mind and Emotion Centers · Problem Areas</div>
+  <button class="more" type="button">Course Words</button></div></section>`;
+const combo = (title) => `<section class="sec c-pair" id="s-pair"><p class="slabel">${title}</p>
+  <div class="card edge pad">
+    <div class="chips"><div class="chip"><div class="n">12/3</div><div class="w">Main Vibration</div></div><span class="plus">+</span>
+      <div class="chip"><div class="n">9</div><div class="w">Sub Vibration</div></div></div>
+    <p class="phrase">Says Too Much, Too Hard</p>
+    <p class="phrase2">Go-Getter Who Trips. Big Talker, Bruised Ego.</p>
+    <div class="part"><h3>The Reading</h3><p>They think big, have go-getter spirit, overthink, and easily feel or look like the victim (12/3), with a tint of bluntness and force (9).</p></div>
+    <div class="part"><h3>What They Share</h3><p>The course calls 3 and 9 both hard numbers: each pushes outward (12/3, 9).</p></div>
+    <div class="part"><h3>What the Course Says</h3><p class="quote">"There can be a tendency to be clumsy with your words and to overstep the boundaries of others."</p></div>
+    <div class="bw"><div class="b"><h3>At Its Best</h3>Takes in a great deal of knowledge (12/3) and leads with it (9).</div>
+      <div class="w"><h3>At Its Worst</h3>Lectures people (12/3) in a tone that puts them off (9).</div></div>
+  </div>
+  <button class="rowbtn" type="button"><span class="t"><b>The Whole Card</b><span>The reasoning, point by point · This Is Off</span></span><span class="go">›</span></button></section>`;
+const beside = `<section class="sec c-pair" id="s-beside"><p class="slabel">12/3 With the Auras Beside It</p>
+  <button class="rowbtn" type="button" style="margin-top:0"><span class="n">13/4</span><span class="t"><b>Public Aura</b><span>Not written yet · Write It, about 35¢</span></span><span class="go">›</span></button>
+  <button class="rowbtn" type="button"><span class="n">17/8</span><span class="t"><b>Friends Aura</b><span>Not written yet · Write It, about 35¢</span></span><span class="go">›</span></button></section>`;
+const dia = `<section class="sec c-dia" id="s-dia"><p class="slabel">Where This 12 Comes From</p>
+  <div class="card pad flow">
+    <div class="two"><div class="box"><div class="n">13/4</div><div class="w">Public Aura</div></div><span class="plus" style="color:var(--dia)">+</span>
+      <div class="box"><div class="n">17/8</div><div class="w">Friends Aura</div></div></div>
+    <div class="arrow">4 beside 8</div>
+    <div class="dia"><div class="n">48/3</div><div class="w">Mental Diamond · The Revolutionary Politician</div></div>
+    <div class="arrow">4 + 8 = 12</div>
+    <div class="box me"><div class="n">12/3</div><div class="w">This Number</div></div>
+  </div>
+  <button class="rowbtn" type="button"><span class="n">48/3</span><span class="t"><b>Read the Mental Diamond</b><span>12 charts have it</span></span><span class="go">›</span></button>
+  <p class="slabel" style="margin-top:18px">What This 12 Goes On to Make</p>
+  <div class="card pad flow">
+    <div class="two"><div class="box me"><div class="n">12/3</div><div class="w">This Number</div></div><span class="plus" style="color:var(--dia)">+</span>
+      <div class="box"><div class="n">15/6</div><div class="w">Middle Name Omari</div></div></div>
+    <div class="arrow">3 beside 6</div>
+    <div class="dia"><div class="n">36/9</div><div class="w">Mind Center Sub Diamond · The Triad Manifestor</div></div>
+  </div>
+  <button class="rowbtn" type="button"><span class="n">36/9</span><span class="t"><b>Read the Sub Diamond</b><span>Its sum is the sub vibration 9</span></span><span class="go">›</span></button></section>`;
+const gen = `<section class="sec c-gen" id="s-gen"><p class="slabel">12/3 Anywhere, Not Only Here</p>
+  <div class="card edge"><div class="pad"><p class="gname">The Expansive Dynamo</p><p class="galt">The Hanged Man</p>
+    This energy feels like a coiled spring of potential, forever seeking growth, wisdom, and the perfect conditions to thrive.</div>
+    <div class="strip ok">In Balance</div><ul class="pts ok">${OK.map(li).join('')}</ul><button class="more" type="button">All 6 in Balance</button>
+    <div class="strip bad">Out of Balance</div><ul class="pts bad">${BAD.map(li).join('')}</ul><button class="more" type="button">All 6 Out of Balance</button>
+    <button class="more" type="button">Little Diamond · Statistics · Psyche Disorders</button></div></section>`;
+const teaser = `<section class="sec c-pair"><button class="rowbtn" type="button" data-go="pair" style="margin-top:0;border-left:5px solid var(--pair)"><span class="n">+ 9</span><span class="t"><b>Says Too Much, Too Hard</b><span>12/3 with the sub vibration 9</span></span><span class="go">›</span></button></section>`;
+const head = `<div class="head"><button class="back" type="button" aria-label="Close">‹</button><div class="band"><span class="tile">12/3</span>
+  <div><h1>Mind Center Main Vibration</h1><div class="sub">Name Chart · The Expansive Dynamo</div></div></div></div>`;
+
+const ABOUT = {
+  1: '<b>Layout 1, One Page.</b> Everything on one page, in order of use: this spot, then the combination with 9 already open, then where the 12 comes from, then the long number text last. The four buttons stay on top and jump to each part.',
+  2: '<b>Layout 2, Switch.</b> Two big buttons stay on top: the 12/3 by itself, or the 12/3 with 9. One tap flips the whole page. The combination is never more than one tap away.',
+  3: '<b>Layout 3, Tabs.</b> Four tabs named for what is in them. The combination has a tab of its own, named "With 9". "Connections" is gone: it is now "Made From".' };
+const LAYOUT = {
+  1: () => head + `<div class="jump"><button class="c-spot" data-j="s-what">This Spot</button><button class="c-pair" data-j="s-pair">With 9</button><button class="c-dia" data-j="s-dia">Made From</button><button class="c-gen" data-j="s-gen">About 12/3</button></div>`
+    + what + spot + combo('12/3 and 9 Together in This Center') + beside + dia + gen,
+  2: () => head + `<div class="sw"><div class="in"><button data-s="alone" aria-pressed="true"><b>12/3</b><span>By Itself</span></button><button data-s="pair" aria-pressed="false"><b>12/3 + 9</b><span>The Combination</span></button></div></div>`
+    + `<div data-side="alone">${what + spot + dia + gen}</div><div data-side="pair" hidden>${combo('12/3 and 9 Together in This Center') + beside}</div>`,
+  3: () => head + `<div class="tabs"><button data-s="spot" aria-pressed="true">This Spot</button><button data-s="pair" aria-pressed="false">With 9</button><button data-s="dia" aria-pressed="false">Made From</button><button data-s="gen" aria-pressed="false">About 12/3</button></div>`
+    + `<div data-side="spot">${what + spot + teaser}</div><div data-side="pair" hidden>${combo('12/3 and 9 Together in This Center') + beside}</div><div data-side="dia" hidden>${dia}</div><div data-side="gen" hidden>${gen}</div>`,
+};
+const $phone = document.getElementById('phone');
+const press = (row, v) => row.querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.v === v)));
+function show(v) {
+  press(document.getElementById('pickLayout'), v);
+  document.getElementById('about').innerHTML = ABOUT[v];
+  $phone.innerHTML = LAYOUT[v]();
+  window.scrollTo(0, 0);
+}
+function side(s) {
+  $phone.querySelectorAll('[data-s]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.s === s)));
+  $phone.querySelectorAll('[data-side]').forEach((d) => { d.hidden = d.dataset.side !== s; });
+  window.scrollTo(0, 0);
+}
+document.getElementById('pickLayout').addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) show(b.dataset.v); });
+document.getElementById('pickBold').addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; document.body.dataset.bold = b.dataset.v; press(document.getElementById('pickBold'), b.dataset.v); });
+$phone.addEventListener('click', (e) => {
+  const b = e.target.closest('button'); if (!b) return;
+  if (b.dataset.j) document.getElementById(b.dataset.j).scrollIntoView();
+  else if (b.dataset.s) side(b.dataset.s);
+  else if (b.dataset.go) side(b.dataset.go);
+});
+press(document.getElementById('pickBold'), 'today');
+show('1');
+</script>
+</body>
+</html>

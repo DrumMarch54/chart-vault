@@ -7,11 +7,11 @@
    hold(el) / tap(el). */
 (function (root) {
   'use strict';
-  function install({ h, sv, api, count, toast, comboCard, subScreen }) {
+  function install({ h, sv, api, count, toast, comboCard, subScreen, askPanel }) {
     const MAX = 6;
     const cents = (usd) => (usd >= 1 ? `$${usd.toFixed(2)}` : `${Math.round(usd * 100)}¢`);
     const titleCase = (s) => String(s).replace(/(^|[\s(+])([a-z])/g, (m, pre, c) => pre + c.toUpperCase());
-    let svg = null, inputs = null, picks = [], diamonds = [], $tray = null;
+    let svg = null, inputs = null, picks = [], diamonds = [], $tray = null, trayRo = null;
     const idOf = (p) => `${p.chart}.${p.position}#${p.n || 0}`;
     const active = () => !!$tray;
 
@@ -37,7 +37,8 @@
     function clear() {
       if (svg) svg.querySelectorAll('.n-pick').forEach((r) => r.remove());
       if ($tray) $tray.remove();
-      document.body.classList.remove('picking');
+      if (trayRo) { trayRo.disconnect(); trayRo = null; }
+      document.body.classList.remove('picking'); document.body.style.removeProperty('--pk-h');
       svg = null; inputs = null; picks = []; diamonds = []; $tray = null;
     }
     const alive = () => (svg && svg.isConnected ? true : (clear(), false));
@@ -48,6 +49,9 @@
       try { inputs = svg.getAttribute('data-inputs') ? JSON.parse(svg.getAttribute('data-inputs')) : null; } catch { inputs = null; }
       $tray = h('div', { class: 'pk-tray', role: 'region', 'aria-label': 'Picked numbers' });
       document.body.append($tray); document.body.classList.add('picking');
+      // The chart moves up above the tray (owner 2026-12-05: the tray hid the lower numbers and they could not be reached).
+      trayRo = new ResizeObserver(() => { if ($tray) document.body.style.setProperty('--pk-h', $tray.offsetHeight + 'px'); });
+      trayRo.observe($tray);
       if (inputs) {
         const mine = svg;
         api('/api/picks/diamonds?' + new URLSearchParams({ name: inputs.name || '', day: inputs.day ?? '', month: inputs.month ?? '', year: inputs.year ?? '' }))
@@ -116,26 +120,38 @@
       catch (err) { toast(err.message, true); return; }
       const $box = h('div', { class: 'stack' });
       const show = () => {
-        const old = r.chat ? comboCard(r.chat, r.key, r.label) : null;
+        // the chat-written readings are kept on the server but not shown (owner 2026-12-07, as on the number screen)
+        const old = null;
         if (r.paid) $box.replaceChildren(...[comboCard(r.paid, r.key, r.label), old ? h('div', { class: 'nc-before' }, 'The Card Written Before') : null, old].filter(Boolean));
         else $box.replaceChildren(...[old ? null : h('div', { class: 'ns-src none' }, h('i', { class: 'ns-src-i', 'aria-hidden': 'true' }), h('div', { class: 'ns-src-t' }, h('b', {}, 'Not Written Yet'), h('span', {}, r.sides.length > 2 ? `No one has read these ${r.sides.length} numbers together yet. Written once, then free on every chart that has them in these spots.` : 'No one has read these two together yet. Written once, then free on every chart that has them in these spots.'))),
           writeBox(old ? 'Write It in the New Style' : 'Write It'), old].filter(Boolean));
       };
       const writeBox = (title) => {
-        const $btn = h('button', { type: 'button', class: 'btn btn-primary btn-block' }, `${title} · about ${cents(r.usd)}`);
-        const $note = h('div', { class: 'muted small' }, 'Paid: written by the AI from the course and your corrections. About half a minute.');
+        // Thinking level for this one card (owner 2026-12-07: "default high, but what if I want it on medium or low"); starts on Settings'
+        const LEVELS = [['low', 'Low'], ['medium', 'Medium'], ['high', 'High'], ['xhigh', 'Extra High']];
+        const $effort = h('select', { class: 'pickbox', 'aria-label': 'Thinking level' }, ...LEVELS.map(([v, l]) => h('option', { value: v }, l)));
+        $effort.value = r.effort || 'high';
+        const price = () => cents((r.usdBy && r.usdBy[$effort.value]) || r.usd);
+        const $btn = h('button', { type: 'button', class: 'btn btn-primary btn-block' }, `${title} · about ${price()}`);
+        $effort.onchange = () => { count('picks.effort'); $btn.textContent = `${title} · about ${price()}`; };
+        const $note = h('div', { class: 'muted small' }, 'Paid: written by the AI from the course and your corrections. About a minute.');
         $btn.onclick = async () => {
           count('picks.write');
-          $btn.disabled = true; $btn.textContent = 'Writing… about half a minute';
+          $btn.disabled = true; $btn.textContent = 'Writing… about a minute';
           try {
-            const w = await api('/api/picks/write', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ key: r.key, label: r.label }) });
+            const w = await api('/api/picks/write', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ key: r.key, label: r.label, effort: $effort.value }) });
             r.paid = w.card; show();
-          } catch (err) { $btn.disabled = false; $btn.textContent = `${title} · about ${cents(r.usd)}`; $note.textContent = err.message; $note.className = 'err small'; }
+          } catch (err) { $btn.disabled = false; $btn.textContent = `${title} · about ${price()}`; $note.textContent = err.message; $note.className = 'err small'; }
         };
-        return h('div', { class: 'nc-write' }, $btn, $note);
+        return h('div', { class: 'nc-write' }, h('label', { class: 'nc-effort muted small' }, 'Thinking level ', $effort), $btn, $note);
       };
       show();
-      subScreen(String(r.sides.length), r.title, r.sides.map((s) => titleCase(s.short).replace(/ Main Vibration$/, '')).join(' · '), $box);
+      // Ask About This Reading (owner 2026-12-05): questions and follow-ups about this reading, under it (server/combo-ask.js)
+      const $ask = askPanel ? askPanel({ title: 'Ask About This Reading', count: 'picks.ask', placeholder: 'Ask about these numbers together, like “how does this show up at work?”',
+        intro: 'The AI answers from this reading and the course\'s words on these numbers. Ask again to follow up: it remembers the questions before.',
+        from: 'Answered from this reading and the course',
+        send: (question, history) => api('/api/picks/ask', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ key: r.key, question, history }) }) }) : null;
+      subScreen(String(r.sides.length), r.title, r.sides.map((s) => titleCase(s.short).replace(/ Main Vibration$/, '')).join(' · '), $box, ...($ask ? [$ask] : []));
     }
 
     // Press and hold on a chart that is not inside the viewer's zoom box (the Quick Chart): 450 ms without moving.
@@ -156,7 +172,7 @@
       $el.addEventListener('contextmenu', (e) => { if (e.target.closest && e.target.closest('[data-pos]')) e.preventDefault(); });
     }
     root.addEventListener('hashchange', clear);
-    const USAGE_LABELS = { 'picks.hold': 'Press and hold a number (pick numbers)', 'picks.interpret': 'Interpret picked numbers', 'picks.write': 'Write It (picked numbers)', 'picks.offer': 'Add an offered diamond', 'picks.diamonds': 'Add a Diamond (list)' };
+    const USAGE_LABELS = { 'picks.hold': 'Press and hold a number (pick numbers)', 'picks.interpret': 'Interpret picked numbers', 'picks.write': 'Write It (picked numbers)', 'picks.effort': 'Change thinking level (picked numbers)', 'picks.offer': 'Add an offered diamond', 'picks.diamonds': 'Add a Diamond (list)', 'picks.ask': 'Ask About This Reading (picked numbers, paid)' };
     return { hold, tap, active, clear, watch, USAGE_LABELS };
   }
   root.Picks = { install };

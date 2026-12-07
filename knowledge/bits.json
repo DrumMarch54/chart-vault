@@ -1,704 +1,6 @@
 {
  "about": "The short points on a number's meaning page, written by a Claude session from the course text: the course's own words, shortened, nothing added. Key = chart.position:number, or chart.position:number+partner for a center's circle. Each group is a heading and its points; sources = the knowledge/raw files the points were taken from. **Double stars** mark the words that should stand out (shown bold). The full course words stay one tap away on the page. Owner's ask 2026-10-19 (test page: Allison Frank's mind center 7 with 13/4). Rules (owner 2026-10-19): short fragments, not sentences; bold the words that matter; leave out sentences about the POSITION itself (\"part of your brand\" is the mind center, not the 7), referrals to a numerologist, tarot descriptions, and pairs with other numbers (those go under the pair's own key). A hand-written set may carry \"cites\" beside \"points\" (one per point, { book, page } or null): the page of the course PDF (knowledge/books.json) the point was shortened from; shown on the point (2026-10-21, the nine dharma lines of the Essence book p. 47). \"more\" maps a page key to a second set shown after the page's own points (the Diamond Method's path to integration on the day pages, the Name Change 5 Steps booklet's rules on the sub-chart pages; owner 2026-10-21).",
  "sets": {
-  "batch-01/set1": {
-   "sources": [
-    "humanity-archetyping-book",
-    "relations-book"
-   ],
-   "groups": [
-    {
-     "title": "In balance",
-     "points": [
-      "**Drive, joy, enthusiasm**; optimism, ambition, **leadership and independence**.",
-      "Energy flows like the Sun: **steadfast inner strength**, a powerful **stream of creativity**.",
-      "**Winning mentality**: wants to be number one in every area of life.",
-      "**Not afraid of risk**: entrepreneurial spirit, many founders.",
-      "Resonates with **luck, money and success**; most common day vibration among Forbes billionaires.",
-      "Two types: a taste for **luxury and quality**, or **perfectionist and moralistic**."
-     ]
-    },
-    {
-     "title": "Out of balance",
-     "points": [
-      "Wears a '**gold medal**': believes they are the best, wants recognition; flattery works.",
-      "**Stubborn**: won't change attitude or admit mistakes.",
-      "**Vanity, arrogance, perfectionism**: can't take feedback or other perspectives."
-     ]
-    }
-   ]
-  },
-  "batch-01/set2": {
-   "sources": [
-    "humanity-archetyping-book",
-    "relations-book"
-   ],
-   "groups": [
-    {
-     "title": "In balance",
-     "points": [
-      "**Receptive, creative, imaginative, empathic**; sensitive, open, friendly.",
-      "Senses how people feel; understands others' thoughts and feelings **without words**.",
-      "'**The Child**': playful, youthful; loves games, entertainment, entertaining others.",
-      "Loves **company and community**, calm beautiful places, softness and luxury.",
-      "Falls in love easily; seeks **deep connection** and a perfect relationship.",
-      "Drawn to jobs that **entertain or help others**; happiest in a team."
-     ]
-    },
-    {
-     "title": "Out of balance",
-     "points": [
-      "**Easily affected by others' moods**; upset by a negative vibe.",
-      "**Moody**: mood changes quickly, like the Moon's phases.",
-      "**Too sensitive**, tries too hard to **please everyone**; unhappy.",
-      "Can't tell own feelings from others': feels **lost or too dependent**."
-     ]
-    }
-   ]
-  },
-  "batch-01/set3": {
-   "sources": [
-    "humanity-archetyping-book",
-    "relations-book"
-   ],
-   "groups": [
-    {
-     "title": "In balance",
-     "points": [
-      "**Strength, confidence, grandeur**, the ability to expand; knows its own value.",
-      "**Ambitious, focused, dynamic**; high standards for self and others; **success is everything**.",
-      "**Humor and joy** with friends and family; among the most powerful numbers.",
-      "**Strategic**: skilled in many areas, academics and strategy games; demands respect.",
-      "Natural ability to **manifest goals**; thrives in **leadership and authority**.",
-      "**Physically strong**: stamina, endurance, resilience; many champions, cyclists, astronauts."
-     ]
-    },
-    {
-     "title": "Out of balance",
-     "points": [
-      "Hides the true self behind a **facade**: emotional distance.",
-      "Blocked: **drop in self-esteem, victim mentality**, envy, projecting guilt.",
-      "Too much: **emotional shutdown, cynicism, arrogance**; goals pursued regardless of means.",
-      "**Competitive, callous, judgmental**; insensitive pursuit of goals.",
-      "Lesson: life has ups and downs; **growth over external success**."
-     ]
-    }
-   ]
-  },
-  "batch-01/set4": {
-   "sources": [
-    "humanity-archetyping-book",
-    "book-46-99-part-1",
-    "relations-book"
-   ],
-   "groups": [
-    {
-     "title": "",
-     "points": [
-      "**Builds from the ground up**; thinks inside and outside the box.",
-      "**Entirely their own person**: unique taste in music, fashion, worldview; ahead of their time.",
-      "**Rebellious, anti-authoritarian**: challenges structures once built; says the opposite of what's expected.",
-      "**Pioneer**: values stability yet urges to reshape the status quo; adept at **starting over**.",
-      "Practical, goal-oriented; deep ambition to **improve the world**; reluctant to share successes.",
-      "Can feel **lonely, the black sheep**; needs a community that values them."
-     ]
-    }
-   ]
-  },
-  "batch-01/set5": {
-   "sources": [
-    "humanity-archetyping-book",
-    "relations-book"
-   ],
-   "groups": [
-    {
-     "title": "In balance",
-     "points": [
-      "**Speed, communication, networking**, new business opportunities; movement is the essence.",
-      "**Thinks quickly**, sees many angles; grasps complex ideas, conveys them clearly.",
-      "**Spontaneous, persuasive, creative**; makes friends easily, connects people.",
-      "Strong in **sales, networking, public speaking**; enthusiasm and charm.",
-      "Seeks **adventure, new experiences, constant change**; multitasker, full of ideas.",
-      "Balanced: **happy, spontaneous, charming**; a spiritual alchemist connecting planes."
-     ]
-    },
-    {
-     "title": "Out of balance",
-     "points": [
-      "**Takes on too much**; overwhelming in communication.",
-      "Seems **indecisive**: shifts quickly between experiences; hard on partners wanting stability.",
-      "Blocked: feels **trapped, introverted**, overwhelmed with thoughts, no action.",
-      "Too much: **hyperactivity, impulsivity, burnout**; superficial relationships, shifting attitudes.",
-      "Lesson: choose projects carefully; **discipline to see them through**."
-     ]
-    }
-   ]
-  },
-  "batch-01/set6": {
-   "sources": [
-    "humanity-archetyping-book",
-    "relations-book"
-   ],
-   "groups": [
-    {
-     "title": "In balance",
-     "points": [
-      "**Beauty, harmony, charisma**, deep love; charm and magnetic radiance.",
-      "**Flirts easily**, sensual, very charming; strong attraction.",
-      "Loves **home, coziness, traditions**; caring, peaceful; a patriot at heart.",
-      "Creates **good mood and community** just by being present.",
-      "**Helpful, loyal, dutiful**; relationships, friends and family are central.",
-      "Drawn to **art, beauty, food and cooking**; leader, bandleader, caretaker roles."
-     ]
-    },
-    {
-     "title": "Out of balance",
-     "points": [
-      "Patriotism turns to **nationalism**, fear of foreigners.",
-      "**Stubborn**; creates **drama**, manipulates emotionally.",
-      "Feels **taken advantage of**; blocked: unloved, victim mentality.",
-      "Too much: **bitterness and manipulation**.",
-      "Lesson: **set boundaries**, value yourself, avoid overdependence."
-     ]
-    }
-   ]
-  },
-  "batch-01/set7": {
-   "sources": [
-    "humanity-archetyping-book",
-    "relations-book"
-   ],
-   "groups": [
-    {
-     "title": "In balance",
-     "points": [
-      "**Deep personality**: observes, analyzes; innate **spiritual sense**.",
-      "**Intuition, clairvoyance, telepathy**; dreams, philosophy, deep thinking.",
-      "**Citizen of the world**: believes everyone is equal; wisdom over material goods.",
-      "Abstract thinker; **generous, romantic, popular**; attracts those seeking guidance.",
-      "Intense or anxious outside, **inner peace and deep wisdom** within; a mystical touch.",
-      "Little need for **status or possessions**; fulfillment is enough; doesn't compete for the top."
-     ]
-    },
-    {
-     "title": "Out of balance",
-     "points": [
-      "**Introverted, shy, lacks ambition**; least represented day vibration in most careers.",
-      "Mundane tasks bore; hard to be **fully present**, lost in introspection.",
-      "**Oversensitive and dreamy**: loses grounding, lost in unrealistic ideas.",
-      "Blocked: **insecurity, mental instability**; Neptune in imbalance means disorders of the mind.",
-      "Too much: **selfishness**, closed to the spiritual.",
-      "Lesson: **ground yourself**, realize your ideas; share universal wisdom, heal others."
-     ]
-    }
-   ]
-  },
-  "batch-01/set8": {
-   "sources": [
-    "humanity-archetyping-book",
-    "relations-book"
-   ],
-   "groups": [
-    {
-     "title": "In balance",
-     "points": [
-      "**Strength**; balances energies, assesses situations wisely: 'the Counselor'.",
-      "**Never gives up**: strong survival skills, tremendous stamina through adversity.",
-      "**Focus, ambition, high intellect**; plans everything in the mind first; **photographic memory**.",
-      "**Unites heaven and earth**: spirituality with practical sense; gifts for composing, writing.",
-      "**Independent**; values honesty and loyalty; generous heart, strong moral compass.",
-      "Resonates with **eternity**: pioneers, lasting impact; fights to the bitter end, loyal."
-     ]
-    },
-    {
-     "title": "Out of balance",
-     "points": [
-      "Saturn's karma: many **difficulties and obstacles** in life.",
-      "**Withdrawn, cautious, moralizing, controlling**; feels misunderstood, prefers solitude.",
-      "Sees asking for help as **weakness**.",
-      "Tilts to **excessive materialism or spirituality**; **ruthless** survival instinct, many dictators.",
-      "Blocked: insecurity, **fear of self-expression**; too much: **irritability, aggression**.",
-      "Lesson: **forgive others, trust life**, discover you belong."
-     ]
-    }
-   ]
-  },
-  "batch-01/set9": {
-   "sources": [
-    "humanity-archetyping-book",
-    "book-46-99-part-3",
-    "relations-book"
-   ],
-   "groups": [
-    {
-     "title": "In balance",
-     "points": [
-      "**Strongest, most masculine** number: inner strength, power, focused energy.",
-      "**The warrior**: strong will, determination, independence; goes for the essence.",
-      "**Warrior and dancer**: tough exterior, immensely **compassionate heart**; humanitarian.",
-      "**Justice**: fights for a better world; teaches others to fish, not gives the fish.",
-      "Natural **leadership instinct**, motivates others; **protective and supportive** in relationships.",
-      "**Focused, disciplined**; early challenges built resilience; success comes later, after many attempts."
-     ]
-    },
-    {
-     "title": "Out of balance",
-     "points": [
-      "**Choleric, impatient, angry**; strong anger if provoked; many violent people.",
-      "**Direct** communication, overwhelming to some.",
-      "Too much warrior: **neglects emotional and physical needs**.",
-      "Blocked: **insecurity, depression**; too much: **dominant, oppressive**.",
-      "Lesson: recognize emotions; use **inner strength wisely** for balance."
-     ]
-    }
-   ]
-  },
-  "batch-01/set10": {
-   "sources": [
-    "humanity-archetyping-book"
-   ],
-   "groups": [
-    {
-     "title": "",
-     "points": [
-      "**Winning mentality, charisma, optimism**; no fear, tremendous **physical strength**; divides opinion.",
-      "**Luck, synchronicity, flow**; harmony with the cosmos, inner happiness.",
-      "**Loved by everyone**: spontaneous, playful, open, full of joy.",
-      "**Success with minimal effort**: follows life's synchronicities, the direct easy path.",
-      "Like the 1: wants the **top**; entrepreneur, luck with money; rock music, songwriting.",
-      "**Perfectionist and critical**: everyone must 'do the right thing'; religious zeal with philosophy."
-     ]
-    }
-   ]
-  },
-  "batch-01/set11": {
-   "sources": [
-    "humanity-archetyping-book"
-   ],
-   "groups": [
-    {
-     "title": "",
-     "points": [
-      "Great **spiritual potential**: clairvoyant, telepathic gifts.",
-      "**Very receptive**: feels people deeply, almost hears their thoughts; reads others nonverbally.",
-      "Two 1s: constantly **weighing two options** against each other; a balanced decision.",
-      "**Team spirit**: the 1's individual power plus the 2's team power.",
-      "Wants to **relate** to people; knows inner division, so **creates peace** inside and out.",
-      "**Extremely critical** at times, like the 1; **pioneering spirit**."
-     ]
-    }
-   ]
-  },
-  "batch-01/set12": {
-   "sources": [
-    "humanity-archetyping-book"
-   ],
-   "groups": [
-    {
-     "title": "",
-     "points": [
-      "**Power of thought, rapid expansion**, nourishment, physical strength, knowledge.",
-      "Lesson: **let go of the mind's illusions**; stand up for yourself, live your desires.",
-      "Free from limitations, free from **caring what others think**.",
-      "Huge desire to **expand, gain power and influence** through mental strategies; always planning.",
-      "Needs to **express itself and fill** the space; media as an amplifier.",
-      "**Rock star confidence**; great physical strength; strategic, economists and industrialists."
-     ]
-    }
-   ]
-  },
-  "batch-02/set13": {
-   "sources": [
-    "humanity-archetyping-book"
-   ],
-   "groups": [
-    {
-     "title": "",
-     "points": [
-      "**Originality, depth of personality**; transforms oneself and others.",
-      "**Innovation, new ideas, the brilliant mind**: the old must die for the new.",
-      "Does everything **its own unique way**, shown in style and taste.",
-      "Deep **artistic talent**; often healing and political expertise.",
-      "**Mental rebelliousness**; likes the company of animals.",
-      "Most common day vibration among **publishers and jazz musicians**; many doctors, theologians."
-     ]
-    }
-   ]
-  },
-  "batch-02/set14": {
-   "sources": [
-    "humanity-archetyping-book"
-   ],
-   "groups": [
-    {
-     "title": "",
-     "points": [
-      "**Communication, networking, union of opposites, business innovation**.",
-      "Excellent **sense of balance and timing**: the right thing at the right time.",
-      "Attracts **good friends, good deals, quick money**; always in the right place.",
-      "**Brings people together**: harmony between groups, removes divisions and prejudice.",
-      "Very **agile and fast**; reads the market for what people want.",
-      "Most common among **golfers and NBA players**; second among Forbes billionaires."
-     ]
-    }
-   ]
-  },
-  "batch-02/set15": {
-   "sources": [
-    "humanity-archetyping-book"
-   ],
-   "groups": [
-    {
-     "title": "In balance",
-     "points": [
-      "**Aesthetic sense, artistic talent**; sheds light into others' darkness.",
-      "**Heals through art and beauty**; a radiance that heals physical and emotional trauma.",
-      "The most **emotionally dramatic** of all numbers; explores the emotional landscape.",
-      "**Sensual, erotic charisma**.",
-      "Most common day vibration among **film directors, architects, illustrators**."
-     ]
-    },
-    {
-     "title": "Out of balance",
-     "points": [
-      "**Scandal, gossip, drama, jealousy**.",
-      "**Emotional mood swings**, manipulative behavior."
-     ]
-    }
-   ]
-  },
-  "batch-02/set16": {
-   "sources": [
-    "humanity-archetyping-book"
-   ],
-   "groups": [
-    {
-     "title": "In balance",
-     "points": [
-      "The most **transcendent, wise and profound** 7; melts into emptiness, **zen-like meditation**.",
-      "**Karmic number**: the lesson of transcendence, everything is transient and will pass.",
-      "**Strong observation and awareness**; appreciates different peoples and cultures.",
-      "Resonates with the **psyche and problems of the mind**.",
-      "One of the **most spiritual numbers**; drawn to religious or spiritual work.",
-      "Many **adventurers, psychologists, priests, scientists** born on the 16th."
-     ]
-    },
-    {
-     "title": "Out of balance",
-     "points": [
-      "**Grief and fear**; paralyzed with anxiety over past losses.",
-      "Can't connect, **deeply lonely**; watches life from the outside, unable to join in.",
-      "**Afraid of being destroyed**, of heights; full of phobias.",
-      "Follows rules out of fear, **a sheep in the flock**, manipulated by fear tactics.",
-      "Everything feels **meaningless**; fear and violence, two sides of one coin.",
-      "**Extreme inner turmoil**; hard to master."
-     ]
-    }
-   ]
-  },
-  "batch-02/set17": {
-   "sources": [
-    "humanity-archetyping-book"
-   ],
-   "groups": [
-    {
-     "title": "",
-     "points": [
-      "**Visibility and star power**: the charisma to stand on a stage and shine.",
-      "The most **beautiful and charismatic** 8; people turn around to look.",
-      "Taps **deep archetypal currents of art and beauty** and conveys them.",
-      "Wants **balance of power** and harmony in the environment.",
-      "**Memory and tradition**: good at memorizing, articulating, writing; brings the past into the present.",
-      "Business number; unites heaven and earth. Many **actors, entertainers, writers, CEOs, clergy**."
-     ]
-    }
-   ]
-  },
-  "batch-02/set18": {
-   "sources": [
-    "humanity-archetyping-book"
-   ],
-   "groups": [
-    {
-     "title": "",
-     "points": [
-      "**Drive and power to complete** everything it starts.",
-      "The most **militant and straightforward** Mars number.",
-      "**Determined, hardworking**, great vision, strong masculine drive.",
-      "Great things and **incredible wealth** through mental focus and enterprise.",
-      "**Individualistic, its own boss**; an invincible drive gives leadership.",
-      "Humanitarian through academia. Many **CEOs, prime ministers, generals, historians**."
-     ]
-    }
-   ]
-  },
-  "batch-02/set19": {
-   "sources": [
-    "essence-book",
-    "humanity-archetyping-book"
-   ],
-   "groups": [
-    {
-     "title": "In balance",
-     "points": [
-      "**\"Everything you touch turns to gold\"**: the 1 starts, the 9 makes it succeed.",
-      "**Luck, purity, intuition**; pure thoughts, a pure heart.",
-      "Full of **energy and spark of life**, optimism, a strong winning mentality.",
-      "**Remarkable synchronicities**, lucky coincidences; carried forward by life.",
-      "**Lucky, guided, successful**; incredibly powerful in business, wants fast results.",
-      "Strongly represented among the **world's richest people**."
-     ]
-    },
-    {
-     "title": "Out of balance",
-     "points": [
-      "**Selfish, spoiled, childish**; narcissism.",
-      "Wants results so fast that **ethics go out the window**: crime, violence.",
-      "**Lack of empathy**; easily manipulates others.",
-      "Many **criminals and murderers** born on the 19th."
-     ]
-    }
-   ]
-  },
-  "batch-02/set20": {
-   "sources": [
-    "humanity-archetyping-book"
-   ],
-   "groups": [
-    {
-     "title": "",
-     "points": [
-      "**Follow your passion**; never think about money, it will always be there.",
-      "Feels **protected**, surrounded by gentle angelic energies; a deep inner happy peace.",
-      "**Inspires others**; strong intuition to follow your path.",
-      "**Huge joy and passion** in everything; a project must feel right on every level.",
-      "Taps the **collective unconscious**: understands what people want, deep human psychology.",
-      "Most common day vibration among **politicians**; many artists, poets, lawyers, psychologists."
-     ]
-    }
-   ]
-  },
-  "batch-02/set21": {
-   "sources": [
-    "humanity-archetyping-book"
-   ],
-   "groups": [
-    {
-     "title": "In balance",
-     "points": [
-      "**Knowledge, diligence**; great success after significant effort.",
-      "**Magical number**: can crack the code to success.",
-      "**Innate intelligence**; results with everything you do.",
-      "**Unique, almost magical ideas**, acted on with ease; ambitious, reaches far.",
-      "**Healing abilities and spiritual gifts**."
-     ]
-    },
-    {
-     "title": "Out of balance",
-     "points": [
-      "**Grew up too fast**: boring chores instead of play.",
-      "Measures worth by **results, not who you are**.",
-      "Works harder and harder; **success comes very late** or never.",
-      "A long tunnel of **perpetual preparation**, learning and work, never peace."
-     ]
-    }
-   ]
-  },
-  "batch-02/set22": {
-   "sources": [
-    "humanity-archetyping-book"
-   ],
-   "groups": [
-    {
-     "title": "",
-     "points": [
-      "**Builds new things from scratch**; thinks inside AND outside the box.",
-      "Two 2s: the most **gentle, empathetic, peaceful** 4; wants to make others happy.",
-      "**High goals made concrete**; visionary dreams, great confidence, leadership.",
-      "The most **practical and down to earth** 4: grounded, builds in the world.",
-      "Builds dreams with **precision, patience and discipline**.",
-      "One of the numbers **most often seen in billionaires'** charts."
-     ]
-    }
-   ]
-  },
-  "batch-02/set23": {
-   "sources": [
-    "humanity-archetyping-book"
-   ],
-   "groups": [
-    {
-     "title": "In balance",
-     "points": [
-      "One of the **luckiest numbers**: harmony, wealth, protection, flow.",
-      "Often called the **highest vibration**; \"an angel on each shoulder\", protection from danger.",
-      "All five elements in harmony: **ultimate flow**, everything comes with incredible ease.",
-      "**Occult and alchemical** elements; seeks the universe's deeper mechanisms.",
-      "**Sensual**: lightness, abundance, luxury; communication; **fast**.",
-      "Most common day vibration among **scientists, royalty, models, educators**."
-     ]
-    },
-    {
-     "title": "Out of balance",
-     "points": [
-      "A sense of greatness becomes **entitlement**.",
-      "So used to having things its way: **expects it, pampered**."
-     ]
-    }
-   ]
-  },
-  "batch-02/set24": {
-   "sources": [
-    "humanity-archetyping-book"
-   ],
-   "groups": [
-    {
-     "title": "",
-     "points": [
-      "**Beauty, harmony, charisma**; brings people together as a family.",
-      "A **queen number**: beauty and harmony with inner awareness and strength.",
-      "Unites masculine and feminine: **soft energy with a strong inner core**.",
-      "**Attracts help from higher society**; excellent networking; strong in business.",
-      "Loves **home, family, tradition, the motherland**; patriotic; longs for harmony and justice.",
-      "Most common day vibration among **artists, painters, architects, comedians**."
-     ]
-    }
-   ]
-  },
-  "batch-02/set25": {
-   "sources": [
-    "humanity-archetyping-book"
-   ],
-   "groups": [
-    {
-     "title": "",
-     "points": [
-      "**Deep personality, spiritual outlook, artistic talent**; wisdom through experience.",
-      "Attracts an **international career** or a life of travel; adventurous, follows the heart.",
-      "The **Spiritual Workshop Number**: senses and communication toward higher understanding.",
-      "**Excellent writing**: feel, communicate, draw spiritual conclusions.",
-      "**Light on its feet**, speedy, weightless; the Peter Pan character.",
-      "Most common day vibration among **writers and American football players**."
-     ]
-    }
-   ]
-  },
-  "batch-02/set26": {
-   "sources": [
-    "humanity-archetyping-book"
-   ],
-   "groups": [
-    {
-     "title": "In balance",
-     "points": [
-      "**Strength, judgment**; balances energies, harmonizes the social environment.",
-      "Unique talent for **administration**, taken on out of responsibility; accounting, bookkeeping.",
-      "Innate talent for **organizing events**: weddings, fairs, parties.",
-      "Wants **harmony, to be loved and appreciated** by family and colleagues.",
-      "**Attention to every detail**; what it builds stands the test of time.",
-      "**Memory and artistic sense**: talent for music. Many **founders, conductors, pianists**."
-     ]
-    },
-    {
-     "title": "Out of balance",
-     "points": [
-      "A **control number**: subtle control over loved ones through love, compliments, gifts.",
-      "Presented as \"nice\" and \"necessary\"; beneath it, **control and power**.",
-      "**Gives and receives bad advice**."
-     ]
-    }
-   ]
-  },
-  "batch-02/set27": {
-   "sources": [
-    "humanity-archetyping-book"
-   ],
-   "groups": [
-    {
-     "title": "",
-     "points": [
-      "**Leadership number**: strength, overview, leads teams.",
-      "Sees **others' qualities** and how they contribute; assembles the best combinations.",
-      "**Willpower, focus, direction, discipline** from the 9.",
-      "Leads **gently and people-oriented**: compassion, listens, takes feedback.",
-      "**Strong business number**; business plus leadership.",
-      "Second most common day vibration among **politicians**; many CEOs, chairmen, owners."
-     ]
-    }
-   ]
-  },
-  "batch-02/set28": {
-   "sources": [
-    "humanity-archetyping-book"
-   ],
-   "groups": [
-    {
-     "title": "",
-     "points": [
-      "**Drive, enthusiasm, strength, winning mentality, leadership**.",
-      "Inner power to **reach the top** in any field.",
-      "Hard 1, 3, 8, 9 with a soft 2: **incredible business acumen**, people skills.",
-      "Lives the **Pareto law**: the 20 % that gives 80 %; always optimizing.",
-      "**Sharp critical sense**, perfectionist; says loudly when things could be better.",
-      "Most common day vibration in the **Forbes top 10, 50 and 100**."
-     ]
-    }
-   ]
-  },
-  "batch-02/set29": {
-   "sources": [
-    "humanity-archetyping-book"
-   ],
-   "groups": [
-    {
-     "title": "",
-     "points": [
-      "**Great empathy**; guides and coaches others naturally.",
-      "**Soft, receptive, sensual, caring**, like the moon.",
-      "Water and fire: **a lot of energy** through the nervous system.",
-      "**Big heart**, wide range of emotions; creative, fun, very entertaining.",
-      "Feels where the other person is, synthesizes, **leads them forward**.",
-      "**Strong business number**; many radio and TV hosts, CEOs, billionaires."
-     ]
-    }
-   ]
-  },
-  "batch-02/set30": {
-   "sources": [
-    "humanity-archetyping-book"
-   ],
-   "groups": [
-    {
-     "title": "",
-     "points": [
-      "**Strength, greatness, expansive power**; a bent for science and academic knowledge.",
-      "High intellect with **systematic spiritual intuition**; grasps the ancient religious systems.",
-      "**Expansive force** from a firmly rooted inner center.",
-      "Deep understanding of **strategy**: how the pieces work together; sees growth potential.",
-      "Good **poker face**: doesn't reveal secrets, tactics or real intentions.",
-      "Most common day vibration among **Nobel laureates and industrialists**."
-     ]
-    }
-   ]
-  },
-  "batch-02/set31": {
-   "sources": [
-    "humanity-archetyping-book"
-   ],
-   "groups": [
-    {
-     "title": "",
-     "points": [
-      "**Originality, genius**, a desire to be alone.",
-      "**Deep intelligence**, a unique life mission, transformative healing abilities.",
-      "**Withdrawn and misunderstood**: introverted, nerdy, hard to communicate.",
-      "Idealistic, thinks big; **societal norms don't fit**; may look down on humanity.",
-      "A life purpose **not by the book**: creates what has never existed.",
-      "Intellectual, thorough, **builds systems**; improves, heals, transforms, optimizes."
-     ]
-    }
-   ]
-  },
   "batch-02/set32": {
    "sources": [
     "book-46-99-part-1"
@@ -812,253 +114,6 @@
      "points": [
       "**Rhythm 3**, starting from 9: 9, 9, 9.",
       "Destiny periods of **9 years each**, always 9."
-     ]
-    }
-   ]
-  },
-  "batch-03/set40": {
-   "sources": [
-    "book-46-99-part-3"
-   ],
-   "groups": [
-    {
-     "title": "",
-     "points": [
-      "**Day Vibration 9 with Life Path 9**: a diamond."
-     ]
-    }
-   ]
-  },
-  "batch-03/set41": {
-   "sources": [
-    "essence-book"
-   ],
-   "groups": [
-    {
-     "title": "",
-     "points": [
-      "**Leader by nature**; innate drive to forge new paths.",
-      "The 0 amplifies the 1: **intuition, a touch of divine protection**.",
-      "Challenge: **independence versus connecting with others**.",
-      "Self-confidence must not become **isolation**."
-     ]
-    }
-   ]
-  },
-  "batch-03/set42": {
-   "sources": [
-    "essence-book"
-   ],
-   "groups": [
-    {
-     "title": "",
-     "points": [
-      "**Heightened intuition and sensitivity**; called to inspire with insights.",
-      "**Inner tension**: need for harmony clashes with a unique vision.",
-      "Life is about **mastering this balance**; peace within heightened energy."
-     ]
-    }
-   ]
-  },
-  "batch-03/set43": {
-   "sources": [
-    "essence-book"
-   ],
-   "groups": [
-    {
-     "title": "",
-     "points": [
-      "**Creativity, communication, adventurous spirit.**",
-      "Can feel **awkward, out of place**, fumbling through life lessons.",
-      "Overcoming **self-doubt** unlocks a vibrant, inspiring potential."
-     ]
-    }
-   ]
-  },
-  "batch-03/set44": {
-   "sources": [
-    "essence-book"
-   ],
-   "groups": [
-    {
-     "title": "",
-     "points": [
-      "**Solid foundations, tangible results.**",
-      "Pushed to **question traditional systems**; builds a stable life its own way.",
-      "Journey: **rebellion into innovation**, something enduring from a unique view."
-     ]
-    }
-   ]
-  },
-  "batch-03/set45": {
-   "sources": [
-    "essence-book",
-    "nlm-72-9-integration"
-   ],
-   "groups": [
-    {
-     "title": "",
-     "points": [
-      "Strong connection to **emotions, relationships, healing**.",
-      "**Deeply caring**, drawn to nurturing others.",
-      "Can pull into **emotional drama or manipulation**.",
-      "Growth: channel emotions constructively, **harmonious connections**.",
-      "Path of integration: **through 72/9**, the learned, philosophical leader who studies."
-     ]
-    }
-   ]
-  },
-  "batch-03/set46": {
-   "sources": [
-    "essence-book"
-   ],
-   "groups": [
-    {
-     "title": "",
-     "points": [
-      "A path of **introspection and spiritual growth**.",
-      "Profound lessons, **heartbreak or loss**, push toward deeper truths.",
-      "Challenge: embrace the lessons as a **foundation for inner wisdom**."
-     ]
-    }
-   ]
-  },
-  "batch-03/set47": {
-   "sources": [
-    "essence-book"
-   ],
-   "groups": [
-    {
-     "title": "",
-     "points": [
-      "**Natural leader**; strong responsibility, drive to better the world.",
-      "**Strength and compassion** together.",
-      "Balance the **action-oriented side** with empathy and care."
-     ]
-    }
-   ]
-  },
-  "batch-03/set48": {
-   "sources": [
-    "essence-book"
-   ],
-   "groups": [
-    {
-     "title": "",
-     "points": [
-      "Here to master **independence and personal empowerment**.",
-      "The 1 says stand alone; the 9 says **consider the greater good**.",
-      "Balance **self-reliance with service**; strength in collaboration and humility."
-     ]
-    }
-   ]
-  },
-  "batch-03/set49": {
-   "sources": [
-    "essence-book"
-   ],
-   "groups": [
-    {
-     "title": "",
-     "points": [
-      "**Peacemaker**: brings harmony to relationships and surroundings.",
-      "The 0 amplifies the 2: **deeper intuition, spiritual connection**.",
-      "Mediates conflicts, **creates balance**, within and around.",
-      "Trust instincts, **assert your needs**, or lose your voice supporting others.",
-      "**Find your passion**; everything else follows."
-     ]
-    }
-   ]
-  },
-  "batch-03/set50": {
-   "sources": [
-    "essence-book"
-   ],
-   "groups": [
-    {
-     "title": "",
-     "points": [
-      "Cooperative 2 with creative 3: **natural team player**.",
-      "**Charm and optimism**; creativity inspires others.",
-      "Balance a social nature with **focus and self-reflection**."
-     ]
-    }
-   ]
-  },
-  "batch-03/set51": {
-   "sources": [
-    "essence-book"
-   ],
-   "groups": [
-    {
-     "title": "",
-     "points": [
-      "**Master builder**: vision, practicality, manifests large-scale dreams.",
-      "Double 2: **deep sensitivity, intuitive understanding of people**.",
-      "The 4 grounds in **hard work and discipline**.",
-      "Balance lofty ambitions with a **steady, methodical approach**; creations benefit the collective."
-     ]
-    }
-   ]
-  },
-  "batch-03/set52": {
-   "sources": [
-    "essence-book"
-   ],
-   "groups": [
-    {
-     "title": "",
-     "points": [
-      "Nurturing 2, creative 3, **freedom-loving 5**.",
-      "**Dynamic, adapts with ease**; inspires through innovative ideas.",
-      "Lesson: channel energy, **avoid spreading yourself too thin**."
-     ]
-    }
-   ]
-  },
-  "batch-03/set53": {
-   "sources": [
-    "essence-book"
-   ],
-   "groups": [
-    {
-     "title": "",
-     "points": [
-      "**Harmony, stability, nurturing.**",
-      "Drawn to **caring roles**, creating security at home and in community.",
-      "Balance giving with **self-care**; don't overextend.",
-      "Nurturing and practical sides together: **lasting harmony**."
-     ]
-    }
-   ]
-  },
-  "batch-03/set54": {
-   "sources": [
-    "essence-book"
-   ],
-   "groups": [
-    {
-     "title": "",
-     "points": [
-      "Cooperative 2, adventurous 5, **introspective wisdom of 7**.",
-      "**Seeker of knowledge and truth**: worldly experience and spiritual insight.",
-      "Balance **exploration and reflection**; lessons deepen understanding."
-     ]
-    }
-   ]
-  },
-  "batch-03/set55": {
-   "sources": [
-    "essence-book"
-   ],
-   "groups": [
-    {
-     "title": "",
-     "points": [
-      "Intuitive 2, curious 7, **universal compassion and leadership of 9**.",
-      "**Deep thinker**; strong desire to serve the greater good.",
-      "Integrates **spiritual wisdom with practical action**; guides and supports others.",
-      "Empathy and expansive perspective: **a beacon of light and understanding**."
      ]
     }
    ]
@@ -5404,25 +4459,6 @@
     }
    ]
   },
-  "batch-18/set233": {
-   "sources": [
-    "name-numeroscopes-book",
-    "relations-book"
-   ],
-   "groups": [
-    {
-     "title": "",
-     "points": [
-      "**Love and unity**; unconditional support and understanding.",
-      "**Unable to set healthy boundaries**; deep connections need care and individual space.",
-      "As an aura, **always unbalanced**: no protection, withdrawn, oversensitive.",
-      "Others **overstep your boundaries and take your energy**; you sacrifice, get nothing back.",
-      "**Turns up the negative** in surrounding numbers; hard to control.",
-      "Extra care with **strong 13, 15 or 17** energy as names or life expressions."
-     ]
-    }
-   ]
-  },
   "batch-18/set234": {
    "sources": [
     "relations-book"
@@ -5682,44 +4718,6 @@
     }
    ]
   },
-  "batch-18/set246": {
-   "sources": [
-    "name-chart-auras",
-    "name-numeroscopes-book"
-   ],
-   "groups": [
-    {
-     "title": "",
-     "points": [
-      "**Always unbalanced as an aura**: no healthy boundaries, pleasing, afraid of conflict.",
-      "Seen by the public as **weak**; strangers overstep, ask favors, **take your energy**.",
-      "**Unprotected from the public and the state**; can't speak your mind.",
-      "**Cannot protect the heart center**: its unbalanced numbers show and get exploited.",
-      "Very **susceptible to peer pressure**; gives in rather than stand up for ideals.",
-      "**Oversensitive**: headaches, migraines; indecision, putting off; **soothes with sugar, food, shopping**."
-     ]
-    }
-   ]
-  },
-  "batch-18/set247": {
-   "sources": [
-    "name-chart-auras",
-    "name-numeroscopes-book"
-   ],
-   "groups": [
-    {
-     "title": "",
-     "points": [
-      "**Always unbalanced as an aura**: misunderstands, over-interprets, distorted view of reality.",
-      "**Chaotic mind**, stress, too many thoughts; hack solutions that go wrong; clumsy.",
-      "**Victim of other people's agendas** (the victim number); easily fooled.",
-      "Seen as **clumsy and overbearing**; loud about things not understood, insensitive remarks, endless debate.",
-      "**Mental fog**, conspiracy theories; **misreads official requests** as personal, or ignores serious ones.",
-      "With masculine numbers **misunderstood superiority, arrogance**; with feminine **total confusion and chaos**."
-     ]
-    }
-   ]
-  },
   "batch-18/set248": {
    "sources": [
     "name-chart-auras",
@@ -5764,23 +4762,6 @@
       "**Drama queen, manipulation** and problems.",
       "Next to hard numbers (12/3, 16/7, 18/9): **turns up the drama**, unlike pure 6.",
       "Seen as **manipulative, a player, fake**; with a 5, a manipulative salesman."
-     ]
-    }
-   ]
-  },
-  "batch-18/set250": {
-   "sources": [
-    "name-numeroscopes-book"
-   ],
-   "groups": [
-    {
-     "title": "",
-     "points": [
-      "**Always unbalanced**; read to the unbalanced side, unlike the pure 7.",
-      "**Anxiety, experiences of loss**, bone vibration; pain, mental suffering, instability.",
-      "Next to a money number: **works hard, succeeds, then loses it all**.",
-      "**Loses people, jobs, things or status** in this area of life.",
-      "**Closed-down energy** here; does not easily let people in."
      ]
     }
    ]
@@ -5886,23 +4867,6 @@
      "points": [
       "**Arrogance, know-it-all**: feels a little better and smarter than others here.",
       "**Comparing yourself to others**; wordiness, selfishness, asserting yourself over others."
-     ]
-    }
-   ]
-  },
-  "batch-19/set256": {
-   "sources": [
-    "name-chart-auras"
-   ],
-   "groups": [
-    {
-     "title": "",
-     "points": [
-      "**Brings people together**: strengthens bonds, introduces friends to each other.",
-      "The mind needs stimulation: **good conversation with friends** gives ideas, perspective, clarity.",
-      "**Runs from emotional problems** into fun, or over-mental; friends need you to listen.",
-      "With **11/2 or 12/3 near**: muddled, misunderstood, talkative; **9 or 18/9: harsh tone**.",
-      "**Thinks quickly**, scans for opportunities, networks, connects ideas; may **think out loud**."
      ]
     }
    ]
@@ -6018,44 +4982,6 @@
     }
    ]
   },
-  "batch-19/set261": {
-   "sources": [
-    "name-chart-auras",
-    "name-numeroscopes-book"
-   ],
-   "groups": [
-    {
-     "title": "",
-     "points": [
-      "**Soft touch**: empathy, kindness, community; very **receptive** to others' energies.",
-      "**Feels friends deeply**, almost hears their thoughts; fully developed, clairvoyance.",
-      "**Hole in your defenses**: others take your life energy; gives far more than receives.",
-      "**A pleaser** to feel safe; taken for granted, friends go behind your back.",
-      "**Hypersensitive, unprotected**, withdraws; over time a fear of being with friends, drained.",
-      "With 9s: **sudden over-emotional outbursts**; with 17/8, paranoia; with 15/6, freaks out over nothing."
-     ]
-    }
-   ]
-  },
-  "batch-19/set262": {
-   "sources": [
-    "name-chart-auras",
-    "name-numeroscopes-book"
-   ],
-   "groups": [
-    {
-     "title": "",
-     "points": [
-      "**Not a good number in an aura**: misreads, sees the opposite of what happens.",
-      "**Taken hostage by close friends**: extra tasks, taken for granted; angry inside, disempowered.",
-      "**Gullible**: swallows self-help manuals and get-rich-quick systems whole; naivety, greed, misunderstanding.",
-      "With **masculine numbers** near (1, 3, 8, 9, 10, 14, 18, 19): **acts before thinking**, loud, boastful.",
-      "With **feminine numbers** near (2, 6, 7, 11, 15, 20): **silently feels abused and unvalued**.",
-      "Can't hold an idea, **blurts everything out**; misunderstandings; drawn to conspiracy theories."
-     ]
-    }
-   ]
-  },
   "batch-19/set263": {
    "sources": [
     "name-chart-auras",
@@ -6078,43 +5004,6 @@
       "Feels **way ahead of friends**, who could never understand what you've seen.",
       "**Change and renewal**: a friend group falls apart, starts over with a new one.",
       "Appears even **stranger and stuffier** than the pure 4."
-     ]
-    }
-   ]
-  },
-  "batch-19/set264": {
-   "sources": [
-    "name-chart-auras"
-   ],
-   "groups": [
-    {
-     "title": "",
-     "points": [
-      "**Brings people together**: great networks, more opportunities and openings in life.",
-      "Needs **life and communication**: good talks with friends, an active social life.",
-      "**Runs from emotional problems** into fun; talking as a **defense**, changes the subject.",
-      "With **11/2 or 12/3 near**: muddled, misunderstood, talkative; **9 or 18/9: harsh tone**.",
-      "**Quick, clear thinking**, connects disparate topics; senses what a group wants: **business and marketing**.",
-      "Stimulates the brain: **speed, direction, intelligence, overview**; mind like an encyclopedia or Google."
-     ]
-    }
-   ]
-  },
-  "batch-19/set265": {
-   "sources": [
-    "name-chart-auras",
-    "name-numeroscopes-book"
-   ],
-   "groups": [
-    {
-     "title": "",
-     "points": [
-      "**Anxiety** around friends; seen as fearful, **making yourself small**, a workaholic.",
-      "Life feels **dangerous and chaotic**, a fight to survive; scarcity and lack.",
-      "Few friends, friendship side **closed off**; lonely, misses others; doesn't let people in.",
-      "Deep thinker, good observer, but prone to **phobias and obsessions**; picks up others' fear.",
-      "**Loses what you build**, starts over; works hard for security, only to lose it.",
-      "With 11/2 near: **neediness** in relationships; anxiety, sadness, isolation."
      ]
     }
    ]
@@ -6169,41 +5058,6 @@
     }
    ]
   },
-  "batch-20/set268": {
-   "sources": [
-    "name-chart-mind-and-emotion-centers",
-    "name-numeroscopes-book"
-   ],
-   "groups": [
-    {
-     "title": "",
-     "points": [
-      "**Not a good number here**: karmic, too hard for a center.",
-      "**Dissatisfied, complaining**; can't find your place or career; **lonely, misunderstood**.",
-      "**Never satisfied**: unfulfilled, undefinable longings; always trying new things; too many ideas, stress.",
-      "**Contrarian, rebellious**; longs for a better reality: deeply **innovative**, strong political skills.",
-      "**Parts the waters**: unique genius to some, weird to others; the **black sheep**.",
-      "Upper-body **tension: headaches, migraines**, joint and muscle problems."
-     ]
-    }
-   ]
-  },
-  "batch-20/set269": {
-   "sources": [
-    "name-chart-mind-and-emotion-centers"
-   ],
-   "groups": [
-    {
-     "title": "",
-     "points": [
-      "**A good number here**: prized in business, networking and marketing.",
-      "**Open and social**, good at **networking**, brings people together.",
-      "**Good first impression**, new friends easily; raises your status.",
-      "**Communicates feelings and ideas easily**; succeeds in the media."
-     ]
-    }
-   ]
-  },
   "batch-20/set270": {
    "sources": [
     "name-chart-mind-and-emotion-centers",
@@ -6224,83 +5078,6 @@
      "points": [
       "**Drama around your person** in the social field.",
       "Still **softens** the unbalanced numbers near it; some positive effects remain."
-     ]
-    }
-   ]
-  },
-  "batch-20/set271": {
-   "sources": [
-    "name-chart-mind-and-emotion-centers",
-    "name-numeroscopes-book"
-   ],
-   "groups": [
-    {
-     "title": "In balance",
-     "points": [
-      "**Popular, inspiring, unconditionally loving**, healing radiance; seen as **wise**.",
-      "**Universal love**: sees everything in a reflective light; philosophical, idealistic, nonmaterial.",
-      "Speaks from **inner wisdom**; people feel accepted and **open up**.",
-      "**Clairvoyance, strong intuition**: right place, right time."
-     ]
-    },
-    {
-     "title": "Out of balance",
-     "points": [
-      "**No grounding, fantasy world**, escapism.",
-      "Seems **psychologically unstable**: depression, mental disorders, obvious to all.",
-      "**Manipulative, lies**: talks of wants as if already owned.",
-      "Doesn't act on plans; **untrustworthy**."
-     ]
-    }
-   ]
-  },
-  "batch-20/set272": {
-   "sources": [
-    "name-chart-mind-and-emotion-centers",
-    "name-numeroscopes-book"
-   ],
-   "groups": [
-    {
-     "title": "In balance",
-     "points": [
-      "With harmonious numbers around: **strong, grounded and spiritual**, high ideals, elevated vibe.",
-      "**Judge by the surrounding numbers**; a number of fate, **always unbalanced** here."
-     ]
-    },
-    {
-     "title": "Out of balance",
-     "points": [
-      "**Dominant and strong but not pleasant**: cynical, aloof, distrustful, cold.",
-      "**Shuts down emotions**; believes the worst about people and the world.",
-      "Hardship, suffering, bad experiences; **self-esteem hit again and again**; **bitter** over the years.",
-      "Seen as a **complainer**, a **bully**, dominant and uncharming.",
-      "Too many undesired changes; **arthritis, bones, joints, heart**; metabolic and autoimmune problems."
-     ]
-    }
-   ]
-  },
-  "batch-20/set273": {
-   "sources": [
-    "name-chart-mind-and-emotion-centers",
-    "name-numeroscopes-book"
-   ],
-   "groups": [
-    {
-     "title": "In balance",
-     "points": [
-      "**Strength, power, drive, will**; the warrior; gets to the essence of things.",
-      "A **strong, fair, good leader**: focus, oversight, high ideals; achieves goals, **trusted**.",
-      "Depends on the surrounding numbers and the whole chart."
-     ]
-    },
-    {
-     "title": "Out of balance",
-     "points": [
-      "**Not a good number here**: too hard for a center; hardness, self-righteousness.",
-      "**Angry authority**: feared, speaks harshly, unjust, egocentric, tyrannical; judgmental, critical, unpopular.",
-      "**Repression**: a lid on thoughts and feelings, much left unsaid; tension.",
-      "**Harsh inner dialogue**: not good enough, not intelligent enough; bad for health.",
-      "Upper body energy **blocked**: cancer, blood clots, arthritis, tension."
      ]
     }
    ]
@@ -6357,42 +5134,6 @@
     }
    ]
   },
-  "batch-20/set276": {
-   "sources": [
-    "name-chart-mind-and-emotion-centers"
-   ],
-   "groups": [
-    {
-     "title": "",
-     "points": [
-      "Expansive personality, **go-getter spirit**.",
-      "Easily **a victim of other people's agendas**, or seen as one.",
-      "**Held hostage** to others' agendas, often without realizing.",
-      "**Thinks too much**: twists and turns things endlessly.",
-      "Others **can't read you**; you don't read others well."
-     ]
-    }
-   ]
-  },
-  "batch-20/set277": {
-   "sources": [
-    "name-chart-mind-and-emotion-centers",
-    "name-numeroscopes-book"
-   ],
-   "groups": [
-    {
-     "title": "",
-     "points": [
-      "**Originality, depth of personality**; transforms self and others; **thinks outside the box**.",
-      "Goes **against the consensus**; **naysayer, extremely contrarian**, hard to deal with; rebellious.",
-      "**Even more unbalanced than the pure 4**: unhappy, complaining, no career place; **lonely, misunderstood**.",
-      "**Never satisfied**: unfulfilled longings; grass always greener; conflicted, longs for something else.",
-      "**Extremism, cultic tendencies**; a completely opposite paradigm to everyone else.",
-      "**Parts the waters**: genius to some, strange to others; upper-body tension, headaches, migraines."
-     ]
-    }
-   ]
-  },
   "batch-20/set278": {
    "sources": [
     "name-chart-mind-and-emotion-centers"
@@ -6429,23 +5170,6 @@
       "**Irascible, hotheaded**: freaks out over tiny details.",
       "**Outer controlled**: the outer world rules your inner emotional life.",
       "**Mysterious illnesses** in the upper body and around the head."
-     ]
-    }
-   ]
-  },
-  "batch-20/set280": {
-   "sources": [
-    "name-chart-mind-and-emotion-centers",
-    "name-numeroscopes-book"
-   ],
-   "groups": [
-    {
-     "title": "",
-     "points": [
-      "Seen as **suffering, in psychological pain**; depressed, shut down.",
-      "At best **deep, introverted, reserved**; at worst in **deep crisis**, existential challenges.",
-      "**Anxiety, heaviness, sadness**.",
-      "At worst **dark thoughts**, suicidal thoughts, deep depression."
      ]
     }
    ]
@@ -6531,23 +5255,6 @@
     }
    ]
   },
-  "batch-20/set285": {
-   "sources": [
-    "name-chart-mind-and-emotion-centers"
-   ],
-   "groups": [
-    {
-     "title": "",
-     "points": [
-      "A number of fate, **too hard for a center**.",
-      "**Never satisfied** with career and other choices; **unfulfilled longings**, some undefinable.",
-      "Keeps trying new things, never finds what's **just right**.",
-      "**Contrarian**; grass is greener elsewhere.",
-      "On the plus side: **strong political skills**."
-     ]
-    }
-   ]
-  },
   "batch-20/set286": {
    "sources": [
     "name-chart-mind-and-emotion-centers"
@@ -6574,22 +5281,6 @@
       "**Popular**: speaks from **inner wisdom**; draws people who want to raise their vibration.",
       "**Clairvoyance, strong intuition**.",
       "Success by following intuition: **right place, right time**."
-     ]
-    }
-   ]
-  },
-  "batch-20/set288": {
-   "sources": [
-    "name-chart-mind-and-emotion-centers"
-   ],
-   "groups": [
-    {
-     "title": "",
-     "points": [
-      "**Problematic; always unbalanced**: a number of fate, too many undesired changes.",
-      "**Cynicism, shuts down emotions**; believes the worst about people and the world.",
-      "**Metabolic and autoimmune** problems; arthritis, bones, joints, **heart problems**.",
-      "Judge by the **surrounding numbers**."
      ]
     }
    ]
@@ -6639,23 +5330,6 @@
       "With **masculine numbers**: **asserts yourself excessively**, annoys others, drama and negativity.",
       "With **feminine numbers**: radiates **chaos and drama**, frustrated, pushes people away.",
       "**Misunderstanding others, being misunderstood**; drama around your person."
-     ]
-    }
-   ]
-  },
-  "batch-20/set292": {
-   "sources": [
-    "name-chart-mind-and-emotion-centers",
-    "name-numeroscopes-book"
-   ],
-   "groups": [
-    {
-     "title": "",
-     "points": [
-      "**Does not sit well here**: unhappy, complaining, can't find your career place; **lonely, misunderstood**.",
-      "**Extremism, cultic tendencies**; a completely opposite paradigm to everyone else.",
-      "Grass always **greener elsewhere**; conflicted, always longing for something else.",
-      "**Even more unbalanced than the pure 4**."
      ]
     }
    ]
@@ -6919,44 +5593,6 @@
     }
    ]
   },
-  "batch-21/set304": {
-   "sources": [
-    "name-chart-auras",
-    "name-numeroscopes-book"
-   ],
-   "groups": [
-    {
-     "title": "",
-     "points": [
-      "**A very bad aura number**: no protection, life force pours out; tired, drained, exploited.",
-      "**Soft touch**: empathy, kindness, community; senses colleagues deeply, almost hears their thoughts.",
-      "**Gives far more than you receive**: a pleaser, bows to peer pressure, exploited.",
-      "**Hypersensitive**: withdraws, may come to fear work; colleagues go behind your back.",
-      "Hard to **speak up to the boss** or show authority; **indecisive**, distracts with sugar.",
-      "With 9s: **angry outbursts**; 17/8: **paranoid**; 15/6: drama over details; 20/2: manic."
-     ]
-    }
-   ]
-  },
-  "batch-21/set305": {
-   "sources": [
-    "name-chart-auras",
-    "name-numeroscopes-book"
-   ],
-   "groups": [
-    {
-     "title": "",
-     "points": [
-      "**Not a good number in an aura**: always unbalanced, a recurring theme in life.",
-      "**Misreads situations**: sees the opposite of what is happening; taken hostage by outside forces.",
-      "**Abused or taken hostage by colleagues**: extra work, taken for granted, constant overtime.",
-      "Health: **misunderstands what is healthy**; too much junk food, alcohol.",
-      "**Gullible**: jumps from one self-help system to the next, falls for get-rich-quick schemes.",
-      "With masculine numbers: **misunderstood superiority, arrogance**. With feminine: **total confusion and chaos**."
-     ]
-    }
-   ]
-  },
   "batch-21/set306": {
    "sources": [
     "name-numeroscopes-book"
@@ -6974,24 +5610,6 @@
      "points": [
       "**Weird, the black sheep, strange.**",
       "Appears **even more strange, often stuffy**, than the pure 4."
-     ]
-    }
-   ]
-  },
-  "batch-21/set307": {
-   "sources": [
-    "name-chart-auras"
-   ],
-   "groups": [
-    {
-     "title": "",
-     "points": [
-      "**A good aura number**: brings people together, builds great networks, opens opportunities.",
-      "Needs **life and communication**, an active social life; **the life of the party**.",
-      "**Quick to sense and connect**: a fast mental picture, tunes emotions to a group.",
-      "Sees connections between disparate topics; knows **who has influence** in a group.",
-      "**Runs from emotional problems** into fun or over-thinking; talks as a defense, changes subject.",
-      "With 11/2 or 12/3: **unclear, misunderstood, talks too much**; with 9: harsh tone."
      ]
     }
    ]
@@ -7020,176 +5638,6 @@
       "**Attracts drama**: needs intensity to feel at best; relationships break down.",
       "Lower body: **mysterious undiagnosed illnesses**, depression, eating disorders, addictions.",
       "Seen as **a manipulative player, too fake**; turns up drama in 12/3, 16/7, 18/9."
-     ]
-    }
-   ]
-  },
-  "batch-21/set309": {
-   "sources": [
-    "name-chart-auras"
-   ],
-   "groups": [
-    {
-     "title": "",
-     "points": [
-      "**Practicality and stability**; takes care of partner and family.",
-      "Loved ones see the **crazy, unorthodox sides**; seen as special, maybe strange.",
-      "**Contrary, anarchic**: little respect for the family's decisions, at odds for its own sake.",
-      "Out of balance: **the black sheep**, excluded or not liked; the family doesn't understand.",
-      "**Tendency to infidelity** (less than 13/4): the grass is greener elsewhere.",
-      "Feels **way ahead of loved ones**; relationships fall apart, **start over** with someone new."
-     ]
-    }
-   ]
-  },
-  "batch-21/set310": {
-   "sources": [
-    "name-chart-auras"
-   ],
-   "groups": [
-    {
-     "title": "",
-     "points": [
-      "**Loved in close relationships**; good at giving love to yourself.",
-      "**Loving communication**, whatever the solar plexus feels; wants harmony at home.",
-      "Loves **family traditions**: stability for the emotional life.",
-      "**Stubborn**: hard to accept new views, does things the old way, fears disruption.",
-      "**Couch potato**: stays home with TV and kids; frustrating for a partner wanting out.",
-      "**Enormously good here**: grounding, love, protects the centers."
-     ]
-    }
-   ]
-  },
-  "batch-22/set311": {
-   "sources": [
-    "name-chart-auras"
-   ],
-   "groups": [
-    {
-     "title": "",
-     "points": [
-      "**Spiritual, open love**: sees close relationships in a philosophical light.",
-      "**Gives loved ones space to grow**; knows you can never own another person.",
-      "Wants to **explore fantasy worlds or journey together**, revealing new sides of love.",
-      "**Explores spirituality with a partner**: meditation, yoga, tantra, especially with 6 or 15/6 nearby.",
-      "With **11/2 or 12/3 nearby**: instability, insecurity, anxiety; fear of losing the partner.",
-      "**Imaginary dramas** over what they said; love ideals that don't serve you, **victim of your own philosophy**."
-     ]
-    }
-   ]
-  },
-  "batch-22/set312": {
-   "sources": [
-    "name-chart-auras"
-   ],
-   "groups": [
-    {
-     "title": "",
-     "points": [
-      "**Deep strength, emotional balance**, a feel for justice; spiritual ideals shape the inner life.",
-      "**Strong parental, protective gene**: a mother hen, intensely watchful; can be **controlling, stifling**.",
-      "**Deep memory**: remembers every wrong; keeps an **internal account** of loved ones' deeds.",
-      "**Replays a small remark** over and over: was it condescending, threatening, neutral?",
-      "**Hard to forgive** even trivial offenses; **demands loyalty**, deep scars when betrayed.",
-      "**Keeps loved ones at a distance**, Saturn's rings; seen as strong but cautious, maybe heartless."
-     ]
-    }
-   ]
-  },
-  "batch-22/set313": {
-   "sources": [
-    "name-chart-auras"
-   ],
-   "groups": [
-    {
-     "title": "",
-     "points": [
-      "**Strong leadership style and presence**; loved for filling loved ones with **enthusiasm, joy, optimism**.",
-      "Euphoric happiness from the heart, **radiating like sunshine**.",
-      "**Strong individuality** (1 amplified by 0); the family sees and feels it.",
-      "**Needs a lot of space**, not to be suffocated; given it, returns reinvigorated.",
-      "Beware **moralizing, perfectionist**: finds minor faults, assumes you have all the answers.",
-      "**Loved or hated**: balanced, everyone's love and respect; unbalanced, extreme, manic, **fickle**, sweet then overwhelming."
-     ]
-    }
-   ]
-  },
-  "batch-22/set314": {
-   "sources": [
-    "name-chart-auras"
-   ],
-   "groups": [
-    {
-     "title": "",
-     "points": [
-      "**Not a good number in an aura.**",
-      "**Misreads situations**: sees the opposite of what is happening; feels a victim of circumstances.",
-      "**Taken advantage of or held hostage by partner, children or parents**; angry inside, disempowered.",
-      "Lower-body health: what you think is healthy isn't; **too much sugar or fat, alcohol**.",
-      "With **masculine numbers** around it (1, 3, 8, 9, 10, 14, 18, 19): **acts before thinking**, loud, boastful.",
-      "With **feminine numbers** around it (2, 6, 7, 11, 15, 20): **quietly feels abused and unvalued**."
-     ]
-    }
-   ]
-  },
-  "batch-22/set315": {
-   "sources": [
-    "name-chart-auras"
-   ],
-   "groups": [
-    {
-     "title": "",
-     "points": [
-      "Aura of **uniqueness, innovation, mystery or genius**; archetypal beauty, **eye-catching charisma**.",
-      "Loved ones notice the **quirky, unorthodox sides**; seen as special, even strange.",
-      "**Contrarian**: little respect for group decisions; an energy of **anarchy**, felt most by family.",
-      "Out of balance: the **black sheep**, excluded or not liked; the family doesn't understand you.",
-      "Tendency to **infidelity** (less than in the solar plexus): the grass is greener elsewhere.",
-      "Feels **way ahead of family**; relationships built, fall apart, **start over** with someone new."
-     ]
-    }
-   ]
-  },
-  "batch-22/set316": {
-   "sources": [
-    "name-chart-auras"
-   ],
-   "groups": [
-    {
-     "title": "",
-     "points": [
-      "**A good number here**: brings people together, strengthens family bonds across generations.",
-      "Needs **life and communication**: talk about every facet with the partner, fun and play with children.",
-      "Needs an **active social life**, so the couple or family doesn't isolate.",
-      "**Runs from emotional problems** into fun and adventure, or goes over-mental; partner needs you present, listening.",
-      "**Talking as a defense**: changes the subject instead of feeling.",
-      "With **11/2 or 12/3 nearby**: misunderstood, talks too much, a victim of communication; with **9 or 18/9**, a harsh tone."
-     ]
-    }
-   ]
-  },
-  "batch-22/set317": {
-   "sources": [
-    "name-chart-auras"
-   ],
-   "groups": [
-    {
-     "title": "In balance",
-     "points": [
-      "**Tremendous erotic power**, pleasure and sensuality; **heals others by presence**.",
-      "**Amazing, almost divine sex life** (e.g. with 6 or 7 in the solar plexus).",
-      "**Connects sexuality and spirituality**: a passionate, sensual love life."
-     ]
-    },
-    {
-     "title": "Out of balance",
-     "points": [
-      "**Uncontrolled or manipulative** in love and sex; dramatic, **dominant and selfish**.",
-      "Uses **charm for personal gain**; with 8 nearby, coolly **exploits others' weaknesses**.",
-      "**Caught on the material plane**: addicted to sex, food, emotional highs; forgets the spirit.",
-      "**Lust, temptation, kinky sexuality, manipulation**; major **mood swings**, tantrums over small details.",
-      "**Jealous, possessive**, obsessed with the partner's every move.",
-      "**Drama, lost relationships, can't let go**: wallows in the same feelings for years."
      ]
     }
    ]
@@ -7237,25 +5685,6 @@
      "title": "Out of balance",
      "points": [
       "Feels the **need to assert yourself**."
-     ]
-    }
-   ]
-  },
-  "batch-22/set320": {
-   "sources": [
-    "name-chart-mind-and-emotion-centers",
-    "name-numeroscopes-book"
-   ],
-   "groups": [
-    {
-     "title": "",
-     "points": [
-      "Others sense you **feel deeply different**: distant from the world, wrapped in your own thoughts.",
-      "Urge to **say the opposite** of what is said, always a little at odds.",
-      "**Hard to relate**: superior, different and misunderstood at once; frustration with how others live.",
-      "A **fate number**, upheavals and changes; **should not be in the centers**.",
-      "**Infidelity, many changing partners**: waiting for the right one, finding fault with the one you have.",
-      "**Inner dissatisfaction, the grass is always greener**; never present; confused, only knows you want something else."
      ]
     }
    ]
@@ -7328,57 +5757,6 @@
     }
    ]
   },
-  "batch-22/set324": {
-   "sources": [
-    "name-chart-mind-and-emotion-centers",
-    "name-numeroscopes-book"
-   ],
-   "groups": [
-    {
-     "title": "In balance",
-     "points": [
-      "Seems **tough, conservative, stubborn**; strong **emotional control**, mask always on, conformist.",
-      "**Self-discipline, grounding, self-confidence, inner strength**."
-     ]
-    },
-    {
-     "title": "Out of balance",
-     "points": [
-      "**Always unbalanced here**: arthritis, joint and bone disease, **fertility problems**.",
-      "**Turns problems inward**; poor self-esteem from repeated adversity.",
-      "**Mistrust** in close relationships and of yourself; feels unloved, covers it with **cynicism**.",
-      "**Lonely**; emotional life shut down, hard to communicate.",
-      "Weary of life but **never gives up**, without learning from mistakes."
-     ]
-    }
-   ]
-  },
-  "batch-22/set325": {
-   "sources": [
-    "name-chart-mind-and-emotion-centers",
-    "name-numeroscopes-book"
-   ],
-   "groups": [
-    {
-     "title": "In balance",
-     "points": [
-      "**Drive, action, focus, will, strength**; an air of **inner authority and calm**.",
-      "Strong will and a lot of power."
-     ]
-    },
-    {
-     "title": "Out of balance",
-     "points": [
-      "**Harsh inner critic**: never good enough; self-worth tied to achievement and status.",
-      "**Explosive, short-lived anger**, especially at those closest; or an **emotional lid**, can't feel.",
-      "Hard to **love yourself**, so hard to love others: trouble in love and family life.",
-      "**Blocks energy in the lower body**: fertility problems, sexual dysfunction, lower-body illness.",
-      "May be homosexual or bisexual, or often approached by the same sex.",
-      "**Not a good number here**."
-     ]
-    }
-   ]
-  },
   "batch-22/set326": {
    "sources": [
     "name-chart-mind-and-emotion-centers",
@@ -7426,25 +5804,6 @@
       "**Addictions** to soothe the turmoil: sugar, shopping, alcohol, cigarettes.",
       "**Partner's infidelity** (especially with 12/3 or 15/6 nearby); never says no, a pleaser in sex.",
       "Helps too much without boundaries: **drained, stress, burnout**."
-     ]
-    }
-   ]
-  },
-  "batch-22/set328": {
-   "sources": [
-    "name-chart-mind-and-emotion-centers",
-    "name-numeroscopes-book"
-   ],
-   "groups": [
-    {
-     "title": "",
-     "points": [
-      "**Not a good number here**: incessant thoughts, **feeling a victim**, misreads others' intentions.",
-      "**Drama and misunderstandings**; held hostage to others' agendas, often unnoticed, or seen upside down.",
-      "Loved ones **can't read you**; you don't read them correctly.",
-      "**Projection and self-created drama**; long rumination over what you said and what others think.",
-      "Poor energy flow in the lower body: **sexual and fertility problems**, erectile dysfunction, premature ejaculation.",
-      "**Self-confidence problems** that follow into the bedroom; how the victim feeling shows depends on the numbers around it."
      ]
     }
    ]
@@ -7513,21 +5872,6 @@
       "With 8 or 9 beside it: **manipulates others** for what you want.",
       "**Mysterious illnesses** of the lower body.",
       "Can be **a player**: sex without feeling, often hurting others."
-     ]
-    }
-   ]
-  },
-  "batch-23/set332": {
-   "sources": [
-    "name-chart-mind-and-emotion-centers",
-    "name-numeroscopes-book"
-   ],
-   "groups": [
-    {
-     "title": "",
-     "points": [
-      "**Depression, loneliness, anxiety**; many **lower body health problems**.",
-      "Often a **lack of sex life and relationships**; keeps others at a distance."
      ]
     }
    ]
@@ -7721,29 +6065,6 @@
       "Beware **extreme methods**: so manic or fanatical that people fall away.",
       "A tendency to be **perfectionistic and over-critical**.",
       "**Criticizes others' mistakes**, forgets your own that caused the problem."
-     ]
-    }
-   ]
-  },
-  "batch-23/set344": {
-   "sources": [
-    "name-chart-spines"
-   ],
-   "groups": [
-    {
-     "title": "In balance",
-     "points": [
-      "In a well-balanced chart: **two pillars holding up the roof**.",
-      "Sees **both sides** of any problem; finds a **win-win** for all.",
-      "Problems worked on **as a team**, solved together."
-     ]
-    },
-    {
-     "title": "Out of balance",
-     "points": [
-      "**Not such a good spine number**: indulgent, **weakness and indecision**.",
-      "Complacency, indecision and weakness: **no strong spine**.",
-      "**Retreats, hides or procrastinates** instead of tackling problems head on."
      ]
     }
    ]
@@ -8447,25 +6768,6 @@
     }
    ]
   },
-  "batch-24/set380": {
-   "sources": [
-    "subnumeroscope-interpretation-book",
-    "subvibrations-book"
-   ],
-   "groups": [
-    {
-     "title": "",
-     "points": [
-      "Soul manifests **expansion through creativity and communication**.",
-      "Turns desires into **tangible outcomes**; physical vigor or intellectual growth.",
-      "Must **articulate feelings** or feels a **victim of circumstances**.",
-      "Deepest need: **express inner greatness**; expand, inspire, lead.",
-      "Loves fun, **the center of attention**; warm, humorous.",
-      "Needs to be **admired and feel successful**; grandiose taste."
-     ]
-    }
-   ]
-  },
   "batch-24/set381": {
    "sources": [
     "subnumeroscope-interpretation-book",
@@ -8521,26 +6823,6 @@
       "**Family and friends** most important; stability, security, inner warmth.",
       "Loves **coziness, community, traditions, beauty, art**.",
       "Drawn to people who **need you** and appreciate your help."
-     ]
-    }
-   ]
-  },
-  "batch-24/set384": {
-   "sources": [
-    "subnumeroscope-interpretation-book",
-    "subvibrations-book",
-    "relations-book"
-   ],
-   "groups": [
-    {
-     "title": "",
-     "points": [
-      "Yearns for **spiritual transcendence, detachment**, relief from karmic suffering.",
-      "Seeks wisdom **beyond material existence**; a path to overcome fears and anxieties.",
-      "Disharmony: disconnected from deeper will, **intensified loneliness**.",
-      "Deepest need: **new insights**; loves studying, reading, researching.",
-      "**Mysteries of life** close to the heart; deep well of wisdom.",
-      "Loves **philosophy, idealism, spirituality**; success inner-focused."
      ]
     }
    ]
@@ -10280,20 +8562,6 @@
     }
    ]
   },
-  "batch-27/set473": {
-   "sources": [
-    "vocation-chart-problem-areas"
-   ],
-   "groups": [
-    {
-     "title": "",
-     "points": [
-      "**Not a good** aura number.",
-      "Feel **unprotected from the environment**."
-     ]
-    }
-   ]
-  },
   "batch-27/set474": {
    "sources": [
     "vocation-chart-problem-areas"
@@ -11940,23 +10208,6 @@
     }
    ]
   },
-  "batch-28/set566": {
-   "sources": [
-    "subvibrations-book"
-   ],
-   "groups": [
-    {
-     "title": "",
-     "points": [
-      "11/2 in several major centers: **hypersensitivity, insecurity, a strong pleaser tendency**.",
-      "Struggles with **boundaries and emotional overstimulation**.",
-      "**Conforms to others' expectations** at the expense of own needs.",
-      "Doubled with the Personality chart: **emotional vulnerability**, over-adjusting, internalizing others' feelings.",
-      "**Self-doubt**; dependence on how others see you; inner imbalance."
-     ]
-    }
-   ]
-  },
   "batch-28/set567": {
    "sources": [
     "subnumeroscope-interpretation-book",
@@ -13137,33 +11388,6 @@
     }
    ]
   },
-  "batch-30/set630": {
-   "sources": [
-    "subnumeroscope-interpretation-book",
-    "subvibrations-book",
-    "relations-book"
-   ],
-   "groups": [
-    {
-     "title": "In balance",
-     "points": [
-      "**Charismatic, magnetic public persona**; profound empathy, community-focused.",
-      "Draws others in with **emotional depth and understanding**: comforting, inspiring.",
-      "**Intuitive gifts and drive for justice** lead and uplift groups.",
-      "Fits **empathetic leadership** and fair-minded decisions.",
-      "Deepest need: **peace, harmony and love**; to serve a greater cause.",
-      "Loves **comfort, softness, inner peace**; drawn to connection and community."
-     ]
-    },
-    {
-     "title": "Out of balance",
-     "points": [
-      "**Overextends in service of others**: no personal boundaries, burnout.",
-      "**Overemotional, dependent, depressed** when out of inner balance."
-     ]
-    }
-   ]
-  },
   "batch-30/set631": {
    "sources": [
     "subnumeroscope-interpretation-book",
@@ -13264,33 +11488,6 @@
      "points": [
       "**Dramatic mood swings** in the shadow side.",
       "**Influences others manipulatively**; damages public image and relationships."
-     ]
-    }
-   ]
-  },
-  "batch-30/set635": {
-   "sources": [
-    "subnumeroscope-interpretation-book",
-    "subvibrations-book",
-    "relations-book"
-   ],
-   "groups": [
-    {
-     "title": "In balance",
-     "points": [
-      "**Complex, profound charisma**: seen as deeply spiritual or intensely introspective.",
-      "**Intriguing, enigmatic**: carries a sense of ancient wisdom.",
-      "Working through the fears opens **deep insight and spiritual growth**.",
-      "Deepest need: **enrich the soul with insight**; studying, reading, researching.",
-      "Sees **beneath the surface**; loves philosophy, idealism, spirituality.",
-      "**Intangible by nature**: success and wealth are inner-focused."
-     ]
-    },
-    {
-     "title": "Out of balance",
-     "points": [
-      "Visible **aura of anxiety or detachment**.",
-      "Karmic weight: appears **isolated or overly cautious**."
      ]
     }
    ]
@@ -13416,25 +11613,6 @@
      "points": [
       "**Self-worth measured by** external achievements.",
       "A **cycle of work** without the expected success or inner peace."
-     ]
-    }
-   ]
-  },
-  "batch-30/set641": {
-   "sources": [
-    "subnumeroscope-interpretation-book",
-    "subvibrations-book"
-   ],
-   "groups": [
-    {
-     "title": "",
-     "points": [
-      "**Charismatic, dependable presence**: the master builder turning dreams into realities.",
-      "**Practical and visionary**: down-to-earth demeanor with lofty aspirations.",
-      "Seen as **patient and disciplined**; respected for a methodical approach.",
-      "Aligned with the chart: **successful leader or entrepreneur**, dreams big and delivers.",
-      "Deepest need: **be your own person**, think unique thoughts, do things your way.",
-      "**Creates order out of chaos**; trendsetter with own unchanging style."
      ]
     }
    ]
@@ -15392,20 +13570,6 @@
      "points": [
       "Attracts **unwanted scrutiny**; exposes personal vulnerabilities.",
       "Public and private lives **out of harmony**."
-     ]
-    }
-   ]
-  },
-  "batch-33/set724": {
-   "sources": [
-    "personality-chart-problem-areas"
-   ],
-   "groups": [
-    {
-     "title": "",
-     "points": [
-      "**Not a good aura number.**",
-      "Feel **unprotected from the environment**."
      ]
     }
    ]
@@ -18135,23 +16299,6 @@
     }
    ]
   },
-  "batch-35/set895": {
-   "sources": [
-    "psychic-disorders-book"
-   ],
-   "groups": [
-    {
-     "title": "",
-     "points": [
-      "**Creativity, expression, charm**.",
-      "Also **vanity and superficiality**.",
-      "Narcissistic: focus on **appearances and facades**, hard to connect authentically.",
-      "Schizoid (in men): **emotional detachment, withdrawal**, solitary pursuits.",
-      "Pride, \"**Emperor's New Clothes**\": facades masking insecurity."
-     ]
-    }
-   ]
-  },
   "batch-35/set896": {
    "sources": [
     "psychic-disorders-book"
@@ -18165,23 +16312,6 @@
       "Autism spectrum: **routines, focus on details**, difficulty with social interaction.",
       "Borderline traits: especially **13/4**, with emotional intensity and psychic ungrounding.",
       "**Anxiety and obsessive tendencies**: over-controlling, compulsive."
-     ]
-    }
-   ]
-  },
-  "batch-35/set897": {
-   "sources": [
-    "psychic-disorders-book"
-   ],
-   "groups": [
-    {
-     "title": "",
-     "points": [
-      "**Freedom, adaptability, exploration**.",
-      "Also **restlessness and impulsivity**.",
-      "**ADHD**: trouble focusing, staying organized, resisting impulses.",
-      "**Risk-taking**: thrill-seeking, reckless decisions.",
-      "**Anxiety**: restlessness, lack of grounding, nervous energy (14/5)."
      ]
     }
    ]
@@ -18234,23 +16364,6 @@
       "Potential for **cruelty or domination**.",
       "Antisocial: **manipulation, exploitation, lack of empathy**, especially with 15/6.",
       "Narcissistic: **success and domination** at the expense of relationships."
-     ]
-    }
-   ]
-  },
-  "batch-35/set901": {
-   "sources": [
-    "psychic-disorders-book"
-   ],
-   "groups": [
-    {
-     "title": "",
-     "points": [
-      "**Compassion, idealism, selflessness**.",
-      "Also **intensity and emotional extremes**.",
-      "**Mania**: heightened energy, impulsivity, emotional intensity.",
-      "**Emotional overwhelm**: deep empathy leads to burnout, compassion fatigue.",
-      "**Self-sacrificing**: poor personal boundaries while serving others."
      ]
     }
    ]
@@ -18481,106 +16594,6 @@
     }
    ]
   },
-  "batch-35/set916": {
-   "sources": [
-    "name-chart-auras"
-   ],
-   "groups": [
-    {
-     "title": "",
-     "points": [
-      "**Strength, power, compassion** for friends; values **independence**: teaches them to fish.",
-      "**Strong will, direct, excessively honest**; can hurt friends, yet also **full of heart**.",
-      "Shares opinions **no-nonsense**, pros and cons; motivates; **leadership**.",
-      "**Temperamental**: controlled, but explodes if over-provoked; stands up for and protects those close.",
-      "May **shut down emotions**, overtrain, be hard on yourself; unbalanced: **anger and frustration** with friends.",
-      "Mind works best with **centering, overview, getting to the essence**; never beats around the bush."
-     ]
-    }
-   ]
-  },
-  "batch-36/set917": {
-   "sources": [
-    "name-chart-auras"
-   ],
-   "groups": [
-    {
-     "title": "In balance",
-     "points": [
-      "**Strong leadership style, powerful presence**; much loved.",
-      "**Enthusiasm, joy, tremendous optimism**, radiating like rays of sunshine.",
-      "**Strong individuality**; needs **personal freedom and space**, comes back revitalized.",
-      "Mind works best **following intuition to the letter**: synchronicity, signs lead the way.",
-      "**Greatly increases the numbers around it.**"
-     ]
-    },
-    {
-     "title": "Out of balance",
-     "points": [
-      "**Loved or hated**: so extreme and manic, nothing in between.",
-      "**Moralizing, perfectionist**: finds minor flaws, assumes you have all the answers.",
-      "**Fickle**: sweet one minute, extreme the next; goes over boundaries.",
-      "**On or off**: very involved, then shutting friends out completely.",
-      "Tuning out intuition: **everything feels wrong**, out of sync, a slave to everyday logic."
-     ]
-    }
-   ]
-  },
-  "batch-36/set918": {
-   "sources": [
-    "name-chart-auras",
-    "psyche-module-7-slides"
-   ],
-   "groups": [
-    {
-     "title": "",
-     "points": [
-      "**Soft touch: empathy, kindness, sense of community**.",
-      "**Very receptive**: feels friends deeply, almost hears their thoughts; can grow into **clairvoyance**.",
-      "**Forgets yourself, no boundaries**: a hole in the aura, others take your life energy.",
-      "**Gives far more than receives**; a **pleaser**, easily exploited; needs constant validation.",
-      "Taken for granted; friends who **go behind your back**.",
-      "**Hypersensitive, unprotected**: withdraws; may come to fear being with friends."
-     ]
-    }
-   ]
-  },
-  "batch-36/set919": {
-   "sources": [
-    "name-chart-auras"
-   ],
-   "groups": [
-    {
-     "title": "",
-     "points": [
-      "**Not a good number in an aura.**",
-      "**Misreads situations**: sees the opposite of what is happening; feels a victim of circumstances.",
-      "**Abused or taken hostage by close friends**; taken for granted; angry inside, disempowered.",
-      "**Gullible, can't hold an idea**: self-help fads, get-rich-quick systems, conspiracy theories swallowed whole.",
-      "With **masculine numbers** around it (1, 3, 8, 9, 10, 14, 18, 19): **acts before thinking**, loud, boastful; friends annoyed.",
-      "With **feminine numbers** around it (2, 6, 7, 11, 15, 20): **silently feels abused and unvalued**."
-     ]
-    }
-   ]
-  },
-  "batch-36/set920": {
-   "sources": [
-    "name-chart-auras"
-   ],
-   "groups": [
-    {
-     "title": "",
-     "points": [
-      "**Unique, innovative, mysterious, genius**; archetypal beauty, eye-catching **charisma**.",
-      "**Quirky, unorthodox**; friends find you special, even strange.",
-      "**Contrarian**: little respect for group decisions; an energy of **anarchy**.",
-      "Out of balance: **the black sheep**, excluded or disliked; friends don't understand you.",
-      "Feels **way ahead of friends**; friend groups fall apart, **starts over** with new ones.",
-      "Mind **outside the box**: sees through patterns, drawn to **new ideas, technology, the future**."
-     ]
-    }
-   ]
-  },
   "batch-36/set921": {
    "sources": [
     "name-chart-auras"
@@ -18623,132 +16636,6 @@
     }
    ]
   },
-  "batch-36/set923": {
-   "sources": [
-    "name-chart-mind-and-emotion-centers"
-   ],
-   "groups": [
-    {
-     "title": "",
-     "points": [
-      "**Too hard for a center** (karmic); a 6 beside it softens it to original.",
-      "**Dissatisfaction, complaining**; never happy with career or choices; **unfulfilled longings**.",
-      "Tries everything, **never finds the right thing**; too many ideas, stress.",
-      "**Tension in the upper body**: headaches, migraines, joints and muscles.",
-      "**Parts the waters**: genius to some, strange to others; the **black sheep**, lonely, misunderstood.",
-      "Mind: **innovative, contrarian, rebellious**; grass greener elsewhere; strong **political skills**."
-     ]
-    }
-   ]
-  },
-  "batch-36/set924": {
-   "sources": [
-    "name-chart-mind-and-emotion-centers"
-   ],
-   "groups": [
-    {
-     "title": "",
-     "points": [
-      "**One of the best numbers in a center.**",
-      "**Balances hard numbers** (4, 8, 11, 12, 16), bringing out their positive sides.",
-      "**Loving, nurturing**; pleasant company.",
-      "**Enormous charisma, great popularity**, loved by many; spreads harmony, coziness, togetherness."
-     ]
-    }
-   ]
-  },
-  "batch-36/set925": {
-   "sources": [
-    "name-chart-mind-and-emotion-centers"
-   ],
-   "groups": [
-    {
-     "title": "In balance",
-     "points": [
-      "**Popular, charismatic, unconditionally loving**; people feel embraced and **open up**.",
-      "**Universal love**: sees everything in a reflective light; philosophical, idealistic, nonmaterial.",
-      "Looks beyond race or religion; **wisdom and profoundness** in communication.",
-      "Speaks from **inner wisdom**; attracts people wanting to raise their vibration.",
-      "**Clairvoyance, strong intuition**: right place, right time."
-     ]
-    },
-    {
-     "title": "Out of balance",
-     "points": [
-      "**No grounding, fantasy world**, escapism.",
-      "Seems **psychologically unstable**: depression, mental disorders, obvious to all.",
-      "**Manipulative, lies** when convenient: talks of wants as if already owned.",
-      "Doesn't act on plans; **untrustworthy**."
-     ]
-    }
-   ]
-  },
-  "batch-36/set926": {
-   "sources": [
-    "name-chart-mind-and-emotion-centers"
-   ],
-   "groups": [
-    {
-     "title": "In balance",
-     "points": [
-      "**Strength and power**.",
-      "The warrior: **drive, will power, temperament**, gets to the essence of things."
-     ]
-    },
-    {
-     "title": "Out of balance",
-     "points": [
-      "**Not a good number in a center**: hardness, self-righteousness, harshness.",
-      "**Angry authority**: others fear you; harsh, unjust, egocentric, tyrannical; unpopular.",
-      "**Repression**: a lid on thoughts and feelings, tension; **harsh inner dialogue**, not good enough.",
-      "**Blocks energy in the upper body**: cancer, blood clots, arthritis, tension; anger."
-     ]
-    }
-   ]
-  },
-  "batch-36/set927": {
-   "sources": [
-    "name-chart-mind-and-emotion-centers"
-   ],
-   "groups": [
-    {
-     "title": "",
-     "points": [
-      "**A good number here**: openness, deep connection to Cosmos.",
-      "**The cosmic child**: youthful shine, cheerfulness, playful optimism.",
-      "**Cosmic intelligence**; profound **optimism**, euphoric happiness like rays of the sun.",
-      "Number of **successes and accomplishments**; full circle, life seen from a higher vantage point.",
-      "**Boosts the surrounding numbers.**"
-     ]
-    }
-   ]
-  },
-  "batch-36/set928": {
-   "sources": [
-    "name-chart-mind-and-emotion-centers",
-    "psyche-module-7-slides"
-   ],
-   "groups": [
-    {
-     "title": "In balance",
-     "points": [
-      "**Empathy, kindness, community-minded**.",
-      "**Very receptive**: feels others deeply, almost hears their thoughts; **clairvoyant, telepathic** potential.",
-      "At best: deep **psychological empathy and insight**."
-     ]
-    },
-    {
-     "title": "Out of balance",
-     "points": [
-      "**Not a good number in a center**: weakens, oversensitive, **addictions, melancholy**.",
-      "**Weakens the numbers around it**, bringing out their worst.",
-      "**No boundaries**: interiorizes others' moods, dependent on opinions, **afraid of conflict**, can't say no.",
-      "**Melancholy and inner sadness**; psyche keyword **vulnerability**.",
-      "**Weak immune system**; boosts sickness numbers, autoimmune illness, allergies."
-     ]
-    }
-   ]
-  },
   "batch-36/set929": {
    "sources": [
     "name-chart-mind-and-emotion-centers"
@@ -18763,64 +16650,6 @@
       "**Upper-body tension**: headaches, migraine, arthritis, joints.",
       "**Parts the waters**: genius or strange; the black sheep; **more unbalanced than pure 4**.",
       "**Rebellious naysayer**, grass greener elsewhere; **extremism, cultic tendencies**, opposite paradigm."
-     ]
-    }
-   ]
-  },
-  "batch-36/set930": {
-   "sources": [
-    "name-chart-mind-and-emotion-centers"
-   ],
-   "groups": [
-    {
-     "title": "In balance",
-     "points": [
-      "**Enormous charisma, power of fascination**; personality builds a brand and attention.",
-      "Common in the brand of **reality stars and celebrities**."
-     ]
-    },
-    {
-     "title": "Out of balance",
-     "points": [
-      "**Drama around your persona** in public and media, obvious to all.",
-      "With 8 or 9 close: **manipulates by any means** to get its way.",
-      "**Irascible, hotheaded**: freaks out over the tiniest details.",
-      "**Outer-controlled**: outside events rule the inner emotional life.",
-      "**Mysterious illnesses** in the upper body and around the head."
-     ]
-    }
-   ]
-  },
-  "batch-36/set931": {
-   "sources": [
-    "name-chart-mind-and-emotion-centers"
-   ],
-   "groups": [
-    {
-     "title": "",
-     "points": [
-      "Seen as **suffering, in psychological pain**; depressed, shut down.",
-      "At best **deep, introverted, reserved**; at worst in **deep crisis**, existential challenges.",
-      "With day digit sum 9: radiates **workaholic**.",
-      "**Dark thoughts, suicidal thoughts, deep depression** potential.",
-      "**Anxiety, heaviness, sadness**."
-     ]
-    }
-   ]
-  },
-  "batch-36/set932": {
-   "sources": [
-    "name-chart-mind-and-emotion-centers"
-   ],
-   "groups": [
-    {
-     "title": "",
-     "points": [
-      "**Always unbalanced in a center**, like 8.",
-      "**Drawn to the occult**; with 16/7 near, **attracts lower entities**, fear of the dark.",
-      "**Attracts attention**; feels others **see right into you**.",
-      "**Paranoia, extreme privacy**, fear of being followed; a **visibility allergy**, stage fright.",
-      "With many **masculine numbers** around: a **desire for the spotlight**."
      ]
     }
    ]
@@ -18955,24 +16784,6 @@
       "**Contrary, anarchic**: little respect for group decisions; rebellious, or withdraws as the **black sheep**.",
       "Feels **way ahead of peers**; understands complex systems; emotionally hard with people.",
       "**Change and renewal**: frequent job changes, moves, new circles of friends."
-     ]
-    }
-   ]
-  },
-  "batch-37/set941": {
-   "sources": [
-    "name-chart-auras"
-   ],
-   "groups": [
-    {
-     "title": "",
-     "points": [
-      "**Loved by colleagues**; finds harmonious solutions that benefit the workplace.",
-      "**Loving communication**, pampers people, creates a cozy environment at work.",
-      "**Flirts well**: may find a future partner among colleagues.",
-      "**Stubborn**: prefers the old way, resists new views that could disrupt harmony.",
-      "**Mentally lazy** with colleagues: talks of relationships, love, gossip; frustrating for others.",
-      "Needs **harmony and beauty**: a clean, tidy, pleasant environment to function."
      ]
     }
    ]
@@ -19204,31 +17015,6 @@
     }
    ]
   },
-  "batch-44/set952": {
-   "sources": [
-    "name-chart-mind-and-emotion-centers"
-   ],
-   "groups": [
-    {
-     "title": "In balance",
-     "points": [
-      "**Drive, action, focus, will, strength**; an air of **inner authority and calm**.",
-      "Strong will and a lot of power."
-     ]
-    },
-    {
-     "title": "Out of balance",
-     "points": [
-      "**Harsh inner critic**: never good enough; self-worth tied to achievement and status.",
-      "**Explosive, short-lived anger**, especially at those closest; or an **emotional lid**, can't feel.",
-      "Hard to **love yourself**, so hard to love others: trouble in love and family life.",
-      "**Blocks energy in the lower body**: fertility problems, sexual dysfunction, lower-body illness.",
-      "May be homosexual or bisexual, or often approached by the same sex.",
-      "**Not a good number here**."
-     ]
-    }
-   ]
-  },
   "batch-44/set953": {
    "sources": [
     "name-chart-mind-and-emotion-centers",
@@ -19255,24 +17041,6 @@
     }
    ]
   },
-  "batch-44/set954": {
-   "sources": [
-    "name-chart-mind-and-emotion-centers"
-   ],
-   "groups": [
-    {
-     "title": "",
-     "points": [
-      "**Power, expansion, strategic sense**, but **not a good number here**.",
-      "**Incessant thoughts**, feeling a victim, misreads others' intentions; drama and misunderstandings.",
-      "**Held hostage to others' agendas**, especially the closest, often unnoticed; world seen upside down.",
-      "Loved ones **can't read you**; you don't read them correctly.",
-      "Poor lower-body energy flow: **sexual and fertility problems**, erectile dysfunction, premature ejaculation.",
-      "Victim feeling from **false perceptions or worldviews** that disharmonize the body."
-     ]
-    }
-   ]
-  },
   "batch-44/set955": {
    "sources": [
     "name-chart-mind-and-emotion-centers"
@@ -19287,29 +17055,6 @@
       "Life looks perfect outside; inside, **always longing for something else**.",
       "Dissatisfaction can lead to **unfaithfulness**; **over-critical** of self or partner.",
       "Feels **alone, misunderstood**; strange rules forced on the nearest; **arthritis, joint, muscle** problems."
-     ]
-    }
-   ]
-  },
-  "batch-44/set956": {
-   "sources": [
-    "name-chart-mind-and-emotion-centers"
-   ],
-   "groups": [
-    {
-     "title": "In balance",
-     "points": [
-      "**Enormous charisma** and the power of fascination.",
-      "Less a family person; drawn to the **opposite sex and the dynamics of attraction**.",
-      "**Good fertility**, balanced sex drive; attracts the right partner, emotionally and sexually."
-     ]
-    },
-    {
-     "title": "Out of balance",
-     "points": [
-      "**Drama in relationships**, especially with 11/2, 12/3 or 18/9 beside it.",
-      "With 8 or 9 beside it: **manipulates others** to get what you want.",
-      "**Mysterious illnesses** in the lower half of the body."
      ]
     }
    ]
@@ -19348,31 +17093,6 @@
       "**Not such a good spine number.**",
       "**Indulgent**; exudes weakness and indecision.",
       "**Retreats, hides or procrastinates** instead of tackling problems head on."
-     ]
-    }
-   ]
-  },
-  "batch-44/set960": {
-   "sources": [
-    "psyche-cases-book",
-    "name-chart-pillars"
-   ],
-   "groups": [
-    {
-     "title": "In balance",
-     "points": [
-      "**\"The Cosmic Torchbearer\"**: psyche flourishes pursuing the **deepest passions**.",
-      "Ignites when aligned with a **meaningful, purpose-driven calling**.",
-      "Tunes into the **subconscious currents and needs of humanity**.",
-      "**Easy to find your passion**: good connection to the subconscious."
-     ]
-    },
-    {
-     "title": "Out of balance",
-     "points": [
-      "Digit sum 2 is **soft and capricious**: a hard pillar to have.",
-      "Foundation feels **shaky, dependent on others' acceptance and approval**.",
-      "Should rest in oneself, **independent of others' opinions and whims**."
      ]
     }
    ]
@@ -22380,1040 +20100,6 @@
     }
    ]
   },
-  "add-03/set41": {
-   "sources": [
-    "biz-superdates-int"
-   ],
-   "groups": [
-    {
-     "title": "",
-     "points": [
-      "**Strategy, expansion, growth**, quality.",
-      "**Creative channels open**; optimistic thinking, mental sparkle.",
-      "Ideas **interconnect in unexpected ways**; laughter, color, mental expansion.",
-      "Encourages **open expression** of feelings.",
-      "Strategy flows **from joy, not obligation**."
-     ]
-    }
-   ]
-  },
-  "add-03/set42": {
-   "sources": [
-    "biz-superdates-int"
-   ],
-   "groups": [
-    {
-     "title": "",
-     "points": [
-      "**Originality, innovation**, new thinking.",
-      "Reflection on **structure, purpose and innovation**.",
-      "Grounds inspiration into **something that lasts**; ideas organized into systems.",
-      "**Calm focus**, appreciation for discipline.",
-      "**Inner stability** seeds outer innovation."
-     ]
-    }
-   ]
-  },
-  "add-03/set43": {
-   "sources": [
-    "biz-superdates-int"
-   ],
-   "groups": [
-    {
-     "title": "",
-     "points": [
-      "**Communication, network**, cashflow.",
-      "**Lively and curious**: thoughts race, the soul craves freedom.",
-      "Inspiration through **dialogue, reading, travel**; any refreshing exchange.",
-      "Need to **break monotony** or speak your truth.",
-      "Insights about **marketing, connection, adaptability**."
-     ]
-    }
-   ]
-  },
-  "add-03/set44": {
-   "sources": [
-    "biz-superdates-int"
-   ],
-   "groups": [
-    {
-     "title": "",
-     "points": [
-      "**Love, aesthetics, beauty**, wellness.",
-      "**Warmth and grace**; emotional balance, harmony, family, art.",
-      "Drawn to environments that feel **beautiful and safe**.",
-      "**Self-care and reconciliation**: forgiveness, gratitude.",
-      "Refines aesthetics, branding, client experience; **love in the details**."
-     ]
-    }
-   ]
-  },
-  "add-03/set45": {
-   "sources": [
-    "biz-superdates-int"
-   ],
-   "groups": [
-    {
-     "title": "",
-     "points": [
-      "**International, spiritual**, popular, deep.",
-      "**Introspection and spiritual insight**; silence becomes fertile.",
-      "Meditation, study, travel of the mind: **meaning beneath patterns**.",
-      "Invites you to **trust intuition over logic**.",
-      "Sees strategy **from a higher perspective**: what truth does this reveal?"
-     ]
-    }
-   ]
-  },
-  "add-03/set46": {
-   "sources": [
-    "biz-superdates-int"
-   ],
-   "groups": [
-    {
-     "title": "",
-     "points": [
-      "**Strength, business sense, success**, higher purpose.",
-      "**Emotional empowerment**: inner authority with spiritual alignment.",
-      "Mastery from **balance between giving and receiving**.",
-      "Confidence **calm, not forceful**.",
-      "Aligns **profit motives with service motives**; accountability, purposeful intention."
-     ]
-    }
-   ]
-  },
-  "add-03/set47": {
-   "sources": [
-    "biz-superdates-int",
-    "book-46-99-part-3"
-   ],
-   "groups": [
-    {
-     "title": "",
-     "points": [
-      "**Leadership, warrior, purpose**, a better world.",
-      "**Closes cycles with compassion**: forgiveness, completion, wisdom.",
-      "Nostalgic, **deeply connected to humanity**; kindness and mentorship fulfil.",
-      "Favors **philanthropy and purpose-driven** thinking.",
-      "Turns **ambition into legacy**; leadership as an act of love."
-     ]
-    }
-   ]
-  },
-  "add-03/set48": {
-   "sources": [
-    "biz-superdates-int",
-    "essence-book"
-   ],
-   "groups": [
-    {
-     "title": "",
-     "points": [
-      "**Luck, success, happiness**, beloved.",
-      "Glows with **gratitude and light**: life supports you.",
-      "**Leader by nature**; drive to forge new paths.",
-      "The 0 adds **intuition and divine protection**.",
-      "Challenge: **independence without isolation**; stay connected to others.",
-      "**Happiness** becomes your magnet."
-     ]
-    }
-   ]
-  },
-  "add-03/set49": {
-   "sources": [
-    "biz-superdates-int",
-    "essence-book"
-   ],
-   "groups": [
-    {
-     "title": "",
-     "points": [
-      "**Empathy, community**, enjoyment of life.",
-      "**Heightened sensitivity and intuition**; feels others as mirrors of self.",
-      "Insight in **flashes**: symbols, art, subtle connection.",
-      "Called to **inspire others** with insights.",
-      "**Inner tension**: need for harmony clashes with unique vision.",
-      "Inspires **cooperation, team alignment, community**; harmony becomes success."
-     ]
-    }
-   ]
-  },
-  "add-03/set50": {
-   "sources": [
-    "biz-superdates-int",
-    "essence-book"
-   ],
-   "groups": [
-    {
-     "title": "",
-     "points": [
-      "**Expansion, knowledge**, humor, strategy.",
-      "**Intellect with optimism**; clarity through humor and open conversation.",
-      "Gifts of **creativity, communication**, an adventurous spirit.",
-      "Can feel **awkward or out of place**, fumbling through life lessons.",
-      "Overcome **self-doubt**, embrace the expressive side.",
-      "Enhances learning, mentoring, content creation; **strategy born from joy**."
-     ]
-    }
-   ]
-  },
-  "add-03/set51": {
-   "sources": [
-    "biz-superdates-int",
-    "essence-book"
-   ],
-   "groups": [
-    {
-     "title": "",
-     "points": [
-      "**Transformation, originality, uniqueness**, iconic.",
-      "**Inner renewal through insight**: release outdated beliefs.",
-      "Feels like **shedding skin**: intense yet freeing.",
-      "Creates **solid foundations**, tangible results.",
-      "**Questions traditional systems**; finds a unique way to build stability.",
-      "Turns **rebellion into innovation**."
-     ]
-    }
-   ]
-  },
-  "add-03/set52": {
-   "sources": [
-    "biz-superdates-int"
-   ],
-   "groups": [
-    {
-     "title": "",
-     "points": [
-      "**Communication, speed**, marketing, timing.",
-      "**Quick mental and emotional tempo**; razor-sharp intuition about timing.",
-      "**Restless but productive**; inspiration through movement or dialogue.",
-      "Aligns thought and emotion so messages come from **authenticity**.",
-      "Inner timing matched to outer action: **momentum builds effortlessly**."
-     ]
-    }
-   ]
-  },
-  "add-03/set53": {
-   "sources": [
-    "biz-superdates-int",
-    "essence-book",
-    "nlm-72-9-integration"
-   ],
-   "groups": [
-    {
-     "title": "",
-     "points": [
-      "**Charisma, feminine power, magnetism**, magic, aesthetics.",
-      "**Emotional richness, sensual awareness**; artistic, romantic, magnetic.",
-      "Strong connection to **emotions, relationships, healing**; deeply caring, nurturing.",
-      "Can be pulled into **emotional drama or manipulation**.",
-      "Growth: **channel emotions constructively**, harmonious connections.",
-      "Integration through 72/9: **study intensely**, lead with inner intuition."
-     ]
-    }
-   ]
-  },
-  "add-03/set54": {
-   "sources": [
-    "biz-superdates-int",
-    "essence-book"
-   ],
-   "groups": [
-    {
-     "title": "",
-     "points": [
-      "**Minimalism, clarity, simplicity**, life principles.",
-      "Clears the emotional field; **detachment from noise**, return to essence.",
-      "Contemplative, simple, principled; drawn to **quiet, clean design**.",
-      "A life path of **introspection and spiritual growth**.",
-      "Profound lessons, **heartbreak or loss**, push toward deeper truths.",
-      "Embrace the lessons as a foundation for **inner wisdom**."
-     ]
-    }
-   ]
-  },
-  "add-03/set55": {
-   "sources": [
-    "biz-superdates-int"
-   ],
-   "groups": [
-    {
-     "title": "",
-     "points": [
-      "**Star vibes, visibility**, eternal number, archetypal energy.",
-      "Luminous within: **remember your worth**, see yourself through a higher lens.",
-      "Beauty, inspiration, artistic insight; **visibility starts from self-acceptance**.",
-      "Nurtures **confidence and poise**.",
-      "Honor your unique archetype; **influence radiates effortlessly**."
-     ]
-    }
-   ]
-  },
-  "add-03/set56": {
-   "sources": [
-    "biz-superdates-int",
-    "essence-book"
-   ],
-   "groups": [
-    {
-     "title": "",
-     "points": [
-      "**Focus, persistence**, competition, diligence.",
-      "Calm intensity of a mountain climber: **perseverance, devotion to a chosen path**.",
-      "Purposeful, serious, **releases distractions**.",
-      "**Natural leader**, strong sense of responsibility; wants a better world.",
-      "Strength and compassion: balance the **action side with empathy**."
-     ]
-    }
-   ]
-  },
-  "add-03/set57": {
-   "sources": [
-    "biz-superdates-int",
-    "essence-book"
-   ],
-   "groups": [
-    {
-     "title": "",
-     "points": [
-      "**Luck, flow, freedom, ease**, opportunities.",
-      "**Optimism and grace**; life effortless when you trust its rhythm.",
-      "**Serendipity**, a sense of invisible guidance.",
-      "Masters **independence and personal empowerment**.",
-      "Balance **self-reliance with service**; strength in collaboration and humility.",
-      "Follow inspiration rather than pressure; **lightness attracts results**."
-     ]
-    }
-   ]
-  },
-  "add-03/set58": {
-   "sources": [
-    "biz-superdates-int",
-    "essence-book"
-   ],
-   "groups": [
-    {
-     "title": "",
-     "points": [
-      "**Living one's passion, spiritual awakening, people skills**, creativity.",
-      "**Emotional sensitivity, creative intuition**: gentle, healing, like water.",
-      "**Peacemaker**: brings harmony to relationships and environments.",
-      "The 0 deepens **intuition and spiritual connection**.",
-      "**Trust your instincts, assert your needs**; don't lose your voice supporting others.",
-      "**Find your passion**, then everything else follows."
-     ]
-    }
-   ]
-  },
-  "add-03/set59": {
-   "sources": [
-    "biz-superdates-int",
-    "essence-book"
-   ],
-   "groups": [
-    {
-     "title": "",
-     "points": [
-      "**Success, results, perfection, branding**, quality seal.",
-      "**Confidence and grace**; achievement through joy, not ego.",
-      "Inspired to **polish and complete** something significant.",
-      "**Natural team player**; cooperation with creative expression.",
-      "**Charm and optimism**; creativity inspires others.",
-      "Balance a social nature with **focus and self-reflection**."
-     ]
-    }
-   ]
-  },
-  "add-03/set60": {
-   "sources": [
-    "biz-superdates-int",
-    "essence-book"
-   ],
-   "groups": [
-    {
-     "title": "",
-     "points": [
-      "**Strategy, structure, harmony, innovation**, logistics, decisiveness, leadership.",
-      "Grounds lofty dreams into **emotional steadiness**; the quiet, patient builder.",
-      "**Master builder**: vision, practicality, manifests large-scale dreams.",
-      "Double 2s: **deep sensitivity, intuitive understanding of people**.",
-      "The 4 grounds in **hard work and discipline**.",
-      "Balance lofty ambitions with a **steady, methodical approach** for the collective."
-     ]
-    }
-   ]
-  },
-  "add-04/set61": {
-   "sources": [
-    "biz-superdates-int",
-    "essence-book"
-   ],
-   "groups": [
-    {
-     "title": "",
-     "points": [
-      "**Network, harmony, protection, flow**, charisma, communication, innovation.",
-      "**Sociable warmth and inspired conversation**; lighthearted connection, creative brainstorming.",
-      "Trust in **divine timing**; the heart feels open and protected.",
-      "**Dynamic, adapts with ease**; inspires others with innovative ideas.",
-      "Lesson: **channel your energy**, avoid spreading yourself too thin.",
-      "Networking with **authenticity**: no manipulation; where there is ease and laughter, prosperity follows."
-     ]
-    }
-   ]
-  },
-  "add-04/set62": {
-   "sources": [
-    "biz-superdates-int",
-    "essence-book"
-   ],
-   "groups": [
-    {
-     "title": "",
-     "points": [
-      "**Benevolent, charming, loving**; help from others.",
-      "Overflows with **affection and cooperation**: loyalty, domestic peace, receptivity to support.",
-      "**Surrounded by invisible allies**, or moved to help someone.",
-      "Harmony, stability, **nurturing**: drawn to roles caring for others, creating security.",
-      "Lesson: balance **giving with self-care**; don't overextend.",
-      "Give with warmth, receive with grace; **goodwill multiplies**."
-     ]
-    }
-   ]
-  },
-  "add-04/set63": {
-   "sources": [
-    "biz-superdates-int",
-    "essence-book"
-   ],
-   "groups": [
-    {
-     "title": "",
-     "points": [
-      "**Depth, spirituality, adventure**, international, creativity, cooperation, wisdom.",
-      "**Inner travel**: an odyssey of thought, imagination, spiritual curiosity.",
-      "Craves **solitude** to explore meaning; study, meditation, journaling.",
-      "**Seeker of knowledge and truth**: worldly experience and spiritual insight.",
-      "Balance **exploration and reflection**; lessons deepen self-understanding.",
-      "Inspiration through **creative synthesis and cross-cultural ideas**."
-     ]
-    }
-   ]
-  },
-  "add-04/set64": {
-   "sources": [
-    "biz-superdates-int"
-   ],
-   "groups": [
-    {
-     "title": "",
-     "points": [
-      "**Organization**, strong social field and network; **tracking everything brings success**.",
-      "Values **order, fairness, dependable teamwork**.",
-      "Satisfaction from **structure and mutual accountability**; discipline with compassion.",
-      "Routines, habits, relationships that provide **stability**.",
-      "Refines systems, clarifies communication; rewards **conscious stewardship and responsibility**."
-     ]
-    }
-   ]
-  },
-  "add-04/set65": {
-   "sources": [
-    "biz-superdates-int",
-    "essence-book"
-   ],
-   "groups": [
-    {
-     "title": "",
-     "points": [
-      "**Leadership, team leader, inner clarity**, discernment, success.",
-      "**Wise leadership and introspective calm**; listens to the inner mentor.",
-      "**Empathy and discernment** blend; integrity is the quiet charisma.",
-      "**Deep thinker**, strong desire to contribute to the greater good.",
-      "Integrates **spiritual wisdom with practical action**; guides and supports others.",
-      "Realigns teams or goals around **shared values**."
-     ]
-    }
-   ]
-  },
-  "add-04/set66": {
-   "sources": [
-    "biz-superdates-int"
-   ],
-   "groups": [
-    {
-     "title": "",
-     "points": [
-      "**Success, earning**, billionaire vibe.",
-      "**Disciplined ambition**, deep insight about efficiency; senses which efforts matter most.",
-      "**Pareto principle**: the 20 % that yields 80 %.",
-      "**Clarity replaces clutter**: streamlines, cuts unneeded obligations, bureaucracy, draining ties.",
-      "Acts with grace to **avoid conflict or litigation**; less becomes more."
-     ]
-    }
-   ]
-  },
-  "add-04/set67": {
-   "sources": [
-    "biz-superdates-int"
-   ],
-   "groups": [
-    {
-     "title": "",
-     "points": [
-      "**Empathy, guidance, energy, creativity**, entertainment, relationship, insight.",
-      "Heightened **emotional intelligence and intuitive empathy**.",
-      "**Healing conversations**, creative self-expression that uplifts others.",
-      "**Sensitive, imaginative, relational**: art, counseling, heartfelt dialogue.",
-      "Connects with **feelings rather than data**; genuine empathy strengthens influence."
-     ]
-    }
-   ]
-  },
-  "add-04/set68": {
-   "sources": [
-    "biz-superdates-int"
-   ],
-   "groups": [
-    {
-     "title": "",
-     "points": [
-      "**Strategic strength, communication**, creative influence.",
-      "Fuses **intellect and artistry**: eloquence, storytelling, elegant problem-solving.",
-      "Ideas arrive polished; **emotions translate easily into words or design**.",
-      "**Sharing your voice**, refining content and messaging.",
-      "Heart's clarity becomes **persuasive power** when expressed with authenticity."
-     ]
-    }
-   ]
-  },
-  "add-04/set69": {
-   "sources": [
-    "biz-superdates-int"
-   ],
-   "groups": [
-    {
-     "title": "",
-     "points": [
-      "**Genius, connoisseur vibe**, unique products, high quality.",
-      "**Quiet mastery**: satisfaction from perfecting details, crafting something unique.",
-      "**Precise and contemplative**, polishing an inner diamond.",
-      "Design, writing, research that **demands excellence**.",
-      "The **artisan**: cares about quality and legacy; patience and refinement bring fulfillment."
-     ]
-    }
-   ]
-  },
-  "add-04/set70": {
-   "sources": [
-    "biz-superdates-int"
-   ],
-   "groups": [
-    {
-     "title": "",
-     "points": [
-      "**Grand, expansive, imperial**, powerful communication.",
-      "**Eloquence, confidence**, courage to express beliefs with warmth and conviction.",
-      "A **regal tone**: speaks its truth to uplift others.",
-      "Favors **public speaking, media, heartfelt storytelling**.",
-      "Generous, personal communication **magnetizes loyalty and admiration**."
-     ]
-    }
-   ]
-  },
-  "add-04/set71": {
-   "sources": [
-    "biz-superdates-int"
-   ],
-   "groups": [
-    {
-     "title": "",
-     "points": [
-      "**Master teacher, loving, higher purpose**, competitive.",
-      "**Compassion with mastery**: serves, teaches, shares wisdom from the heart.",
-      "Warmth with strength: **love as a guiding principle**, not sentimentality.",
-      "Work that **uplifts humanity**; knowledge offered through kindness becomes inspiration."
-     ]
-    }
-   ]
-  },
-  "add-04/set72": {
-   "sources": [
-    "biz-superdates-int"
-   ],
-   "groups": [
-    {
-     "title": "",
-     "points": [
-      "**Strategic, practical, spiritual**, international, King archetype.",
-      "**Noble and introspective**: spiritual wisdom with worldly leadership.",
-      "Maturity of experience, quiet confidence of **self-mastery**.",
-      "Evaluates **strategy and long-term structure**; insights serve others.",
-      "Real authority is **spiritual alignment made practical**."
-     ]
-    }
-   ]
-  },
-  "add-04/set73": {
-   "sources": [
-    "biz-superdates-int"
-   ],
-   "groups": [
-    {
-     "title": "",
-     "points": [
-      "**Money triad: growth, success**, income.",
-      "Unites **vision, communication, drive**; steady yet enthusiastic.",
-      "**Optimism and grounded focus**; growth as expansion of purpose, beyond numbers.",
-      "Balances **ambition with well-being**; sustainable prosperity.",
-      "Manifests abundance through **clarity and joyful productivity**."
-     ]
-    }
-   ]
-  },
-  "add-04/set74": {
-   "sources": [
-    "biz-superdates-int"
-   ],
-   "groups": [
-    {
-     "title": "",
-     "points": [
-      "**Leadership, manifestation, thinking big**, influence.",
-      "**Visionary warmth**: grand ideas, empathy, desire for lasting impact.",
-      "Senses the **bigger picture**, how contributions ripple outward.",
-      "**Influence and compassion coexist**; leadership from the heart makes manifestation effortless."
-     ]
-    }
-   ]
-  },
-  "add-04/set75": {
-   "sources": [
-    "biz-superdates-int"
-   ],
-   "groups": [
-    {
-     "title": "",
-     "points": [
-      "**Winner mentality, courage, confidence**; rockstar in one's field.",
-      "**Creative courage and self-belief**; confident, charismatic.",
-      "Takes **ownership of destiny**; pride, readiness to act on intuition.",
-      "Stands firmly in your truth; success that **uplifts others too**.",
-      "Not dominance but **radiant authenticity** that invites admiration."
-     ]
-    }
-   ]
-  },
-  "add-04/set76": {
-   "sources": [
-    "biz-superdates-int"
-   ],
-   "groups": [
-    {
-     "title": "",
-     "points": [
-      "**Coaching, mentoring**, energy awareness.",
-      "**Emotional intelligence and healing insight**; balance of strength and softness.",
-      "Feels **energy dynamics acutely**, your own and others'.",
-      "Refines leadership through **empathy**: mentors, guides, creates supportive frameworks.",
-      "**Awareness itself** becomes transformation."
-     ]
-    }
-   ]
-  },
-  "add-04/set77": {
-   "sources": [
-    "biz-superdates-int"
-   ],
-   "groups": [
-    {
-     "title": "",
-     "points": [
-      "**Strength, leadership, power, dynamism**, innovation, authority, courage.",
-      "**Intellect with executive passion**: bold expression, decisive action.",
-      "Turns **ideas into influence**; knowledge into impact.",
-      "**Strategy, innovation**, motivational clarity.",
-      "**Courageous intellect**: wisdom in motion."
-     ]
-    }
-   ]
-  },
-  "add-04/set78": {
-   "sources": [
-    "biz-superdates-int"
-   ],
-   "groups": [
-    {
-     "title": "",
-     "points": [
-      "**Restructuring, practicality**, new foundation.",
-      "Steadies the emotions, invites **reassessment**.",
-      "The **builder after change**: new foundations of security and purpose.",
-      "Ready to **rebuild something stronger**; budgeting, planning, reorganization.",
-      "Re-establishes frameworks and commitments; nourished when **order replaces chaos**."
-     ]
-    }
-   ]
-  },
-  "add-04/set79": {
-   "sources": [
-    "biz-superdates-int"
-   ],
-   "groups": [
-    {
-     "title": "",
-     "points": [
-      "**Business mindset, innovation**, precise and clear communication, business talent.",
-      "**Curiosity and professional clarity**; enhanced focus and communication.",
-      "Ideas arrive **organized and persuasive**; planning content, refining messaging.",
-      "Joy of **intelligent design**: systems serving heart and mind.",
-      "Speaks with **precision**."
-     ]
-    }
-   ]
-  },
-  "add-04/set80": {
-   "sources": [
-    "biz-superdates-int"
-   ],
-   "groups": [
-    {
-     "title": "",
-     "points": [
-      "**Healing, love, positive change, harmony**, transformation, idealism, unique.",
-      "**Gentleness, harmony**, moral courage.",
-      "**Empathy and idealism**: the wish to make life better for everyone.",
-      "Quiet connection, **healing**, aesthetic pleasure.",
-      "Goals aligned with **integrity and social good**; love and service guide ambition."
-     ]
-    }
-   ]
-  },
-  "add-04/set81": {
-   "sources": [
-    "biz-superdates-int"
-   ],
-   "groups": [
-    {
-     "title": "",
-     "points": [
-      "**Revolutionary products, pioneering spirit**, new paradigms and systems.",
-      "**Visionary insight**: the soul of the inventor, sees beyond the known.",
-      "Excitement and focus, like **lightning in calm skies**.",
-      "Deep thought, creative research; dreams boldly about **paradigm shifts**.",
-      "Quiet courage seeds **tomorrow's revolutions**."
-     ]
-    }
-   ]
-  },
-  "add-04/set82": {
-   "sources": [
-    "biz-superdates-int"
-   ],
-   "groups": [
-    {
-     "title": "",
-     "points": [
-      "**Transformation, healing, rebuilding**, construction, patience, endurance, service.",
-      "**Resilience with compassion**: endurance that heals and rebuilds.",
-      "Both **fatigue and faith**: the wisdom of persistence.",
-      "**Grounding** through body or nature.",
-      "**Service, not status**; strength serving healing makes the master rebuilder."
-     ]
-    }
-   ]
-  },
-  "add-04/set83": {
-   "sources": [
-    "biz-superdates-int"
-   ],
-   "groups": [
-    {
-     "title": "",
-     "points": [
-      "**Leadership, innovation**, knowledge, categorization.",
-      "**Intellect with visionary order**: organizes wisdom into systems that benefit others.",
-      "**Structured yet inspired**: the serenity of knowing how things fit together.",
-      "Systematizes ideas; **innovation, mentorship, strategic thinking**.",
-      "Knowledge shared clearly becomes **collective empowerment**."
-     ]
-    }
-   ]
-  },
-  "add-04/set84": {
-   "sources": [
-    "biz-superdates-int"
-   ],
-   "groups": [
-    {
-     "title": "",
-     "points": [
-      "**Leadership, warrior**, purpose, a better world.",
-      "Closes cycles with **compassion**: forgiveness, completion, wisdom.",
-      "Nostalgic, deeply **connected to humanity at large**.",
-      "**Kindness and mentorship** bring emotional fulfillment.",
-      "**Philanthropy and purpose-driven thinking**; ambition becomes legacy.",
-      "Leadership is ultimately **an act of love**."
-     ]
-    }
-   ]
-  },
-  "add-04/set85": {
-   "sources": [
-    "biz-superdates-int"
-   ],
-   "groups": [
-    {
-     "title": "",
-     "points": [
-      "**Luck, success**, happiness, beloved.",
-      "Glows with **gratitude and light**; like sunrise, life supports you.",
-      "**Optimism and renewed confidence** in destiny.",
-      "Success as **natural harmony**, not effort.",
-      "Positive mindset, creative visualization, appreciation of others; **happiness becomes your magnet**."
-     ]
-    }
-   ]
-  },
-  "add-04/set86": {
-   "sources": [
-    "biz-superdates-int"
-   ],
-   "groups": [
-    {
-     "title": "",
-     "points": [
-      "**Empathy, community**, enjoyment of life.",
-      "Heightened **sensitivity and intuition**; emotional resonance, others as mirrors.",
-      "Insight in **flashes**: symbols, art, subtle connection.",
-      "Calls for **peace and mutual understanding**.",
-      "**Cooperation, team alignment, community building**; harmony becomes success."
-     ]
-    }
-   ]
-  },
-  "add-04/set87": {
-   "sources": [
-    "biz-superdates-int"
-   ],
-   "groups": [
-    {
-     "title": "",
-     "points": [
-      "**Expansion, knowledge**, humor, strategy.",
-      "**Intellect with optimism**: mentally stimulating yet lighthearted.",
-      "Clarity through **humor and open conversation**; bright, solution-oriented.",
-      "Study, teaching, journaling: **logic and play** combined.",
-      "Learning, mentoring, content creation; **strategy born from joy** lasts."
-     ]
-    }
-   ]
-  },
-  "add-04/set88": {
-   "sources": [
-    "biz-superdates-int"
-   ],
-   "groups": [
-    {
-     "title": "",
-     "points": [
-      "**Transformation, future, originality, uniqueness**, iconic.",
-      "**Alchemical**: inner renewal through insight.",
-      "Releases **outdated beliefs** so originality can rise.",
-      "Like **shedding skin**: slightly intense yet freeing.",
-      "Visionary thinking and design; innovations with **transformative power**.",
-      "Glimpses of **future paradigms**, the next evolution."
-     ]
-    }
-   ]
-  },
-  "add-04/set89": {
-   "sources": [
-    "biz-superdates-int"
-   ],
-   "groups": [
-    {
-     "title": "",
-     "points": [
-      "**Charisma, feminine power, magnetism**, magic, aesthetics.",
-      "**Emotional richness and sensual awareness**: artistic, romantic, magnetic.",
-      "The heart opens to **beauty and connection**; creativity flirts with you.",
-      "Music, art, visualization; offerings with **emotional depth and aesthetic grace**.",
-      "Love and artistry merge into **soulful magnetism**."
-     ]
-    }
-   ]
-  },
-  "add-04/set90": {
-   "sources": [
-    "biz-superdates-int"
-   ],
-   "groups": [
-    {
-     "title": "",
-     "points": [
-      "**Minimalism, clarity**, simplicity, life principles.",
-      "Clears the emotional field: **detachment from noise**, return to what matters.",
-      "**Contemplative, simple, principled**; drawn to quiet, clean design, meaningful minimalism.",
-      "**Discernment**, alignment with your deepest truth.",
-      "Simplifies systems, clarifies intent; **integrity, not quantity**, brings peace."
-     ]
-    }
-   ]
-  },
-  "add-04/set91": {
-   "sources": [
-    "biz-superdates-int"
-   ],
-   "groups": [
-    {
-     "title": "",
-     "points": [
-      "**Focus, persistence**, competition, diligence.",
-      "Calm intensity of a **mountain climber**: perseverance, devotion to a chosen path.",
-      "**Purposeful, serious**, ready to release distractions.",
-      "Reaffirms highest goals, removes what no longer serves; **ethical standards**.",
-      "Focus and principle unite: **enduring satisfaction and self-respect**."
-     ]
-    }
-   ]
-  },
-  "add-04/set92": {
-   "sources": [
-    "biz-superdates-int"
-   ],
-   "groups": [
-    {
-     "title": "",
-     "points": [
-      "**Luck, flow**, freedom, ease, opportunities.",
-      "**Optimism and grace**: life effortless when you trust its rhythm.",
-      "**Serendipity**, a sense of invisible guidance.",
-      "**New beginnings** or forgiving closures.",
-      "Follows **inspiration rather than pressure**; freedom, joy, curiosity lead."
-     ]
-    }
-   ]
-  },
-  "add-04/set93": {
-   "sources": [
-    "biz-superdates-int"
-   ],
-   "groups": [
-    {
-     "title": "",
-     "points": [
-      "**Living one's passion, spiritual awakening**, people skills, creativity.",
-      "**Emotional sensitivity and creative intuition**; like water: gentle, healing.",
-      "Inspiration blooms when aligned with **what you truly love**.",
-      "Meditates, paints, dreams: **beauty without agenda**.",
-      "Knows which projects are **soul-aligned**; heart and vocation merge, abundance flows."
-     ]
-    }
-   ]
-  },
-  "add-04/set94": {
-   "sources": [
-    "biz-superdates-int"
-   ],
-   "groups": [
-    {
-     "title": "",
-     "points": [
-      "**Success, results, perfection, branding**, quality seal.",
-      "**Confidence and grace**: achievement through joy, not ego.",
-      "Proud, inspired to **polish and complete** something significant.",
-      "**Quality and harmony of presentation**: editing, design, brand storytelling.",
-      "Gratitude for mastery; **perfection as a celebration of growth**, not pressure."
-     ]
-    }
-   ]
-  },
-  "add-04/set95": {
-   "sources": [
-    "biz-superdates-int"
-   ],
-   "groups": [
-    {
-     "title": "",
-     "points": [
-      "**Strategy, structure, harmony, innovation**, logistics, decisiveness, leadership.",
-      "Grounds lofty dreams into **emotional steadiness**.",
-      "The **quiet builder**: plans patiently, believes in time's wisdom.",
-      "Comfort in **order, rhythm, collaboration**.",
-      "Long-term foundations; **sustainable systems**, never rushed; security through patience."
-     ]
-    }
-   ]
-  },
-  "add-04/set96": {
-   "sources": [
-    "biz-superdates-int"
-   ],
-   "groups": [
-    {
-     "title": "",
-     "points": [
-      "**Network, harmony, protection, flow**, charisma, communication, innovation.",
-      "**Sociable warmth and inspired conversation**; lighthearted connection, creative brainstorming.",
-      "Trust in **divine timing**; the heart feels open and protected.",
-      "Shares ideas freely, **inwardly and with others**.",
-      "Networking with **authenticity**, no manipulation; where there is ease and laughter, prosperity follows."
-     ]
-    }
-   ]
-  },
-  "add-04/set97": {
-   "sources": [
-    "biz-superdates-int"
-   ],
-   "groups": [
-    {
-     "title": "",
-     "points": [
-      "**Benevolent, charming, loving**; help from others.",
-      "Overflows with **affection and cooperation**: loyalty, domestic peace, receptivity to support.",
-      "**Surrounded by invisible allies**, or moved to help someone.",
-      "**Gratitude and mutual exchange**; partnerships that nourish growth.",
-      "Give with warmth, receive with grace; **goodwill multiplies**."
-     ]
-    }
-   ]
-  },
-  "add-04/set98": {
-   "sources": [
-    "biz-superdates-int"
-   ],
-   "groups": [
-    {
-     "title": "",
-     "points": [
-      "**Depth, spirituality, adventure**, international, creativity, cooperation, wisdom.",
-      "**Inner travel**: an odyssey of thought, imagination, spiritual curiosity.",
-      "Craves **solitude** to explore meaning; study, meditation, journaling.",
-      "Inspiration through **creative synthesis and cross-cultural ideas**.",
-      "**Adventure inward first**; the outer world mirrors your discoveries."
-     ]
-    }
-   ]
-  },
-  "add-04/set99": {
-   "sources": [
-    "biz-superdates-int"
-   ],
-   "groups": [
-    {
-     "title": "",
-     "points": [
-      "**Leadership, team leader, inner clarity**, discernment, success.",
-      "**Wise leadership and introspective calm**; listens to the inner mentor.",
-      "**Empathy and discernment** blend beautifully.",
-      "Mentoring, self-reflection, meditation on purpose; teams around **shared values**.",
-      "**Integrity** is the quiet charisma."
-     ]
-    }
-   ]
-  },
   "add-04/set100": {
    "sources": [
     "higher-self-dharma-fusion"
@@ -23516,53 +20202,6 @@
       "Fusion: **strive for perfection**, be the best in your field.",
       "Vital to **believe in your actions**.",
       "Belief creates a **flow state**: subconscious energy channeled creatively by the conscious mind."
-     ]
-    }
-   ]
-  },
-  "add-04/set107": {
-   "sources": [
-    "higher-self-dharma-fusion"
-   ],
-   "groups": [
-    {
-     "title": "",
-     "points": [
-      "Fusion: a state of **continuous expansion**; constant growth and progress.",
-      "If progress stops, the **victim state** arises (12/3 is the \"victim number\").",
-      "An inner **tug-of-war**: conscious and subconscious unsynchronized.",
-      "Key: **stop and shift perspective** to allow synchronization."
-     ]
-    }
-   ]
-  },
-  "add-04/set108": {
-   "sources": [
-    "higher-self-dharma-fusion"
-   ],
-   "groups": [
-    {
-     "title": "",
-     "points": [
-      "Fusion: **heal yourself** by removing relationships, thoughts, mindsets, emotions that no longer serve.",
-      "Main challenge: **continuous longing**, \"the grass is always greener\".",
-      "Longing causes **inner frustration**, blocks conscious-subconscious communication."
-     ]
-    }
-   ]
-  },
-  "add-04/set109": {
-   "sources": [
-    "higher-self-dharma-fusion"
-   ],
-   "groups": [
-    {
-     "title": "",
-     "points": [
-      "Fusion: let go of the **mental anxiety** inherent in 16/7.",
-      "Master of **observing both inner and outer world**.",
-      "**Fear** is the primary obstacle to merging conscious and subconscious.",
-      "Meditation stills the mind, creates distance from fear by **shifting perspective**."
      ]
     }
    ]
@@ -25620,54 +22259,6 @@
       "Misunderstands what is healthy: **junk food, alcohol**, smoking, addiction.",
       "**Gullible**: jumps from one self-help system to the next; get-rich-quick systems.",
       "With **masculine numbers** misplaced superiority, arrogance; with **feminine numbers** confusion and chaos."
-     ]
-    }
-   ]
-  },
-  "add-07/set231": {
-   "sources": [
-    "name-chart-problem-areas"
-   ],
-   "groups": [
-    {
-     "title": "",
-     "points": [
-      "**No protection** in the area of life where the aura is.",
-      "Others **overstep your boundaries**; feels used, unable to speak up.",
-      "Brings out the **negative aspects of surrounding numbers**; huge psychic energy, hard to control."
-     ]
-    }
-   ]
-  },
-  "add-07/set232": {
-   "sources": [
-    "name-chart-auras",
-    "name-chart-problem-areas"
-   ],
-   "groups": [
-    {
-     "title": "",
-     "points": [
-      "**Not a good number in an aura.**",
-      "**Misreads situations**: sees the opposite of what is happening; feels a victim of circumstances.",
-      "**Taken advantage of or held hostage by partner, children or parents**; angry inside, disempowered.",
-      "Lower-body health: what you think is healthy isn't; **too much sugar or fat, alcohol**.",
-      "With **masculine numbers** around it (1, 3, 8, 9, 10, 14, 18, 19): **acts before thinking**, loud, boastful.",
-      "With **feminine numbers** around it (2, 6, 7, 11, 15, 20): **quietly feels abused and unvalued**."
-     ]
-    }
-   ]
-  },
-  "add-07/set233": {
-   "sources": [
-    "name-chart-problem-areas"
-   ],
-   "groups": [
-    {
-     "title": "",
-     "points": [
-      "**Anxiety, experiences of loss, and sadness** in this area of life.",
-      "A lot of **anxiety in relationships**."
      ]
     }
    ]
@@ -27927,47 +24518,6 @@
     }
    ]
   },
-  "add-09/set355": {
-   "sources": [
-    "nlm-psyche-example-15-6-and-5-challenge",
-    "psyche-solar-plexus-codes"
-   ],
-   "groups": [
-    {
-     "title": "In balance",
-     "points": [
-      "Considerable **charisma, brilliance, tremendous erotic power**.",
-      "**Aesthetic sense, artistic talent**; charming, captivating presence.",
-      "The occult number: **deep intuition**, hidden realms; **deeply healing**, uplifts others."
-     ]
-    },
-    {
-     "title": "Out of balance",
-     "points": [
-      "The ego creates **emotional drama**; the **most dramatic** of all numbers.",
-      "**Manipulation, gossip, mood swings, jealousy**; occult or psychopathic tendencies, especially with 8 or 9.",
-      "**Lacks boundaries**: an octopus probing others' spaces; demands drama and noise.",
-      "**Highly flirtatious**, open to temptation.",
-      "To overcome: transcend selfish tendencies, use power to **benefit others**."
-     ]
-    }
-   ]
-  },
-  "add-09/set356": {
-   "sources": [
-    "psyche-book"
-   ],
-   "groups": [
-    {
-     "title": "",
-     "points": [
-      "Requires **diligence and focus**; approach life with determination.",
-      "Unmanaged: **anger and frustration**, tension with the outer world.",
-      "In balance: **long-term thinking**, strength, diligence; builds a legacy."
-     ]
-    }
-   ]
-  },
   "add-09/set358": {
    "sources": [
     "nlm-psyche-example-15-6-and-5-challenge"
@@ -27981,25 +24531,6 @@
       "Resolves when communication and emotional intensity go to **selfless care and harmony**.",
       "Softens the 15/6 into **diplomacy**; the 5's communication for **empathetic connection**, not gossip.",
       "Prioritizes others' needs as an expression of **love**, bypassing ego-driven manipulation."
-     ]
-    }
-   ]
-  },
-  "add-09/set359": {
-   "sources": [
-    "name-chart-mind-and-emotion-centers",
-    "psyche-solar-plexus-codes"
-   ],
-   "groups": [
-    {
-     "title": "",
-     "points": [
-      "**Expansive personality, go-getter spirit**.",
-      "Easily **a victim of other people's agendas**, or seen as one.",
-      "**Held hostage** to others' agendas, often without realizing.",
-      "**Thinks too much**: twists and turns things endlessly; others can't read you.",
-      "Too much 12/3: feels deeply **misunderstood and victimized**; mental confusion.",
-      "A quiet feeling of victimhood; endless **mental strategy and chit-chat**."
      ]
     }
    ]
@@ -28495,20 +25026,6 @@
     }
    ]
   },
-  "add-11/set388": {
-   "sources": [
-    "psyche-book"
-   ],
-   "groups": [
-    {
-     "title": "",
-     "points": [
-      "**Peaceful energies** are essential.",
-      "Only then does the psyche **feel at ease**."
-     ]
-    }
-   ]
-  },
   "add-11/set389": {
    "sources": [
     "psyche-book"
@@ -28520,32 +25037,6 @@
       "Rests in **growth and expansion**.",
       "May **feel like a victim** if overwhelmed by challenges.",
       "**Strategic thinking, intellectual engagement** give stability."
-     ]
-    }
-   ]
-  },
-  "add-11/set390": {
-   "sources": [
-    "name-chart-pillars",
-    "psyche-book"
-   ],
-   "groups": [
-    {
-     "title": "In balance",
-     "points": [
-      "Good if you **love constant change, the new and modern**; bad if change unsettles.",
-      "**Transformation, changing the environment** bring balance.",
-      "Thrives creating **practical solutions**.",
-      "**Clarity, structure, practicality** ground the psyche."
-     ]
-    },
-    {
-     "title": "Out of balance",
-     "points": [
-      "**Problems and upheavals**: reinventing yourself over and over.",
-      "Never fits in anywhere; **the black sheep**.",
-      "**Grass always greener**: constant longing for something different.",
-      "**Contradictory, anarchic**: rebelliousness and contempt for authority frighten others."
      ]
     }
    ]
@@ -28609,21 +25100,6 @@
     }
    ]
   },
-  "add-11/set395": {
-   "sources": [
-    "psyche-book"
-   ],
-   "groups": [
-    {
-     "title": "",
-     "points": [
-      "**Constant action and progress** vital for fulfillment.",
-      "**Frustration and anger** if action gets too hasty or overzealous.",
-      "Thrives in **dynamic movement**."
-     ]
-    }
-   ]
-  },
   "add-11/set396": {
    "sources": [
     "psyche-book"
@@ -28634,103 +25110,6 @@
      "points": [
       "Psyche rests in a **positive winner mentality**.",
       "Finds rest by **focusing on success**."
-     ]
-    }
-   ]
-  },
-  "add-11/set397": {
-   "sources": [
-    "psyche-cases-book",
-    "name-chart-pillars",
-    "psyche-book"
-   ],
-   "groups": [
-    {
-     "title": "",
-     "points": [
-      "Flourishes pursuing the **deepest passions**; ignites with a **meaningful, purpose-driven calling**.",
-      "Tunes into the **subconscious currents and needs** of humanity.",
-      "Good connection to the subconscious: **easy to find your passion**.",
-      "Digit sum 2 is **soft and capricious**: the foundation can feel shaky.",
-      "**Dependent on others' acceptance and approval**; should rest in oneself instead.",
-      "**Peaceful energies** essential to feel at ease."
-     ]
-    }
-   ]
-  },
-  "add-11/set398": {
-   "sources": [
-    "name-chart-pillars",
-    "psyche-book"
-   ],
-   "groups": [
-    {
-     "title": "",
-     "points": [
-      "**Strong pillar**: a strong, solid foundation in life.",
-      "**Grounded in reality**; works toward goals with determination and perseverance.",
-      "**Stability**: not distracted by unimportant things.",
-      "Helps others **without losing energy or footing**.",
-      "Many **Prime Ministers** have this pillar.",
-      "**Strategic thinking, intellectual engagement** give stability."
-     ]
-    }
-   ]
-  },
-  "add-11/set399": {
-   "sources": [
-    "psyche-book"
-   ],
-   "groups": [
-    {
-     "title": "",
-     "points": [
-      "**Clarity and structure** ground the psyche.",
-      "**Practicality** is key to grounding."
-     ]
-    }
-   ]
-  },
-  "add-11/set400": {
-   "sources": [
-    "psyche-book"
-   ],
-   "groups": [
-    {
-     "title": "",
-     "points": [
-      "Psyche rests in **communication, sharing joys**.",
-      "**Addresses life's challenges openly**."
-     ]
-    }
-   ]
-  },
-  "add-11/set401": {
-   "sources": [
-    "psyche-book"
-   ],
-   "groups": [
-    {
-     "title": "",
-     "points": [
-      "Peace and balance among **family, loved ones, harmonious relationships**.",
-      "**Stability and nurturing connections**: fulfillment and security.",
-      "Imbalanced: **lost or disconnected** without close bonds.",
-      "**Love and self-love** bring emotional stability."
-     ]
-    }
-   ]
-  },
-  "add-11/set402": {
-   "sources": [
-    "psyche-book"
-   ],
-   "groups": [
-    {
-     "title": "",
-     "points": [
-      "**Mindfulness** vital for the psyche's inner peace.",
-      "**Spiritual practices** bring inner peace."
      ]
     }
    ]
@@ -28764,20 +25143,6 @@
     }
    ]
   },
-  "add-11/set404": {
-   "sources": [
-    "psyche-book"
-   ],
-   "groups": [
-    {
-     "title": "",
-     "points": [
-      "Psyche thrives in **action**.",
-      "Needs **dynamic movement**."
-     ]
-    }
-   ]
-  },
   "add-11/set405": {
    "sources": [
     "psyche-book"
@@ -28802,25 +25167,6 @@
      "points": [
       "**Peaceful energies** are essential.",
       "Only then does the psyche **feel at ease**."
-     ]
-    }
-   ]
-  },
-  "add-11/set407": {
-   "sources": [
-    "name-chart-pillars",
-    "psyche-book"
-   ],
-   "groups": [
-    {
-     "title": "",
-     "points": [
-      "**Strong pillar**: a good foundation to the personality.",
-      "Moves forward by **mental strategy**; good at study, finds the right knowledge.",
-      "Great power from a **firmly anchored inner position**.",
-      "**Excellent strategist**, military or business: sees which initiatives can grow.",
-      "**Good poker face**: doesn't reveal secrets, tactics, true intentions.",
-      "**Expansive, capitalistic**: wins new territories; most Forbes billionaires have this pillar."
      ]
     }
    ]
@@ -28854,31 +25200,6 @@
       "Quick **international recognition and success**; easy to get into the media.",
       "Many **politicians and prime ministers** with great success and authority.",
       "Rests in **communication, sharing joys**, facing challenges openly."
-     ]
-    }
-   ]
-  },
-  "add-11/set410": {
-   "sources": [
-    "six-themes-book-part-1",
-    "psyche-book"
-   ],
-   "groups": [
-    {
-     "title": "In balance",
-     "points": [
-      "**Inner strength**: transforms lower emotions into higher, loving energy.",
-      "Inner core of **wisdom and strong principles**, lived by.",
-      "Strength to **overcome personal weaknesses**; a shining pillar of light and love.",
-      "A **master number**, the double 3.",
-      "**Love and self-love** bring emotional stability."
-     ]
-    },
-    {
-     "title": "Out of balance",
-     "points": [
-      "**Harshness, a competitive nature**.",
-      "Desire to **compare oneself with others**."
      ]
     }
    ]
@@ -33382,117 +29703,6 @@
     }
    ]
   },
-  "a1127-01/set1": {
-   "sources": [
-    "biz-superdates-int",
-    "essence-book"
-   ],
-   "groups": [
-    {
-     "title": "",
-     "points": [
-      "Here to create **structure, stability, and long-lasting foundations**.",
-      "Excels at **turning ideas into reality**: practical and determined.",
-      "Challenges teach the value of **discipline and persistence**.",
-      "Growth: balance hard work with **flexibility**; build for the greater good.",
-      "Grounds inspiration into **something that lasts**; organizes ideas into systems."
-     ]
-    }
-   ]
-  },
-  "a1127-01/set2": {
-   "sources": [
-    "biz-superdates-int",
-    "essence-book"
-   ],
-   "groups": [
-    {
-     "title": "",
-     "points": [
-      "Soul craves **adventure, variety, and freedom** to explore.",
-      "Thrives on **change**: travel, career shifts, personal transformation.",
-      "Journey: mastering **adaptability**; dynamic energy inspires others.",
-      "Moments of **restlessness**; balance freedom with responsibility.",
-      "**Lively and curious**; inspiration through dialogue, reading or travel."
-     ]
-    }
-   ]
-  },
-  "a1127-01/set3": {
-   "sources": [
-    "biz-superdates-int",
-    "essence-book"
-   ],
-   "groups": [
-    {
-     "title": "",
-     "points": [
-      "Deeply connected to **love, harmony, and service**.",
-      "A **natural caregiver**: supports and nurtures family, community, career.",
-      "Learns to **balance giving with receiving**; risk of overextension.",
-      "With self-love, a force for **beauty and harmony** in the world.",
-      "Drawn to **beautiful, safe** environments; family and art."
-     ]
-    }
-   ]
-  },
-  "a1127-01/set4": {
-   "sources": [
-    "biz-superdates-int",
-    "essence-book"
-   ],
-   "groups": [
-    {
-     "title": "",
-     "points": [
-      "A journey of **introspection, curiosity**, the mysteries of life.",
-      "Explores **the unseen**: spirituality, science or philosophy.",
-      "Challenge: balance the **need for solitude** with meaningful connections.",
-      "Discovers **profound truths**; shares wisdom from a higher perspective.",
-      "Trusts **intuition over logic**."
-     ]
-    }
-   ]
-  },
-  "a1127-01/set5": {
-   "sources": [
-    "biz-superdates-int",
-    "essence-book"
-   ],
-   "groups": [
-    {
-     "title": "",
-     "points": [
-      "Here to manifest **abundance, success, and leadership**.",
-      "Natural ability to **take charge** and create opportunities.",
-      "Often excels in **business** or fields of influence.",
-      "Journey: balance **material success and inner fulfillment**.",
-      "Ambition aligned with higher principles: a **visionary leader** with integrity.",
-      "**Inner authority**; confidence feels calm, not forceful."
-     ]
-    }
-   ]
-  },
-  "a1127-01/set6": {
-   "sources": [
-    "biz-superdates-int",
-    "essence-book",
-    "book-46-99-part-3"
-   ],
-   "groups": [
-    {
-     "title": "",
-     "points": [
-      "**Universal love, compassion**; a desire to make a difference.",
-      "Attuned to others' needs; drawn to causes of **healing and justice**.",
-      "Embraces the full human experience; finds **wisdom in challenges**.",
-      "Broad perspective: **inspires unity**, guides others toward harmony.",
-      "**Closes cycles** with compassion: forgiveness, completion, wisdom.",
-      "Leadership is ultimately **an act of love**."
-     ]
-    }
-   ]
-  },
   "a1127-01/set7": {
    "sources": [
     "nlm-dharma"
@@ -36395,6 +32605,1035 @@
      ]
     }
    ]
+  },
+  "lp1205-01/set1": {
+   "sources": [
+    "book-1-9"
+   ],
+   "groups": [
+    {
+     "title": "",
+     "points": [
+      "Strongest if born on a 1 day or **1 as life path**.",
+      "Sees **failure as a significant setback**, against their very nature.",
+      "Life lesson: **learning to let go of control**.",
+      "Out of balance: **perfectionist, micromanages everything**.",
+      "To thrive: **embrace the flow of life**, receive the universe's loving feedback and gifts."
+     ]
+    }
+   ]
+  },
+  "lp1205-01/set2": {
+   "sources": [
+    "book-1-9"
+   ],
+   "groups": [
+    {
+     "title": "",
+     "points": [
+      "Life lesson: **develop awareness**.",
+      "**Innate sensitivity**: feels own emotions, body and others' emotions deeply.",
+      "Without awareness, **sensitivity overwhelms** them.",
+      "Struggles to **tell own feelings from others' energy**; adrift in emotions."
+     ]
+    }
+   ]
+  },
+  "lp1205-01/set3": {
+   "sources": [
+    "book-1-9"
+   ],
+   "groups": [
+    {
+     "title": "",
+     "points": [
+      "Life lesson: all experiences are **soul-learning processes**.",
+      "Sees things **black-and-white**: massive success or failure.",
+      "**High expectations**: business a success or a disappointment.",
+      "Must learn **behind every experience lies a spiritual lesson**.",
+      "True fulfillment from **inner growth**, not gold in the outer world."
+     ]
+    }
+   ]
+  },
+  "lp1205-01/set4": {
+   "sources": [
+    "essence-book"
+   ],
+   "groups": [
+    {
+     "title": "",
+     "points": [
+      "Here to create **structure, stability, long-lasting foundations**.",
+      "Excels at **turning ideas into reality**: practical and determined.",
+      "Challenges teach **discipline and persistence**.",
+      "Leans to **hard work and responsibility**; growth in **balancing it with flexibility**.",
+      "Structures built to serve **the greater good**, not only yourself."
+     ]
+    }
+   ]
+  },
+  "lp1205-01/set5": {
+   "sources": [
+    "essence-book"
+   ],
+   "groups": [
+    {
+     "title": "",
+     "points": [
+      "Soul craves **adventure, variety, freedom** to explore.",
+      "**Thrives on change**: travel, career shifts, personal transformation.",
+      "Journey: **mastering adaptability**, dynamic energy that **inspires others**.",
+      "Moments of **restlessness**.",
+      "Balance **need for freedom with responsibility** for purposeful endeavors."
+     ]
+    }
+   ]
+  },
+  "lp1205-01/set6": {
+   "sources": [
+    "essence-book"
+   ],
+   "groups": [
+    {
+     "title": "",
+     "points": [
+      "Essence of **love, harmony and service**.",
+      "**Natural caregiver**: supports and nurtures family, community, career.",
+      "Journey: **balance giving with receiving**; compassion can lead to **overextension**.",
+      "With **self-love**, a powerful force for **beauty and harmony**."
+     ]
+    }
+   ]
+  },
+  "lp1205-01/set7": {
+   "sources": [
+    "essence-book"
+   ],
+   "groups": [
+    {
+     "title": "",
+     "points": [
+      "Journey of **introspection, curiosity**, connection to life's mysteries.",
+      "Drawn to **explore the unseen**: spirituality, science, philosophy.",
+      "**Rich inner world** of insight.",
+      "Challenge: **balance need for solitude** with meaningful connections.",
+      "**Discovers profound truths**, shares wisdom from a higher perspective."
+     ]
+    }
+   ]
+  },
+  "lp1205-01/set8": {
+   "sources": [
+    "essence-book"
+   ],
+   "groups": [
+    {
+     "title": "",
+     "points": [
+      "Here to **manifest abundance, success, leadership**.",
+      "**Natural ability to take charge** and create opportunities; excels in business.",
+      "Journey: **balance material success with inner fulfillment**.",
+      "Ambition aligned with higher principles: **visionary leader**, grounded in **integrity**."
+     ]
+    }
+   ]
+  },
+  "lp1205-01/set9": {
+   "sources": [
+    "essence-book",
+    "book-46-99-part-3"
+   ],
+   "groups": [
+    {
+     "title": "",
+     "points": [
+      "Essence of **universal love, compassion**; wants to make a difference.",
+      "**Attuned to others' needs**; drawn to causes of **healing and justice**.",
+      "Embraces the **full spectrum of human experience**; wisdom in challenges.",
+      "**Broad perspective**: inspires **unity**, guides others to a compassionate world."
+     ]
+    }
+   ]
+  },
+  "lp1205-01/set10": {
+   "sources": [
+    "essence-book"
+   ],
+   "groups": [
+    {
+     "title": "",
+     "points": [
+      "**Leader by nature**, innate drive to **forge new paths**.",
+      "The 0 adds **intuition** and **divine protection**.",
+      "Challenge: **balance independence with connection** to others.",
+      "Keep self-confidence from becoming **isolation**."
+     ]
+    }
+   ]
+  },
+  "lp1205-01/set11": {
+   "sources": [
+    "essence-book"
+   ],
+   "groups": [
+    {
+     "title": "",
+     "points": [
+      "**Heightened intuition and sensitivity**; called to **inspire others** with insights.",
+      "**Inner tension**: need for harmony clashes with **expressing a unique vision**.",
+      "Life is about mastering this balance; **peace within heightened energy**."
+     ]
+    }
+   ]
+  },
+  "lp1205-01/set12": {
+   "sources": [
+    "essence-book"
+   ],
+   "groups": [
+    {
+     "title": "",
+     "points": [
+      "**Creativity, communication**, an adventurous spirit.",
+      "Can feel **awkward or out of place**, fumbling through life lessons.",
+      "Overcome **self-doubt**, embrace your **expressive side**.",
+      "Full potential: a **vibrant and inspiring** individual."
+     ]
+    }
+   ]
+  },
+  "lp1205-01/set13": {
+   "sources": [
+    "essence-book"
+   ],
+   "groups": [
+    {
+     "title": "",
+     "points": [
+      "Creates **solid foundations**, manifests **tangible results**.",
+      "Pushed to **question traditional systems**; own way to a stable life.",
+      "Journey: **turning rebellion into innovation**.",
+      "Creates **something enduring** from a unique perspective."
+     ]
+    }
+   ]
+  },
+  "lp1205-01/set14": {
+   "sources": [
+    "essence-book"
+   ],
+   "groups": [
+    {
+     "title": "",
+     "points": [
+      "Driven by **curiosity and a desire for freedom**.",
+      "Balance of **independence and practicality**.",
+      "Capable of **calculated risks** that lead to growth.",
+      "Challenge: avoid being **scattered or restless**; **purposeful exploration**."
+     ]
+    }
+   ]
+  },
+  "lp1205-01/set15": {
+   "sources": [
+    "essence-book",
+    "nlm-72-9-integration"
+   ],
+   "groups": [
+    {
+     "title": "",
+     "points": [
+      "Strong connection to **emotions, relationships, healing**.",
+      "**Deeply caring**, drawn to nurturing others.",
+      "Can be pulled into **emotional drama or manipulation**.",
+      "Growth: **channel emotions constructively**, harmonious connections.",
+      "Path of integration through **72/9**: **study intensely**, learned philosophical leader."
+     ]
+    }
+   ]
+  },
+  "lp1205-01/set16": {
+   "sources": [
+    "essence-book"
+   ],
+   "groups": [
+    {
+     "title": "",
+     "points": [
+      "Life path of **introspection and spiritual growth**.",
+      "**Profound life lessons**, such as **heartbreak or loss**.",
+      "Lessons push you to **seek deeper truths** about self and universe.",
+      "Challenge: embrace them as a **foundation for inner wisdom**."
+     ]
+    }
+   ]
+  },
+  "lp1205-01/set17": {
+   "sources": [
+    "essence-book"
+   ],
+   "groups": [
+    {
+     "title": "",
+     "points": [
+      "**Intuitive insights** with **ambition and leadership**.",
+      "Driven to **achieve great things**, leave a **lasting impact**.",
+      "Blends **practical success with spiritual awareness**.",
+      "Challenge: balance **material pursuits with deeper goals**."
+     ]
+    }
+   ]
+  },
+  "lp1205-01/set18": {
+   "sources": [
+    "essence-book"
+   ],
+   "groups": [
+    {
+     "title": "",
+     "points": [
+      "**Natural leader**, strong **sense of responsibility**.",
+      "Drive to **make the world a better place**.",
+      "Both **strength and compassion**.",
+      "Balance the **action-oriented side with empathy** and care."
+     ]
+    }
+   ]
+  },
+  "lp1205-01/set19": {
+   "sources": [
+    "essence-book"
+   ],
+   "groups": [
+    {
+     "title": "",
+     "points": [
+      "Here to master **independence and personal empowerment**.",
+      "Stand on your own, yet consider **the greater good**.",
+      "Journey: **balance self-reliance with service**.",
+      "True strength lies in **collaboration and humility**."
+     ]
+    }
+   ]
+  },
+  "lp1205-01/set20": {
+   "sources": [
+    "essence-book"
+   ],
+   "groups": [
+    {
+     "title": "",
+     "points": [
+      "**Peacemaker**: brings **harmony** to relationships and environments.",
+      "Deeper **intuition**, connection to the **spiritual realm**.",
+      "Often **mediates conflicts**, creates balance within and around.",
+      "Learn to **trust instincts, assert needs**; don't lose your voice.",
+      "Works best when you **find your passion**; then everything follows."
+     ]
+    }
+   ]
+  },
+  "lp1205-01/set21": {
+   "sources": [
+    "essence-book"
+   ],
+   "groups": [
+    {
+     "title": "",
+     "points": [
+      "**Cooperative** energy with **creative expression**.",
+      "**Natural team player**: thrives bringing ideas to life with others.",
+      "**Charm and optimism**; a joy to be around; creativity inspires.",
+      "Balance **social nature with focus and self-reflection**."
+     ]
+    }
+   ]
+  },
+  "lp1205-01/set22": {
+   "sources": [
+    "essence-book"
+   ],
+   "groups": [
+    {
+     "title": "",
+     "points": [
+      "**Master builder**: vision, practicality, **large-scale dreams** manifested.",
+      "**Deep sensitivity**, intuitive understanding of people.",
+      "Grounded in **hard work and discipline**.",
+      "Balance **lofty ambitions with a steady, methodical approach**.",
+      "Creations benefit **the collective**, not only yourself."
+     ]
+    }
+   ]
+  },
+  "lp1205-01/set23": {
+   "sources": [
+    "essence-book"
+   ],
+   "groups": [
+    {
+     "title": "",
+     "points": [
+      "Nurturing, creative and **freedom-loving**.",
+      "**Dynamic individual**, **adapts easily** to new circumstances.",
+      "**Inspires others** through innovative ideas.",
+      "Learn to **channel energy**; avoid **spreading too thin**.",
+      "Focused: brings **fresh perspectives and solutions**."
+     ]
+    }
+   ]
+  },
+  "lp1205-01/set24": {
+   "sources": [
+    "essence-book"
+   ],
+   "groups": [
+    {
+     "title": "",
+     "points": [
+      "Blend of **harmony, stability, nurturing**.",
+      "Drawn to **caring for others**, creating **security**.",
+      "Balance **giving nature with self-care**; don't overextend.",
+      "Nurturing and practical sides: **lasting harmony**."
+     ]
+    }
+   ]
+  },
+  "lp1205-01/set25": {
+   "sources": [
+    "essence-book"
+   ],
+   "groups": [
+    {
+     "title": "",
+     "points": [
+      "Cooperative, **adventurous**, with **introspective wisdom**.",
+      "**Seeker of knowledge and truth**: worldly and spiritual.",
+      "Balance **exploration and reflection**.",
+      "Uses lessons gathered to **deepen understanding** of self and world."
+     ]
+    }
+   ]
+  },
+  "lp1205-01/set26": {
+   "sources": [
+    "essence-book"
+   ],
+   "groups": [
+    {
+     "title": "",
+     "points": [
+      "**Natural leader**, strong **responsibility and ambition**.",
+      "**Sensitivity and compassion** added to the drive for success.",
+      "A **provider** who uplifts others while achieving goals.",
+      "Balance **material pursuits with emotional needs**; benefits loved ones and community."
+     ]
+    }
+   ]
+  },
+  "lp1205-01/set27": {
+   "sources": [
+    "essence-book"
+   ],
+   "groups": [
+    {
+     "title": "",
+     "points": [
+      "**Intuitive sensitivity, intellectual curiosity, universal compassion** and leadership.",
+      "**Deep thinker**, wants to contribute to **the greater good**.",
+      "Integrates **spiritual wisdom with practical action**; guides and supports others.",
+      "Natural **empathy**, expansive perspective: **a beacon of light**."
+     ]
+    }
+   ]
+  },
+  "lp1205-01/set28": {
+   "sources": [
+    "book-10-45"
+   ],
+   "groups": [
+    {
+     "title": "",
+     "points": [
+      "Deep **intelligence, innovation, genius**; a **distinctive life purpose**.",
+      "**Expert in something highly specific**, perhaps niche.",
+      "**Therapeutic, transformative, healing abilities**.",
+      "**Hard to find the right niche**: unconventional path, **isolation**.",
+      "Or a life path based solely on **rebellion**."
+     ]
+    }
+   ]
+  },
+  "lp1205-01/set29": {
+   "sources": [
+    "book-10-45"
+   ],
+   "groups": [
+    {
+     "title": "",
+     "points": [
+      "Life lessons: balancing **service, personal growth, societal contribution**.",
+      "**Teaching others** through personal experience and mastery.",
+      "Embrace the role of **leader and teacher**.",
+      "Keep **integrity, inner stability**, clear boundaries under pressure."
+     ]
+    }
+   ]
+  },
+  "lp1205-01/set30": {
+   "sources": [
+    "book-10-45"
+   ],
+   "groups": [
+    {
+     "title": "",
+     "points": [
+      "**Money, wealth, power, influence** fascinate them.",
+      "Life lesson: **embracing wealth, influence, power** many fear.",
+      "Lesson of **self-respect**, at a point in the soul's cycle.",
+      "**Money triad**: strong talent for **understanding and preserving value**."
+     ]
+    }
+   ]
+  },
+  "lp1205-01/set31": {
+   "sources": [
+    "book-10-45"
+   ],
+   "groups": [
+    {
+     "title": "",
+     "points": [
+      "Life lesson: **intellectual, philosophical foundation**, brought into **practical action**.",
+      "Action that **creates real change**.",
+      "Potential for **lifelong learning**, constantly developing perspectives.",
+      "Balanced: **inner and outer revolution**, **brilliant new ideas**, innovative ways."
+     ]
+    }
+   ]
+  },
+  "lp1205-02/set32": {
+   "sources": [
+    "book-10-45"
+   ],
+   "groups": [
+    {
+     "title": "",
+     "points": [
+      "A **long and arduous journey**: 10-20 years to unlock its full potential.",
+      "Needs **determination and patience**; the reward is worth the effort.",
+      "With inner strength, **brilliance through the 4-8 tension**.",
+      "As an essence number, holds **great potential**."
+     ]
+    }
+   ]
+  },
+  "lp1205-02/set33": {
+   "sources": [
+    "book-46-99-part-2"
+   ],
+   "groups": [
+    {
+     "title": "",
+     "points": [
+      "Much **93 energy**: works hard to hone their skills.",
+      "Can't help **comparing themselves** to those more successful.",
+      "The harder they push, **the less inspired** the work becomes."
+     ]
+    }
+   ]
+  },
+  "lp1205-02/set34": {
+   "sources": [
+    "book-1-9"
+   ],
+   "groups": [
+    {
+     "title": "",
+     "points": [
+      "Life lesson: channel the **drive to be different** into **original ideas** for many.",
+      "Harness the **rebellious urge creatively**, not as frustration or anger.",
+      "Turn **innovative ideas** into tangible contributions for the greater good.",
+      "A destiny number: **heightened focus on karma**, lessons to be learned.",
+      "Lessons feel imposed: **life pulls the rug out**, forcing a rebuild from scratch."
+     ]
+    }
+   ]
+  },
+  "lp1205-02/set35": {
+   "sources": [
+    "book-1-9"
+   ],
+   "groups": [
+    {
+     "title": "",
+     "points": [
+      "Life lesson: **discipline and focus**.",
+      "Jumping between worlds is a strength, but **easily distracted**, loses focus.",
+      "Lesson: learn to become **truly skilled at something**."
+     ]
+    }
+   ]
+  },
+  "lp1205-02/set36": {
+   "sources": [
+    "book-1-9"
+   ],
+   "groups": [
+    {
+     "title": "",
+     "points": [
+      "**Deeply magnetic**, with **inner strength and stubbornness**.",
+      "**Security-oriented**, enjoys traditions, **loves beauty**.",
+      "Life lessons: **relationships, emotions, setting boundaries**.",
+      "Positive karma: **an open heart**; genuinely cares for all people.",
+      "No outlet for this love: **deeply frustrated and sad**."
+     ]
+    }
+   ]
+  },
+  "lp1205-02/set37": {
+   "sources": [
+    "book-1-9"
+   ],
+   "groups": [
+    {
+     "title": "",
+     "points": [
+      "Life lesson: **believe in themselves**, trust their own ideas.",
+      "Develop **the drive to see ideas through**.",
+      "Must learn that **life on the physical plane is worthwhile**.",
+      "Tends to **withdraw from the world**; learns it is worth being here."
+     ]
+    }
+   ]
+  },
+  "lp1205-02/set38": {
+   "sources": [
+    "book-1-9"
+   ],
+   "groups": [
+    {
+     "title": "",
+     "points": [
+      "Life lesson: **trust people**, learn to **forgive**, belong in the world.",
+      "**Embrace personal power and wealth**.",
+      "Work toward becoming **a stable, strong foundation, like a rock**; may resist it.",
+      "Karmic and destiny number: **many life lessons**, leading to deep wisdom.",
+      "Lessons not embraced: **Saturn catches up**; a final test, retakes, starting over."
+     ]
+    }
+   ]
+  },
+  "lp1205-02/set39": {
+   "sources": [
+    "book-1-9"
+   ],
+   "groups": [
+    {
+     "title": "",
+     "points": [
+      "Life lesson: **integrate the warrior and the dancer**.",
+      "**Unite strength with a greater purpose**."
+     ]
+    }
+   ]
+  },
+  "lp1205-02/set40": {
+   "sources": [
+    "essence-book",
+    "book-10-45"
+   ],
+   "groups": [
+    {
+     "title": "",
+     "points": [
+      "Gifts **creativity, communication, an adventurous spirit**.",
+      "Can feel **awkward or out of place**, fumbling through life lessons.",
+      "Overcome **self-doubt**, embrace the expressive side: **vibrant and inspiring**.",
+      "Lesson: **take 100% responsibility**; never have to be a victim.",
+      "Expansive, **strong, courageous**; **stands by oneself**, free of others' opinions.",
+      "Lets go of **the mind's illusions**; extracts positive lessons from any situation."
+     ]
+    }
+   ]
+  },
+  "lp1205-02/set41": {
+   "sources": [
+    "report-higher-life-path",
+    "essence-book"
+   ],
+   "groups": [
+    {
+     "title": "",
+     "points": [
+      "**Inherent skill for networking**, bringing people together; use it.",
+      "Driven by **curiosity and a desire for freedom**.",
+      "Balance of independence and practicality: **calculated risks** that lead to growth.",
+      "Challenge: avoid being **scattered or restless**; explore with purpose.",
+      "Keys: **Communicate, Branding and Leadership, Charisma, Learn To Discriminate**."
+     ]
+    }
+   ]
+  },
+  "lp1205-02/set42": {
+   "sources": [
+    "essence-book",
+    "book-10-45"
+   ],
+   "groups": [
+    {
+     "title": "",
+     "points": [
+      "Strong connection to **emotions, relationships and healing**.",
+      "**Deeply caring**, drawn to **nurturing others**.",
+      "Can be pulled into **emotional drama or manipulation**.",
+      "Growth: **channel emotions constructively**, create harmonious connections.",
+      "**Trials meant to make them wise**, mastering its power."
+     ]
+    }
+   ]
+  },
+  "lp1205-02/set43": {
+   "sources": [
+    "essence-book",
+    "book-10-45"
+   ],
+   "groups": [
+    {
+     "title": "",
+     "points": [
+      "A life of **introspection and spiritual growth**.",
+      "**Heartbreak or loss** push you to seek deeper truths.",
+      "Life **reflects the fears held inside**; lessons often come as **a shock**.",
+      "Lesson: **consciously letting go of attachments**; united in spirit.",
+      "Unbalanced: **escapes reality**; at rock bottom, loses connection to the soul.",
+      "Looking within brings **much higher synchronicity**; loss and suffering diminish."
+     ]
+    }
+   ]
+  },
+  "lp1205-02/set44": {
+   "sources": [
+    "report-higher-life-path",
+    "essence-book"
+   ],
+   "groups": [
+    {
+     "title": "",
+     "points": [
+      "**Made to be on stage**: channels something **elevated and magical**.",
+      "Access to **something divine and eternal** within.",
+      "Intuition of 1 and 7 with **ambition and leadership** of 8.",
+      "Driven to **achieve great things**, leave a lasting impact.",
+      "Challenge: **balance material pursuits** with deeper, meaningful goals.",
+      "Keys: **Be Your Self, Become A Wizard, Seek Perfection, Study Love, Strategy**."
+     ]
+    }
+   ]
+  },
+  "lp1205-02/set45": {
+   "sources": [
+    "essence-book",
+    "book-10-45"
+   ],
+   "groups": [
+    {
+     "title": "",
+     "points": [
+      "**Natural leader**, strong **sense of responsibility**; drive to better the world.",
+      "**Strength and compassion**: balance action with empathy and care.",
+      "Life lesson: **integrity**, a positive potential and a challenge.",
+      "Leads by **exemplary or \"unexemplary\" actions**.",
+      "**Honesty, transparency, practicing what they preach**: things go well."
+     ]
+    }
+   ]
+  },
+  "lp1205-02/set46": {
+   "sources": [
+    "essence-book",
+    "book-10-45"
+   ],
+   "groups": [
+    {
+     "title": "",
+     "points": [
+      "**A peacemaker**: brings harmony to relationships and environments.",
+      "**Deeper intuition**, connection to the spiritual realm.",
+      "Journey: **mediating conflicts** and creating balance, within and around.",
+      "**Trust your instincts, assert your needs**; don't lose your voice.",
+      "Works best when you **find your passion**; then everything follows.",
+      "Follows **passion and inner guidance**; pursues a **unique life path**."
+     ]
+    }
+   ]
+  },
+  "lp1205-02/set47": {
+   "sources": [
+    "report-higher-life-path",
+    "essence-book"
+   ],
+   "groups": [
+    {
+     "title": "",
+     "points": [
+      "Can feel like **chasing a success that never comes**.",
+      "More work, more responsibility; **success will come**, maybe later or unexpectedly.",
+      "**Natural team player**; brings ideas to life with others.",
+      "**Charm, optimism, creativity** inspire those around.",
+      "Balance the **social nature with focus and self-reflection**.",
+      "Keys: **Express Yourself, Genius and Innovation, Be An Emperor, Branding**."
+     ]
+    }
+   ]
+  },
+  "lp1205-02/set48": {
+   "sources": [
+    "report-higher-life-path",
+    "essence-book"
+   ],
+   "groups": [
+    {
+     "title": "",
+     "points": [
+      "**Attuned to the energies of abundance**; what you desire comes.",
+      "The **powers of the 5 elements** follow and protect you.",
+      "**Don't hold yourself back**: go on to even greater heights.",
+      "**Dynamic, adaptable**; inspires others with **innovative ideas**.",
+      "Journey: **channel your energy**, avoid spreading too thin.",
+      "Keys: **Communicate, Become Confident, Investigate and Heal, Occult Abilities, Innovate**."
+     ]
+    }
+   ]
+  },
+  "lp1205-02/set49": {
+   "sources": [
+    "report-higher-life-path",
+    "essence-book"
+   ],
+   "groups": [
+    {
+     "title": "",
+     "points": [
+      "Rare gift: **a pillar within your community**.",
+      "**Profound ability to love and to nurture**.",
+      "Challenge: **give love intelligently** without depleting your reserves.",
+      "Drawn to roles **caring for others**, creating **security**.",
+      "Balance **giving with self-care**; don't overextend.",
+      "Keys: **Awakening Of The Heart, Social Awareness, Family, Diligent Focus**."
+     ]
+    }
+   ]
+  },
+  "lp1205-02/set50": {
+   "sources": [
+    "essence-book",
+    "book-10-45"
+   ],
+   "groups": [
+    {
+     "title": "",
+     "points": [
+      "**A seeker of knowledge and truth**.",
+      "Drawn to **worldly experiences and spiritual insights**.",
+      "Journey: balance **exploration and reflection**.",
+      "**Self-loving and intuitive**; **immense gratitude** for life's experiences.",
+      "Sees the **deeper life lessons** in every situation.",
+      "May **set aside own desires** to boost others or care for family."
+     ]
+    }
+   ]
+  },
+  "lp1205-02/set51": {
+   "sources": [
+    "report-higher-life-path"
+   ],
+   "groups": [
+    {
+     "title": "",
+     "points": [
+      "Energies to **create vast wealth**.",
+      "Activated by a **product or service that helps as many as possible**.",
+      "The idea must be **visionary**, solving a problem many encounter.",
+      "Keys: **Turn Down The Volume, Work Hard, Inner Confidence, Knowledge, Strategy**."
+     ]
+    }
+   ]
+  },
+  "lp1205-02/set52": {
+   "sources": [
+    "report-higher-life-path"
+   ],
+   "groups": [
+    {
+     "title": "",
+     "points": [
+      "Keys: **Remember Your Self**; **Help People Help Themselves**.",
+      "Keys: **Take The Chance and Create Your Universe**; **work hard to the goal**."
+     ]
+    }
+   ]
+  },
+  "lp1205-02/set53": {
+   "sources": [
+    "report-higher-life-path"
+   ],
+   "groups": [
+    {
+     "title": "",
+     "points": [
+      "Keys: **Express Yourself**; **Fully Embrace Your Power**.",
+      "Keys: **Master Your Physical Body and Energy Systems**; **Learn Strategy**."
+     ]
+    }
+   ]
+  },
+  "lp1205-02/set54": {
+   "sources": [
+    "report-higher-life-path"
+   ],
+   "groups": [
+    {
+     "title": "",
+     "points": [
+      "Primary key: **revolutionize the world with original ideas**.",
+      "Resist **rejecting the world** out of hurt, disdain or feeling misunderstood.",
+      "**Awakening of genius**: raise your IQ through **disciplined focus and study**.",
+      "Genius can also be **a unique skill or knowledge**.",
+      "Creates **beautiful, exclusive, timeless products** that stand out.",
+      "Keys: **Build Your Foundation, Think Business, Revolutionize, Be Majestic, Work Hard**."
+     ]
+    }
+   ]
+  },
+  "lp1205-02/set55": {
+   "sources": [
+    "report-higher-life-path"
+   ],
+   "groups": [
+    {
+     "title": "",
+     "points": [
+      "Primary key: **heal yourself inside**, awaken **confidence outside**.",
+      "Become **the emperor you were born to be**.",
+      "A good emperor is **large and generous**, embracing everything.",
+      "**All other people are family**; never closes off a part as \"mine\".",
+      "Keys: **Communicate, Investigate and Heal, Become Confident, Wizard, Branding**."
+     ]
+    }
+   ]
+  },
+  "lp1205-02/set56": {
+   "sources": [
+    "report-higher-life-path"
+   ],
+   "groups": [
+    {
+     "title": "",
+     "points": [
+      "Learn to **control the physical body** to create **transmutation**.",
+      "Raise **lower emotions and vibrations** through focused energy and bodywork.",
+      "**Daily yoga and meditation**: discipline the body, silence the mind.",
+      "Keys: **Awakening Of The Heart, Strategy, Discipline, Inner Balance**."
+     ]
+    }
+   ]
+  },
+  "lp1205-02/set57": {
+   "sources": [
+    "report-higher-life-path"
+   ],
+   "groups": [
+    {
+     "title": "",
+     "points": [
+      "Innately adept at **guiding others to lofty life goals**.",
+      "Turns **spiritual or technical knowledge into practical, methodical systems**.",
+      "Explores a sophisticated system, **passes on insights in tangible form**.",
+      "**Forges something tangible from complexity**: aura of a **priestly sage**.",
+      "Keys: **Embrace Humanity, Sensitivity, Manifest Beauty, Inner Confidence, Innovate**."
+     ]
+    }
+   ]
+  },
+  "lp1205-02/set58": {
+   "sources": [
+    "report-higher-life-path"
+   ],
+   "groups": [
+    {
+     "title": "",
+     "points": [
+      "Essential key: **realize how powerful you are**.",
+      "**Natural fascination and talent for money and power**; embrace them fully.",
+      "Harness these energies **wisely and spiritually**.",
+      "**Standing up for the disrespected** awakens unknown confidence.",
+      "**Expand your circle** to hold a larger group or cause.",
+      "Keys: **Be Your Self, Rapid Strategic Expansion, Administer, Love, Diligent Focus**."
+     ]
+    }
+   ]
+  },
+  "lp1205-02/set59": {
+   "sources": [
+    "report-higher-life-path"
+   ],
+   "groups": [
+    {
+     "title": "",
+     "points": [
+      "Keys: **The Principle Of Action**; **Study Love In All Its Forms**.",
+      "Keys: **Master Your Mind**; **Learn To Discriminate**."
+     ]
+    }
+   ]
+  },
+  "lp1205-02/set60": {
+   "sources": [
+    "report-higher-life-path"
+   ],
+   "groups": [
+    {
+     "title": "",
+     "points": [
+      "Keys: **Cultivate Inner Confidence**; **Knowledge Is Power**.",
+      "Keys: **Master Your Physical Body and Energy Systems**."
+     ]
+    }
+   ]
+  },
+  "lp1205-02/set61": {
+   "sources": [
+    "report-higher-life-path"
+   ],
+   "groups": [
+    {
+     "title": "",
+     "points": [
+      "**Profound gift of healing**; motivation to **heal the world**.",
+      "Helps people or causes **to an almost fanatical degree**.",
+      "Careful: **don't become so extreme** the world needs healing from you.",
+      "Proceed with **clarity and detachment**.",
+      "Keys: **Awakening Of The Heart, Family, Social Awareness, Work Hard**."
+     ]
+    }
+   ]
+  },
+  "lp1205-02/set62": {
+   "sources": [
+    "report-higher-life-path"
+   ],
+   "groups": [
+    {
+     "title": "",
+     "points": [
+      "Keys: **The Principle Of Action**; **Master Your Speech and Intent**.",
+      "Keys: **Create Systems Of Thought**; **Innovate and Communicate**."
+     ]
+    }
+   ]
   }
  },
  "pages": {
@@ -36438,22 +33677,22 @@
   "essence.year:5": "batch-03/set37",
   "essence.year:7": "batch-03/set38",
   "essence.year:9": "batch-03/set39",
-  "essence.littleLp:9": "a1127-01/set6",
-  "essence.littleLp:10": "add-03/set48",
-  "essence.littleLp:11": "add-03/set49",
-  "essence.littleLp:12": "add-03/set50",
-  "essence.littleLp:13": "add-03/set51",
-  "essence.littleLp:15": "add-03/set53",
-  "essence.littleLp:16": "add-03/set54",
-  "essence.littleLp:18": "add-03/set56",
-  "essence.littleLp:19": "add-03/set57",
-  "essence.littleLp:20": "add-03/set58",
-  "essence.littleLp:21": "add-03/set59",
-  "essence.littleLp:22": "add-03/set60",
-  "essence.littleLp:23": "add-04/set61",
-  "essence.littleLp:24": "add-04/set62",
-  "essence.littleLp:25": "add-04/set63",
-  "essence.littleLp:27": "add-04/set65",
+  "essence.littleLp:9": "lp1205-01/set9",
+  "essence.littleLp:10": "lp1205-01/set10",
+  "essence.littleLp:11": "lp1205-01/set11",
+  "essence.littleLp:12": "lp1205-01/set12",
+  "essence.littleLp:13": "lp1205-01/set13",
+  "essence.littleLp:15": "lp1205-01/set15",
+  "essence.littleLp:16": "lp1205-01/set16",
+  "essence.littleLp:18": "lp1205-01/set18",
+  "essence.littleLp:19": "lp1205-01/set19",
+  "essence.littleLp:20": "lp1205-01/set20",
+  "essence.littleLp:21": "lp1205-01/set21",
+  "essence.littleLp:22": "lp1205-01/set22",
+  "essence.littleLp:23": "lp1205-01/set23",
+  "essence.littleLp:24": "lp1205-01/set24",
+  "essence.littleLp:25": "lp1205-01/set25",
+  "essence.littleLp:27": "lp1205-01/set27",
   "essence.outerDiamond:11": "batch-03/set56",
   "essence.outerDiamond:12": "batch-03/set57",
   "essence.outerDiamond:13": "batch-03/set58",
@@ -42085,76 +39324,59 @@
   "inner.first:11": "add-03/set39",
   "essence.month:12": "add-03/set40",
   "inner.first:12": "add-03/set40",
-  "essence.littleLp:3": "add-03/set41",
-  "essence.bigLp:3": "add-03/set41",
-  "essence.littleLp:4": "a1127-01/set1",
-  "essence.bigLp:4": "add-03/set42",
-  "essence.littleLp:5": "a1127-01/set2",
-  "essence.bigLp:5": "add-03/set43",
-  "essence.littleLp:6": "a1127-01/set3",
-  "essence.bigLp:6": "add-03/set44",
-  "essence.littleLp:7": "a1127-01/set4",
-  "essence.bigLp:7": "add-03/set45",
-  "essence.littleLp:8": "a1127-01/set5",
-  "essence.bigLp:8": "add-03/set46",
-  "essence.littleLp:14": "add-03/set52",
-  "essence.bigLp:14": "add-03/set52",
-  "essence.littleLp:17": "add-03/set55",
-  "essence.bigLp:17": "add-03/set55",
-  "essence.littleLp:26": "add-04/set64",
-  "essence.bigLp:26": "add-04/set64",
-  "essence.littleLp:28": "add-04/set66",
-  "essence.bigLp:28": "add-04/set66",
-  "essence.littleLp:29": "add-04/set67",
-  "essence.bigLp:29": "add-04/set67",
-  "essence.littleLp:30": "add-04/set68",
-  "essence.bigLp:30": "add-04/set68",
-  "essence.littleLp:31": "add-04/set69",
-  "essence.bigLp:31": "add-04/set69",
-  "essence.littleLp:32": "add-04/set70",
-  "essence.bigLp:32": "add-04/set70",
-  "essence.littleLp:33": "add-04/set71",
-  "essence.bigLp:33": "add-04/set71",
-  "essence.littleLp:34": "add-04/set72",
-  "essence.bigLp:34": "add-04/set72",
-  "essence.littleLp:35": "add-04/set73",
-  "essence.bigLp:35": "add-04/set73",
-  "essence.littleLp:36": "add-04/set74",
-  "essence.bigLp:36": "add-04/set74",
-  "essence.littleLp:37": "add-04/set75",
-  "essence.bigLp:37": "add-04/set75",
-  "essence.littleLp:38": "add-04/set76",
-  "essence.bigLp:38": "add-04/set76",
-  "essence.littleLp:39": "add-04/set77",
-  "essence.bigLp:39": "add-04/set77",
-  "essence.littleLp:40": "add-04/set78",
-  "essence.bigLp:40": "add-04/set78",
-  "essence.littleLp:41": "add-04/set79",
-  "essence.bigLp:41": "add-04/set79",
-  "essence.littleLp:42": "add-04/set80",
-  "essence.bigLp:42": "add-04/set80",
-  "essence.littleLp:43": "add-04/set81",
-  "essence.bigLp:43": "add-04/set81",
-  "essence.littleLp:44": "add-04/set82",
-  "essence.bigLp:44": "add-04/set82",
-  "essence.littleLp:45": "add-04/set83",
-  "essence.bigLp:45": "add-04/set83",
-  "essence.bigLp:9": "add-04/set84",
-  "essence.bigLp:10": "add-04/set85",
-  "essence.bigLp:11": "add-04/set86",
-  "essence.bigLp:12": "add-04/set87",
-  "essence.bigLp:13": "add-04/set88",
-  "essence.bigLp:15": "add-04/set89",
-  "essence.bigLp:16": "add-04/set90",
-  "essence.bigLp:18": "add-04/set91",
-  "essence.bigLp:19": "add-04/set92",
-  "essence.bigLp:20": "add-04/set93",
-  "essence.bigLp:21": "add-04/set94",
-  "essence.bigLp:22": "add-04/set95",
-  "essence.bigLp:23": "add-04/set96",
-  "essence.bigLp:24": "add-04/set97",
-  "essence.bigLp:25": "add-04/set98",
-  "essence.bigLp:27": "add-04/set99",
+  "essence.littleLp:3": "lp1205-01/set3",
+  "essence.bigLp:3": "lp1205-01/set3",
+  "essence.littleLp:4": "lp1205-01/set4",
+  "essence.bigLp:4": "lp1205-02/set34",
+  "essence.littleLp:5": "lp1205-01/set5",
+  "essence.bigLp:5": "lp1205-02/set35",
+  "essence.littleLp:6": "lp1205-01/set6",
+  "essence.bigLp:6": "lp1205-02/set36",
+  "essence.littleLp:7": "lp1205-01/set7",
+  "essence.bigLp:7": "lp1205-02/set37",
+  "essence.littleLp:8": "lp1205-01/set8",
+  "essence.bigLp:8": "lp1205-02/set38",
+  "essence.littleLp:14": "lp1205-01/set14",
+  "essence.bigLp:14": "lp1205-02/set41",
+  "essence.littleLp:17": "lp1205-01/set17",
+  "essence.bigLp:17": "lp1205-02/set44",
+  "essence.littleLp:26": "lp1205-01/set26",
+  "essence.bigLp:26": "lp1205-01/set26",
+  "essence.bigLp:28": "lp1205-02/set51",
+  "essence.bigLp:29": "lp1205-02/set52",
+  "essence.bigLp:30": "lp1205-02/set53",
+  "essence.littleLp:31": "lp1205-01/set28",
+  "essence.bigLp:31": "lp1205-02/set54",
+  "essence.bigLp:32": "lp1205-02/set55",
+  "essence.littleLp:33": "lp1205-01/set29",
+  "essence.bigLp:33": "lp1205-02/set56",
+  "essence.bigLp:34": "lp1205-02/set57",
+  "essence.littleLp:35": "lp1205-01/set30",
+  "essence.bigLp:35": "lp1205-02/set58",
+  "essence.bigLp:36": "lp1205-02/set59",
+  "essence.bigLp:39": "lp1205-02/set60",
+  "essence.bigLp:42": "lp1205-02/set61",
+  "essence.littleLp:43": "lp1205-01/set31",
+  "essence.bigLp:43": "lp1205-01/set31",
+  "essence.littleLp:44": "lp1205-02/set32",
+  "essence.bigLp:44": "lp1205-02/set32",
+  "essence.bigLp:45": "lp1205-02/set62",
+  "essence.bigLp:9": "lp1205-02/set39",
+  "essence.bigLp:10": "lp1205-01/set10",
+  "essence.bigLp:11": "lp1205-01/set11",
+  "essence.bigLp:12": "lp1205-02/set40",
+  "essence.bigLp:13": "lp1205-01/set13",
+  "essence.bigLp:15": "lp1205-02/set42",
+  "essence.bigLp:16": "lp1205-02/set43",
+  "essence.bigLp:18": "lp1205-02/set45",
+  "essence.bigLp:19": "lp1205-01/set19",
+  "essence.bigLp:20": "lp1205-02/set46",
+  "essence.bigLp:21": "lp1205-02/set47",
+  "essence.bigLp:22": "lp1205-01/set22",
+  "essence.bigLp:23": "lp1205-02/set48",
+  "essence.bigLp:24": "lp1205-02/set49",
+  "essence.bigLp:25": "lp1205-02/set50",
+  "essence.bigLp:27": "lp1205-01/set27",
   "essence.topAura:4": "a1127-01/set8",
   "essence.dharmaDiamond:4": "add-04/set100",
   "essence.topAura:5": "a1127-01/set9",
@@ -42623,7 +39845,13 @@
   "outer.lowerRight:16": "r1127-02/set39",
   "inner.lowerRight:16": "r1127-02/set39",
   "outer.lowerRight:18": "r1127-02/set40",
-  "inner.lowerRight:18": "r1127-02/set40"
+  "inner.lowerRight:18": "r1127-02/set40",
+  "essence.littleLp:1": "lp1205-01/set1",
+  "essence.bigLp:1": "lp1205-01/set1",
+  "essence.littleLp:2": "lp1205-01/set2",
+  "essence.bigLp:2": "lp1205-01/set2",
+  "essence.littleLp:93": "lp1205-02/set33",
+  "essence.bigLp:93": "lp1205-02/set33"
  },
  "more": {
   "essence.day:1": "hand/path/essence.day:1",

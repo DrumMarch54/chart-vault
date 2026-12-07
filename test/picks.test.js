@@ -10,7 +10,7 @@ const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'chart-vault-picks-'));
 process.env.DATA_DIR = path.join(tmp, 'data');
 process.env.BACKUP_DIR = path.join(tmp, 'backups');
 process.env.WEB_TOKEN = 'test-password';
-const { useClientFactory, setAiSettings, spendState } = await import('../server/ai.js');
+const { useGeminiFetch, setAiSettings, spendState } = await import('../server/ai.js');
 const { keyOf, validPickKey, openPicks, chartDiamonds, MAX_PICKS } = await import('../server/picks.js');
 const { writeCard, cardRequest, setRequest, cardEstimate, cardsWriting } = await import('../server/combo-write.js');
 const { validKey, noteOff } = await import('../server/combo-notes.js');
@@ -18,8 +18,8 @@ const { appSets, appCards } = await import('../server/combo-store.js');
 
 const requests = [];
 const answer = { phrases: ['One', 'Two', 'Three'], reading: ['First (8).', 'Second (18/9).', 'Third (17/8).', 'All of them (8, 18/9, 17/8).'], share: { title: 'What They Share', text: 'Force (8, 18/9, 17/8).' }, course: { about: '', text: '' }, best: 'Best (8).', worst: 'Worst (17/8).', made: '', primary: 'a', order: ['c', 'a'] };
-useClientFactory(() => ({ messages: { create: async (params) => { requests.push(params); return { content: [{ type: 'text', text: JSON.stringify(answer) }], stop_reason: 'end_turn', usage: { input_tokens: 4000, output_tokens: 3000, cache_read_input_tokens: 15000 } }; } } }));
-setAiSettings({ key: 'sk-ant-test-0000000000000000', cap: 8 });
+useGeminiFetch(async (url, body) => { requests.push(body); return { status: 200, json: { choices: [{ finish_reason: 'stop', message: { content: JSON.stringify(answer) } }], usage: { prompt_tokens: 23000, completion_tokens: 600, total_tokens: 32000 } } }; });
+setAiSettings({ key: 'sk-ant-test-0000000000000000', kie_key: 'kie-test-key-0000000000', cap: 8 });
 
 const DAY = { chart: 'essence', position: 'day', sum: 8 }, FIRST = { chart: 'name', position: 'first', sum: 18 }, PUBLIC = { chart: 'name', position: 'upperLeft', sum: 17 };
 
@@ -57,14 +57,17 @@ test('three numbers: one set card, written once, kept, booked as Combination Car
   assert.ok(cardEstimate(key) > cardEstimate('essence.day=8|name.first=18'), 'a set costs a little more than a pair');
   const before = openPicks([DAY, FIRST, PUBLIC]);
   assert.equal(before.paid, null); assert.equal(before.chat, null);
-  const writing = writeCard(key, { label: 'Day 8 + First Name 18/9 + Public Aura 17/8' });
+  assert.equal(before.effort, 'high', 'the picker starts on the Settings level');
+  assert.ok(before.usdBy.low < before.usdBy.high, 'a lower thinking level is priced lower');
+  const writing = writeCard(key, { label: 'Day 8 + First Name 18/9 + Public Aura 17/8', effort: 'medium' });
   assert.equal(cardsWriting(), 1, 'the deploy waits while a paid card is being written');
   const card = await writing;
   assert.equal(cardsWriting(), 0);
   const p = requests.at(-1);
-  assert.equal(p.output_config.effort, 'medium');
-  assert.ok(p.output_config.format.schema.required.includes('order'));
-  assert.match(p.system[0].text, /THE PLAYBOOK/);
+  assert.equal(p.reasoning_effort, 'medium', 'the level picked on the screen wins for this card');
+  assert.equal(card.effort, 'medium');
+  assert.ok(p.response_format.json_schema.schema.required.includes('order'));
+  assert.match(p.messages[0].content, /THE PLAYBOOK/);
   assert.deepEqual(card.spots.map((s) => s.spot), ['name.upperLeft', 'essence.day', 'name.first'], 'the model\'s order first, a letter it left out after');
   assert.equal(card.by, 'app'); assert.ok(card.usd > 0); assert.equal(card.a, undefined);
   const n = requests.length;

@@ -874,6 +874,22 @@ span.ns-pill { display: inline-flex; align-items: center; background: none; padd
 .ns-it small { display: block; font-size: 13px; line-height: 1.35; color: var(--muted); margin-top: 1px; }
 .ns-tag { flex: none; font-size: 12px; font-weight: 600; color: var(--muted); background: var(--panel2); border-radius: 8px; padding: 4px 8px; }
 .ns-conn { display: flex; flex-direction: column; gap: 10px; }
+/* The number screen as ONE page (owner's design 2026-12-05, .brain/mockups/number-screen-4.html). */
+.mpop .ns-body > .ns-says { margin-top: -6px; font-size: 13.5px; color: var(--muted); }
+.ns-cardh { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; padding: 12px 14px 2px; font-size: 12px; letter-spacing: .08em; text-transform: uppercase; font-weight: 800; color: var(--muted); }
+.ns-cardh.pair { color: var(--p-pair); }
+.ns-ai { letter-spacing: 0; text-transform: none; font-weight: 700; font-size: 12px; color: var(--muted); background: var(--panel2); border-radius: 6px; padding: 2px 7px; }
+.ns-cardp { padding: 6px 14px 4px; color: var(--muted); font-size: 15px; line-height: 1.45; }
+.ns-card .nc-write { padding: 8px 14px 14px; }
+.ns-pairc { --pc: var(--p-pair); }
+.ns-pairc .ns-words .mblk { padding: 2px 14px 4px; }
+.ns-pairc .mfoot { padding: 4px 14px 12px; }
+.ns-gintro { padding: 6px 14px 14px; }
+/* the bold opening words of a point (owner 2026-12-05, pick B: "hard to make out when you're scrolling"): heavier,
+   a little bigger and full-strength ink, in every look */
+.mpop .mpt-x b { font-weight: 800; font-size: 1.07em; color: var(--text); }
+/* In Balance / Out of Balance stays in reach while a long list scrolls under it */
+.nsub .ns-seg { position: sticky; top: 64px; z-index: 2; box-shadow: 0 0 0 6px var(--bg); }
 .ns-gname { padding: 12px 14px 2px; }
 .ns-gname b { display: block; font-size: 18px; line-height: 1.25; }
 .ns-gname small { display: block; font-size: 14px; color: var(--muted); font-style: italic; }
@@ -1390,6 +1406,8 @@ span.ns-pill { display: inline-flex; align-items: center; background: none; padd
 .pk-radd { flex: none; color: var(--blue); font-weight: 600; font-size: 14px; }
 .pk-row.on .pk-radd { color: var(--green); }
 body.picking .vhl { display: none; }
+body.picking .viewer .vstage { bottom: var(--pk-h, 0px); }
+body.picking { padding-bottom: var(--pk-h, 0px); }
 
 /* ---------- Looks (owner 2026-11-23, to match the new icon) ----------
    html[data-style] is set by applyTheme in app.js (and index.html before the first paint): classic = the look before,
