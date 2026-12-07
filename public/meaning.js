@@ -235,7 +235,10 @@
         h('div', { class: 'nc-head' }, ...(c.spots || [c.a, c.b]).flatMap((x, i) => (i ? [h('span', { class: 'nc-plus' }, '+'), chip(x)] : [chip(x)])), tag),
         h('div', { class: 'nc-phr' }, h('span', { class: 'main' }, c.phrases[0]), c.phrases.length > 1 ? h('span', { class: 'alt' }, c.phrases.slice(1).join(' · ')) : null),
         // v1.1 (owner 2026-11-30): The Reading, plain paragraphs, in place of By Position and My Reasoning
-        c.reading && c.reading.length ? ncPart('The Reading', h('div', { class: 'nc-read' }, ...c.reading.map((t) => h('p', {}, ...withNums(t))))) : null,
+        // written as bullet points or short bits (owner 2026-12-07, the picked-numbers Write It): one point a line
+        c.reading && c.reading.length ? ncPart('The Reading', c.layout === 'bullets' || c.layout === 'bits'
+          ? h('div', { class: `mblk mpts nc-pts nc-${c.layout}` }, ...c.reading.map((t) => h('div', { class: 'mpt' }, h('i', { class: 'mdot', 'aria-hidden': 'true' }), h('div', { class: 'mpt-x' }, ...withNums(t)))))
+          : h('div', { class: 'nc-read' }, ...c.reading.map((t) => h('p', {}, ...withNums(t))))) : null,
         !(c.reading && c.reading.length) && c.position ? ncPart('By Position', h('p', {}, ...withNums(c.position))) : null,
         c.share ? ncPart(c.share.title, h('p', {}, ...withNums(c.share.text))) : null,
         c.course ? ncPart('What the Course Says', h('div', { class: 'nc-quote' }, c.course.about ? h('small', {}, `Of ${c.course.about}:`) : null, h('div', {}, ...withNums(c.course.text)))) : null,
@@ -478,7 +481,7 @@
       try { inputs = svg && svg.getAttribute('data-inputs') ? JSON.parse(svg.getAttribute('data-inputs')) : null; } catch { inputs = null; }
       return { chart, position, sum: Number(el.getAttribute('data-num')), pair, rel, n: Number(el.getAttribute('data-n')) || 0, at: el.getAttribute('data-at') || null, inputs };
     };
-    return { open, fromEl, openDoc, comboCard, subScreen, askPanel };
+    return { open, fromEl, openDoc, comboCard, subScreen, askPanel, wordsBody };
   }
   root.Meaning = { install };
 })(window);

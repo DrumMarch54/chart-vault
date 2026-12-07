@@ -23,7 +23,7 @@ Who they are: `.brain/USER.md`. Why a rule exists: grep `.brain/HISTORY.md`.
 - Status screen and `GET /api/deploy-guard` say whether the installed copy is
   `current` / `stale` / `missing` and when it last ran.
 - Live at https://charts.tiktok-automation.com (Cloudflare Tunnel → 127.0.0.1:8090).
-  Down = Cloudflare 502. See SETUP.md. No GitHub Actions. Outside calls: the AI (server/ai.js), Wikidata (free) and Commons photos (server/photos.js, free).
+  Down = Cloudflare 502. See SETUP.md. No GitHub Actions. Outside calls: the AI (server/ai.js), Wikidata (free), Commons photos (server/photos.js, free) and the phone's push service (server/push.js, free).
 - A reply that changed code ends with `Build: <short commit>`; the phone shows
   "Updated to build <commit>, tap to reload" within 15 s of the deploy.
 
@@ -109,6 +109,9 @@ Who they are: `.brain/USER.md`. Why a rule exists: grep `.brain/HISTORY.md`.
   `data/ai.json`, every call recorded and in the snapshot, `canSpend` refuses at the cap. No other
   outside or paid call anywhere. No user accounts; one shared password (WEB_TOKEN).
   No WEB_TOKEN = nobody gets in (503), never everyone. Sign-in link: `/?t=<password>`.
+- Phone notification when a paid call is done (owner 2026-12-07; `server/push.js`, the video app's shape): every paid call
+  passes `working` in ai.js; a stretch of 8 s or more is told once when it goes quiet; the phone asks on Settings -> Notify Me
+  When the AI Is Done; not shown while the app is on screen (sw.js). data/push.json holds the key pair: deleting it unsubscribes every phone.
 - Runtime files (data/, backups/, .env, the real UserTag.backup) stay out of git.
   `test/repo.test.js` fails if a file is both ignored and tracked.
 - A course book's passage says its book and page (`<!-- page N -->` marks in knowledge/raw,

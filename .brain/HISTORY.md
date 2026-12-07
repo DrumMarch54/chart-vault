@@ -1232,3 +1232,17 @@ an unknown key matches nothing without an error. Nothing was stored, so backing 
 Fix: questions kept in `asks` and answered in the background, Past Questions, Ask Again; `resolveSpot` refuses unknown
 keys; the last turn must answer; a `what_they_share` tool for "theme" questions; a tall growing question box.
 The real answers the owner saw were never stored, so the exact error text is not known.
+
+## 2026-12-07 Picked numbers: the course on the pair, one diamond button, length and layout; a phone notification
+Owner: press and hold two numbers (day 11, first name 15) and "it should pop up what information you have from the source
+material about that combination ... Yes, I understand it's for the mind center, but it will be useful. The combination
+document is really useful in general". The tray's diamond recommendations and the Add a Diamond list ("a long list of
+shit I'll never use") were to go; only when the two picked numbers "could actually be a diamond" offer that one. The Write
+box should also take a length ("short ... medium or a large") and a layout ("bits or bullet points"); the owner thought a
+prompt box was already there (it was not: only the thinking level). Built: server/pair-course.js (Main Combo Guide family
+section by place + other files + the numbers made side by side), the tray's single "Add the Diamond" button, Length /
+Layout / Anything to add on Write It, "Write It Another Way" on a written card (the earlier card kept under `earlier`).
+Same message: "whenever I run a paid API call, I sometimes switch over to a different app because it takes a minute. So I
+would like a notification on my phone whenever it's done". Built as Web Push, copied from the video app (web/push.py):
+server/push.js, the hook `working` in ai.js, Settings -> Notify Me When the AI Is Done. New dependency: web-push.
+Not verified from the chat: a real notification on the owner's phone (needs the owner's tap to allow it).

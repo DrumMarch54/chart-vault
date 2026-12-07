@@ -55,7 +55,7 @@
     'grid.size': 'Chart size on the grid (− / +)', 'similar.size': 'Chart size on Similar Charts (− / +)', 'duplicates.size': 'Chart size on Possible Duplicates (− / +)',
     'viewer.similar': 'Similar Charts from a chart', 'viewer.quick': 'Open a chart in the Quick Chart', 'viewer.google': 'Search Google from a chart', 'viewer.more': 'Chart sheet: More', 'viewer.person_chart': 'Chart sheet: open another chart of the person', 'viewer.tab_overview': 'Chart sheet: Overview tab', 'viewer.tab_insights': 'Chart sheet: Insights tab', 'viewer.tab_ai': 'Chart sheet: Ask AI tab', 'screen.group': 'What This Group Shares', 'grid.group': 'Tag results → What This Group Shares', 'group.open_search': 'What This Group Shares: open a find', 'group.open_chart': 'What This Group Shares: open a chart', 'group.show_weak': 'What This Group Shares: show the weaker finds', 'screen.similar': 'Similar Charts', 'similar.by': 'Similar Charts: rank by one chart', 'similar.compare': 'Similar Charts → Compare',
     'viewer.delete': 'Delete a chart from the chart page', 'duplicates.delete': 'Delete a chart from Possible Duplicates', 'duplicates.keep': 'Keep a duplicate group', 'deleted.restore': 'Put a deleted chart back',
-    'screen.duplicates': 'Possible Duplicates', 'screen.deleted': 'Deleted Charts', 'search.position': 'Search box → a position', 'search.name': 'Search box → a name', 'search.kind': 'Search box → a whole kind of person',
+    'screen.notify': 'Notify Me When the AI Is Done', 'notify.on': 'Turn on notifications', 'notify.off': 'Turn off notifications', 'notify.test': 'Send a test notification', 'screen.duplicates': 'Possible Duplicates', 'screen.deleted': 'Deleted Charts', 'search.position': 'Search box → a position', 'search.name': 'Search box → a name', 'search.kind': 'Search box → a whole kind of person',
     'viewer.meaning': 'Tap a number on a chart for its meaning', 'quick.meaning': 'Tap a number on the Quick Chart for its meaning', 'meaning.diamond': 'Meaning → open a diamond (The Diamonds)', 'meaning.other_vibration': 'Meaning → open the other number in the same center', 'meaning.combo_off': 'Meaning → This Is Off on a combination card', 'meaning.combo_write': 'Meaning → Write the Reading (a paid combination reading)', 'meaning.show_charts': 'Meaning → show the charts with that number there', 'meaning.course_words': 'Meaning → open the full course words', 'meaning.number_guide': 'Meaning → the number in general (your guide)', 'meaning.open_doc': 'Meaning → Open the Document', 'meaning.ask': 'Meaning → Ask About This (paid)',
   };
   const count = (name) => { try { fetch('/api/usage', { method: 'POST', credentials: 'same-origin', keepalive: true, headers: { 'content-type': 'application/json' }, body: JSON.stringify({ name }) }).catch(() => {}); } catch { /* counting never breaks a tap */ } };
@@ -1513,6 +1513,7 @@
     ['Upload Screenshots', '#/upload', 'add pictures, missing files, photos from the phone'],
     ['Import Tags', '#/import', 'UserTag.backup, Smart Switch, gallery tags, tag file'],
     ['My Chart (your own name and birth date)', '#/mychart', 'me, my own chart, my name, my birthday, year rows'],
+    ['Notify Me When the AI Is Done', '#/notify', 'notification, notifications, alert, phone, push, ping, buzz, done, finished, paid call, switch apps'],
     ['AI Reading (key and monthly cap)', '#/ai', 'AI key, spend, cost, money, cap, readings, ask the vault, model'],
     ['Status and backup', '#/status', 'backup, back up now, updates, build, version, missing files, recompute, what you use most, usage, space, server'],
     ['Archetype Pics', '#/?kind=archetype', 'pictures for a number, archetype images'],
@@ -1675,6 +1676,52 @@
   };
 
   // ---------- deleted charts ----------
+  // Notify Me When the AI Is Done (owner 2026-12-07; server/push.js): this phone asks for a notification when a paid
+  // AI call finishes while the app is not on the screen. One switch, a test that waits 5 seconds, and what the last
+  // one sent came to. An iPhone only gets them from the app on the Home Screen: said here, not found out.
+  routes.notify = async function notifyView() {
+    const $body = h('div', { class: 'stack' }, h('p', { class: 'muted' }, 'Checking this phone…'));
+    render(h('div', { class: 'screen stack' }, pageTop('Notify Me When the AI Is Done'), $body));
+    const can = 'serviceWorker' in navigator && 'PushManager' in window && 'Notification' in window;
+    const bytes = (b64) => Uint8Array.from(atob(b64.replace(/-/g, '+').replace(/_/g, '/') + '==='.slice((b64.length + 3) % 4)), (c) => c.charCodeAt(0));
+    const post = (url, body) => api(url, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(body || {}) });
+    const draw = async (said = '') => {
+      if (!can) return fill($body, h('div', { class: 'card stack' }, h('b', {}, 'This Browser Cannot Get Notifications'), h('p', { class: 'muted' }, 'On an iPhone, add Chart Vault to the Home Screen first (Share, then Add to Home Screen) and open it from there.')));
+      let st, reg, sub;
+      try { st = await api('/api/push'); reg = await navigator.serviceWorker.ready; sub = await reg.pushManager.getSubscription(); }
+      catch (err) { return fill($body, h('p', { class: 'err' }, err.message)); }
+      const on = !!sub && Notification.permission === 'granted';
+      const blocked = Notification.permission === 'denied';
+      const $said = h('div', { class: 'muted small' }, said);
+      const $switch = h('button', { type: 'button', class: `btn btn-block ${on ? '' : 'btn-primary'}`, disabled: blocked }, on ? 'Turn Off on This Phone' : 'Turn On Notifications');
+      $switch.onclick = async () => {
+        $switch.disabled = true;
+        try {
+          if (on) { await post('/api/push/unsubscribe', { endpoint: sub.endpoint }); await sub.unsubscribe(); count('notify.off'); return draw('Turned off on this phone.'); }
+          if ((await Notification.requestPermission()) !== 'granted') return draw('The phone did not allow it.');
+          const fresh = await reg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: bytes(st.publicKey) });
+          await post('/api/push/subscribe', { subscription: fresh.toJSON() });
+          count('notify.on'); draw('Turned on. Try the test below.');
+        } catch (err) { draw(err.message); }
+      };
+      const $test = h('button', { type: 'button', class: 'btn btn-block', disabled: !on }, 'Send a Test in 5 Seconds');
+      $test.onclick = async () => {
+        $test.disabled = true;
+        try { await post('/api/push/test'); count('notify.test'); $said.textContent = 'Sent. Switch to another app now: it arrives in 5 seconds.'; }
+        catch (err) { $said.textContent = err.message; }
+        setTimeout(() => { $test.disabled = false; }, 6000);
+      };
+      const last = st.last ? `Last one sent ${new Date(st.last.at).toLocaleString()}: reached ${st.last.sent} phone${st.last.sent === 1 ? '' : 's'}${st.last.failed ? `, failed on ${st.last.failed}${st.last.error ? ` (${st.last.error})` : ''}` : ''}.` : 'None sent yet.';
+      fill($body,
+        h('div', { class: 'card stack' }, h('div', { class: 'row', style: 'justify-content:space-between' }, h('b', {}, on ? 'On for This Phone' : 'Off for This Phone'), h('span', { class: 'muted small' }, `${st.devices} phone${st.devices === 1 ? '' : 's'} on`)),
+          h('p', { class: 'muted', style: 'margin:0' }, 'When a paid AI call takes more than a few seconds and you have left the app, the phone gets a notification the moment it is done. Tap it to come back. Free.'),
+          blocked ? h('p', { class: 'err', style: 'margin:0' }, 'Notifications are blocked for Chart Vault in the phone\'s settings. Allow them there, then come back.') : null,
+          $switch, $test, $said),
+        h('p', { class: 'muted small' }, last));
+    };
+    draw();
+  };
+
   routes.deleted = async function deletedView() {
     const $list = h('div', { class: 'stack' }, h('p', { class: 'muted' }, 'Looking…'));
     render(h('div', { class: 'screen stack' }, pageTop('Deleted Charts'),
@@ -2620,7 +2667,7 @@
   positionUi = window.PositionMap ? window.PositionMap.install({ routes, h, sv, fill, api, toast, count, go, swap, render, pageTop, fmtN, numeroscopeSvg, loadCatalog, catalog: () => catalog, numLabel, condsOf, condsQuery, positionHash, leaveFlow, afterOverlayClosed, showPositionResults, takePositionReturn, overlay: trackOverlay, overlayGone: untrackOverlay }) : null;
   if (positionUi) Object.assign(USAGE_LABELS, positionUi.USAGE_LABELS);
   meaningUi = window.Meaning ? window.Meaning.install({ h, fill, api, count, go, positionHash, overlay: trackOverlay, overlayGone: untrackOverlay }) : null;
-  picksUi = window.Picks && meaningUi ? window.Picks.install({ h, sv, api, count, toast, comboCard: meaningUi.comboCard, subScreen: meaningUi.subScreen, askPanel: meaningUi.askPanel }) : null;
+  picksUi = window.Picks && meaningUi ? window.Picks.install({ h, sv, api, count, toast, comboCard: meaningUi.comboCard, subScreen: meaningUi.subScreen, askPanel: meaningUi.askPanel, wordsBody: meaningUi.wordsBody, openDoc: meaningUi.openDoc }) : null;
   if (picksUi) Object.assign(USAGE_LABELS, picksUi.USAGE_LABELS);
 
   // ---------- start ----------

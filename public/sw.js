@@ -35,3 +35,23 @@ self.addEventListener('fetch', (e) => {
   // Everything else (the sign-in link, the banner's fresh fetch): network first, cached copy only offline.
   e.respondWith(network(e.request).catch(() => caches.match(e.request).then((hit) => hit || caches.match('/'))));
 });
+
+// A notification when a paid AI call is done (server/push.js, owner 2026-12-07: "I sometimes switch over to a different
+// app because it takes a minute"). Not shown while the app is on the screen: the answer is already there.
+// waitUntil is not optional: without it the worker can be shut down before the notification shows.
+self.addEventListener('push', (e) => {
+  let d = {};
+  try { d = e.data ? e.data.json() : {}; } catch { d = { body: e.data ? e.data.text() : '' }; }
+  e.waitUntil(self.clients.matchAll({ type: 'window', includeUncontrolled: true }).then((wins) => {
+    if (d.tag !== 'test' && wins.some((w) => w.visibilityState === 'visible' && w.focused)) return null;
+    return self.registration.showNotification(d.title || 'Chart Vault', { body: d.body || '', icon: '/icons/icon-192.png', badge: '/icons/icon-192.png', tag: 'chart-vault-' + (d.tag || 'ai'), renotify: true });
+  }));
+});
+// A tap brings the open app back to the front (never a second window), or opens it.
+self.addEventListener('notificationclick', (e) => {
+  e.notification.close();
+  e.waitUntil(self.clients.matchAll({ type: 'window', includeUncontrolled: true }).then((wins) => {
+    const w = wins.find((x) => 'focus' in x);
+    return w ? w.focus() : self.clients.openWindow('/');
+  }));
+});
