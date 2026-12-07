@@ -156,6 +156,38 @@ export async function writeCard(key, opts = {}) {
   WRITING++;
   try { return await (isSet(key) ? writeSet(key, opts) : write(key, opts)); } finally { WRITING--; }
 }
+// A card takes 30 s to 5 min (KIE down → Google after it). Cloudflare cuts any request at 100 s and the phone then shows
+// "Failed to fetch" while the card is still being written and paid for (owner 2026-12-07). So the writing is a JOB the
+// request only starts: one per key (a second tap joins it, never pays twice), the screen asks how it is going.
+const JOBS = new Map(); // key -> { promise, card, error, ended }
+export function startCard(key, opts = {}) {
+  const was = JOBS.get(key);
+  if (was && !was.ended) return was;
+  const job = { promise: null, card: null, error: '', ended: 0 };
+  job.promise = writeCard(key, opts).then((card) => { job.card = card; return card; },
+    (err) => { job.error = err instanceof AiError ? err.message : 'The card could not be written. Nothing more was charged; try again.'; if (!(err instanceof AiError)) console.error('card job', err); return null; })
+    .finally(() => { job.ended = Date.now(); setTimeout(() => { if (JOBS.get(key) === job) JOBS.delete(key); }, 30 * 60_000).unref?.(); });
+  JOBS.set(key, job);
+  return job;
+}
+// { card } written · { writing: true } still going · { error } the last try failed · null never started
+export function cardJob(key) {
+  const done = writtenFor(key);
+  if (done) return { card: done };
+  const job = JOBS.get(key);
+  if (!job) return null;
+  if (!job.ended) return { writing: true };
+  return job.card ? { card: job.card } : { error: job.error };
+}
+// Start (or join) the job and wait up to `ms` for it; past that the answer is { writing: true } and the screen polls.
+export async function writeOrWait(key, opts = {}, ms = 45_000) {
+  if (!validKey(key)) throw new AiError('That pair is not one the app knows.');
+  const job = startCard(key, opts);
+  let t;
+  await Promise.race([job.promise, new Promise((r) => { t = setTimeout(r, ms); })]);
+  clearTimeout(t);
+  return cardJob(key) || { writing: true };
+}
 async function ask(key, user, schema, label, level = '') {
   const { text, finish, usd, seconds, model, via, effort } = await callGemini('card', { system: system(), user, schema },
     { estimateUsd: cardEstimate(key, level), what: `combo card ${label || key}`, effort: level });

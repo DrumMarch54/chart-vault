@@ -144,7 +144,14 @@
           count('picks.write');
           $btn.disabled = true; $btn.textContent = 'Writing… about a minute';
           try {
-            const w = await api('/api/picks/write', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ key: r.key, label: r.label, effort: $effort.value }) });
+            let w = await api('/api/picks/write', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ key: r.key, label: r.label, effort: $effort.value }) });
+            // a long write (KIE down, Google after it) answers "writing": ask how it goes every 5 s; a dropped line just asks again
+            for (let i = 0; w.writing && i < 120; i++) {
+              $btn.textContent = 'Still writing… it can take a few minutes';
+              await new Promise((ok) => setTimeout(ok, 5000));
+              try { w = await api('/api/picks/write?' + new URLSearchParams({ key: r.key })); } catch (err) { if (/Server error|Failed to fetch|NetworkError|Load failed/i.test(err.message)) continue; throw err; }
+            }
+            if (!w.card) throw new Error('Still not written after 10 minutes. Open it again later: it may be there.');
             r.paid = w.card; show();
           } catch (err) { $btn.disabled = false; $btn.textContent = `${title} · about ${price()}`; $note.textContent = err.message; $note.className = 'err small'; }
         };

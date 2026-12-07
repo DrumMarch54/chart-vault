@@ -12,7 +12,7 @@ process.env.BACKUP_DIR = path.join(tmp, 'backups');
 process.env.WEB_TOKEN = 'test-password';
 const { useGeminiFetch, setAiSettings, spendState } = await import('../server/ai.js');
 const { keyOf, validPickKey, openPicks, chartDiamonds, MAX_PICKS } = await import('../server/picks.js');
-const { writeCard, cardRequest, setRequest, cardEstimate, cardsWriting } = await import('../server/combo-write.js');
+const { writeCard, cardRequest, setRequest, cardEstimate, cardsWriting, writeOrWait, cardJob } = await import('../server/combo-write.js');
 const { validKey, noteOff } = await import('../server/combo-notes.js');
 const { appSets, appCards } = await import('../server/combo-store.js');
 
@@ -89,5 +89,22 @@ test('Add a Diamond: every diamond of the chart with the two numbers that make i
   assert.ok(d.every((x) => x.parts.length === 2 && x.sum > 0 && x.label));
   assert.ok(openPicks([{ chart: outer.chart, position: outer.position, sum: outer.sum }, { chart: 'name', position: 'publicDiamond', sum: 81 }]), 'two diamonds can be read together');
   assert.deepEqual(chartDiamonds({}), []);
+});
+test('a slow card (KIE down, then Google) answers "writing" before Cloudflare\'s 100 s cut; the screen asks again; two taps pay once', async () => {
+  const key = 'essence.day=8|name.first=18|name.upperLeft=13';
+  let release;
+  const gate = new Promise((r) => { release = r; });
+  useGeminiFetch(async (url, body) => { await gate; requests.push(body); return { status: 200, json: { choices: [{ finish_reason: 'stop', message: { content: JSON.stringify(answer) } }], usage: { prompt_tokens: 23000, completion_tokens: 600, total_tokens: 32000 } } }; });
+  const n = requests.length;
+  assert.equal(cardJob(key), null, 'not started');
+  assert.deepEqual(await writeOrWait(key, {}, 20), { writing: true }, 'the request comes back while the card is still being written');
+  assert.deepEqual(await writeOrWait(key, {}, 20), { writing: true }, 'a second tap joins the same job');
+  assert.deepEqual(cardJob(key), { writing: true });
+  assert.equal(cardsWriting(), 1, 'the deploy still waits for it');
+  release();
+  const done = await writeOrWait(key, {}, 2000);
+  assert.equal(done.card.phrases[0], 'One');
+  assert.equal(requests.length, n + 1, 'one paid call for two taps');
+  assert.equal(cardJob(key).card.phrases[0], 'One', 'the screen\'s next ask gets the card');
 });
 after(() => fs.rmSync(tmp, { recursive: true, force: true }));

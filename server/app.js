@@ -26,7 +26,7 @@ import { startResearch, moreResearch, checkDates, closeResearch, reopenResearch,
 import { factsFor } from './facts.js';
 import { meaningFor, countWith } from './meaning.js';
 import { noteWanted, noteOff, validKey } from './combo-notes.js';
-import { writeCard, cardEstimate, cardsWriting } from './combo-write.js';
+import { cardEstimate, cardsWriting, writeOrWait, cardJob } from './combo-write.js';
 import { openPicks, validPickKey, chartDiamonds, labeledCard } from './picks.js';
 import { paidCardFor } from './neighbors.js';
 import { findInDoc, docWindow, findNumberSection, findPhrase } from './doc.js';
@@ -317,8 +317,21 @@ export function createApp(db, { log = console.log } = {}) {
   });
   app.post('/api/combo/write', express.json({ limit: '4kb' }), async (req, res, next) => {
     const b = req.body || {};
-    try { const card = await writeCard(String(b.key || ''), { label: String(b.label || '').slice(0, 160) }); res.json({ card, spend: spendState() }); }
+    try { sendJob(res, await writeOrWait(String(b.key || ''), { label: String(b.label || '').slice(0, 160) })); }
     catch (err) { if (err instanceof AiError) return res.status(400).json({ error: err.message }); next(err); }
+  });
+  // How a card being written is going (the screen asks every few seconds after "writing": a card can take minutes)
+  const sendJob = (res, j, label = (c) => c) => {
+    res.setHeader('Cache-Control', 'no-store'); // "writing" now, the card a minute later
+    if (!j) return res.status(404).json({ error: 'That card is not being written. Tap Write It again.' });
+    if (j.error) return res.status(400).json({ error: j.error });
+    if (j.writing) return res.json({ writing: true });
+    res.json({ card: label(j.card), spend: spendState() });
+  };
+  app.get('/api/combo/write', (req, res) => {
+    const key = String(req.query.key || '');
+    if (!validKey(key)) return res.status(400).json({ error: 'That pair is not one the app knows.' });
+    sendJob(res, cardJob(key));
   });
   app.post('/api/combo/off', express.json({ limit: '8kb' }), (req, res) => {
     const b = req.body || {};
@@ -338,8 +351,13 @@ export function createApp(db, { log = console.log } = {}) {
   app.post('/api/picks/write', express.json({ limit: '8kb' }), async (req, res, next) => {
     const b = req.body || {}, key = String(b.key || '');
     if (!validPickKey(key)) return res.status(400).json({ error: 'Pick two to six numbers the app knows.' });
-    try { const card = await writeCard(key, { label: String(b.label || '').slice(0, 200), effort: EFFORTS.includes(b.effort) ? b.effort : '' }); res.json({ card: labeledCard(card), spend: spendState() }); }
+    try { sendJob(res, await writeOrWait(key, { label: String(b.label || '').slice(0, 200), effort: EFFORTS.includes(b.effort) ? b.effort : '' }), labeledCard); }
     catch (err) { if (err instanceof AiError) return res.status(400).json({ error: err.message }); next(err); }
+  });
+  app.get('/api/picks/write', (req, res) => {
+    const key = String(req.query.key || '');
+    if (!validPickKey(key)) return res.status(400).json({ error: 'Pick two to six numbers the app knows.' });
+    sendJob(res, cardJob(key), labeledCard);
   });
   // Ask About This Reading (server/combo-ask.js, owner 2026-12-05): a question under picked numbers' reading, with the
   // earlier questions on that screen so a follow-up knows what "it" is. Paid; not stored.
