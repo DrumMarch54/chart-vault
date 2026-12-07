@@ -63,6 +63,10 @@
   Long), Layout (Paragraphs / Bullet Points / Short Bits), Thinking level, and "Anything to add?" (`styleLines` in
   combo-write.js; Medium + Paragraphs + nothing typed = the request unchanged). A written card has "Write It Another Way":
   the new card takes its place, the one before is kept under `earlier` in the same data file (paid work is never lost).
+  VOICE + MORE LAYOUTS (owner 2026-12-07, picked from a list of ideas): Voice = Plain / Lofty / Blunt; NO Literal (owner:
+  "we've already got a section where the literal sections of the material ... are there"). Layout adds Do and Don't,
+  In Balance vs Out (two colored groups), Questions and Answers, A Day in Their Life (`LAYOUT_RULE` in combo-write.js;
+  each item keeps its lead word, `LAID` in meaning.js lays it out). Not built from that list: Focus, Written For, Extras.
   VERSIONS (owner 2026-12-07: "one as a long version and other as a short one is bullet points ... easily pull back up the
   paid API calls I did before"): the picked-numbers screen shows "N Versions You Paid For", a chip a version, newest first
   (`versions` from openPicks). Every card says How It Was Made (length, layout, thinking, the line the owner added).

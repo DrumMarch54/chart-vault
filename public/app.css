@@ -1460,6 +1460,11 @@ span.ns-pill { display: inline-flex; align-items: center; background: none; padd
 .pk-vers .chip { flex: none; white-space: nowrap; }
 .pk-vers .chip small { opacity: .7; font-weight: 400; }
 .nc-how b { color: var(--text); }
+.nc-two { display: flex; flex-direction: column; gap: 8px; }
+.nc-qa { display: flex; flex-direction: column; gap: 12px; padding: 0 2px; }
+.nc-qai b { display: block; margin-bottom: 4px; }
+.nc-qai p { margin: 0; line-height: 1.5; }
+.pk-opts + label { display: flex; flex-direction: column; gap: 4px; }
 .pk-again { padding: 0 2px; display: flex; flex-direction: column; gap: 8px; }
 .pk-again [hidden] { display: none; }
 .pk-again .nc-write { padding: 0; }

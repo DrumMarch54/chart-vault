@@ -128,6 +128,10 @@ test('two picked numbers: what the course says about the pair wherever it is wri
 test('length, layout and a line of the owner\'s own; written again another way, the card before is kept', async () => {
   assert.equal(styleLines({}), '', 'medium paragraphs: the request as it always was');
   assert.equal(styleLines({ length: 'huge', layout: 'poem' }), '', 'an unknown choice is the usual card');
+  assert.match(styleLines({ voice: 'lofty' }), /VOICE FOR THIS CARD: LOFTY/); assert.match(styleLines({ voice: 'blunt' }), /BLUNT/);
+  assert.equal(styleLines({ voice: 'literal' }), '', 'no Literal voice: the course words are already on the screen');
+  assert.match(styleLines({ layout: 'dodont' }), /"Do: " or "Don't: ".*6 to 8 items/); assert.match(styleLines({ layout: 'balance', length: 'short' }), /"In Balance: ".*4 or 5 items/);
+  assert.match(styleLines({ layout: 'qa' }), /"Q: /); assert.match(styleLines({ layout: 'day', length: 'long' }), /A DAY IN THEIR LIFE.*6 or 7 short paragraphs/);
   const key = keyOf([DAY, FIRST]);
   const first = await writeCard(key, { length: 'short', layout: 'bullets', note: 'focus on  money' });
   const u = requests.at(-1).messages[1].content;

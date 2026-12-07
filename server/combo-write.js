@@ -150,21 +150,38 @@ export function setRequest(key) {
 // or a medium or a large ... in bits or bullet points"): length, layout and a line of the owner's own. Medium +
 // paragraphs with no line = the card as it was always written (nothing is added to the request).
 export const LENGTHS = ['short', 'medium', 'long'];
-export const LAYOUTS = ['paragraphs', 'bullets', 'bits'];
+export const LAYOUTS = ['paragraphs', 'bullets', 'bits', 'dodont', 'balance', 'qa', 'day'];
+// The voice (owner 2026-12-07: "something more lofty"; no Literal: the course's own words are already on the screen above).
+export const VOICES = ['plain', 'lofty', 'blunt'];
+const VOICE = {
+  lofty: 'VOICE FOR THIS CARD: LOFTY. Elevated and soulful, the language of purpose, the soul\'s lesson and the higher path; images are welcome. Still every claim from the material, its number in brackets, and each sentence must still make sense on one read. This overrides the plain-talk wording rule for this card only.',
+  blunt: 'VOICE FOR THIS CARD: BLUNT. Straight and unsoftened, short sentences, say the hard part first and plainly, no cushioning words, no praise for its own sake. Still fair: in balance is said as plainly as out of balance. Every claim carries its number in brackets.',
+};
+// Layouts past the plain list (owner 2026-12-07): each item of "reading" keeps its own lead word so the screen can lay it out.
+const LAYOUT_RULE = {
+  dodont: (n) => `LAYOUT FOR THIS CARD: A DO / DON'T LIST, not paragraphs. Each item of "reading" starts with "Do: " or "Don't: " and is one plain sentence of advice for this person because of these numbers, its number in brackets. ${n} items, about half each, the Do items first.`,
+  balance: (n) => `LAYOUT FOR THIS CARD: IN BALANCE VS OUT OF BALANCE, not paragraphs. Each item of "reading" starts with "In Balance: " or "Out of Balance: " and is one plain sentence, its number in brackets. ${n} items, half each, in pairs: each In Balance item followed by its Out of Balance mirror.`,
+  qa: (n) => `LAYOUT FOR THIS CARD: QUESTIONS AND ANSWERS, not paragraphs. Each item of "reading" is "Q: <a question a person with these numbers would ask> A: <the answer in one to three plain sentences>", numbers in brackets in the answer. ${n} items.`,
+  day: (n) => `LAYOUT FOR THIS CARD: A DAY IN THEIR LIFE. THE READING is ${n} short paragraphs that follow this person through one ordinary day (morning, work, people, evening) and show where each number comes out, its number in brackets at each place. A story, not a list of traits.`,
+};
+const COUNT = { short: '4 or 5', medium: '6 to 8', long: '10 to 14' };
+const DAY_PARAS = { short: '2 or 3', medium: '4', long: '6 or 7' };
 const SHAPE = {
   paragraphs: { short: 'THE READING is 2 short paragraphs, about 60 words in all: the one thing the person does because both are there, nothing else. best and worst: one short sentence each.',
     long: 'THE READING is 6 to 8 paragraphs: go deeper than usual. After the usual read, add how it shows at work, in love and close relationships, and under stress, one paragraph each. best and worst: two or three sentences each.' },
   bullets: { short: '4 or 5', medium: '6 to 8', long: '10 to 14' },
   bits: { short: '5 or 6', medium: '8 to 10', long: '12 to 16' },
 };
-export function styleOf({ length = '', layout = '', note = '' } = {}) {
-  return { length: LENGTHS.includes(length) ? length : 'medium', layout: LAYOUTS.includes(layout) ? layout : 'paragraphs', note: String(note || '').replace(/\s+/g, ' ').trim().slice(0, 300) };
+export function styleOf({ length = '', layout = '', note = '', voice = '' } = {}) {
+  return { voice: VOICES.includes(voice) ? voice : 'plain', length: LENGTHS.includes(length) ? length : 'medium', layout: LAYOUTS.includes(layout) ? layout : 'paragraphs', note: String(note || '').replace(/\s+/g, ' ').trim().slice(0, 300) };
 }
 export function styleLines(opts) {
-  const { length, layout, note } = styleOf(opts);
+  const { length, layout, note, voice } = styleOf(opts);
   const out = [];
+  if (VOICE[voice]) out.push(VOICE[voice]);
   if (layout === 'bullets') out.push(`LAYOUT FOR THIS CARD: BULLET POINTS, not paragraphs. Each item of "reading" is ONE point: one plain sentence a stranger understands on one read, its number in brackets. ${SHAPE.bullets[length]} points, the most telling first. The rule against bullets in THE READING does not apply to this card.`);
   else if (layout === 'bits') out.push(`LAYOUT FOR THIS CARD: BITS, not paragraphs. Each item of "reading" is one short bit of 3 to 9 words, a phrase and not a sentence, its number in brackets. ${SHAPE.bits[length]} bits, the most telling first. The rule against bullets in THE READING does not apply to this card.`);
+  else if (LAYOUT_RULE[layout]) out.push(`${LAYOUT_RULE[layout](layout === 'day' ? DAY_PARAS[length] : COUNT[length])} The rule against bullets in THE READING does not apply to this card.`);
   else if (SHAPE.paragraphs[length]) out.push(`LENGTH FOR THIS CARD: ${SHAPE.paragraphs[length]}`);
   if (layout !== 'paragraphs' && length !== 'medium') out.push(`best and worst: ${length === 'short' ? 'one short sentence each' : 'two or three sentences each'}.`);
   if (note) out.push(`THE OWNER ADDS FOR THIS CARD (follow it where it does not break a rule above): ${note}`);
@@ -235,7 +252,7 @@ async function ask(key, user, schema, label, level = '', opts = {}) {
     ...(j.course && j.course.text ? { course: { about: j.course.about || '', text: j.course.text } } : {}),
     best: j.best, worst: j.worst, ...(j.made ? { made: j.made } : {}),
   };
-  const how = { ...(style.layout !== 'paragraphs' ? { layout: style.layout } : {}), ...(style.length !== 'medium' ? { length: style.length } : {}), ...(style.note ? { note: style.note } : {}) };
+  const how = { ...(style.voice !== 'plain' ? { voice: style.voice } : {}), ...(style.layout !== 'paragraphs' ? { layout: style.layout } : {}), ...(style.length !== 'medium' ? { length: style.length } : {}), ...(style.note ? { note: style.note } : {}) };
   return { j, body, stamp: { v: '1.1', by: 'app', model: model.label, via, effort, usd, seconds, written: new Date().toISOString().slice(0, 10), ...how } };
 }
 async function write(key, opts = {}) {

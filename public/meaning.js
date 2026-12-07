@@ -211,8 +211,20 @@
     // two chips, the phrases, By Position, What They Share / What Sets Them Apart, What the Course Says, My Reasoning
     // (separate points), At Its Best, At Its Worst, the number they make, and This Is Off. Every "(17/8)" stands out.
     const withNums = (t) => String(t).split(/(\([^()]*\d[^()]*\))/).filter((x) => x !== '').map((x) => (/^\(.*\d.*\)$/.test(x) ? h('span', { class: 'nc-n' }, x) : x));
-    const HOW = { short: 'Short', medium: 'Medium', long: 'Long', paragraphs: 'Paragraphs', bullets: 'Bullet Points', bits: 'Short Bits', low: 'Low', high: 'High', xhigh: 'Extra High' };
-    const howMade = (c) => [HOW[c.length || 'medium'], HOW[c.layout || 'paragraphs'], c.effort ? `${HOW[c.effort] || 'Medium'} Thinking` : null].filter(Boolean);
+    const HOW = { short: 'Short', medium: 'Medium', long: 'Long', paragraphs: 'Paragraphs', bullets: 'Bullet Points', bits: 'Short Bits', dodont: 'Do and Don\'t', balance: 'In Balance vs Out', qa: 'Questions and Answers', day: 'A Day in Their Life', plain: 'Plain', lofty: 'Lofty', blunt: 'Blunt', low: 'Low', high: 'High', xhigh: 'Extra High' };
+    // The layouts that carry a lead word on each item (owner 2026-12-07): Do / Don't and In Balance / Out of Balance as two
+    // colored groups, Questions and Answers as a question in bold over its answer. An item without its lead word is a plain point.
+    const ptRow = (t) => h('div', { class: 'mpt' }, h('i', { class: 'mdot', 'aria-hidden': 'true' }), h('div', { class: 'mpt-x' }, ...withNums(t)));
+    const twoGroups = (list, sides) => h('div', { class: 'nc-two' }, ...sides.map(([re, title, cls]) => {
+      const mine = list.filter((t) => re.test(t)).map((t) => t.replace(re, '').trim());
+      return mine.length ? h('div', { class: `mgrp ns-strip ${cls}` }, h('div', { class: 'mgrp-h' }, title), h('div', { class: 'mblk mpts' }, ...mine.map(ptRow))) : null;
+    }), ...list.filter((t) => !sides.some(([re]) => re.test(t))).map(ptRow));
+    const LAID = {
+      dodont: (list) => twoGroups(list, [[/^\s*do\s*:\s*/i, 'Do', 'ok'], [/^\s*don[’']?t\s*:\s*/i, 'Don\'t', 'err']]),
+      balance: (list) => twoGroups(list, [[/^\s*in balance\s*:\s*/i, 'In Balance', 'ok'], [/^\s*out of balance\s*:\s*/i, 'Out of Balance', 'err']]),
+      qa: (list) => h('div', { class: 'nc-qa' }, ...list.map((t) => { const m = /^\s*Q:\s*(.*?)\s*A:\s*([\s\S]*)$/.exec(t); return m ? h('div', { class: 'nc-qai' }, h('b', {}, ...withNums(m[1])), h('p', {}, ...withNums(m[2]))) : h('p', {}, ...withNums(t)); })),
+    };
+    const howMade = (c) => [HOW[c.length || 'medium'], HOW[c.layout || 'paragraphs'], c.voice ? `${HOW[c.voice]} Voice` : null, c.effort ? `${HOW[c.effort] || 'Medium'} Thinking` : null].filter(Boolean);
     const ncPart = (title, ...body) => h('div', { class: 'nc-part' }, h('div', { class: 'nc-pl' }, title), ...body.filter(Boolean));
     // Writing a paid card (owner 2026-12-07: "Failed to fetch" after leaving the app while it wrote). The tap only STARTS
     // the job on the server and comes straight back; the screen then asks how it is going every 3 s, and at once when
@@ -263,7 +275,7 @@
         h('div', { class: 'nc-phr' }, h('span', { class: 'main' }, c.phrases[0]), c.phrases.length > 1 ? h('span', { class: 'alt' }, c.phrases.slice(1).join(' · ')) : null),
         // v1.1 (owner 2026-11-30): The Reading, plain paragraphs, in place of By Position and My Reasoning
         // written as bullet points or short bits (owner 2026-12-07, the picked-numbers Write It): one point a line
-        c.reading && c.reading.length ? ncPart('The Reading', c.layout === 'bullets' || c.layout === 'bits'
+        c.reading && c.reading.length ? ncPart('The Reading', LAID[c.layout] ? LAID[c.layout](c.reading) : c.layout === 'bullets' || c.layout === 'bits'
           ? h('div', { class: `mblk mpts nc-pts nc-${c.layout}` }, ...c.reading.map((t) => h('div', { class: 'mpt' }, h('i', { class: 'mdot', 'aria-hidden': 'true' }), h('div', { class: 'mpt-x' }, ...withNums(t)))))
           : h('div', { class: 'nc-read' }, ...c.reading.map((t) => h('p', {}, ...withNums(t))))) : null,
         !(c.reading && c.reading.length) && c.position ? ncPart('By Position', h('p', {}, ...withNums(c.position))) : null,

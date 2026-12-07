@@ -164,7 +164,8 @@
         // Length, layout and a line of your own, for this one card (owner 2026-12-07: short, medium or long; bits or bullet points)
         const pick = (label, list, start) => { const $s = h('select', { class: 'pickbox', 'aria-label': label, onchange: () => count('picks.style') }, ...list.map(([v, l]) => h('option', { value: v }, l))); $s.value = start; return $s; };
         const $length = pick('Length', [['short', 'Short'], ['medium', 'Medium'], ['long', 'Long']], 'medium');
-        const $layout = pick('Layout', [['paragraphs', 'Paragraphs'], ['bullets', 'Bullet Points'], ['bits', 'Short Bits']], 'paragraphs');
+        const $layout = pick('Layout', [['paragraphs', 'Paragraphs'], ['bullets', 'Bullet Points'], ['bits', 'Short Bits'], ['dodont', 'Do and Don\'t'], ['balance', 'In Balance vs Out'], ['qa', 'Questions and Answers'], ['day', 'A Day in Their Life']], 'paragraphs');
+        const $voice = pick('Voice', [['plain', 'Plain'], ['lofty', 'Lofty'], ['blunt', 'Blunt']], 'plain');
         const $add = h('textarea', { class: 'maskq', rows: 2, maxlength: 300, placeholder: 'Anything to add? Like “focus on money” (optional)', 'aria-label': 'Anything to add' });
         const $btn = h('button', { type: 'button', class: 'btn btn-primary btn-block' }, `${title} · about ${price()}`);
         $effort.onchange = () => { count('picks.effort'); $btn.textContent = `${title} · about ${price()}`; };
@@ -173,17 +174,17 @@
           count(again ? 'picks.again' : 'picks.write');
           $btn.disabled = true; $btn.textContent = 'Writing… about a minute';
           try {
-            const w = await cardWrite('/api/picks/write', { key: r.key, label: r.label, effort: $effort.value, length: $length.value, layout: $layout.value, note: $add.value.trim(), again }, (sec, lost) => { $btn.textContent = cardWrite.waitWords(sec, lost); });
+            const w = await cardWrite('/api/picks/write', { key: r.key, label: r.label, effort: $effort.value, length: $length.value, layout: $layout.value, voice: $voice.value, note: $add.value.trim(), again }, (sec, lost) => { $btn.textContent = cardWrite.waitWords(sec, lost); });
             r.paid = w.card; r.versions = [w.card, ...(r.versions || [])]; shown = 0; show();
           } catch (err) { $btn.disabled = false; $btn.textContent = `${title} · about ${price()}`; $note.textContent = err.message; $note.className = 'err small'; }
         };
         const opt = (label, $s) => h('label', { class: 'nc-effort muted small' }, `${label} `, $s);
-        return h('div', { class: 'nc-write' }, h('div', { class: 'pk-opts' }, opt('Length', $length), opt('Layout', $layout), opt('Thinking level', $effort)), $add, $btn, $note);
+        return h('div', { class: 'nc-write' }, h('div', { class: 'pk-opts' }, opt('Length', $length), opt('Voice', $voice), opt('Thinking level', $effort)), opt('Layout', $layout), $add, $btn, $note);
       };
       // A written card can be written again another way (shorter, longer, as bullet points); the one before is kept on the server.
       const againBox = () => {
         const $box = h('div', { hidden: true }, writeBox('Write It Again', true));
-        return h('div', { class: 'pk-again' }, h('button', { type: 'button', class: 'btn btn-block', onclick: () => { $box.hidden = !$box.hidden; } }, 'Write Another Version (Length, Layout)'), $box);
+        return h('div', { class: 'pk-again' }, h('button', { type: 'button', class: 'btn btn-block', onclick: () => { $box.hidden = !$box.hidden; } }, 'Write Another Version'), $box);
       };
       show();
       // Ask About This Reading (owner 2026-12-05): questions and follow-ups about this reading, under it (server/combo-ask.js)
