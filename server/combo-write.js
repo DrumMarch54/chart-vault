@@ -140,11 +140,11 @@ export function setRequest(key) {
 }
 
 const isSet = (key) => key.split('|').length > 2;
-export function cardEstimate(key) {
+export function cardEstimate(key, effort = '') {
   const set = isSet(key);
   const { user } = set ? setRequest(key) : cardRequest(key);
   // measured 2026-12-05 on high: about 23k tokens in, 7-10k out (thinking included); priced at Google's rate, the dearer route
-  return Math.round((estimate('card', { inputChars: system().length * 1.25 + user.length, outputTokens: set ? 1000 + 1500 * (key.split('|').length - 2) : 1000 })) * 100) / 100;
+  return Math.round((estimate('card', { inputChars: system().length * 1.25 + user.length, outputTokens: set ? 1000 + 1500 * (key.split('|').length - 2) : 1000, effort })) * 100) / 100;
 }
 
 let WRITING = 0; // cards being written now: the deploy waits (a restart mid-call throws the paid work away)
@@ -156,9 +156,9 @@ export async function writeCard(key, opts = {}) {
   WRITING++;
   try { return await (isSet(key) ? writeSet(key, opts) : write(key, opts)); } finally { WRITING--; }
 }
-async function ask(key, user, schema, label) {
+async function ask(key, user, schema, label, level = '') {
   const { text, finish, usd, seconds, model, via, effort } = await callGemini('card', { system: system(), user, schema },
-    { estimateUsd: cardEstimate(key), what: `combo card ${label || key}` });
+    { estimateUsd: cardEstimate(key, level), what: `combo card ${label || key}`, effort: level });
   if (finish === 'content_filter') throw new AiError('The AI declined to write this card.');
   let j;
   try { j = JSON.parse(text.replace(/^```(?:json)?\s*|\s*```$/g, '')); } catch { throw new AiError(`The AI's answer could not be read (it was charged $${usd.toFixed(2)}). Try again.`); }
@@ -170,17 +170,17 @@ async function ask(key, user, schema, label) {
   };
   return { j, body, stamp: { v: '1.1', by: 'app', model: model.label, via, effort, usd, seconds, written: new Date().toISOString().slice(0, 10) } };
 }
-async function write(key, { label = '' } = {}) {
+async function write(key, { label = '', effort = '' } = {}) {
   const { a, b, user } = cardRequest(key);
-  const { j, body, stamp } = await ask(key, user, SCHEMA, label);
+  const { j, body, stamp } = await ask(key, user, SCHEMA, label, effort);
   const [first, second] = j.primary === 'b' ? [b, a] : [a, b];
   const card = { a: { spot: first.spot, sum: first.sum }, b: { spot: second.spot, sum: second.sum }, ...body, ...stamp };
   saveAppCard(key, card);
   return card;
 }
-async function writeSet(key, { label = '' } = {}) {
+async function writeSet(key, { label = '', effort = '' } = {}) {
   const { sides, user } = setRequest(key);
-  const { j, body, stamp } = await ask(key, user, SET_SCHEMA, label);
+  const { j, body, stamp } = await ask(key, user, SET_SCHEMA, label, effort);
   // the model's order, most dominant first; a letter it left out or said twice keeps its place at the end
   const order = [...new Set((j.order || []).map((l) => LETTERS.indexOf(l)).filter((i) => i >= 0 && i < sides.length))];
   for (let i = 0; i < sides.length; i++) if (!order.includes(i)) order.push(i);

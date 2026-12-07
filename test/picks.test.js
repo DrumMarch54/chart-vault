@@ -57,12 +57,15 @@ test('three numbers: one set card, written once, kept, booked as Combination Car
   assert.ok(cardEstimate(key) > cardEstimate('essence.day=8|name.first=18'), 'a set costs a little more than a pair');
   const before = openPicks([DAY, FIRST, PUBLIC]);
   assert.equal(before.paid, null); assert.equal(before.chat, null);
-  const writing = writeCard(key, { label: 'Day 8 + First Name 18/9 + Public Aura 17/8' });
+  assert.equal(before.effort, 'high', 'the picker starts on the Settings level');
+  assert.ok(before.usdBy.low < before.usdBy.high, 'a lower thinking level is priced lower');
+  const writing = writeCard(key, { label: 'Day 8 + First Name 18/9 + Public Aura 17/8', effort: 'medium' });
   assert.equal(cardsWriting(), 1, 'the deploy waits while a paid card is being written');
   const card = await writing;
   assert.equal(cardsWriting(), 0);
   const p = requests.at(-1);
-  assert.equal(p.reasoning_effort, 'high');
+  assert.equal(p.reasoning_effort, 'medium', 'the level picked on the screen wins for this card');
+  assert.equal(card.effort, 'medium');
   assert.ok(p.response_format.json_schema.schema.required.includes('order'));
   assert.match(p.messages[0].content, /THE PLAYBOOK/);
   assert.deepEqual(card.spots.map((s) => s.spot), ['name.upperLeft', 'essence.day', 'name.first'], 'the model\'s order first, a letter it left out after');

@@ -7,12 +7,13 @@
 // card (server/combo-write.js `writeCard`, paid, Claude Fable 5.2, kept in data/combo-sets.json). No call is made here.
 //
 //   keyOf([{ chart, position, sum }]) -> "essence.day=8|name.first=18|name.upperLeft=17" (sides sorted), or null
-//   openPicks(picks) -> { key, title, sides, chat, paid, usd } · chartDiamonds(inputs) -> every diamond of the chart
+//   openPicks(picks) -> { key, title, sides, chat, paid, usd, effort, usdBy } · chartDiamonds(inputs) -> every diamond of the chart
 import { POSITIONS, positionLabel, chartLabel, computeValues, normalizeInputs } from './positions.js';
 import { shortLabel } from './meaning.js';
 import { DIAMOND_PARTS } from './connections.js';
 import { chatCardFor } from './neighbors.js';
 import { parseKey, cardEstimate, writtenFor } from './combo-write.js';
+import { EFFORTS, aiSettings } from './ai.js';
 
 export const MAX_PICKS = 6;
 const SPOTS = new Set(POSITIONS.map((p) => `${p.chart}.${p.key}`));
@@ -48,7 +49,9 @@ export function openPicks(picks) {
   const sides = [...new Set(picks.map((p) => `${p.chart}.${p.position}=${Number(p.sum)}`))].map((id) => named(byId.get(id)));
   const paid = writtenFor(key);
   return { key, sides, title: sides.map((s) => s.text).join(' + '), label: sides.map((s) => `${s.short} ${s.text}`).join(' + '),
-    chat: sides.length === 2 ? labeled(chatCardFor(key)) : null, paid: labeled(paid), usd: paid ? 0 : cardEstimate(key) };
+    chat: sides.length === 2 ? labeled(chatCardFor(key)) : null, paid: labeled(paid), usd: paid ? 0 : cardEstimate(key),
+    // the thinking level the Write It button starts on (Settings') and its price at each level (owner 2026-12-07)
+    effort: aiSettings().gemini_effort, usdBy: paid ? null : Object.fromEntries(EFFORTS.map((e) => [e, cardEstimate(key, e)])) };
 }
 export const labeledCard = labeled;
 

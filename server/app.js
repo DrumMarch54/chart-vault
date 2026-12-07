@@ -18,7 +18,7 @@ import { linesFor, phrasesFor } from './archetypes.js';
 import { catalog, positionCounts, parseNumber, parseCondition, parseFixed, getInputs, setInputs, clearInputs, valuesFor, recomputeAll, inputStats, tagCheck, InputError } from './positions.js';
 import { COMMIT } from './build.js';
 import { paths } from './config.js';
-import { aiSettings, setAiSettings, spendState, pendingWarning, markWarningSeen, AiError, spendLog } from './ai.js';
+import { aiSettings, setAiSettings, spendState, pendingWarning, markWarningSeen, AiError, spendLog, EFFORTS } from './ai.js';
 import { readingFor, writeReading, answerQuestion, deleteReadings, readingEstimate, readingChoices } from './reading.js';
 import { askVault } from './ask.js';
 import { lookupPerson, vaultMatches, rememberLookup, storeLookup, pastLookups, pastLookup, deleteLookup } from './lookup.js';
@@ -338,7 +338,7 @@ export function createApp(db, { log = console.log } = {}) {
   app.post('/api/picks/write', express.json({ limit: '8kb' }), async (req, res, next) => {
     const b = req.body || {}, key = String(b.key || '');
     if (!validPickKey(key)) return res.status(400).json({ error: 'Pick two to six numbers the app knows.' });
-    try { const card = await writeCard(key, { label: String(b.label || '').slice(0, 200) }); res.json({ card: labeledCard(card), spend: spendState() }); }
+    try { const card = await writeCard(key, { label: String(b.label || '').slice(0, 200), effort: EFFORTS.includes(b.effort) ? b.effort : '' }); res.json({ card: labeledCard(card), spend: spendState() }); }
     catch (err) { if (err instanceof AiError) return res.status(400).json({ error: err.message }); next(err); }
   });
   // Ask About This Reading (server/combo-ask.js, owner 2026-12-05): a question under picked numbers' reading, with the

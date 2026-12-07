@@ -243,12 +243,13 @@ async function postJson(url, body, key) {
 // One card call: { system, user, schema } in, { text, finish, usd, seconds, model, via } out. Every attempt is recorded
 // (a KIE failure too, with its error word for word); only the answer that worked is paid and booked.
 // `schema` is optional: with it the answer is JSON in that shape, without it plain text.
-export async function callGemini(kind, { system, user, schema }, { estimateUsd = 0, what = '' } = {}) {
+export async function callGemini(kind, { system, user, schema }, { estimateUsd = 0, what = '', effort: pick = '' } = {}) {
   const m = MODELS[kind] || MODELS.card;
   const gate = canSpend(estimateUsd, { gemini: true });
   if (!gate.ok) throw new AiError(gate.reason);
   const o = load();
-  const effort = o.gemini_effort;
+  // a thinking level picked for this one call (owner 2026-12-07, the picked-numbers Write It) wins over Settings'
+  const effort = EFFORTS.includes(pick) ? pick : o.gemini_effort;
   const body = { model: m.id, stream: false, reasoning_effort: effort,
     ...(schema ? { response_format: { type: 'json_schema', json_schema: { name: 'answer', strict: true, schema } } } : {}),
     messages: [{ role: 'system', content: system }, { role: 'user', content: user }] };
@@ -294,9 +295,9 @@ export function textOf(message) {
 }
 
 // Rough price before a call, from character counts (about 4 characters per token).
-export function estimate(kind, { inputChars = 0, outputTokens = 1500, cachedChars = 0 } = {}) {
+export function estimate(kind, { inputChars = 0, outputTokens = 1500, cachedChars = 0, effort = '' } = {}) {
   const m = MODELS[kind] || MODELS.reading;
-  const think = m.provider === 'gemini' ? THINK_TOKENS[load().gemini_effort] || 0 : 0;
+  const think = m.provider === 'gemini' ? THINK_TOKENS[EFFORTS.includes(effort) ? effort : load().gemini_effort] || 0 : 0;
   return round(((inputChars / 4) * m.input + (cachedChars / 4) * m.cacheRead + (outputTokens + think) * m.output) / 1e6);
 }
 

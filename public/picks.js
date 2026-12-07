@@ -127,17 +127,23 @@
           writeBox(old ? 'Write It in the New Style' : 'Write It'), old].filter(Boolean));
       };
       const writeBox = (title) => {
-        const $btn = h('button', { type: 'button', class: 'btn btn-primary btn-block' }, `${title} · about ${cents(r.usd)}`);
+        // Thinking level for this one card (owner 2026-12-07: "default high, but what if I want it on medium or low"); starts on Settings'
+        const LEVELS = [['low', 'Low'], ['medium', 'Medium'], ['high', 'High'], ['xhigh', 'Extra High']];
+        const $effort = h('select', { class: 'pickbox', 'aria-label': 'Thinking level' }, ...LEVELS.map(([v, l]) => h('option', { value: v }, l)));
+        $effort.value = r.effort || 'high';
+        const price = () => cents((r.usdBy && r.usdBy[$effort.value]) || r.usd);
+        const $btn = h('button', { type: 'button', class: 'btn btn-primary btn-block' }, `${title} · about ${price()}`);
+        $effort.onchange = () => { count('picks.effort'); $btn.textContent = `${title} · about ${price()}`; };
         const $note = h('div', { class: 'muted small' }, 'Paid: written by the AI from the course and your corrections. About a minute.');
         $btn.onclick = async () => {
           count('picks.write');
           $btn.disabled = true; $btn.textContent = 'Writing… about a minute';
           try {
-            const w = await api('/api/picks/write', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ key: r.key, label: r.label }) });
+            const w = await api('/api/picks/write', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ key: r.key, label: r.label, effort: $effort.value }) });
             r.paid = w.card; show();
-          } catch (err) { $btn.disabled = false; $btn.textContent = `${title} · about ${cents(r.usd)}`; $note.textContent = err.message; $note.className = 'err small'; }
+          } catch (err) { $btn.disabled = false; $btn.textContent = `${title} · about ${price()}`; $note.textContent = err.message; $note.className = 'err small'; }
         };
-        return h('div', { class: 'nc-write' }, $btn, $note);
+        return h('div', { class: 'nc-write' }, h('label', { class: 'nc-effort muted small' }, 'Thinking level ', $effort), $btn, $note);
       };
       show();
       // Ask About This Reading (owner 2026-12-05): questions and follow-ups about this reading, under it (server/combo-ask.js)
@@ -166,7 +172,7 @@
       $el.addEventListener('contextmenu', (e) => { if (e.target.closest && e.target.closest('[data-pos]')) e.preventDefault(); });
     }
     root.addEventListener('hashchange', clear);
-    const USAGE_LABELS = { 'picks.hold': 'Press and hold a number (pick numbers)', 'picks.interpret': 'Interpret picked numbers', 'picks.write': 'Write It (picked numbers)', 'picks.offer': 'Add an offered diamond', 'picks.diamonds': 'Add a Diamond (list)', 'picks.ask': 'Ask About This Reading (picked numbers, paid)' };
+    const USAGE_LABELS = { 'picks.hold': 'Press and hold a number (pick numbers)', 'picks.interpret': 'Interpret picked numbers', 'picks.write': 'Write It (picked numbers)', 'picks.effort': 'Change thinking level (picked numbers)', 'picks.offer': 'Add an offered diamond', 'picks.diamonds': 'Add a Diamond (list)', 'picks.ask': 'Ask About This Reading (picked numbers, paid)' };
     return { hold, tap, active, clear, watch, USAGE_LABELS };
   }
   root.Picks = { install };
