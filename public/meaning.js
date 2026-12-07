@@ -250,7 +250,8 @@
       }
       return w;
     }
-    const waitWords = (s, lost) => (lost > 2 ? 'No signal… still trying' : s < 90 ? `Writing… ${s} s (about a minute)` : `Still writing… ${Math.floor(s / 60)} min ${s % 60} s`);
+    // past 2 min the first AI service is usually stuck and the backup takes over (owner 2026-12-07: "is it running up a bill?")
+    const waitWords = (s, lost) => (lost > 2 ? 'No signal… still trying' : s < 90 ? `Writing… ${s} s (about a minute)` : s < 150 ? `Still writing… ${Math.floor(s / 60)} min ${s % 60} s` : `${Math.floor(s / 60)} min ${s % 60} s: the first AI service is slow, the backup takes over. Only a finished reading is charged.`);
     function comboCard(c, key, pairName) {
       // one line a side, the number first (owner 2026-12-07: chips "stacked on top of each other instead of looking right")
       const chip = (x) => h('div', { class: 'nc-side' }, h('b', {}, x.text), h('span', {}, titleCase(x.short).replace(/ Main Vibration$/, '')));

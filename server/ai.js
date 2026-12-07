@@ -37,7 +37,10 @@ export const EFFORTS = ['low', 'medium', 'high', 'xhigh'];
 export const THINK_TOKENS = { low: 1000, medium: 4000, high: 9000, xhigh: 18000 };
 export const DEFAULT_EFFORT = 'high';
 export const GEMINI_ROUTES = [
-  { via: 'KIE', keyName: 'kie_key', url: 'https://api.kie.ai/gemini-4-neon-openai/v1/chat/completions', input: 1.2, output: 6 },
+  { via: 'KIE', keyName: 'kie_key', url: 'https://api.kie.ai/gemini-4-neon-openai/v1/chat/completions', input: 1.2, output: 6,
+    // KIE hangs instead of failing (2026-12-07: 300 s, no answer, then Google wrote it in 65 s): give up on it after 150 s.
+    // A card on high answers in 35-95 s when KIE works.
+    timeout: 150_000 },
   { via: 'Google', keyName: 'google_key', url: 'https://generativelanguage.googleapis.com/v1beta/openai/chat/completions', input: 3, output: 15 },
 ];
 // What a paid call was FOR, from its `what` label: the Settings screen's "Spent This Month on What" (owner 2026-11-27:
@@ -263,9 +266,9 @@ function screenMessage(err) {
 // Tests and the dev app hand in a fake here: (url, body, key) => ({ status, json }). The live app uses fetch.
 let geminiFetch = null;
 export function useGeminiFetch(fn) { geminiFetch = fn; }
-async function postJson(url, body, key) {
+async function postJson(url, body, key, ms = 300_000) {
   if (geminiFetch) return geminiFetch(url, body, key);
-  const r = await fetch(url, { method: 'POST', headers: { Authorization: `Bearer ${key}`, 'Content-Type': 'application/json' }, body: JSON.stringify(body), signal: AbortSignal.timeout(300_000) });
+  const r = await fetch(url, { method: 'POST', headers: { Authorization: `Bearer ${key}`, 'Content-Type': 'application/json' }, body: JSON.stringify(body), signal: AbortSignal.timeout(ms) });
   const text = await r.text();
   let json = null;
   try { json = JSON.parse(text); } catch { /* not JSON: the text is the error */ }
@@ -292,7 +295,7 @@ async function callGeminiNow(kind, { system, user, schema }, { estimateUsd = 0, 
     const t0 = Date.now();
     const entry = { at: new Date().toISOString(), model: `${m.id} via ${route.via}`, what, ok: false, status: null, seconds: 0, usd: 0, tokens: null, error: '' };
     try {
-      const r = await postJson(route.url, body, key);
+      const r = await postJson(route.url, body, key, route.timeout);
       entry.seconds = round((Date.now() - t0) / 1000);
       const j = r.json;
       // KIE answers HTTP 200 with { code: 500, msg } when its service is down
