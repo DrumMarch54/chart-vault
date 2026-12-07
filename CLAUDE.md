@@ -72,9 +72,7 @@ Who they are: `.brain/USER.md`. Why a rule exists: grep `.brain/HISTORY.md`.
   stays one tap away ("Screenshot" in the viewer's top bar) and is never deleted. Charts without a
   name and date still show the screenshot: Settings -> "Charts Still Showing the Screenshot"
   (`#/?drawn=0`). Emptied 2026-11-27 (owner deleted all 24; restorable in Deleted Charts). Remind only if it fills again.
-- **Open item (owner 2026-11-23): remind the owner to fix how the charts look in the new looks** (the white ground
-  "glaring" on Glass on Color; see-through grounds shown in https://claude.ai/artifact/8jxLVKyac8MUnCkfP1bt2w).
-  Owner 2026-11-23: leave the charts WHITE until then (a dark chart ground was wrong); the fix will be see-through.
+- Charts stay on WHITE in every look (owner 2026-12-07: dropped the see-through idea, "I decided against"); never remind about it.
 - A name typed as ONE word + a number ("Asmondgold 11", "6ix9ine 17", "N3on 0", "Google 13") is ON PURPOSE (owner 2026-11-25):
   the owner's way of studying one name with a birth date; 0 is another way. Never flag it as a typo or "fix" it.
 - Birth name vs known name (owner 2026-11-25, Freud: born Sigismund Schlomo): the birth-name chart stays; the known
