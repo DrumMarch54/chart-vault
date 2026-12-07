@@ -51,6 +51,9 @@
   Diamonds are not drawn: the tray offers ONLY the diamond two picked numbers make together ("Add the Diamond 28/1", both
   its parts picked; `chartDiamonds`, server/picks.js). No other recommendations and no list of every diamond (owner
   2026-12-07: "a long list of shit I'll never use"): never bring them back.
+  ANY two picked numbers make a diamond (owner 2026-12-07, same day: "if I just select a number and then any other number I
+  select I should be able to make a diamond out of it"): no chart diamond for the two = their digit sums side by side, both
+  ways round ("Add the Diamond 38/2" and "83/2"), the side `made.diamond` (`MADE` in picks.js; the model is told it was made by hand).
   TWO PICKED = THE COURSE ON THE PAIR FIRST (owner 2026-12-07: "pop up what information you have from the source material
   about that combination ... I understand it's for the mind center, but it will be useful"): `server/pair-course.js`, the
   Main Combo Guide's whole family section ("2 + 6 Combinations"), every place under its own heading, Open the Document;

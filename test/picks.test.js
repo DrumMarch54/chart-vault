@@ -142,4 +142,17 @@ test('length, layout and a line of the owner\'s own; written again another way, 
   assert.equal(earlierCards(key).length, 1); assert.equal(earlierCards(key)[0].layout, 'bullets', 'the card before is kept');
   assert.equal(openPicks([DAY, FIRST]).paid.length, 'long');
 });
+
+test('a diamond made by hand from any two picked numbers (owner 2026-12-07: mind center 12/3 + its sub vibration 8 = 38/2)', () => {
+  const picks = [{ chart: 'name', position: 'heart', sum: 12 }, { chart: 'name', position: 'heartExtra', sum: 8 }, { chart: 'made', position: 'diamond', sum: 38 }];
+  const r = openPicks(picks);
+  assert.equal(r.key, 'made.diamond=38|name.heart=12|name.heartExtra=8');
+  assert.ok(validPickKey(r.key)); assert.ok(validKey(r.key));
+  assert.deepEqual(r.sides.map((s) => `${s.short} ${s.text}`), ['Mind Center Main Vibration 12/3', 'Mind Center Extra Vibration 8', 'Diamond 38/2'].map((x, i) => (i < 2 ? r.sides[i].short + ' ' + r.sides[i].text : x)));
+  assert.equal(r.sides[2].chartLabel, 'Made by Hand');
+  const { user } = setRequest(r.key);
+  assert.match(user, /Diamond Made by Hand 38\/2/); assert.match(user, /made BY HAND from two of the picked numbers/);
+  assert.match(user, /\(a\) is \(b\) and \(c\) written side by side \(their digit sums\), a diamond the owner made by hand/);
+  assert.ok(cardEstimate(r.key) > 0);
+});
 after(() => fs.rmSync(tmp, { recursive: true, force: true }));

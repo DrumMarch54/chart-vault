@@ -17,7 +17,10 @@ import { EFFORTS, aiSettings } from './ai.js';
 import { pairCourse } from './pair-course.js';
 
 export const MAX_PICKS = 6;
-const SPOTS = new Set(POSITIONS.map((p) => `${p.chart}.${p.key}`));
+// "made.diamond" is a diamond the owner made by hand from ANY two picked numbers (owner 2026-12-07: "if I just select a
+// number and then any other number I select I should be able to make a diamond out of it"): their digit sums side by side.
+export const MADE = 'made.diamond';
+const SPOTS = new Set([...POSITIONS.map((p) => `${p.chart}.${p.key}`), MADE]);
 const ds = (n) => { n = Number(n); while (n > 9) n = String(n).split('').reduce((a, d) => a + Number(d), 0); return n; };
 const fmt = (n) => (n > 9 ? `${n}/${ds(n)}` : String(n));
 const title = (s) => String(s).replace(/(^|[\s(+])([a-z])/g, (m, pre, c) => pre + c.toUpperCase());
@@ -36,7 +39,7 @@ export function keyOf(picks) {
 export const validPickKey = (key) => typeof key === 'string' && keyOf(key.split('|').map((side) => { const [spot, sum] = side.split('='); const [chart, position] = String(spot).split('.'); return { chart, position, sum }; })) === key;
 
 // What the screen calls a side: "First Name" on the name chart and the essence, "Vocation Mind Center" elsewhere.
-const named = (x) => ({ spot: x.spot, sum: x.sum, text: fmt(x.sum), chartLabel: `${chartName(x.chart)} Chart`,
+const named = (x) => (x.spot === MADE ? { spot: x.spot, sum: x.sum, text: fmt(x.sum), chartLabel: 'Made by Hand', short: 'Diamond' } : { spot: x.spot, sum: x.sum, text: fmt(x.sum), chartLabel: `${chartName(x.chart)} Chart`,
   short: `${['name', 'essence'].includes(x.chart) ? '' : `${chartName(x.chart)} `}${title(shortLabel(x.chart, x.position))}` });
 const labeled = (card) => (!card ? null : card.spots ? { ...card, spots: card.spots.map((s) => named({ ...s, ...spotOf(s.spot) })) }
   : { ...card, a: named({ ...card.a, ...spotOf(card.a.spot) }), b: named({ ...card.b, ...spotOf(card.b.spot) }) });

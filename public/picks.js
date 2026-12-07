@@ -86,7 +86,18 @@
     const asPick = (d) => ({ chart: d.chart, position: d.position, n: d.n, sum: d.sum, text: d.text, label: d.label, chartLabel: d.chartLabel, parts: d.parts, drawn: false });
     const picked = (d) => picks.some((x) => idOf(x) === idOf(d));
     // the diamond two picked numbers make together (both its parts are picked): the only thing the tray offers
-    const offers = () => diamonds.filter((d) => !picked(d) && d.parts.every((part) => picks.some((p) => p.drawn && idOf(p) === idOf(part)))).slice(0, 3);
+    // ANY two picked numbers make a diamond (owner 2026-12-07: "if I just select a number and then any other number I
+    // select I should be able to make a diamond out of it"): the chart's own when it has one for the two, else their
+    // digit sums side by side, either way round ("38/2" and "83/2"), made by hand (server "made.diamond").
+    const dsum = (n) => { n = Number(n); while (n > 9) n = String(n).split('').reduce((a, c) => a + Number(c), 0); return n; };
+    const madeOf = (a, b) => { const sum = dsum(a.sum) * 10 + dsum(b.sum); return { chart: 'made', position: 'diamond', n: 0, sum, text: `${sum}/${dsum(sum)}`, label: 'Made by Hand', parts: [a, b] }; };
+    function offers() {
+      const own = diamonds.filter((d) => !picked(d) && d.parts.every((part) => picks.some((p) => p.drawn && idOf(p) === idOf(part)))).slice(0, 3);
+      const drawn = picks.filter((p) => p.drawn);
+      if (own.length || drawn.length !== 2 || picks.some((p) => !p.drawn)) return own;
+      const [a, b] = drawn, one = madeOf(a, b), two = madeOf(b, a);
+      return one.sum === two.sum ? [one] : [one, two];
+    }
 
     function draw() {
       if (!$tray) return;
@@ -97,7 +108,7 @@
         h('div', { class: 'pk-top' }, h('div', { class: 'pk-label' }, picks.length ? `Picked ${picks.length}` : 'Tap a Number to Pick It'), h('button', { type: 'button', class: 'btn pk-done', onclick: clear }, 'Done')),
         ...(picks.length ? [h('div', { class: 'pk-chips' }, ...picks.map(chip))] : []),
         ...(off.length ? [h('div', { class: 'pk-offers' },
-          ...off.map((d) => h('button', { type: 'button', class: 'pk-offer', onclick: () => { count('picks.offer'); toggle(asPick(d)); } }, `◇ Add the Diamond ${d.text}`, h('small', {}, ` ${d.label}`)))) ] : []),
+          ...off.map((d) => h('button', { type: 'button', class: 'pk-offer', onclick: () => { count('picks.offer'); toggle(asPick(d)); } }, `◇ Add the Diamond ${d.text}`, d.chart === 'made' ? null : h('small', {}, ` ${d.label}`)))) ] : []),
         $go);
     }
     function interpret() {

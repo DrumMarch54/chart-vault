@@ -54,7 +54,9 @@ const SCHEMA = {
 };
 
 export const parseKey = (key) => key.split('|').map((side) => { const [spot, sum] = side.split('='); const [chart, position] = spot.split('.'); return { spot, chart, position, sum: Number(sum) }; });
-export const sideName = (x) => `${chartLabel(x.chart).replace(/ chart$/i, ' Chart')} ${shortLabel(x.chart, x.position)} ${fmt(x.sum)}`;
+const MADE = 'made.diamond'; // a diamond the owner made by hand from two picked numbers (server/picks.js)
+const MADE_WHAT = 'a diamond the owner made BY HAND from two of the picked numbers: their digit sums written side by side. The chart does not draw it. Read it as a diamond: the structure holding both parents, the outer (first) digit expressing or defending the inner one';
+export const sideName = (x) => (x.spot === MADE ? `Diamond Made by Hand ${fmt(x.sum)}` : `${chartLabel(x.chart).replace(/ chart$/i, ' Chart')} ${shortLabel(x.chart, x.position)} ${fmt(x.sum)}`);
 
 // The course's words on the two numbers together, by family ("6 and 11/2", "12/3 + 9"), from the combination sources.
 function pairWords(a, b) {
@@ -71,7 +73,8 @@ function pairWords(a, b) {
 function numberIn(x) {
   const b = bitsFor(`${x.chart}.${x.position}:${x.sum}`);
   const g = guideFor(x.sum);
-  const lines = [`${sideName(x)}${spotWhat(x.chart, x.position) ? ` — what this spot is: ${spotWhat(x.chart, x.position)}` : ''}`];
+  const what = x.spot === MADE ? MADE_WHAT : spotWhat(x.chart, x.position);
+  const lines = [`${sideName(x)}${what ? ` — what this spot is: ${what}` : ''}`];
   if (b) for (const gr of b.groups) lines.push(`  ${gr.title || 'Points'}: ${gr.points.map((p) => p.replace(/\*\*/g, '')).join(' | ')}`);
   else lines.push('  (the course has no short points for this number in this spot)');
   if (g) lines.push(`  The number in general: ${g.name}${g.alt ? ` (${g.alt})` : ''}. ${String(g.intro || '').replace(/\*\*/g, '').slice(0, 600)}`, ...(g.groups || []).slice(0, 4).map((x) => `  ${x.title}: ${x.points.slice(0, 5).join(' | ').replace(/\*\*/g, '').slice(0, 700)}`));
@@ -90,6 +93,10 @@ export function tie(a, b) {
 // One picked number that the chart builds from two others that were picked too ("c is what a and b add up to").
 function builtFrom(x, sides) {
   const has = (c, k) => sides.find((s) => s !== x && s.chart === c && s.position === k);
+  if (x.spot === MADE) {
+    for (const a of sides) for (const b of sides) if (a !== b && a !== x && b !== x && a.spot !== MADE && b.spot !== MADE && ds(a.sum) * 10 + ds(b.sum) === x.sum) return { parts: [a, b], how: 'written side by side (their digit sums), a diamond the owner made by hand' };
+    return null;
+  }
   const d = DIAMOND_PARTS.find((q) => q.chart === x.chart && q.position === x.position);
   if (d) { const parts = d.parts.map(([c, k]) => has(c, k)); if (parts.every(Boolean)) return { parts, how: 'written side by side (their digit sums)' }; }
   const made = MADE_BY[x.position] && DIAMOND_PARTS.find((q) => q.chart === x.chart && q.position === MADE_BY[x.position]);
