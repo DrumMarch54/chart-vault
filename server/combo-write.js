@@ -153,6 +153,11 @@ export const LENGTHS = ['short', 'medium', 'long'];
 export const LAYOUTS = ['paragraphs', 'bullets', 'bits', 'dodont', 'balance', 'qa', 'day'];
 // The voice (owner 2026-12-07: "something more lofty"; no Literal: the course's own words are already on the screen above).
 export const VOICES = ['plain', 'lofty', 'blunt'];
+// Brainstorm (owner 2026-12-07): "use all the material and bring up things that aren't discussed already ... you come to
+// those conclusions based on your reasoning and knowledge ... new angles and how things play out in life ... I would want
+// everything to be from your reasoning for this mode". NOT unusual cases (owner: "That's not what I want").
+export const MODES = ['course', 'brainstorm'];
+const BRAINSTORM = 'MODE FOR THIS CARD: BRAINSTORM. The owner already has the course\'s own words on these numbers on the screen; do NOT restate them. Take everything given (what the spot is, each number in its spot, each number in general, the course on the two together) as your starting knowledge and REASON PAST IT: say what the material does not already say. New angles on what the two do together in this spot, and how it actually plays out in a life: work, money, love and family, friends, health and energy, the way they talk and decide, how they change with age. Every line is your own conclusion, reasoned from the numbers and what the spot is; it must follow from them, never be a random guess, and never an unusual or rare case. Nothing is marked as from the course: the whole card is your reasoning. Numbers in brackets still show which number each conclusion comes from. "course" in the answer: both fields empty.';
 const VOICE = {
   lofty: 'VOICE FOR THIS CARD: LOFTY. Elevated and soulful, the language of purpose, the soul\'s lesson and the higher path; images are welcome. Still every claim from the material, its number in brackets, and each sentence must still make sense on one read. This overrides the plain-talk wording rule for this card only.',
   blunt: 'VOICE FOR THIS CARD: BLUNT. Straight and unsoftened, short sentences, say the hard part first and plainly, no cushioning words, no praise for its own sake. Still fair: in balance is said as plainly as out of balance. Every claim carries its number in brackets.',
@@ -172,12 +177,13 @@ const SHAPE = {
   bullets: { short: '4 or 5', medium: '6 to 8', long: '10 to 14' },
   bits: { short: '5 or 6', medium: '8 to 10', long: '12 to 16' },
 };
-export function styleOf({ length = '', layout = '', note = '', voice = '' } = {}) {
-  return { voice: VOICES.includes(voice) ? voice : 'plain', length: LENGTHS.includes(length) ? length : 'medium', layout: LAYOUTS.includes(layout) ? layout : 'paragraphs', note: String(note || '').replace(/\s+/g, ' ').trim().slice(0, 300) };
+export function styleOf({ length = '', layout = '', note = '', voice = '', mode = '' } = {}) {
+  return { mode: MODES.includes(mode) ? mode : 'course', voice: VOICES.includes(voice) ? voice : 'plain', length: LENGTHS.includes(length) ? length : 'medium', layout: LAYOUTS.includes(layout) ? layout : 'paragraphs', note: String(note || '').replace(/\s+/g, ' ').trim().slice(0, 300) };
 }
 export function styleLines(opts) {
-  const { length, layout, note, voice } = styleOf(opts);
+  const { length, layout, note, voice, mode } = styleOf(opts);
   const out = [];
+  if (mode === 'brainstorm') out.push(BRAINSTORM);
   if (VOICE[voice]) out.push(VOICE[voice]);
   if (layout === 'bullets') out.push(`LAYOUT FOR THIS CARD: BULLET POINTS, not paragraphs. Each item of "reading" is ONE point: one plain sentence a stranger understands on one read, its number in brackets. ${SHAPE.bullets[length]} points, the most telling first. The rule against bullets in THE READING does not apply to this card.`);
   // Pithy Points (owner 2026-12-07: "the same reading, but ... the bullet points are way, way shorter and like distilled down into phrases or sentences or words")
@@ -253,7 +259,8 @@ async function ask(key, user, schema, label, level = '', opts = {}) {
     ...(j.course && j.course.text ? { course: { about: j.course.about || '', text: j.course.text } } : {}),
     best: j.best, worst: j.worst, ...(j.made ? { made: j.made } : {}),
   };
-  const how = { ...(style.voice !== 'plain' ? { voice: style.voice } : {}), ...(style.layout !== 'paragraphs' ? { layout: style.layout } : {}), ...(style.length !== 'medium' ? { length: style.length } : {}), ...(style.note ? { note: style.note } : {}) };
+  if (style.mode === 'brainstorm') delete body.course; // the whole card is reasoning: no quote shown as the course's
+  const how = { ...(style.mode !== 'course' ? { mode: style.mode } : {}), ...(style.voice !== 'plain' ? { voice: style.voice } : {}), ...(style.layout !== 'paragraphs' ? { layout: style.layout } : {}), ...(style.length !== 'medium' ? { length: style.length } : {}), ...(style.note ? { note: style.note } : {}) };
   return { j, body, stamp: { v: '1.1', by: 'app', model: model.label, via, effort, usd, seconds, written: new Date().toISOString().slice(0, 10), ...how } };
 }
 async function write(key, opts = {}) {

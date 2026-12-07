@@ -130,6 +130,8 @@ test('length, layout and a line of the owner\'s own; written again another way, 
   assert.equal(styleLines({ length: 'huge', layout: 'poem' }), '', 'an unknown choice is the usual card');
   assert.match(styleLines({ voice: 'lofty' }), /VOICE FOR THIS CARD: LOFTY/); assert.match(styleLines({ voice: 'blunt' }), /BLUNT/);
   assert.equal(styleLines({ voice: 'literal' }), '', 'no Literal voice: the course words are already on the screen');
+  assert.match(styleLines({ mode: 'brainstorm' }), /BRAINSTORM.*REASON PAST IT.*never an unusual or rare case.*the whole card is your reasoning/);
+  assert.equal(styleLines({ mode: 'course' }), '', 'By the Course is the usual card');
   assert.match(styleLines({ layout: 'dodont' }), /"Do: " or "Don't: ".*6 to 8 items/); assert.match(styleLines({ layout: 'balance', length: 'short' }), /"In Balance: ".*4 or 5 items/);
   assert.match(styleLines({ layout: 'qa' }), /"Q: /); assert.match(styleLines({ layout: 'day', length: 'long' }), /A DAY IN THEIR LIFE.*6 or 7 short paragraphs/);
   const key = keyOf([DAY, FIRST]);

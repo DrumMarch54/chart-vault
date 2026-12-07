@@ -224,7 +224,7 @@
       balance: (list) => twoGroups(list, [[/^\s*in balance\s*:\s*/i, 'In Balance', 'ok'], [/^\s*out of balance\s*:\s*/i, 'Out of Balance', 'err']]),
       qa: (list) => h('div', { class: 'nc-qa' }, ...list.map((t) => { const m = /^\s*Q:\s*(.*?)\s*A:\s*([\s\S]*)$/.exec(t); return m ? h('div', { class: 'nc-qai' }, h('b', {}, ...withNums(m[1])), h('p', {}, ...withNums(m[2]))) : h('p', {}, ...withNums(t)); })),
     };
-    const howMade = (c) => [HOW[c.length || 'medium'], HOW[c.layout || 'paragraphs'], c.voice ? `${HOW[c.voice]} Voice` : null, c.effort ? `${HOW[c.effort] || 'Medium'} Thinking` : null].filter(Boolean);
+    const howMade = (c) => [c.mode === 'brainstorm' ? 'Brainstorm' : null, HOW[c.length || 'medium'], HOW[c.layout || 'paragraphs'], c.voice ? `${HOW[c.voice]} Voice` : null, c.effort ? `${HOW[c.effort] || 'Medium'} Thinking` : null].filter(Boolean);
     const ncPart = (title, ...body) => h('div', { class: 'nc-part' }, h('div', { class: 'nc-pl' }, title), ...body.filter(Boolean));
     // Writing a paid card (owner 2026-12-07: "Failed to fetch" after leaving the app while it wrote). The tap only STARTS
     // the job on the server and comes straight back; the screen then asks how it is going every 3 s, and at once when
@@ -277,6 +277,7 @@
         h('div', { class: 'nc-phr' }, h('span', { class: 'main' }, c.phrases[0]), c.phrases.length > 1 ? h('span', { class: 'alt' }, c.phrases.slice(1).join(' · ')) : null),
         // v1.1 (owner 2026-11-30): The Reading, plain paragraphs, in place of By Position and My Reasoning
         // written as bullet points or short bits (owner 2026-12-07, the picked-numbers Write It): one point a line
+        c.mode === 'brainstorm' ? h('div', { class: 'nc-brain' }, 'Brainstorm: every line here is the AI\'s own reasoning from the numbers and the course, past what the course says. The course\'s own words are under the reading.') : null,
         c.reading && c.reading.length ? ncPart('The Reading', LAID[c.layout] ? LAID[c.layout](c.reading) : c.layout === 'bullets' || c.layout === 'bits'
           ? h('div', { class: `mblk mpts nc-pts nc-${c.layout}` }, ...c.reading.map((t) => h('div', { class: 'mpt' }, h('i', { class: 'mdot', 'aria-hidden': 'true' }), h('div', { class: 'mpt-x' }, ...withNums(t)))))
           : h('div', { class: 'nc-read' }, ...c.reading.map((t) => h('p', {}, ...withNums(t))))) : null,

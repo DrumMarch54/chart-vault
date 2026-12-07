@@ -71,6 +71,9 @@
   material is second priority ... a drop down button"): versions, the reading, Write Another Version, THEN the course words
   folded behind one button, then Ask. A version chip names every setting (Short · Bullet Points · Blunt Voice). A card's
   header is one line a side, the number first. No "New · For You to Grade" tag (owner: "I don't get why that's there").
+  MODE: By the Course / Brainstorm (owner 2026-12-07: "bring up things that aren't discussed already ... based on your
+  reasoning and knowledge ... new angles and how things play out in life"; "everything to be from your reasoning for this
+  mode"; NOT "unusual cases"). `BRAINSTORM` in combo-write.js; no course quote on the card; a dashed note says it is reasoning.
   VERSIONS (owner 2026-12-07: "one as a long version and other as a short one is bullet points ... easily pull back up the
   paid API calls I did before"): the picked-numbers screen shows "N Versions You Paid For", a chip a version, newest first
   (`versions` from openPicks). Every card says How It Was Made (length, layout, thinking, the line the owner added).
