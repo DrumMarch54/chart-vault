@@ -7,6 +7,8 @@
     'reading.write': 'Write an AI reading', 'reading.again': 'Write a reading again', 'reading.ask': 'Ask about a chart',
     'screen.ask': 'Ask the Vault', 'ask.send': 'Ask the Vault a question', 'ask.example': 'Tap an example question',
     'screen.ai': 'AI Reading settings', 'ai.save': 'Save the AI settings', 'home.ask': 'Ask the Vault (home)',
+    'insights.combo': 'Chart sheet Insights: open a combination', 'insights.watch': 'Chart sheet Insights: open a Watch Out spot',
+    'insights.rare_open': 'Chart sheet Insights: How Rare', 'insights.rare': 'Chart sheet Insights: open a rare number',
   };
   const money = (usd) => `$${Number(usd || 0).toFixed(2)}`;
 
@@ -50,32 +52,13 @@
     const sameOpts = (a, b) => a && b && a.length === b.length && a.focus === b.focus && String(a.note || '').trim().toLowerCase() === String(b.note || '').trim().toLowerCase();
     const DEFAULT_CHOICES = { lengths: [{ key: 'short', label: 'Short' }, { key: 'normal', label: 'Normal' }, { key: 'deep', label: 'In Depth' }], focuses: [{ key: 'everything', label: 'Everything' }] };
 
-    function section(img, hooks = {}) {
-      const $facts = h('div', { class: 'stack' }, h('p', { class: 'muted small' }, 'Looking at the numbers…'));
+    // The Ask AI tab of the chart sheet: the paid reading and questions about this chart. The free facts that used
+    // to sit beside it are the Insights tab now (`insights` below, owner's design A 2026-12-07).
+    function section(img) {
       const $ai = h('div', { class: 'stack' });
-      // `split` (the tabbed chart sheet, owner 2026-11-26): the free reading and the AI part are two tabs of their own.
-      const $root = hooks.split
-        ? { reading: h('div', { class: 'chartread2 stack' }, h('div', { class: 'muted small' }, 'From the course rules, free.'), $facts), ai: h('div', { class: 'chartread2 stack' }, $ai) }
-        : h('div', { class: 'chartread stack' }, h('div', { class: 'row', style: 'justify-content:space-between' }, h('b', {}, 'Reading'), h('span', { class: 'muted small' }, 'From the course rules, free')), $facts, $ai);
+      const $root = h('div', { class: 'chartread2 stack' }, $ai);
       let state = null, shownId = null, showEarlier = false;
       const opts = recallOpts();
-      const drawFacts = (f) => {
-        if (!f || f.missing) { fill($facts, h('p', { class: 'muted small' }, 'No numbers read for this chart yet, so nothing to read. Tap "Type Them" on the Overview tab.')); return; }
-        // Repeated numbers (owner 2026-10-19: the five most repeated with their counts, never where they sit;
-        // owner 2026-10-21: as pills, and a tap rings every spot holding that number on the chart through
-        // hooks.showNumber). The other facts (nexus, unbalanced, karmic, ...) stay as they are.
-        const facts = f.facts || [];
-        const reps = facts.filter((x) => x.kind === 'repeated' && /^\S+ appears \d+ times/.test(x.title)).slice(0, 5)
-          .map((x) => { const m = /^(\S+) appears (\d+) times/.exec(x.title); return { label: m[1], sum: m[1].split('/')[0], times: Number(m[2]) }; });
-        const $reps = reps.length ? h('div', { class: 'reps' },
-          h('div', { class: 'row', style: 'justify-content:space-between;align-items:baseline' }, h('b', {}, 'Most Often'), hooks.showNumber ? h('span', { class: 'muted small' }, 'Tap one to see it on the chart') : null),
-          h('div', { class: 'reppills' }, ...reps.map((r) => h('button', { type: 'button', class: 'reppill', disabled: !hooks.showNumber, 'aria-label': `${r.label}, ${r.times} times; show on the chart`, onclick: () => { count('reading.show_number'); hooks.showNumber(r.sum, r.label); } }, h('b', {}, r.label), h('span', { class: 'times' }, `×${r.times}`))))) : null;
-        const all = facts.filter((x) => x.kind !== 'repeated').map((x) => h('div', { class: `fact ${x.severity || 'info'}` }, h('b', {}, x.title), h('span', {}, ' ' + x.text)));
-        if (!all.length && !$reps) { fill($facts, h('p', { class: 'muted small' }, 'Nothing stands out by the rules.')); return; }
-        const first = all.slice(0, 5), rest = all.slice(5);
-        const $rest = h('div', { class: 'stack hidden' }, ...rest);
-        fill($facts, $reps, ...first, rest.length ? $rest : null, rest.length ? h('button', { type: 'button', class: 'btn-block', onclick: (e) => { $rest.classList.toggle('hidden'); e.target.textContent = $rest.classList.contains('hidden') ? `Show ${rest.length} More` : 'Show Less'; } }, `Show ${rest.length} More`) : null);
-      };
       const chipRow = (list, key) => h('div', { class: 'chips optchips' }, ...list.map((c) => h('button', { type: 'button', class: `chip ${opts[key] === c.key ? 'active' : ''}`, onclick: () => { opts[key] = c.key; rememberOpts(opts); drawAi(); } }, c.label)));
       const drawAi = () => {
         if (!state) { fill($ai, h('p', { class: 'muted small' }, 'Loading…')); return; }
@@ -136,9 +119,111 @@
             est.question ? h('p', { class: 'muted small', style: 'margin:0' }, `About ${money(Math.max(est.question, 0.03))} a question.`) : null),
           spendLine(state.spend));
       };
-      api(`/api/images/${img.id}/facts`).then(drawFacts).catch((err) => fill($facts, h('p', { class: 'err small' }, err.message)));
       api(`/api/images/${img.id}/reading`).then((r) => { state = r; api('/api/ai/settings').then((s) => { state.spend = { ...state.spend, key_set: s.key_set, model: s.model }; drawAi(); }).catch(() => drawAi()); }).catch((err) => { state = { error: err.message }; drawAi(); });
       drawAi();
+      return $root;
+    }
+
+    // ---------- in the viewer's sheet: Insights (owner's design A, 2026-12-07) ----------
+    // One tab in place of Archetypes and Reading: Most Often (five boxes, a tap rings the number on the chart), Key
+    // Combinations (the archetype lines, each saying its positions and numbers; a tap opens the combination card),
+    // Watch Out (the course's trouble spots, worst first; a tap opens the number's page), Centers (one bar), and how
+    // rare the main numbers are behind one row. Free: the rule-based facts and the archetype word bank, no AI.
+    const titleCase = (s) => String(s).replace(/(^|[\s(/+-])([a-z])/g, (m, pre, c) => pre + c.toUpperCase()).replace(/ (Of|The|And|In|As|A) /g, (m) => m.toLowerCase());
+    // "emotion center main vibration of the vocation chart" -> "Emotion Center · Vocation Chart"
+    const placeName = (place) => String(place).replace(/ main vibration/g, '').replace(/^the /, '').split(' of the ').map(titleCase).join(' · ');
+    const shortLabel = (label) => titleCase(String(label).replace(/ main vibration$/i, '').replace(/ vibration$/i, '').replace(/^little /i, ''));
+    const cap1 = (t) => String(t).charAt(0).toUpperCase() + String(t).slice(1);
+    const numText = (p) => (p.sum > 9 && p.ds && p.sum !== p.ds ? `${p.sum}/${p.ds}` : String(p.sum));
+
+    function insights(img, hooks = {}) {
+      const $most = h('div', {}), $combos = h('div', {}), $watch = h('div', {}), $centers = h('div', {}), $rare = h('div', {});
+      const $root = h('div', { class: 'isx stack' }, $most, $combos, $watch, $centers, $rare);
+      const slabel = (text, hint) => h('div', { class: 'slabel' }, h('b', {}, text), hint ? h('span', {}, hint) : null);
+      const row = (badge, cls, title, sub, onclick) => h('button', { type: 'button', class: 'isx-row', onclick },
+        badge ? h('span', { class: `isx-bd ${cls}` }, badge) : null,
+        h('span', { class: 'isx-t' }, h('b', {}, title), sub ? h('span', {}, sub) : null),
+        h('span', { class: 'isx-go', 'aria-hidden': 'true' }, '›'));
+      if (!img.inputs) { fill($most, h('p', { class: 'muted small' }, 'No numbers read for this chart yet. Tap More, then "Type the Name and Date".')); return $root; }
+
+      api(`/api/images/${img.id}/facts`).then((f) => {
+        if (!f || f.missing) return;
+        const facts = f.facts || [];
+        // Most Often: the five most repeated numbers, as even boxes.
+        const reps = facts.filter((x) => x.kind === 'repeated' && /^\S+ appears \d+ times/.test(x.title)).slice(0, 5)
+          .map((x) => { const m = /^(\S+) appears (\d+) times/.exec(x.title); return { label: m[1], sum: m[1].split('/')[0], times: Number(m[2]) }; });
+        if (reps.length) fill($most, slabel('Most Often', hooks.showNumber ? 'Tap One to See It on the Chart' : ''),
+          h('div', { class: 'isx-most' }, ...reps.map((r) => h('button', { type: 'button', class: 'isx-box', disabled: !hooks.showNumber, 'aria-label': `${r.label}, ${r.times} times; show on the chart`, onclick: () => { count('reading.show_number'); hooks.showNumber(r.sum, r.label); } },
+            h('b', {}, r.label), h('span', {}, `${r.times} times`)))));
+
+        // Watch Out: unbalanced, karmic and tension facts, one row per spot, the worst first.
+        const subCenters = facts.find((x) => x.kind === 'tension' && /sub-chart centers/.test(x.title));
+        const spots = new Map();
+        for (const x of facts) {
+          if (!['unbalanced', 'karmic', 'tension'].includes(x.kind) || x === subCenters) continue;
+          const p = (x.positions || [])[0]; if (!p) continue;
+          const key = x.kind === 'tension' ? x.title : `${p.chart}.${p.position}`;
+          const place = (/ in the (.+)$/.exec(x.title) || [])[1] || x.title;
+          const note = x.kind === 'tension' ? x.text.replace(/^.*?: /, '')
+            : (/The guide's note for \S+ here: (.+)$/.exec(x.text) || [])[1] || (/As a teenage number, (.+)$/.exec(x.text) || [])[1] || (/: (.+)$/.exec(x.text) || [])[1] || x.text;
+          const it = spots.get(key) || { p, pain: false, karmic: false, fact: x, note: '',
+            badge: x.kind === 'tension' && /^4 and 8/.test(x.title) ? '4 + 8' : numText(p),
+            title: x.kind === 'tension' && !/^4 and 8/.test(x.title) ? titleCase(x.title) : placeName(place) };
+          if (x.severity === 'pain') it.pain = true;
+          if (x.kind === 'karmic') it.karmic = true;
+          if (!it.note || x.kind === 'unbalanced') it.note = note; // the guide's note for the spot beats the karmic line
+          spots.set(key, it);
+        }
+        const list = [...spots.values()].sort((a, b) => (b.pain - a.pain) || (b.karmic - a.karmic));
+        const openIt = (it) => () => {
+          count('insights.watch');
+          const ps = it.fact.positions || [];
+          if (it.fact.kind === 'tension' && ps.length === 2 && hooks.openSet) hooks.openSet(ps);
+          else if (hooks.openSpot) hooks.openSpot(it.p);
+        };
+        const watchRow = (it) => row(it.badge, it.pain ? 'bad' : 'meh', it.title + (it.karmic ? ' · Karmic' : ''), cap1(it.note.replace(/\.$/, '')), openIt(it));
+        if (list.length) {
+          const first = list.slice(0, 5), rest = list.slice(5);
+          const $rest = h('div', { class: 'stack hidden' }, ...rest.map(watchRow));
+          const $more = rest.length ? h('button', { type: 'button', class: 'btn-block isx-more', onclick: () => { const open = $rest.classList.toggle('hidden') === false; $more.textContent = open ? 'Show Less' : `Show ${rest.length} More`; } }, `Show ${rest.length} More`) : null;
+          fill($watch, slabel(`Watch Out · ${list.length}`, 'Worst First'), h('div', { class: 'stack' }, ...first.map(watchRow), $rest, $more));
+        } else fill($watch, slabel('Watch Out'), h('p', { class: 'muted small' }, 'Nothing the course warns about.'));
+
+        // Centers: one bar, balanced / semi / unbalanced, and the course's rule on the four sub-chart centers.
+        const c = facts.find((x) => x.kind === 'centers');
+        const m = c && /(\d+) balanced, (\d+) semi-balanced, (\d+) unbalanced/.exec(c.title);
+        if (m) {
+          const [b, sm, u] = m.slice(1).map(Number);
+          fill($centers, slabel('Centers'), h('div', { class: 'isx-centers' },
+            h('div', { class: 'isx-bar', role: 'img', 'aria-label': `${b} balanced, ${sm} semi-balanced, ${u} unbalanced` },
+              b ? h('i', { class: 'ok', style: `flex:${b}` }) : null, sm ? h('i', { class: 'meh', style: `flex:${sm}` }) : null, u ? h('i', { class: 'bad', style: `flex:${u}` }) : null),
+            h('div', {}, `${b} Balanced · ${sm} Semi-Balanced · ${u} Unbalanced`),
+            subCenters ? h('div', { class: 'isx-warn' }, `Vocation and Personality Centers: ${(/(\d+) of the four/.exec(subCenters.title) || [])[1] || 0} of 4 Balanced (the course wants 2)`) : null));
+        }
+
+        // How rare: folded behind one row.
+        const rare = facts.filter((x) => x.kind === 'rarity');
+        if (rare.length) {
+          const $list = h('div', { class: 'stack hidden' }, ...rare.map((x) => { const p = x.positions[0]; const mm = /: (\d+ of \d+ charts)$/.exec(x.title); return row(numText(p), 'plain', placeName((/ as (.+):/.exec(x.title) || [])[1] || ''), mm ? `${mm[1]} in the vault` : x.text, () => { count('insights.rare'); hooks.openSpot && hooks.openSpot(p); }); }));
+          const $n = h('span', { class: 'isx-go' }, '›');
+          fill($rare, h('div', { class: 'stack', style: 'margin-top:16px' },
+            h('button', { type: 'button', class: 'isx-row', onclick: () => { count('insights.rare_open'); const open = $list.classList.toggle('hidden') === false; $n.textContent = open ? '⌃' : '›'; } }, h('span', { class: 'isx-t' }, h('b', {}, 'How Rare Its Main Numbers Are')), $n), $list));
+        }
+      }).catch((err) => fill($watch, h('p', { class: 'err small' }, err.message)));
+
+      // Key Combinations: the archetype lines; the positions and numbers in gold, the words under them.
+      api(`/api/images/${img.id}/archetypes`).then((r) => {
+        if (!r || r.missing || !r.lines.length) return;
+        const posLine = (parts) => {
+          const charts = [...new Set(parts.map((p) => p.chart))];
+          const own = charts.length === 1 && !['essence', 'name'].includes(charts[0]) ? `${titleCase(String(parts[0].chartLabel).replace(/ chart$/i, ''))}: ` : '';
+          return own + parts.map((p) => `${shortLabel(p.label)} ${p.text}`).join(' + ');
+        };
+        fill($combos, slabel('Key Combinations', hooks.openSet ? 'Tap One for Its Card' : ''),
+          h('div', { class: 'stack' }, ...r.lines.map((l) => h('button', { type: 'button', class: 'isx-row isx-combo', disabled: !hooks.openSet, onclick: () => { count('insights.combo'); hooks.openSet(l.parts); } },
+            h('span', { class: 'isx-t' }, h('span', { class: 'isx-pos' }, posLine(l.parts)), h('b', {}, titleCase(l.bright[0] || ''))),
+            h('span', { class: 'isx-go', 'aria-hidden': 'true' }, '›')))));
+      }).catch(() => {});
       return $root;
     }
 
@@ -252,7 +337,7 @@
     }
     const homeButton = () => h('a', { class: 'act', href: '#/ask', onclick: () => count('home.ask') }, h('span', { class: 'qicon' }, '?'), h('span', { class: 'al' }, 'Ask the Vault'));
 
-    return { section, homeBanner, homeButton, USAGE_LABELS };
+    return { section, insights, homeBanner, homeButton, USAGE_LABELS };
   }
   root.Reading = { install };
 })(typeof globalThis !== 'undefined' ? globalThis : this);

@@ -39,5 +39,5 @@
    same size; one idea per line; every block has a small-capitals label (`.slabel`); long parts go behind a tab or a
    row, never a wall; nothing see-through over text (menus, sticky bars: solid `--sheet`); Title Case labels.
 - The chart sheet (owner's design 1, 2026-11-26): header (photo, name, dates · country, roles), four tools
-  (Pyramid, Year Rows, Similar, More), tabs Overview / Archetypes / Reading / Ask AI. A new chart feature goes in a
+  (Pyramid, Year Rows, Similar, More), tabs Overview / Insights / Ask AI (design A, 2026-12-07). A new chart feature goes in a
   tab or in More, never as another button row under the name.

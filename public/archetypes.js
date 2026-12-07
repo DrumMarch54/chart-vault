@@ -1,6 +1,5 @@
-/* Archetype lines (owner 2026-10-21): words on the combination of numbers. Two places:
-   - the chart sheet's "Archetypes" cards (section(img)): the lines the server draws on every chart
-     (server/archetypes.js LINES), each a bright wording, the other wordings, and the shadow;
+/* Archetype lines (owner 2026-10-21): words on the combination of numbers. On the chart sheet they are the Insights
+   tab's "Key Combinations" (public/reading.js `insights`, owner's design A 2026-12-07). Here:
    - the Archetype Words tool (#/archetype): type numbers, give each a position if wanted, read the wordings.
    The words themselves live on the server (server/archetype-words.js); the owner corrects them there.
    app.js hands over its plumbing through Archetypes.install, like reading.js and tools.js. */
@@ -8,7 +7,7 @@
   'use strict';
   let A = null;
   const USAGE_LABELS = {
-    'screen.archetype': 'Archetype Words', 'home.archetype': 'Home → Archetype Words', 'archetype.open': 'Chart sheet → an archetype line opened in Archetype Words',
+    'screen.archetype': 'Archetype Words', 'home.archetype': 'Home → Archetype Words',
     'archetype.more': 'Archetype Words: more wordings', 'archetype.swap': 'Archetype Words: swap the order', 'archetype.position': 'Archetype Words: pick a position',
   };
 
@@ -17,30 +16,6 @@
     const { h, fill, api, count } = A;
     const an = (w) => (/^[aeiou]/i.test(w) ? 'an' : 'a');
     const cap = (s) => s.charAt(0).toUpperCase() + s.slice(1);
-    const partsLine = (parts) => parts.map((p) => `${p.text}${p.label ? ' ' + p.label.toLowerCase() : ''}`).join(' · ');
-    const toolHash = (parts) => '#/archetype?' + parts.map((p) => `num=${p.sum}&pos=${encodeURIComponent(p.chart && p.position ? `${p.chart}.${p.position}` : '')}`).join('&');
-
-    // One line as a card: title, the numbers, the first bright wording big, the other bright wordings small, the
-    // shadow in its own line. A tap opens the tool with these numbers.
-    const card = (line) => h('a', { class: 'arch', href: toolHash(line.parts), onclick: () => count('archetype.open') },
-      h('div', { class: 'arch-head' }, h('span', { class: 'arch-title' }, line.title), h('span', { class: 'muted small' }, partsLine(line.parts))),
-      h('div', { class: 'arch-bright' }, cap(line.bright[0])),
-      line.bright.length > 1 ? h('div', { class: 'muted small' }, 'or ' + line.bright.slice(1).join(' · ')) : null,
-      line.shadow.length ? h('div', { class: 'arch-shadow' }, h('span', {}, 'Shadow: '), line.shadow[0]) : null);
-
-    // The chart sheet section. Loads on its own; says so when the chart has no numbers yet.
-    // `bare` (the tabbed chart sheet, owner 2026-11-26): the tab already says Archetypes, so only the hint stays.
-    function section(img, { bare = false } = {}) {
-      const $body = h('div', { class: 'stack' }, h('p', { class: 'muted small' }, 'Putting words on the numbers…'));
-      const $root = h('div', { class: bare ? 'archetypes2 stack' : 'archetypes stack' },
-        bare ? h('div', { class: 'muted small' }, 'Tap one for more wordings.')
-          : h('div', { class: 'row', style: 'justify-content:space-between;align-items:baseline' }, h('b', {}, 'Archetypes'), h('span', { class: 'muted small' }, 'Tap one for more wordings')), $body);
-      api(`/api/images/${img.id}/archetypes`).then((r) => {
-        if (r.missing || !r.lines.length) { fill($body, h('p', { class: 'muted small' }, 'No numbers read for this chart yet, so no archetypes. Tap "Type Them" on the Overview tab.')); return; }
-        fill($body, ...r.lines.map(card));
-      }).catch((err) => fill($body, h('p', { class: 'err small' }, err.message)));
-      return $root;
-    }
 
     // ---------- the tool: Archetype Words ----------
     // Rows of numbers (two or three), each with an optional position for its label; the wordings under them.
@@ -108,7 +83,7 @@
       if (!rows[0].num) setTimeout(() => { const i = $rows.querySelector('input'); if (i) i.focus(); }, 50);
     };
 
-    return { section, USAGE_LABELS };
+    return { USAGE_LABELS };
   }
   root.Archetypes = { install };
 })(window);

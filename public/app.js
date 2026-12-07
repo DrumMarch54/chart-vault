@@ -53,7 +53,7 @@
     'viewer.show_screenshot': 'See the original screenshot', 'viewer.show_drawn': 'Back to the drawn chart', 'viewer.name_tap': 'Tap a name on a chart', 'viewer.year_rows': 'Year Rows from a chart',
     'position.add_more': 'Tap + Another number', 'reading.show_number': 'Most Often → ring a number on the chart', 'viewer.whole_pyramid': 'Whole Name Pyramid from a chart', 'viewer.share': 'Share Picture from a chart', 'quick.share': 'Share Picture from the Quick Chart', 'quick.whole_pyramid': 'Whole Name Pyramid from the Quick Chart',
     'grid.size': 'Chart size on the grid (− / +)', 'similar.size': 'Chart size on Similar Charts (− / +)', 'duplicates.size': 'Chart size on Possible Duplicates (− / +)',
-    'viewer.similar': 'Similar Charts from a chart', 'viewer.quick': 'Open a chart in the Quick Chart', 'viewer.google': 'Search Google from a chart', 'viewer.more': 'Chart sheet: More', 'viewer.person_chart': 'Chart sheet: open another chart of the person', 'viewer.tab_overview': 'Chart sheet: Overview tab', 'viewer.tab_archetypes': 'Chart sheet: Archetypes tab', 'viewer.tab_reading': 'Chart sheet: Reading tab', 'viewer.tab_ai': 'Chart sheet: Ask AI tab', 'screen.group': 'What This Group Shares', 'grid.group': 'Tag results → What This Group Shares', 'group.open_search': 'What This Group Shares: open a find', 'group.open_chart': 'What This Group Shares: open a chart', 'group.show_weak': 'What This Group Shares: show the weaker finds', 'screen.similar': 'Similar Charts', 'similar.by': 'Similar Charts: rank by one chart', 'similar.compare': 'Similar Charts → Compare',
+    'viewer.similar': 'Similar Charts from a chart', 'viewer.quick': 'Open a chart in the Quick Chart', 'viewer.google': 'Search Google from a chart', 'viewer.more': 'Chart sheet: More', 'viewer.person_chart': 'Chart sheet: open another chart of the person', 'viewer.tab_overview': 'Chart sheet: Overview tab', 'viewer.tab_insights': 'Chart sheet: Insights tab', 'viewer.tab_ai': 'Chart sheet: Ask AI tab', 'screen.group': 'What This Group Shares', 'grid.group': 'Tag results → What This Group Shares', 'group.open_search': 'What This Group Shares: open a find', 'group.open_chart': 'What This Group Shares: open a chart', 'group.show_weak': 'What This Group Shares: show the weaker finds', 'screen.similar': 'Similar Charts', 'similar.by': 'Similar Charts: rank by one chart', 'similar.compare': 'Similar Charts → Compare',
     'viewer.delete': 'Delete a chart from the chart page', 'duplicates.delete': 'Delete a chart from Possible Duplicates', 'duplicates.keep': 'Keep a duplicate group', 'deleted.restore': 'Put a deleted chart back',
     'screen.duplicates': 'Possible Duplicates', 'screen.deleted': 'Deleted Charts', 'search.position': 'Search box → a position', 'search.name': 'Search box → a name', 'search.kind': 'Search box → a whole kind of person',
     'viewer.meaning': 'Tap a number on a chart for its meaning', 'quick.meaning': 'Tap a number on the Quick Chart for its meaning', 'meaning.diamond': 'Meaning → open a diamond (The Diamonds)', 'meaning.other_vibration': 'Meaning → open the other number in the same center', 'meaning.combo_off': 'Meaning → This Is Off on a combination card', 'meaning.combo_write': 'Meaning → Write the Reading (a paid combination reading)', 'meaning.show_charts': 'Meaning → show the charts with that number there', 'meaning.course_words': 'Meaning → open the full course words', 'meaning.number_guide': 'Meaning → the number in general (your guide)', 'meaning.open_doc': 'Meaning → Open the Document', 'meaning.ask': 'Meaning → Ask About This (paid)',
@@ -1012,8 +1012,9 @@
 
     // ---------- the swiped-up sheet (owner 2026-11-26, design 1 "Tabs") ----------
     // The header (photo, name, dates · country, what they do), four tools (Pyramid, Year Rows, Similar, More), then
-    // four tabs: Overview (Charts of This Person, Tags, About, File Details), Archetypes, Reading and Ask AI, each
-    // built the first time it is opened. One Edit (More → Edit Name and Date) replaced the two Fix buttons.
+    // three tabs (owner's design A, 2026-12-07): Overview (Charts of This Person, Tags, About), Insights (Most Often,
+    // Key Combinations, Watch Out, Centers: public/reading.js `insights`) and Ask AI, each built the first time it is
+    // opened. Gone on the owner's word: the Position and Number Tags fold, File Details, the Archetypes and Reading tabs. One Edit (More → Edit Name and Date) replaced the two Fix buttons.
     const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
     const longDate = (i) => (i && i.year && i.month && i.day ? `${MONTHS[i.month - 1]} ${i.day}, ${i.year}` : i && i.year ? String(i.year) : '');
     const region = (code) => { try { return new Intl.DisplayNames(['en'], { type: 'region' }).of(code) || code; } catch { return code; } };
@@ -1043,7 +1044,7 @@
     };
     const tool = (key, label, run) => h('button', { type: 'button', class: 'vtool', onclick: run },
       h('span', { class: 'vt-ic', html: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">${ICON[key]}</svg>` }), h('span', {}, label));
-    const TABS = [['overview', 'Overview'], ['archetypes', 'Archetypes'], ['reading', 'Reading'], ['ai', 'Ask AI']];
+    const TABS = [['overview', 'Overview'], ['insights', 'Insights'], ['ai', 'Ask AI']];
     let tab = 'overview', editing = false, addingTag = false, built = {}, personList = null;
     const openGoogle = () => { const who = imgName(img) || (img.inputs && img.inputs.name) || ''; if (!who) { toast('This chart has no name yet.', true); return; } count('viewer.google'); window.open(`https://www.google.com/search?q=${encodeURIComponent(who)}`, '_blank', 'noopener'); };
     const moreSheet = () => {
@@ -1070,7 +1071,7 @@
           try { const r = await postJson(`/api/images/${img.id}/tags/remove`, { name: t.name }); img = r.image; toast(`Removed “${t.name}”`); draw(); } catch (err) { toast(err.message, true); }
         } },
       ]) });
-      // A folded row: tap to show what is under it (the position and number tags, the file details).
+      // A folded row: tap to show what is under it (an archetype pic's file details; charts no longer show them).
       const folded = (label, ...inside) => {
         const $in = h('div', { class: 'stack hidden' }, ...inside), $arrow = h('span', { class: 'arrow' }, '⌄');
         return [h('button', { type: 'button', class: 'tgroup', onclick: () => { $in.classList.toggle('hidden'); $arrow.textContent = $in.classList.contains('hidden') ? '⌄' : '⌃'; } }, h('span', { class: 'tg-title' }, label), $arrow), $in];
@@ -1082,13 +1083,11 @@
       const $sugg = suggestBox($tagInput, { onPick: addTag, allowNew: true });
       const submitTag = () => { const v = $tagInput.value.trim(); if (v) { count('viewer.add_tag'); addTag(v); $tagInput.value = ''; } };
       $tagInput.addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); submitTag(); } });
-      const codeTags = [...groups.position, ...groups.number];
       const $tags = h('div', { class: 'vsec' },
         slabel('Tags', groups.name.length ? 'Tap a tag for options' : ''),
         h('div', { class: 'chips' }, ...groups.name.map(tagBtn),
           h('button', { type: 'button', class: 'chip addchip', onclick: () => { addingTag = !addingTag; draw(); } }, addingTag ? 'Done Adding' : '+ Add Tag')),
-        addingTag ? h('div', { class: 'addtag row', style: 'flex-wrap:nowrap;margin-top:10px' }, $tagInput, h('button', { type: 'button', class: 'btn-primary', onclick: submitTag }, 'Add'), $sugg) : null,
-        ...(codeTags.length ? folded(`${codeTags.length} Position and Number Tag${codeTags.length === 1 ? '' : 's'}`, h('div', { class: 'chips' }, ...codeTags.map(tagBtn))) : []));
+        addingTag ? h('div', { class: 'addtag row', style: 'flex-wrap:nowrap;margin-top:10px' }, $tagInput, h('button', { type: 'button', class: 'btn-primary', onclick: submitTag }, 'Add'), $sugg) : null);
       if (addingTag) setTimeout(() => $tagInput.focus(), 50);
       const $files = h('div', { class: 'vsec' }, ...folded('File Details', h('div', { class: 'small muted' },
         h('div', {}, img.kind === 'archetype' ? 'Type: archetype pic (a picture that represents a number)' : 'Type: chart'),
@@ -1172,11 +1171,17 @@
       if (!personList && img.inputs && img.title) api(`/api/images/${img.id}/charts`).then((r) => { personList = r.charts; drawCharts(personList); }).catch(() => {});
 
       // The other tabs, each built once (their numbers only change with an edit, which empties `built`).
-      if (!built.archetypes && tab === 'archetypes') built.archetypes = archUi ? archUi.section(img, { bare: true }) : h('p', { class: 'muted' }, 'Not available.');
-      if (!built.read && (tab === 'reading' || tab === 'ai')) built.read = readingUi ? readingUi.section(img, { showNumber, split: true }) : { reading: h('p', { class: 'muted' }, 'Not available.'), ai: h('p', { class: 'muted' }, 'Not available.') };
-      if (tab === 'overview') fill($panel, editing ? editForm() : $charts, $tags, peopleUi ? peopleUi.section(img, { compact: true }) : null, $files);
-      else if (tab === 'archetypes') fill($panel, built.archetypes);
-      else fill($panel, built.read[tab === 'ai' ? 'ai' : 'reading']);
+      // A Watch Out row opens that number's page: from the drawn number when it is on the chart, else from the spot.
+      const openSpot = (p) => {
+        if (!meaningUi || !p) return;
+        const el = $img && $img.tagName === 'svg' ? [...$img.querySelectorAll('text[data-pos]')].find((t) => t.getAttribute('data-pos') === `${p.chart}.${p.position}` && Number(t.getAttribute('data-num')) === p.sum) : null;
+        meaningUi.open(el ? meaningUi.fromEl(el) : { chart: p.chart, position: p.position, sum: p.sum, n: 0, inputs: img.inputs });
+      };
+      const openSet = picksUi ? (parts) => picksUi.openSet(parts) : null;
+      if (!built.insights && tab === 'insights') built.insights = readingUi ? readingUi.insights(img, { showNumber, openSpot, openSet }) : h('p', { class: 'muted' }, 'Not available.');
+      if (!built.ai && tab === 'ai') built.ai = readingUi ? readingUi.section(img) : h('p', { class: 'muted' }, 'Not available.');
+      if (tab === 'overview') fill($panel, editing ? editForm() : $charts, $tags, peopleUi ? peopleUi.section(img, { compact: true }) : null);
+      else fill($panel, built[tab]);
       fill($sheetBody, h('div', { class: 'vsheet2' }, $head, $phBig, $guess, $tools, $tabs, $panel));
     };
     draw();

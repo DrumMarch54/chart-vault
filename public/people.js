@@ -124,7 +124,6 @@
         const $events = h('div', { class: 'aevents hidden' }, ...p.events.map((e) => eventRow(img, e)));
         const $n = h('span', { class: 'lrow-n' }, `${p.events.length} ›`);
         const $row = p.events.length ? h('button', { type: 'button', class: 'lrow', onclick: () => { count('people.events'); const open = $events.classList.toggle('hidden') === false; $n.textContent = open ? 'Hide' : `${p.events.length} ›`; } }, h('span', {}, 'Life Events'), $n) : null;
-        const rests = [p.checked ? 'Looked up online' : 'From memory, not looked up online yet', 'your names, dates and tags are never changed by it'].join('; ') + '.';
         fill($root,
           h('div', { class: 'slabel' }, h('b', {}, 'About')),
           p.summary ? h('div', { class: 'asum' }, p.summary) : null,
@@ -133,9 +132,8 @@
           p.date_matches === false ? h('div', { class: 'anote warn' }, h('b', {}, 'Birth date differs. '),
             `Your chart: ${chartDate(img.inputs) || 'no date'}. Online: ${nice(p.born) || 'a different date'}. Your chart keeps your date; nothing was changed.`) : null,
           p.note ? h('div', { class: 'anote' }, h('b', {}, 'Worth checking: '), p.note) : null,
-          h('div', { class: 'afoot' }, rests,
-            p.sources.length ? h('div', {}, 'Read from: ', ...p.sources.map((u, i) => h('a', { href: u, target: '_blank', rel: 'noopener noreferrer', onclick: () => count('people.source') }, (i ? ', ' : '') + host(u)))) : null,
-            p.photo ? creditLine(p.photo) : null));
+          // where the facts were read and whether they were looked up: not on this card (owner 2026-12-07, never used)
+        );
         $root.classList.remove('hidden');
       }).catch(() => {});
       return $root;

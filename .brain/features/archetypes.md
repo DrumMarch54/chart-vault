@@ -9,6 +9,7 @@
   diamond over the higher self); `LINES` names the pairs drawn on every chart (Higher Self, Core and Reality, Name
   Chart, Mind and Emotion, Life Expression and Pillar, Outer Psyche, Inner Psyche); bright and shadow wordings rotate
   through the word lists. `GET /api/images/:id/archetypes`, `GET /api/archetypes/phrase?num=&pos=`.
-- Screens (`public/archetypes.js`): "Archetypes" cards at the top of the chart sheet (tap = the tool with those
+- Screens: on the chart sheet they are the Insights tab's "Key Combinations" (reading.js `insights`, owner 2026-12-07:
+  positions + numbers in gold, the words under them, tap = the combination card). Before that (`public/archetypes.js`): "Archetypes" cards (tap = the tool with those
   numbers); the Archetype Words tool (`#/archetype`, home Tools) with two or three number rows, an optional position
   per row for its label, Swap the Order, and each number's words. No AI; the course's titles only.

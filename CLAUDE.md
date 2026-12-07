@@ -84,8 +84,10 @@ Who they are: `.brain/USER.md`. Why a rule exists: grep `.brain/HISTORY.md`.
   One Name With the Day / One Name With 0 (`chartKind` in app.js).
   A family word under the picture (Mom, Dad, Me) is a LABEL, never a known name: no chart is ever made from it
   (owner 2026-11-27: "Mom 18" made by the 2026-11-26 batch). Known-name charts only for a public stage or pen name.
-- The chart sheet is TABBED (owner's design 1, 2026-11-26): header, Pyramid / Year Rows / Similar / More, then
-  Overview / Archetypes / Reading / Ask AI. More = Quick Chart, Google, Share, Screenshot, Edit Name and Date (the
+- The chart sheet is TABBED (owner's design 1, 2026-11-26; design A 2026-12-07): header, Pyramid / Year Rows / Similar / More, then
+  Overview / Insights / Ask AI. Insights (`insights` in reading.js) = Most Often boxes, Key Combinations (archetype lines
+  saying their positions + numbers; tap = the combination card, `Picks.openSet`), Watch Out rows (tap = the number's page),
+  Centers bar, How Rare folded. Overview has no Position and Number Tags, File Details or research footer (owner: never used). More = Quick Chart, Google, Share, Screenshot, Edit Name and Date (the
   one edit form: name under the picture + typed name + date). Design rules: `public/CLAUDE.md` "Designing".
 - Never lose or mix up a chart or a tag. Filename = identity. Tags are kept
   exactly as written, never renamed or "fixed". How a tag READS is separate:
@@ -184,8 +186,8 @@ Touching a feature, its files or its screen: read its file first. Unsure which: 
   `tools/look-audit/` (screens.mjs, popups.mjs: every screen and pop-up in all five looks, contrast measured). Layout flaws
   waiting for a design: `.brain/PLAN-look-fixes.md`.
 - Short screens (owner 2026-10-19): a Coming Days card is date, rating, chart. The chart sheet shows no list of
-  position numbers (the drawing does that); position/number tags and file details fold; repeats are
-  "Most Often" pills, top five, no positions (reading.js); a tap rings every spot with that number on the drawn chart
+  position numbers (the drawing does that); repeats are
+  "Most Often" boxes, top five, no positions (reading.js); a tap rings every spot with that number on the drawn chart
   (`highlightNumber`, `.n-hl`, the `.vhl` bar with Clear; the viewer hands `showNumber` to `readingUi.section`). The home search never lists position-code tags. Settings has a
   search box: a new Settings row goes in `SETTINGS` with the words a search may use for it.
 - The viewer is an overlay over the screen it was opened from, which stays

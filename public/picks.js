@@ -112,11 +112,16 @@
       close = subScreen('◇', 'Add a Diamond', 'Diamonds are not drawn: pick one here', ...groups.flatMap((g) => [h('div', { class: 'slabel pk-glabel' }, h('b', {}, g.name)), h('div', { class: 'pk-list' }, ...g.list.map(row))]));
     }
 
-    async function interpret() {
+    function interpret() {
       if (picks.length < 2) return;
       count('picks.interpret');
+      openSet(picks);
+    }
+    // The card for any spots read together: the tray's Interpret, and the chart sheet's Key Combinations
+    // (owner 2026-12-07: a combination row opens its card). Free when written; else the price on the button first.
+    async function openSet(list) {
       let r;
-      try { r = await api('/api/picks/open', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ picks: picks.map((p) => ({ chart: p.chart, position: p.position, sum: p.sum })) }) }); }
+      try { r = await api('/api/picks/open', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ picks: list.map((p) => ({ chart: p.chart, position: p.position, sum: p.sum })) }) }); }
       catch (err) { toast(err.message, true); return; }
       const $box = h('div', { class: 'stack' });
       const show = () => {
@@ -173,7 +178,7 @@
     }
     root.addEventListener('hashchange', clear);
     const USAGE_LABELS = { 'picks.hold': 'Press and hold a number (pick numbers)', 'picks.interpret': 'Interpret picked numbers', 'picks.write': 'Write It (picked numbers)', 'picks.effort': 'Change thinking level (picked numbers)', 'picks.offer': 'Add an offered diamond', 'picks.diamonds': 'Add a Diamond (list)', 'picks.ask': 'Ask About This Reading (picked numbers, paid)' };
-    return { hold, tap, active, clear, watch, USAGE_LABELS };
+    return { hold, tap, active, clear, watch, openSet, USAGE_LABELS };
   }
   root.Picks = { install };
 })(window);
