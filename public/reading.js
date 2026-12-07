@@ -129,7 +129,7 @@
     // Combinations (the archetype lines, each saying its positions and numbers; a tap opens the combination card),
     // Watch Out (the course's trouble spots, worst first; a tap opens the number's page), Centers (one bar), and how
     // rare the main numbers are behind one row. Free: the rule-based facts and the archetype word bank, no AI.
-    const titleCase = (s) => String(s).replace(/(^|[\s(/+-])([a-z])/g, (m, pre, c) => pre + c.toUpperCase()).replace(/ (Of|The|And|In|As|A) /g, (m) => m.toLowerCase());
+    const titleCase = (s) => String(s).replace(/(^|[\s(/+-])([a-z])/g, (m, pre, c) => pre + c.toUpperCase()).replace(/ (Of|The|And|In|As|A|An|With|To|For|On|At|By) (?=\S)/g, (m) => m.toLowerCase());
     // "emotion center main vibration of the vocation chart" -> "Emotion Center · Vocation Chart"
     const placeName = (place) => String(place).replace(/ main vibration/g, '').replace(/^the /, '').split(' of the ').map(titleCase).join(' · ');
     const shortLabel = (label) => titleCase(String(label).replace(/ main vibration$/i, '').replace(/ vibration$/i, '').replace(/^little /i, ''));
