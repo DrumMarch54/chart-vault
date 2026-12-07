@@ -211,7 +211,7 @@
     // two chips, the phrases, By Position, What They Share / What Sets Them Apart, What the Course Says, My Reasoning
     // (separate points), At Its Best, At Its Worst, the number they make, and This Is Off. Every "(17/8)" stands out.
     const withNums = (t) => String(t).split(/(\([^()]*\d[^()]*\))/).filter((x) => x !== '').map((x) => (/^\(.*\d.*\)$/.test(x) ? h('span', { class: 'nc-n' }, x) : x));
-    const HOW = { short: 'Short', medium: 'Medium', long: 'Long', paragraphs: 'Paragraphs', bullets: 'Bullet Points', bits: 'Short Bits', dodont: 'Do and Don\'t', balance: 'In Balance vs Out', qa: 'Questions and Answers', day: 'A Day in Their Life', plain: 'Plain', lofty: 'Lofty', blunt: 'Blunt', low: 'Low', high: 'High', xhigh: 'Extra High' };
+    const HOW = { short: 'Short', medium: 'Medium', long: 'Long', paragraphs: 'Paragraphs', bullets: 'Bullet Points', bits: 'Pithy Points', dodont: 'Do and Don\'t', balance: 'In Balance vs Out', qa: 'Questions and Answers', day: 'A Day in Their Life', plain: 'Plain', lofty: 'Lofty', blunt: 'Blunt', low: 'Low', high: 'High', xhigh: 'Extra High' };
     // The layouts that carry a lead word on each item (owner 2026-12-07): Do / Don't and In Balance / Out of Balance as two
     // colored groups, Questions and Answers as a question in bold over its answer. An item without its lead word is a plain point.
     const ptRow = (t) => h('div', { class: 'mpt' }, h('i', { class: 'mdot', 'aria-hidden': 'true' }), h('div', { class: 'mpt-x' }, ...withNums(t)));
@@ -252,8 +252,10 @@
     }
     const waitWords = (s, lost) => (lost > 2 ? 'No signal… still trying' : s < 90 ? `Writing… ${s} s (about a minute)` : `Still writing… ${Math.floor(s / 60)} min ${s % 60} s`);
     function comboCard(c, key, pairName) {
-      const chip = (x) => h('span', { class: 'nc-chip' }, `${titleCase(x.short).replace(/ Main Vibration$/, '')} `, h('b', {}, x.text));
-      const tag = !c.graded ? h('span', { class: 'nc-tag new' }, 'New · For You to Grade')
+      // one line a side, the number first (owner 2026-12-07: chips "stacked on top of each other instead of looking right")
+      const chip = (x) => h('div', { class: 'nc-side' }, h('b', {}, x.text), h('span', {}, titleCase(x.short).replace(/ Main Vibration$/, '')));
+      // no "New · For You to Grade" on a paid card (owner 2026-12-07: "I don't get why that's there. Get rid of it")
+      const tag = !c.graded ? null
         : c.unreviewed && c.unreviewed.length ? h('span', { class: 'nc-tag' }, `Not Graded Yet: ${c.unreviewed.map((u) => ({ phrases: 'Two Phrases', best: 'At Its Best', worst: 'At Its Worst' }[u] || u)).join(', ')}`) : null;
       const $note = h('textarea', { class: 'maskq', rows: 3, maxlength: 1000, placeholder: 'What is wrong with this card? Your words go to the next writing chat.' });
       const $said = h('div', { class: 'muted small' });
@@ -271,7 +273,7 @@
       };
       return h('div', { class: 'nc-card' },
         // two sides, or a set picked by hand on the chart (public/picks.js): three to six chips
-        h('div', { class: 'nc-head' }, ...(c.spots || [c.a, c.b]).flatMap((x, i) => (i ? [h('span', { class: 'nc-plus' }, '+'), chip(x)] : [chip(x)])), tag),
+        h('div', { class: 'nc-head nc-sides' }, ...(c.spots || [c.a, c.b]).map(chip), tag),
         h('div', { class: 'nc-phr' }, h('span', { class: 'main' }, c.phrases[0]), c.phrases.length > 1 ? h('span', { class: 'alt' }, c.phrases.slice(1).join(' · ')) : null),
         // v1.1 (owner 2026-11-30): The Reading, plain paragraphs, in place of By Position and My Reasoning
         // written as bullet points or short bits (owner 2026-12-07, the picked-numbers Write It): one point a line

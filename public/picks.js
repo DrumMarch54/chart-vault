@@ -130,13 +130,13 @@
         const v = r.versions || [];
         if (v.length < 2) return null;
         return h('div', { class: 'pk-vers' }, h('div', { class: 'pk-versl' }, `${v.length} Versions You Paid For`),
-          h('div', { class: 'pk-chips' }, ...v.map((c, i) => h('button', { type: 'button', class: `chip ${i === shown ? 'active' : 'off'}`, onclick: () => { count('picks.version'); shown = i; show(); } }, howMade(c).slice(0, 2).join(' · '), h('small', {}, ` ${c.written || ''}`)))));
+          h('div', { class: 'pk-chips' }, ...v.map((c, i) => h('button', { type: 'button', class: `chip ${i === shown ? 'active' : 'off'}`, onclick: () => { count('picks.version'); shown = i; show(); } }, howMade(c).filter((x) => !/ Thinking$/.test(x)).join(' · ')))));
       };
       const show = () => {
         // the chat-written readings are kept on the server but not shown (owner 2026-12-07, as on the number screen)
         const old = null;
-        if (r.paid) $box.replaceChildren(...[courseBox(), versionBar(), comboCard((r.versions || [])[shown] || r.paid, r.key, r.label), againBox(), old ? h('div', { class: 'nc-before' }, 'The Card Written Before') : null, old].filter(Boolean));
-        else $box.replaceChildren(...[courseBox(), old ? null : h('div', { class: 'ns-src none' }, h('i', { class: 'ns-src-i', 'aria-hidden': 'true' }), h('div', { class: 'ns-src-t' }, h('b', {}, 'Not Written Yet'), h('span', {}, r.sides.length > 2 ? `No one has read these ${r.sides.length} numbers together yet. Written once, then free on every chart that has them in these spots.` : 'No one has read these two together yet. Written once, then free on every chart that has them in these spots.'))),
+        if (r.paid) $box.replaceChildren(...[versionBar(), comboCard((r.versions || [])[shown] || r.paid, r.key, r.label), againBox(), old ? h('div', { class: 'nc-before' }, 'The Card Written Before') : null, old].filter(Boolean));
+        else $box.replaceChildren(...[old ? null : h('div', { class: 'ns-src none' }, h('i', { class: 'ns-src-i', 'aria-hidden': 'true' }), h('div', { class: 'ns-src-t' }, h('b', {}, 'Not Written Yet'), h('span', {}, r.sides.length > 2 ? `No one has read these ${r.sides.length} numbers together yet. Written once, then free on every chart that has them in these spots.` : 'No one has read these two together yet. Written once, then free on every chart that has them in these spots.'))),
           writeBox(old ? 'Write It in the New Style' : 'Write It'), old].filter(Boolean));
       };
       // What the course says about these two numbers, wherever it is written (server/pair-course.js): the combination
@@ -145,7 +145,7 @@
         const c = r.course;
         if (!c) return null;
         const [a, b] = r.sides;
-        const parts = [h('div', { class: 'ns-slab pair' }, `What the Course Says About ${a.text} and ${b.text}`)];
+        const parts = [];
         if (!c.guide && !c.more.length) parts.push(h('div', { class: 'ns-empty' }, `The course has no words on ${a.text} and ${b.text} together.`));
         if (c.guide) parts.push(h('div', { class: 'ns-says' }, `${c.guide.heading}. Each part says the place it was written for.`),
           h('div', { class: 'ns-card ns-pairc' }, wordsBody({ bits: { groups: c.guide.groups, sources: [] }, passages: [] }),
@@ -153,7 +153,15 @@
         if (c.more.length) parts.push(h('div', { class: 'ns-says' }, 'Elsewhere in the course'),
           h('div', { class: 'ns-card ns-pairc' }, wordsBody({ bits: { groups: [{ title: '', points: c.more.map((m) => `${m.text} (${m.from})`) }], sources: [] }, passages: [] })));
         if (c.made.length) parts.push(h('div', { class: 'nc-made' }, `Side by side they make ${c.made.map((m) => `${m.text} ${m.name}`).join(' and ')}.`));
-        return h('div', { class: 'stack pk-course' }, ...parts);
+        // Folded (owner 2026-12-07: "the biggest priority is the paid API call readings. The course material is second
+        // priority ... a drop down button"): under the reading, one button that opens it in place.
+        const $in = h('div', { class: 'stack pk-course', hidden: true }, ...parts);
+        const $arrow = h('span', { class: 'pk-fold-a', 'aria-hidden': 'true' }, '▾');
+        const $btn = h('button', { type: 'button', class: 'btn btn-block pk-fold', 'aria-expanded': 'false', onclick: () => {
+          $in.hidden = !$in.hidden; $btn.setAttribute('aria-expanded', String(!$in.hidden)); $arrow.textContent = $in.hidden ? '▾' : '▴';
+          if (!$in.hidden) count('picks.course');
+        } }, h('span', {}, `What the Course Says About ${a.text} and ${b.text}`), $arrow);
+        return h('div', { class: 'pk-coursewrap' }, $btn, $in);
       };
       const writeBox = (title, again = false) => {
         // Thinking level for this one card (owner 2026-12-07: "default high, but what if I want it on medium or low"); starts on Settings'
@@ -164,7 +172,7 @@
         // Length, layout and a line of your own, for this one card (owner 2026-12-07: short, medium or long; bits or bullet points)
         const pick = (label, list, start) => { const $s = h('select', { class: 'pickbox', 'aria-label': label, onchange: () => count('picks.style') }, ...list.map(([v, l]) => h('option', { value: v }, l))); $s.value = start; return $s; };
         const $length = pick('Length', [['short', 'Short'], ['medium', 'Medium'], ['long', 'Long']], 'medium');
-        const $layout = pick('Layout', [['paragraphs', 'Paragraphs'], ['bullets', 'Bullet Points'], ['bits', 'Short Bits'], ['dodont', 'Do and Don\'t'], ['balance', 'In Balance vs Out'], ['qa', 'Questions and Answers'], ['day', 'A Day in Their Life']], 'paragraphs');
+        const $layout = pick('Layout', [['paragraphs', 'Paragraphs'], ['bullets', 'Bullet Points'], ['bits', 'Pithy Points (a Few Words Each)'], ['dodont', 'Do and Don\'t'], ['balance', 'In Balance vs Out'], ['qa', 'Questions and Answers'], ['day', 'A Day in Their Life']], 'paragraphs');
         const $voice = pick('Voice', [['plain', 'Plain'], ['lofty', 'Lofty'], ['blunt', 'Blunt']], 'plain');
         const $add = h('textarea', { class: 'maskq', rows: 2, maxlength: 300, placeholder: 'Anything to add? Like “focus on money” (optional)', 'aria-label': 'Anything to add' });
         const $btn = h('button', { type: 'button', class: 'btn btn-primary btn-block' }, `${title} · about ${price()}`);
@@ -192,7 +200,7 @@
         intro: 'The AI answers from this reading and the course\'s words on these numbers. Ask again to follow up: it remembers the questions before.',
         from: 'Answered from this reading and the course',
         send: (question, history) => api('/api/picks/ask', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ key: r.key, question, history }) }) }) : null;
-      subScreen(String(r.sides.length), r.title, r.sides.map((s) => titleCase(s.short).replace(/ Main Vibration$/, '')).join(' · '), $box, ...($ask ? [$ask] : []));
+      subScreen(String(r.sides.length), r.title, r.sides.map((s) => titleCase(s.short).replace(/ Main Vibration$/, '')).join(' · '), $box, courseBox(), ...($ask ? [$ask] : []));
     }
 
     // Press and hold on a chart that is not inside the viewer's zoom box (the Quick Chart): 450 ms without moving.
@@ -213,7 +221,7 @@
       $el.addEventListener('contextmenu', (e) => { if (e.target.closest && e.target.closest('[data-pos]')) e.preventDefault(); });
     }
     root.addEventListener('hashchange', clear);
-    const USAGE_LABELS = { 'picks.hold': 'Press and hold a number (pick numbers)', 'picks.interpret': 'Interpret picked numbers', 'picks.write': 'Write It (picked numbers)', 'picks.effort': 'Change thinking level (picked numbers)', 'picks.offer': 'Add the diamond two picked numbers make', 'picks.style': 'Change length or layout (picked numbers)', 'picks.again': 'Write It Again another way (picked numbers)', 'picks.version': 'Open an earlier version of a reading', 'picks.ask': 'Ask About This Reading (picked numbers, paid)' };
+    const USAGE_LABELS = { 'picks.hold': 'Press and hold a number (pick numbers)', 'picks.interpret': 'Interpret picked numbers', 'picks.write': 'Write It (picked numbers)', 'picks.effort': 'Change thinking level (picked numbers)', 'picks.offer': 'Add the diamond two picked numbers make', 'picks.style': 'Change length or layout (picked numbers)', 'picks.again': 'Write It Again another way (picked numbers)', 'picks.version': 'Open an earlier version of a reading', 'picks.course': 'Open What the Course Says (picked numbers)', 'picks.ask': 'Ask About This Reading (picked numbers, paid)' };
     return { hold, tap, active, clear, watch, openSet, USAGE_LABELS };
   }
   root.Picks = { install };

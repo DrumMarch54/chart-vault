@@ -180,7 +180,8 @@ export function styleLines(opts) {
   const out = [];
   if (VOICE[voice]) out.push(VOICE[voice]);
   if (layout === 'bullets') out.push(`LAYOUT FOR THIS CARD: BULLET POINTS, not paragraphs. Each item of "reading" is ONE point: one plain sentence a stranger understands on one read, its number in brackets. ${SHAPE.bullets[length]} points, the most telling first. The rule against bullets in THE READING does not apply to this card.`);
-  else if (layout === 'bits') out.push(`LAYOUT FOR THIS CARD: BITS, not paragraphs. Each item of "reading" is one short bit of 3 to 9 words, a phrase and not a sentence, its number in brackets. ${SHAPE.bits[length]} bits, the most telling first. The rule against bullets in THE READING does not apply to this card.`);
+  // Pithy Points (owner 2026-12-07: "the same reading, but ... the bullet points are way, way shorter and like distilled down into phrases or sentences or words")
+  else if (layout === 'bits') out.push(`LAYOUT FOR THIS CARD: PITHY POINTS, not paragraphs. The same reading you would write, DISTILLED: each item of "reading" is 1 to 6 words, a word or a phrase, never a full sentence, no filler words, its number in brackets at the end. ${SHAPE.bits[length]} points, the most telling first; every point must say something a different point does not. The rule against bullets in THE READING does not apply to this card.`);
   else if (LAYOUT_RULE[layout]) out.push(`${LAYOUT_RULE[layout](layout === 'day' ? DAY_PARAS[length] : COUNT[length])} The rule against bullets in THE READING does not apply to this card.`);
   else if (SHAPE.paragraphs[length]) out.push(`LENGTH FOR THIS CARD: ${SHAPE.paragraphs[length]}`);
   if (layout !== 'paragraphs' && length !== 'medium') out.push(`best and worst: ${length === 'short' ? 'one short sentence each' : 'two or three sentences each'}.`);
