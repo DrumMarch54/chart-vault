@@ -20,7 +20,7 @@ import { COMMIT } from './build.js';
 import { paths } from './config.js';
 import { aiSettings, setAiSettings, spendState, pendingWarning, markWarningSeen, AiError, spendLog, EFFORTS } from './ai.js';
 import { readingFor, writeReading, answerQuestion, deleteReadings, readingEstimate, readingChoices } from './reading.js';
-import { startAsk, getAsk, listAsks, deleteAsk, recoverAsks, asksRunning } from './ask.js';
+import { startAsk, getAsk, listAsks, deleteAsk, recoverAsks, asksRunning, askLevels } from './ask.js';
 import { lookupPerson, vaultMatches, rememberLookup, storeLookup, pastLookups, pastLookup, deleteLookup } from './lookup.js';
 import { startResearch, moreResearch, checkDates, closeResearch, reopenResearch, findResearch, answerResearch, addFromDatabase, checkFits, CHECK_USD_EACH, recoverResearch, pastResearch, getResearch, deleteResearch, setOff, fixPerson, researchShares, writeSummary, researchCost, summaryEstimate, researchRunning } from './research.js';
 import { factsFor } from './facts.js';
@@ -581,10 +581,10 @@ export function createApp(db, { log = console.log } = {}) {
   // leaving the screen loses nothing (owner 2026-12-07). The screen reads the row until it is done or failed.
   recoverAsks(db);
   app.post('/api/ask', express.json({ limit: '4kb' }), (req, res, next) => {
-    try { res.json({ ...startAsk(db, req.body && req.body.question, { build: COMMIT, log }), spend: spendState() }); }
+    try { res.json({ ...startAsk(db, req.body && req.body.question, { build: COMMIT, log, level: String((req.body && req.body.level) || 'quick') }), spend: spendState() }); }
     catch (err) { if (err instanceof AiError) return res.status(400).json({ error: err.message }); next(err); }
   });
-  app.get('/api/asks', (req, res) => res.json({ items: listAsks(db), running: asksRunning(), spend: spendState(), warning: pendingWarning() }));
+  app.get('/api/asks', (req, res) => res.json({ items: listAsks(db), levels: askLevels(), running: asksRunning(), spend: spendState(), warning: pendingWarning() }));
   app.get('/api/asks/:id', (req, res) => {
     const r = getAsk(db, req.params.id);
     if (!r) return res.status(404).json({ error: 'This question is no longer kept.' });

@@ -222,6 +222,8 @@ export const MIGRATIONS = [
       created_at TEXT NOT NULL DEFAULT (strftime('%Y-%m-%dT%H:%M:%fZ','now'))
     );
   `),
+  // 14: which strength answered a question (quick / deep / deepest, server/ask.js ASK_LEVELS; owner 2026-12-07).
+  (db) => db.exec('ALTER TABLE asks ADD COLUMN level TEXT'),
 ];
 
 export function migrate(db) {

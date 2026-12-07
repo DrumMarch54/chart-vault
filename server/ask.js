@@ -2,7 +2,7 @@
 // and a 1 life path", "the five worst charts") answered by Claude Haiku 5.5 with tools that run the app's
 // own searches (server/queries.js, server/positions.js, server/facts.js). The model never sees the whole
 // database: it asks the tools and gets back ids, names and numbers. The answer carries the ids to show.
-import { callModel, textOf, AiError, estimate } from './ai.js';
+import { callModel, textOf, AiError, estimate, MODELS } from './ai.js';
 import { CHARTS, POSITIONS, positionCounts, getInputs, valuesFor } from './positions.js';
 import { listImages } from './queries.js';
 import { rankCharts } from './facts.js';
@@ -10,10 +10,19 @@ import { sharesOf } from './group.js';
 import { markLabel } from './people.js';
 
 const MAX_QUESTION = 400;
-const MAX_TURNS = 10; // the last one is told to answer with what it has, never left without an answer
 
 const CATALOG = CHARTS.map((c) => `${c.key} (${c.label}): ${POSITIONS.filter((p) => p.chart === c.key && !p.hidden).map((p) => `${p.key} = ${p.label}`).join('; ')}`).join('\n');
 
+// How hard a question is worked on (owner 2026-12-07): picked per question on the screen, remembered on the phone.
+// Quick is the old way (about a cent). Deep and Deepest think harder, may search longer and answer in full. The
+// prices are the measured Quick question (3 to 8 turns, 13k to 57k tokens in) at each model's rate.
+export const ASK_LEVELS = {
+  quick: { kind: 'ask', label: 'Quick', effort: 'low', turns: 10, max_tokens: 2000, about: 'About 1 Cent', full: false },
+  deep: { kind: 'ask_deep', label: 'Deep', effort: 'medium', turns: 14, max_tokens: 6000, about: '10 to 30 Cents', full: true },
+  deepest: { kind: 'ask_deepest', label: 'Deepest', effort: 'high', turns: 16, max_tokens: 8000, about: '25 to 75 Cents', full: true },
+};
+export const askLevels = () => Object.entries(ASK_LEVELS).map(([key, l]) => ({ key, label: l.label, model: MODELS[l.kind].label.replace(/^Claude /, ''), about: l.about }));
+const FULL = `\nThis is a DEEP question: the owner chose a stronger model and pays more for it. Search as widely as the question needs (several positions, several groups, compare them), check your counts with the tools, and answer in full: short paragraphs or a short list, with the counts. Still only what the tools returned; say plainly what the tools cannot tell.`;
 const SYSTEM = `You answer questions about a private collection of numerology charts (Chaldean five-chart numeroscopes). You have tools that search the collection; use them, never guess numbers or names. A compound number like 15/6 has sum 15 and digit sum 6; a one-digit number means a digit sum. "Center" means the mind center (heart) or the emotion center (solar); "LP" is the life path; "LE" the life expression; "worst" or "most unbalanced" means rank_charts by imbalance (the rule-based score: unbalanced numbers 11, 12, 16, 18 and the compromises of each position, weighted by how much the position counts); "most influenced by N" means rank_charts by influence with that number.
 Charts and positions (chart key, then position keys):
 ${CATALOG}
@@ -135,18 +144,20 @@ function runTool(db, name, input, shown) {
   }
 }
 
-export async function askVault(db, question) {
+export async function askVault(db, question, level = 'quick') {
   const q = String(question || '').trim().replace(/\s+/g, ' ');
   if (!q) throw new AiError('Type a question first.');
   if (q.length > MAX_QUESTION) throw new AiError(`Keep the question under ${MAX_QUESTION} characters.`);
+  const L = ASK_LEVELS[level] || ASK_LEVELS.quick;
+  const system = L.full ? SYSTEM + FULL : SYSTEM;
   const messages = [{ role: 'user', content: q }];
   const shown = [];
   let usd = 0, seconds = 0, turns = 0, text = '';
-  const est = estimate('ask', { inputChars: SYSTEM.length + 4000, outputTokens: 800 }) * 3;
-  while (turns < MAX_TURNS) {
+  const est = estimate(L.kind, { inputChars: SYSTEM.length + 4000, outputTokens: 800 }) * 3;
+  while (turns < L.turns) {
     turns++;
     // The last turn may not search again: it answers with what the tools already found.
-    const r = await callModel('ask', { max_tokens: 2000, output_config: { effort: 'low' }, system: SYSTEM, tools: TOOLS, ...(turns === MAX_TURNS ? { tool_choice: { type: 'none' } } : {}), messages }, { estimateUsd: turns === 1 ? est : 0, what: `ask turn ${turns}` });
+    const r = await callModel(L.kind, { max_tokens: L.max_tokens, output_config: { effort: L.effort }, system, tools: TOOLS, ...(turns === L.turns ? { tool_choice: { type: 'none' } } : {}), messages }, { estimateUsd: turns === 1 ? est : 0, what: `ask turn ${turns}` });
     usd += r.usd; seconds += r.seconds;
     const msg = r.message;
     if (msg.stop_reason === 'refusal') throw new AiError('The AI declined to answer this question.');
@@ -175,15 +186,16 @@ export const ASK_TOOLS = TOOLS;
 let running = 0;
 export const asksRunning = () => running;
 
-export function startAsk(db, question, { build = null, log = () => {} } = {}) {
+export function startAsk(db, question, { build = null, log = () => {}, level = 'quick' } = {}) {
+  if (!ASK_LEVELS[level]) level = 'quick';
   const q = String(question || '').trim().replace(/\s+/g, ' ');
   if (!q) throw new AiError('Type a question first.');
   if (q.length > MAX_QUESTION) throw new AiError(`Keep the question under ${MAX_QUESTION} characters.`);
-  const id = Number(db.prepare("INSERT INTO asks (question, status, build) VALUES (?, 'running', ?)").run(q, build).lastInsertRowid);
+  const id = Number(db.prepare("INSERT INTO asks (question, status, build, level) VALUES (?, 'running', ?, ?)").run(q, build, level).lastInsertRowid);
   running++;
-  askVault(db, q).then((r) => {
+  askVault(db, q, level).then((r) => {
     db.prepare("UPDATE asks SET status = 'done', answer = ?, ids = ?, usd = ?, seconds = ?, turns = ? WHERE id = ?").run(r.answer, JSON.stringify(r.ids), r.usd, r.seconds, r.turns, id);
-    log(`ask #${id}: ${r.ids.length} charts, ${r.turns} turns, $${r.usd}`);
+    log(`ask #${id} (${level}): ${r.ids.length} charts, ${r.turns} turns, $${r.usd}`);
   }).catch((err) => {
     const why = err instanceof AiError ? err.message : `Something went wrong inside the app while answering: ${String(err && err.message || err).slice(0, 200)}`;
     try { db.prepare("UPDATE asks SET status = 'failed', error = ? WHERE id = ?").run(why, id); } catch { /* the database is closing */ }
@@ -199,7 +211,7 @@ export function getAsk(db, id) {
   const items = ids.length ? listImages(db, { ids, limit: 50 }).items : [];
   const order = new Map(ids.map((x, i) => [x, i]));
   items.sort((a, b) => order.get(a.id) - order.get(b.id));
-  return { id: row.id, question: row.question, status: row.status, answer: row.answer || '', error: row.error || '', ids, items, usd: row.usd || 0, seconds: row.seconds || 0, turns: row.turns || 0, created_at: row.created_at };
+  return { id: row.id, question: row.question, status: row.status, level: ASK_LEVELS[row.level] ? row.level : 'quick', level_label: (ASK_LEVELS[row.level] || ASK_LEVELS.quick).label, answer: row.answer || '', error: row.error || '', ids, items, usd: row.usd || 0, seconds: row.seconds || 0, turns: row.turns || 0, created_at: row.created_at };
 }
 export function listAsks(db, limit = 60) {
   return db.prepare('SELECT id, question, status, answer, error, ids, created_at FROM asks ORDER BY id DESC LIMIT ?').all(limit)
@@ -213,6 +225,6 @@ export function recoverAsks(db) {
 export function askReport(db) {
   const c = db.prepare("SELECT count(*) n, sum(status = 'failed') failed, round(sum(usd), 4) usd FROM asks").get();
   const out = [`ASK THE VAULT: ${running} running now · ${c.n} kept (Past Questions), ${c.failed || 0} failed, $${c.usd || 0} all time`];
-  for (const r of db.prepare('SELECT id, question, status, error, ids, turns, usd, created_at FROM asks ORDER BY id DESC LIMIT 5').all()) out.push(`  #${r.id} ${r.created_at} ${r.status} "${r.question.slice(0, 90)}"${r.status === 'done' ? ` → ${idsOf(r).length} charts, ${r.turns} turns, $${r.usd}` : r.error ? ` → ${r.error}` : ''}`);
+  for (const r of db.prepare('SELECT id, question, status, level, error, ids, turns, usd, created_at FROM asks ORDER BY id DESC LIMIT 5').all()) out.push(`  #${r.id} ${r.created_at} ${r.level || 'quick'} ${r.status} "${r.question.slice(0, 90)}"${r.status === 'done' ? ` → ${idsOf(r).length} charts, ${r.turns} turns, $${r.usd}` : r.error ? ` → ${r.error}` : ''}`);
   return out;
 }

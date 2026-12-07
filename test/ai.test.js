@@ -305,6 +305,26 @@ test('ask the vault: the last turn must answer, and a restart closes a question 
   assert.equal(left.status, 'failed'); assert.match(left.error, /restarted while this was being answered\. Tap Ask Again/);
 });
 
+// Owner 2026-12-07: "I should be able to adjust the model ... I may want to do something big".
+test('ask the vault: Deep asks the bigger model, is told to answer in full, and the row keeps the pick', async () => {
+  script.push(msg([{ type: 'text', text: 'A full answer.' }]));
+  const sent = await json(await post('/api/ask', { question: 'a big question', level: 'deep' }));
+  let r;
+  for (let i = 0; i < 200; i++) { r = await json(await api(`/api/asks/${sent.body.id}`)); if (r.body.status !== 'running') break; await new Promise((res) => setTimeout(res, 10)); }
+  assert.equal(r.body.status, 'done'); assert.equal(r.body.level, 'deep'); assert.equal(r.body.level_label, 'Deep');
+  const p = requests.at(-1).params;
+  assert.equal(p.model, MODELS.ask_deep.id); assert.equal(p.output_config.effort, 'medium'); assert.match(p.system, /DEEP question/);
+  const list = await json(await api('/api/asks'));
+  assert.deepEqual(list.body.levels.map((l) => l.key), ['quick', 'deep', 'deepest']);
+  assert.ok(list.body.levels.every((l) => l.model && l.about));
+  // an unknown pick is the quick one, never an error
+  script.push(msg([{ type: 'text', text: 'Quick.' }]));
+  const q = await json(await post('/api/ask', { question: 'odd level', level: 'nope' }));
+  assert.equal(q.body.level, 'quick');
+  for (let i = 0; i < 200; i++) { if ((await json(await api(`/api/asks/${q.body.id}`))).body.status !== 'running') break; await new Promise((res) => setTimeout(res, 10)); }
+  assert.equal(requests.at(-1).params.model, MODELS.ask.id);
+});
+
 test('facts are free and need no key', async () => {
   await put('/api/ai/settings', { key: '', kie_key: '' });
   const r = await json(await api('/api/images/1/facts'));

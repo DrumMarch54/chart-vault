@@ -45,3 +45,9 @@
   - "What do they share / the theme of": tool `what_they_share` = the app's own group count (`sharesOf`) + kinds of people.
     The answer comes from that only; never a number's meaning from the model's own knowledge.
   - The snapshot's "ASK THE VAULT" lines show the last five questions with status and reason.
+  - STRENGTH (owner 2026-12-07: "I should be able to adjust the model ... I may want to do something big"): three buttons
+    under the question box, remembered on the phone (`askLevel`): Quick (Haiku 5.5, low effort, about 1 cent), Deep
+    (Opus 5.5, medium, 10 to 30 cents), Deepest (Fable 5.2, high, 25 to 75 cents). `ASK_LEVELS` in server/ask.js is the one
+    list; the screen reads it from `GET /api/asks`. The Ask button always shows the price of the pick. Deep and Deepest
+    may search longer and answer in full. The row keeps its `level` (migration 14). Prices are an estimate from the
+    measured Quick question; the real cost shows on each answer.

@@ -1390,6 +1390,12 @@ span.ns-pill { display: inline-flex; align-items: center; background: none; padd
 .askq { font: inherit; font-size: 19px; line-height: 1.4; width: 100%; box-sizing: border-box; min-height: 96px; padding: 14px; border-radius: var(--radius); border: 2px solid var(--panel2); background: var(--panel); color: var(--text); resize: none; overflow: hidden; display: block; }
 .askq:focus { outline: none; border-color: var(--accent); }
 .askq::placeholder { color: var(--muted); }
+.askbox .slabel { margin: 4px 0 -2px; }
+.asklevels { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.asklevel { flex-direction: column; gap: 2px; padding: 9px 4px; min-height: 76px; background: var(--panel); border-radius: 12px; min-width: 0; }
+.asklevel b { font-size: 16px; }
+.asklevel span { font-size: 12px; line-height: 1.25; color: var(--muted); }
+.asklevel.on { box-shadow: inset 0 0 0 2px var(--accent); background: var(--panel2); }
 .askleft { font-size: 13px; color: var(--muted); text-align: right; }
 .askleft:empty { display: none; }
 .askhint { margin: 0; text-align: center; }

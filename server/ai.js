@@ -16,6 +16,9 @@ import { redactionWords } from './auth.js';
 export const MODELS = {
   reading: { id: 'claude-opus-5-5', label: 'Claude Opus 5.5', input: 4, output: 20, cacheRead: 0.2, cacheWrite: 5 },
   ask: { id: 'claude-haiku-5-5', label: 'Claude Haiku 5.5', input: 0.1, output: 0.5, cacheRead: 0.01, cacheWrite: 0.125 },
+  // Ask the Vault's bigger models, picked per question on its screen (owner 2026-12-07: "I may want to do something big").
+  ask_deep: { id: 'claude-opus-5-5', label: 'Claude Opus 5.5', input: 4, output: 20, cacheRead: 0.2, cacheWrite: 5 },
+  ask_deepest: { id: 'claude-fable-5-2', label: 'Claude Fable 5.2', input: 8, output: 40, cacheRead: 0.2, cacheWrite: 10 },
   lookup: { id: 'claude-haiku-5-5', label: 'Claude Haiku 5.5', input: 0.1, output: 0.5, cacheRead: 0.01, cacheWrite: 0.125 },
   // Combination cards written in the app (owner 2026-11-27: "we'll want to use Fable on medium effort"; the Opus
   // test cards read weaker). Fable 5.2 list price: $8 in, $40 out, cache reads $0.20, 5-minute cache writes 1.25x.
