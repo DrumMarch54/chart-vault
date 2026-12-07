@@ -318,7 +318,7 @@ export function createApp(db, { log = console.log } = {}) {
   });
   app.post('/api/combo/write', express.json({ limit: '4kb' }), async (req, res, next) => {
     const b = req.body || {};
-    try { sendJob(res, await writeOrWait(String(b.key || ''), { label: String(b.label || '').slice(0, 160) })); }
+    try { sendJob(res, await writeOrWait(String(b.key || ''), { label: String(b.label || '').slice(0, 160) }, 1500)); }
     catch (err) { if (err instanceof AiError) return res.status(400).json({ error: err.message }); next(err); }
   });
   // How a card being written is going (the screen asks every few seconds after "writing": a card can take minutes)
@@ -352,7 +352,7 @@ export function createApp(db, { log = console.log } = {}) {
   app.post('/api/picks/write', express.json({ limit: '8kb' }), async (req, res, next) => {
     const b = req.body || {}, key = String(b.key || '');
     if (!validPickKey(key)) return res.status(400).json({ error: 'Pick two to six numbers the app knows.' });
-    try { sendJob(res, await writeOrWait(key, { label: String(b.label || '').slice(0, 200), effort: EFFORTS.includes(b.effort) ? b.effort : '', length: b.length, layout: b.layout, note: b.note, again: b.again === true }), labeledCard); }
+    try { sendJob(res, await writeOrWait(key, { label: String(b.label || '').slice(0, 200), effort: EFFORTS.includes(b.effort) ? b.effort : '', length: b.length, layout: b.layout, note: b.note, again: b.again === true }, 1500), labeledCard); }
     catch (err) { if (err instanceof AiError) return res.status(400).json({ error: err.message }); next(err); }
   });
   app.get('/api/picks/write', (req, res) => {

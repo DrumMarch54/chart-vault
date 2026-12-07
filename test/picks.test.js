@@ -141,6 +141,10 @@ test('length, layout and a line of the owner\'s own; written again another way, 
   assert.equal(second.layout, undefined); assert.equal(appCards()[key].length, 'long');
   assert.equal(earlierCards(key).length, 1); assert.equal(earlierCards(key)[0].layout, 'bullets', 'the card before is kept');
   assert.equal(openPicks([DAY, FIRST]).paid.length, 'long');
+  const v = openPicks([DAY, FIRST]).versions;
+  assert.deepEqual(v.map((c) => `${c.length || 'medium'} ${c.layout || 'paragraphs'}`), ['long paragraphs', 'short bullets'], 'every version paid for comes back, newest first');
+  assert.equal(v[1].a.text.includes('/') || v[1].a.text.length > 0, true, 'an earlier version is named like the shown one');
+  assert.deepEqual(openPicks([{ chart: 'outer', position: 'pillar', sum: 36 }, { chart: 'essence', position: 'day', sum: 19 }]).versions, []);
 });
 
 test('a diamond made by hand from any two picked numbers (owner 2026-12-07: mind center 12/3 + its sub vibration 8 = 38/2)', () => {

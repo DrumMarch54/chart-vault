@@ -13,6 +13,7 @@ import { shortLabel } from './meaning.js';
 import { DIAMOND_PARTS } from './connections.js';
 import { chatCardFor } from './neighbors.js';
 import { parseKey, cardEstimate, writtenFor } from './combo-write.js';
+import { earlierCards } from './combo-store.js';
 import { EFFORTS, aiSettings } from './ai.js';
 import { pairCourse } from './pair-course.js';
 
@@ -55,7 +56,9 @@ export function openPicks(picks) {
   return { key, sides, title: sides.map((s) => s.text).join(' + '), label: sides.map((s) => `${s.short} ${s.text}`).join(' + '),
     // two numbers: what the course says about the pair, wherever it is written (server/pair-course.js, owner 2026-12-07)
     course: sides.length === 2 ? pairCourse(sides[0].sum, sides[1].sum) : null,
-    chat: sides.length === 2 ? labeled(chatCardFor(key)) : null, paid: labeled(paid), usd: paid ? 0 : cardEstimate(key),
+    chat: sides.length === 2 ? labeled(chatCardFor(key)) : null, paid: labeled(paid),
+    // every version paid for, newest first: the card shown, then the ones written before it (owner 2026-12-07)
+    versions: paid ? [paid, ...earlierCards(key)].map(labeled) : [], usd: paid ? 0 : cardEstimate(key),
     // the thinking level the Write It button starts on (Settings') and its price at each level (owner 2026-12-07)
     effort: aiSettings().gemini_effort, usdBy: paid ? null : Object.fromEntries(EFFORTS.map((e) => [e, cardEstimate(key, e)])) };
 }

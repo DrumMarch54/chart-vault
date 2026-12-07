@@ -211,7 +211,34 @@
     // two chips, the phrases, By Position, What They Share / What Sets Them Apart, What the Course Says, My Reasoning
     // (separate points), At Its Best, At Its Worst, the number they make, and This Is Off. Every "(17/8)" stands out.
     const withNums = (t) => String(t).split(/(\([^()]*\d[^()]*\))/).filter((x) => x !== '').map((x) => (/^\(.*\d.*\)$/.test(x) ? h('span', { class: 'nc-n' }, x) : x));
+    const HOW = { short: 'Short', medium: 'Medium', long: 'Long', paragraphs: 'Paragraphs', bullets: 'Bullet Points', bits: 'Short Bits', low: 'Low', high: 'High', xhigh: 'Extra High' };
+    const howMade = (c) => [HOW[c.length || 'medium'], HOW[c.layout || 'paragraphs'], c.effort ? `${HOW[c.effort] || 'Medium'} Thinking` : null].filter(Boolean);
     const ncPart = (title, ...body) => h('div', { class: 'nc-part' }, h('div', { class: 'nc-pl' }, title), ...body.filter(Boolean));
+    // Writing a paid card (owner 2026-12-07: "Failed to fetch" after leaving the app while it wrote). The tap only STARTS
+    // the job on the server and comes straight back; the screen then asks how it is going every 3 s, and at once when
+    // the app comes back to the front. A dropped line, the app in the background, a server restart: it just asks again.
+    // Only the server saying so ends it: the card, the AI's own error word for word, or "not being written".
+    async function cardWrite(url, body, onWait) {
+      let w = null;
+      try { w = await api(url, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(body) }); }
+      catch (err) { if (!err.network) throw err; } // the request may have reached the server: ask
+      const t0 = Date.now();
+      const nap = () => new Promise((ok) => { const done = () => { clearTimeout(t); document.removeEventListener('visibilitychange', seen); ok(); }; const seen = () => { if (!document.hidden) done(); }; const t = setTimeout(done, 3000); document.addEventListener('visibilitychange', seen); });
+      let lost = 0;
+      while (!w || w.writing) {
+        if (Date.now() - t0 > 12 * 60_000) throw new Error('Still not written after 12 minutes. Open these numbers again later: the reading may be there.');
+        if (onWait) onWait(Math.round((Date.now() - t0) / 1000), lost);
+        await nap();
+        try { w = await api(`${url}?${new URLSearchParams({ key: body.key })}`); lost = 0; }
+        catch (err) {
+          if (err.status === 404) throw new Error(w ? 'The server restarted while it was writing, so this one was lost. Tap the button again.' : 'The tap never reached the server (no signal at that moment). Nothing was charged. Tap the button again.');
+          if (!err.network) throw err;
+          lost++;
+        }
+      }
+      return w;
+    }
+    const waitWords = (s, lost) => (lost > 2 ? 'No signal… still trying' : s < 90 ? `Writing… ${s} s (about a minute)` : `Still writing… ${Math.floor(s / 60)} min ${s % 60} s`);
     function comboCard(c, key, pairName) {
       const chip = (x) => h('span', { class: 'nc-chip' }, `${titleCase(x.short).replace(/ Main Vibration$/, '')} `, h('b', {}, x.text));
       const tag = !c.graded ? h('span', { class: 'nc-tag new' }, 'New · For You to Grade')
@@ -247,6 +274,8 @@
         c.best ? ncPart('At Its Best', h('div', { class: 'nc-best' }, ...withNums(c.best))) : null,
         c.worst ? ncPart('At Its Worst', h('div', { class: 'nc-worst' }, ...withNums(c.worst))) : null,
         c.made ? h('div', { class: 'nc-made' }, ...withNums(c.made)) : null,
+        // how this card was made (owner 2026-12-07: "it says the settings of how it was made like short bullet points")
+        c.by === 'app' ? h('div', { class: 'nc-made nc-how' }, h('b', {}, 'How It Was Made: '), howMade(c).join(' · '), c.note ? h('div', {}, `You added: “${c.note}”`) : null) : null,
         c.by === 'app' ? h('div', { class: 'nc-made' }, `Written in the app by ${c.model} on ${c.written} · cost ${money(c.usd)}`) : null,
         h('div', { class: 'nc-foot' }, h('button', { type: 'button', class: 'btn btn-block', onclick: () => { $offBox.hidden = !$offBox.hidden; if (!$offBox.hidden) $note.focus(); } }, 'This Is Off'), $offBox));
     }
@@ -435,14 +464,7 @@
             count('meaning.combo_write');
             $btn.disabled = true; $btn.textContent = 'Writing… about a minute';
             try {
-              let r = await api('/api/combo/write', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ key: x.key, label: pairLabel(x) }) });
-              // a long write answers "writing": ask how it goes every 5 s; a dropped line just asks again
-              for (let i = 0; r.writing && i < 120; i++) {
-                $btn.textContent = 'Still writing… it can take a few minutes';
-                await new Promise((ok) => setTimeout(ok, 5000));
-                try { r = await api('/api/combo/write?' + new URLSearchParams({ key: x.key })); } catch (err) { if (/Server error|Failed to fetch|NetworkError|Load failed/i.test(err.message)) continue; throw err; }
-              }
-              if (!r.card) throw new Error('Still not written after 10 minutes. Open it again later: it may be there.');
+              const r = await cardWrite('/api/combo/write', { key: x.key, label: pairLabel(x) }, (sec, lost) => { $btn.textContent = waitWords(sec, lost); });
               x.paid = withLabels(r.card);
               done();
             } catch (err) { $btn.disabled = false; $btn.textContent = title; $note.textContent = err.message; $note.className = 'err small'; }
@@ -488,7 +510,7 @@
       try { inputs = svg && svg.getAttribute('data-inputs') ? JSON.parse(svg.getAttribute('data-inputs')) : null; } catch { inputs = null; }
       return { chart, position, sum: Number(el.getAttribute('data-num')), pair, rel, n: Number(el.getAttribute('data-n')) || 0, at: el.getAttribute('data-at') || null, inputs };
     };
-    return { open, fromEl, openDoc, comboCard, subScreen, askPanel, wordsBody };
+    return { open, fromEl, openDoc, comboCard, howMade, subScreen, askPanel, wordsBody, cardWrite: Object.assign(cardWrite, { waitWords }) };
   }
   root.Meaning = { install };
 })(window);

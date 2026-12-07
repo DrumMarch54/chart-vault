@@ -9,7 +9,7 @@
    hold(el) / tap(el). */
 (function (root) {
   'use strict';
-  function install({ h, sv, api, count, toast, comboCard, subScreen, askPanel, wordsBody, openDoc }) {
+  function install({ h, sv, api, count, toast, comboCard, subScreen, askPanel, wordsBody, openDoc, cardWrite, howMade }) {
     const MAX = 6;
     const cents = (usd) => (usd >= 1 ? `$${usd.toFixed(2)}` : `${Math.round(usd * 100)}¢`);
     const titleCase = (s) => String(s).replace(/(^|[\s(+])([a-z])/g, (m, pre, c) => pre + c.toUpperCase());
@@ -123,10 +123,19 @@
       try { r = await api('/api/picks/open', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ picks: list.map((p) => ({ chart: p.chart, position: p.position, sum: p.sum })) }) }); }
       catch (err) { toast(err.message, true); return; }
       const $box = h('div', { class: 'stack' });
+      // Every version paid for, newest first (owner 2026-12-07: "one as a long version and other as a short one is bullet
+      // points ... I need to be able to easily pull back up the paid API calls I did before"): a row of chips, one a version.
+      let shown = 0;
+      const versionBar = () => {
+        const v = r.versions || [];
+        if (v.length < 2) return null;
+        return h('div', { class: 'pk-vers' }, h('div', { class: 'pk-versl' }, `${v.length} Versions You Paid For`),
+          h('div', { class: 'pk-chips' }, ...v.map((c, i) => h('button', { type: 'button', class: `chip ${i === shown ? 'active' : 'off'}`, onclick: () => { count('picks.version'); shown = i; show(); } }, howMade(c).slice(0, 2).join(' · '), h('small', {}, ` ${c.written || ''}`)))));
+      };
       const show = () => {
         // the chat-written readings are kept on the server but not shown (owner 2026-12-07, as on the number screen)
         const old = null;
-        if (r.paid) $box.replaceChildren(...[courseBox(), comboCard(r.paid, r.key, r.label), againBox(), old ? h('div', { class: 'nc-before' }, 'The Card Written Before') : null, old].filter(Boolean));
+        if (r.paid) $box.replaceChildren(...[courseBox(), versionBar(), comboCard((r.versions || [])[shown] || r.paid, r.key, r.label), againBox(), old ? h('div', { class: 'nc-before' }, 'The Card Written Before') : null, old].filter(Boolean));
         else $box.replaceChildren(...[courseBox(), old ? null : h('div', { class: 'ns-src none' }, h('i', { class: 'ns-src-i', 'aria-hidden': 'true' }), h('div', { class: 'ns-src-t' }, h('b', {}, 'Not Written Yet'), h('span', {}, r.sides.length > 2 ? `No one has read these ${r.sides.length} numbers together yet. Written once, then free on every chart that has them in these spots.` : 'No one has read these two together yet. Written once, then free on every chart that has them in these spots.'))),
           writeBox(old ? 'Write It in the New Style' : 'Write It'), old].filter(Boolean));
       };
@@ -164,15 +173,8 @@
           count(again ? 'picks.again' : 'picks.write');
           $btn.disabled = true; $btn.textContent = 'Writing… about a minute';
           try {
-            let w = await api('/api/picks/write', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ key: r.key, label: r.label, effort: $effort.value, length: $length.value, layout: $layout.value, note: $add.value.trim(), again }) });
-            // a long write (KIE down, Google after it) answers "writing": ask how it goes every 5 s; a dropped line just asks again
-            for (let i = 0; w.writing && i < 120; i++) {
-              $btn.textContent = 'Still writing… it can take a few minutes';
-              await new Promise((ok) => setTimeout(ok, 5000));
-              try { w = await api('/api/picks/write?' + new URLSearchParams({ key: r.key })); } catch (err) { if (/Server error|Failed to fetch|NetworkError|Load failed/i.test(err.message)) continue; throw err; }
-            }
-            if (!w.card) throw new Error('Still not written after 10 minutes. Open it again later: it may be there.');
-            r.paid = w.card; show();
+            const w = await cardWrite('/api/picks/write', { key: r.key, label: r.label, effort: $effort.value, length: $length.value, layout: $layout.value, note: $add.value.trim(), again }, (sec, lost) => { $btn.textContent = cardWrite.waitWords(sec, lost); });
+            r.paid = w.card; r.versions = [w.card, ...(r.versions || [])]; shown = 0; show();
           } catch (err) { $btn.disabled = false; $btn.textContent = `${title} · about ${price()}`; $note.textContent = err.message; $note.className = 'err small'; }
         };
         const opt = (label, $s) => h('label', { class: 'nc-effort muted small' }, `${label} `, $s);
@@ -181,7 +183,7 @@
       // A written card can be written again another way (shorter, longer, as bullet points); the one before is kept on the server.
       const againBox = () => {
         const $box = h('div', { hidden: true }, writeBox('Write It Again', true));
-        return h('div', { class: 'pk-again' }, h('button', { type: 'button', class: 'btn btn-block', onclick: () => { $box.hidden = !$box.hidden; } }, 'Write It Another Way (Length, Layout)'), $box);
+        return h('div', { class: 'pk-again' }, h('button', { type: 'button', class: 'btn btn-block', onclick: () => { $box.hidden = !$box.hidden; } }, 'Write Another Version (Length, Layout)'), $box);
       };
       show();
       // Ask About This Reading (owner 2026-12-05): questions and follow-ups about this reading, under it (server/combo-ask.js)
@@ -210,7 +212,7 @@
       $el.addEventListener('contextmenu', (e) => { if (e.target.closest && e.target.closest('[data-pos]')) e.preventDefault(); });
     }
     root.addEventListener('hashchange', clear);
-    const USAGE_LABELS = { 'picks.hold': 'Press and hold a number (pick numbers)', 'picks.interpret': 'Interpret picked numbers', 'picks.write': 'Write It (picked numbers)', 'picks.effort': 'Change thinking level (picked numbers)', 'picks.offer': 'Add the diamond two picked numbers make', 'picks.style': 'Change length or layout (picked numbers)', 'picks.again': 'Write It Again another way (picked numbers)', 'picks.ask': 'Ask About This Reading (picked numbers, paid)' };
+    const USAGE_LABELS = { 'picks.hold': 'Press and hold a number (pick numbers)', 'picks.interpret': 'Interpret picked numbers', 'picks.write': 'Write It (picked numbers)', 'picks.effort': 'Change thinking level (picked numbers)', 'picks.offer': 'Add the diamond two picked numbers make', 'picks.style': 'Change length or layout (picked numbers)', 'picks.again': 'Write It Again another way (picked numbers)', 'picks.version': 'Open an earlier version of a reading', 'picks.ask': 'Ask About This Reading (picked numbers, paid)' };
     return { hold, tap, active, clear, watch, openSet, USAGE_LABELS };
   }
   root.Picks = { install };

@@ -1251,3 +1251,12 @@ Not verified from the chat: a real notification on the owner's phone (needs the 
 KIE answered 500 (or timed out at 300 s), Google then wrote the card: 85-330 s in all. Cloudflare drops any request past
 100 s, so the phone showed "Failed to fetch"; the owner tapped again and paid KIE and Google both for one pair. Fix: the
 write is a server job; the request comes back after 45 s with "writing" and the screen polls; a second tap joins the job.
+
+## 2026-12-07 "Failed to fetch" on Write It, a second time
+Owner, after the job fix (3c9b3f7): "I clicked the button to generate the interpretation in that screen and it just said
+failed to fetch". Live report: the card (Emotion Center 4 + 9) was written fine in 34.8 s and paid; no restart. The first
+request still waited up to 45 s for the card, and the owner leaves the app while it writes (the reason for the
+notification): the phone dropped the waiting request, and only the LATER asks were retried, not the first one.
+Fix: the tap's request answers within 1.5 s, every ask after it survives a dropped line, and the screen asks again the
+moment the app is back. Also built: versions of a card on the screen, How It Was Made on every card.
+Not reproduced on the owner's phone; reproduced in a browser by cutting the line mid-request.

@@ -62,7 +62,13 @@
   WRITE IT OPTIONS (owner 2026-12-07: "short ... medium or a large ... bits or bullet points"): Length (Short / Medium /
   Long), Layout (Paragraphs / Bullet Points / Short Bits), Thinking level, and "Anything to add?" (`styleLines` in
   combo-write.js; Medium + Paragraphs + nothing typed = the request unchanged). A written card has "Write It Another Way":
-  the new card takes its place, the one before is kept under `earlier` in the same data file (paid work is never lost). Interpret: two numbers = the SAME cards as With Its Neighbors (same key, same stores);
+  the new card takes its place, the one before is kept under `earlier` in the same data file (paid work is never lost).
+  VERSIONS (owner 2026-12-07: "one as a long version and other as a short one is bullet points ... easily pull back up the
+  paid API calls I did before"): the picked-numbers screen shows "N Versions You Paid For", a chip a version, newest first
+  (`versions` from openPicks). Every card says How It Was Made (length, layout, thinking, the line the owner added).
+  WRITING NEVER DEPENDS ON THE PHONE STAYING ON THE SCREEN (owner 2026-12-07, "Failed to fetch" a second time): the tap only
+  starts the job (the POST answers within 1.5 s); `cardWrite` in meaning.js asks every 3 s and when the app comes back;
+  a dropped request asks again, never an error. Only the server's own answer ends it. `api()` never shows "Failed to fetch". Interpret: two numbers = the SAME cards as With Its Neighbors (same key, same stores);
   three or more = a set card (`setRequest` / `writeCard` in combo-write.js, Fable medium, data/combo-sets.json), price on the
   button first, written once per spots + numbers. "Never two far apart" is what the app OFFERS; a hand pick is read anyway.
 - ASK ABOUT THIS READING (owner 2026-12-05: "after it spits out the reading on that screen I would like to be able to ask

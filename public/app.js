@@ -28,12 +28,16 @@
   };
 
   async function api(path, opts = {}) {
-    const res = await fetch(path, { credentials: 'same-origin', ...opts });
+    let res;
+    // The browser's own words for a dropped request are "Failed to fetch" (owner 2026-12-07: "let me know on that screen
+    // what the deal is"): say what happened. `network` marks it for code that just asks again.
+    try { res = await fetch(path, { credentials: 'same-origin', ...opts }); }
+    catch (err) { throw Object.assign(new Error('The phone could not reach Chart Vault just now: no signal, or the app was in the background. Nothing was lost. Try again.'), { network: true }); }
     if (res.status === 401) { showLogin(); throw new Error('Please log in.'); }
     let body = null;
     const ct = res.headers.get('content-type') || '';
     if (ct.includes('json')) body = await res.json();
-    if (!res.ok) throw new Error((body && body.error) || `Server error (${res.status})`);
+    if (!res.ok) throw Object.assign(new Error((body && body.error) || (res.status >= 502 && res.status <= 504 ? `Chart Vault's server did not answer (${res.status}). It may be restarting for an update: try again in a minute.` : `Server error (${res.status})`)), { status: res.status, network: res.status >= 500 });
     return body;
   }
   const postJson = (path, data) => api(path, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(data) });
@@ -2667,7 +2671,7 @@
   positionUi = window.PositionMap ? window.PositionMap.install({ routes, h, sv, fill, api, toast, count, go, swap, render, pageTop, fmtN, numeroscopeSvg, loadCatalog, catalog: () => catalog, numLabel, condsOf, condsQuery, positionHash, leaveFlow, afterOverlayClosed, showPositionResults, takePositionReturn, overlay: trackOverlay, overlayGone: untrackOverlay }) : null;
   if (positionUi) Object.assign(USAGE_LABELS, positionUi.USAGE_LABELS);
   meaningUi = window.Meaning ? window.Meaning.install({ h, fill, api, count, go, positionHash, overlay: trackOverlay, overlayGone: untrackOverlay }) : null;
-  picksUi = window.Picks && meaningUi ? window.Picks.install({ h, sv, api, count, toast, comboCard: meaningUi.comboCard, subScreen: meaningUi.subScreen, askPanel: meaningUi.askPanel, wordsBody: meaningUi.wordsBody, openDoc: meaningUi.openDoc }) : null;
+  picksUi = window.Picks && meaningUi ? window.Picks.install({ h, sv, api, count, toast, comboCard: meaningUi.comboCard, subScreen: meaningUi.subScreen, askPanel: meaningUi.askPanel, wordsBody: meaningUi.wordsBody, openDoc: meaningUi.openDoc, cardWrite: meaningUi.cardWrite, howMade: meaningUi.howMade }) : null;
   if (picksUi) Object.assign(USAGE_LABELS, picksUi.USAGE_LABELS);
 
   // ---------- start ----------
