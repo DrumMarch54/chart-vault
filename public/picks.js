@@ -120,7 +120,8 @@
       catch (err) { toast(err.message, true); return; }
       const $box = h('div', { class: 'stack' });
       const show = () => {
-        const old = r.chat ? comboCard(r.chat, r.key, r.label) : null;
+        // the chat-written readings are kept on the server but not shown (owner 2026-12-07, as on the number screen)
+        const old = null;
         if (r.paid) $box.replaceChildren(...[comboCard(r.paid, r.key, r.label), old ? h('div', { class: 'nc-before' }, 'The Card Written Before') : null, old].filter(Boolean));
         else $box.replaceChildren(...[old ? null : h('div', { class: 'ns-src none' }, h('i', { class: 'ns-src-i', 'aria-hidden': 'true' }), h('div', { class: 'ns-src-t' }, h('b', {}, 'Not Written Yet'), h('span', {}, r.sides.length > 2 ? `No one has read these ${r.sides.length} numbers together yet. Written once, then free on every chart that has them in these spots.` : 'No one has read these two together yet. Written once, then free on every chart that has them in these spots.'))),
           writeBox(old ? 'Write It in the New Style' : 'Write It'), old].filter(Boolean));

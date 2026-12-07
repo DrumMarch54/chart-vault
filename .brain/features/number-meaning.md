@@ -9,7 +9,7 @@
 - The number screen LAYOUT (owner 2026-12-05, `.brain/mockups/number-screen-4.html`, "Not Yet"; replaces the 2026-11-28 tabs):
   ONE page, Ask at the foot. What the spot is; the number in this spot, every point (the box: green = this exact spot, amber =
   a similar spot, dashed = none, `fitOf`); a center with a sub vibration: "12/3 and 9 Together" = the course's points on the pair
-  + Course Words, then The Reading (the paid card, or Write the Reading; chat-written cards are NOT shown here, owner's pick B);
+  + Course Words, then The Reading (the paid card, or Write the Reading; chat-written cards are NOT shown here, owner's pick B; nor on press-and-hold picks, owner 2026-12-07);
   then rows that open a screen with Back, never a fold: The Numbers (N in General, the other vibration in the same center: its
   spot words + general), The Diamonds (only the ones the number comes from; a center's main vibration also its sub diamond),
   each general guide with In Balance / Out of Balance one at a time. Never a "Numbers Beside It" list, aura rows on a center
