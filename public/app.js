@@ -2478,7 +2478,7 @@
     const name = String(input.name || '').trim();
     const $periodsCard = h('div', { class: 'wcard' }, h('div', { class: 'wlabel' }, 'Destiny Periods'), $periods);
     const $pop = h('div', { class: 'wordpop' },
-      h('div', { class: 'pagetop' }, h('button', { type: 'button', class: 'btn iconbtn', 'aria-label': 'Close', onclick: close }, '‹'), h('h1', {}, name || 'Year Rows'), h('span', { class: 'muted small' }, `${e.day.sum} ${MON[e.month.sum - 1]} ${birthYear}`)),
+      h('div', { class: 'pagetop yrtop' }, h('button', { type: 'button', class: 'btn iconbtn', 'aria-label': 'Close', onclick: close }, '‹'), h('h1', {}, name || 'Year Rows'), h('span', { class: 'muted small' }, `${e.day.sum} ${MON[e.month.sum - 1]} ${birthYear}`)),
       events.length ? h('div', { class: 'wcard' }, h('div', { class: 'wlabel' }, 'Life Events'), $evList, h('p', { class: 'muted small', style: 'margin:6px 2px 0' }, 'Tap one: the destiny period and the year rows below go to that moment.')) : null,
       $evBanner,
       $periodsCard,
