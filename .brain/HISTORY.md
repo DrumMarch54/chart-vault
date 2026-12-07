@@ -1223,3 +1223,12 @@ This Exact Spot". The Superdates book's "Life Path N" (biz-superdates-int) is th
 person's life path on 2026-10-20. Removed from both life paths; Essence book (little LP 3-27), the paid personal reports'
 "How to Awaken Higher Life Path Number N" (17 numbers, new raw file) and the number books' life-lesson lines took its place,
 and the bullets were rewritten from them. 43/7 has no text written for the higher life path in any file found (amber box).
+
+## 2026-12-07 Ask the Vault: unreadable box, a lost question, a wrong "no charts"
+Owner asked "what is the theme of people who have a big life expression of 52 over 7". The box was one line beside the
+Ask button, so only the last few words showed. Two tries (3 turns, then 8 = the turn limit) came back with 0 charts; the
+live count says 18 charts hold name.big = 52. Cause: `find_charts` passed any position word straight into the search, and
+an unknown key matches nothing without an error. Nothing was stored, so backing out lost the question and its answer.
+Fix: questions kept in `asks` and answered in the background, Past Questions, Ask Again; `resolveSpot` refuses unknown
+keys; the last turn must answer; a `what_they_share` tool for "theme" questions; a tall growing question box.
+The real answers the owner saw were never stored, so the exact error text is not known.

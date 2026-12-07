@@ -6,15 +6,18 @@ import { callModel, textOf, AiError, estimate } from './ai.js';
 import { CHARTS, POSITIONS, positionCounts, getInputs, valuesFor } from './positions.js';
 import { listImages } from './queries.js';
 import { rankCharts } from './facts.js';
+import { sharesOf } from './group.js';
+import { markLabel } from './people.js';
 
 const MAX_QUESTION = 400;
-const MAX_TURNS = 8;
+const MAX_TURNS = 10; // the last one is told to answer with what it has, never left without an answer
 
 const CATALOG = CHARTS.map((c) => `${c.key} (${c.label}): ${POSITIONS.filter((p) => p.chart === c.key && !p.hidden).map((p) => `${p.key} = ${p.label}`).join('; ')}`).join('\n');
 
 const SYSTEM = `You answer questions about a private collection of numerology charts (Chaldean five-chart numeroscopes). You have tools that search the collection; use them, never guess numbers or names. A compound number like 15/6 has sum 15 and digit sum 6; a one-digit number means a digit sum. "Center" means the mind center (heart) or the emotion center (solar); "LP" is the life path; "LE" the life expression; "worst" or "most unbalanced" means rank_charts by imbalance (the rule-based score: unbalanced numbers 11, 12, 16, 18 and the compromises of each position, weighted by how much the position counts); "most influenced by N" means rank_charts by influence with that number.
 Charts and positions (chart key, then position keys):
 ${CATALOG}
+Use the chart and position KEYS exactly as listed; a tool tells you when a key is wrong. "52 over 7" or "52/7" is the compound 52: number 52, ds false. A question about what a group of charts has in common, shares, or its theme: call what_they_share for that group and answer only from what it returns (the numbers the group shares more than the other charts do, and the kinds of people in it); never add a meaning of a number from your own knowledge.
 Work in as few tool calls as you can. When you have the charts to show, call show_charts with their ids (at most 30) and then answer in 1 to 4 short sentences, in plain American English, naming people by the name the tools returned and numbers like 15/6. If nothing matches, say so and show nothing. Never make up a chart.`;
 
 const TOOLS = [
@@ -28,10 +31,69 @@ const TOOLS = [
     input_schema: { type: 'object', properties: { id: { type: 'integer' } }, required: ['id'], additionalProperties: false }, strict: true },
   { name: 'find_people', description: 'Charts whose name matches a word (word-start match on the name under the thumbnail).',
     input_schema: { type: 'object', properties: { name: { type: 'string' }, limit: { type: 'integer' } }, required: ['name'], additionalProperties: false }, strict: true },
+  { name: 'what_they_share', description: 'What a group of charts has in common, measured against every other chart: the numbers and positions the group holds more often than the others (with how many in the group and how many elsewhere), themes, and the kinds of people in it. Give the group as a number in a position (chart, position, number, ds: the same as find_charts) or as ids. Returns the group\'s ids too.',
+    input_schema: { type: 'object', properties: { chart: { type: 'string' }, position: { type: 'string' }, number: { type: 'integer' }, ds: { type: 'boolean' }, ids: { type: 'array', items: { type: 'integer' } } }, required: [], additionalProperties: false } },
   { name: 'show_charts', description: 'The charts to show the owner as the answer, in order. Call once, right before the final answer.',
     input_schema: { type: 'object', properties: { ids: { type: 'array', items: { type: 'integer' } } }, required: ['ids'], additionalProperties: false }, strict: true },
 ];
-const CHART_KEYS = new Set(['*', ...CHARTS.map((c) => c.key)]);
+
+// The chart and position a tool call names. The model sometimes writes the label ("Big life expression") or a
+// made-up key ("bigLifeExpression") instead of the key ("big"); an unknown key used to match nothing and read as
+// "no charts" (owner 2026-12-07: 18 charts hold the name chart's big life expression 52/7, the answer said none).
+// A label is taken for its key; anything else is refused with the keys to use, so the model tries again.
+const norm = (s) => String(s ?? '').toLowerCase().replace(/\(.*?\)/g, ' ').replace(/[^a-z0-9]+/g, '');
+const SEARCHABLE = POSITIONS.filter((p) => !p.hidden || p.pick);
+export function resolveSpot(chartIn, positionIn) {
+  const c = norm(chartIn);
+  let chart = '*';
+  if (c && chartIn !== '*') {
+    const found = CHARTS.find((x) => norm(x.key) === c || norm(x.label) === c || norm(x.label) === c + 'chart');
+    if (!found) return { error: `No chart "${chartIn}". The chart keys are: ${CHARTS.map((x) => x.key).join(', ')} (or "*" for any chart).` };
+    chart = found.key;
+  }
+  const p = norm(positionIn);
+  if (!p || positionIn === '*') return { chart, position: '*' };
+  const pool = SEARCHABLE.filter((x) => chart === '*' || x.chart === chart);
+  const hit = pool.find((x) => norm(x.key) === p) || pool.find((x) => norm(x.label) === p) || pool.find((x) => String(x.label).toLowerCase().replace(/[^a-z0-9]+/g, '') === String(positionIn).toLowerCase().replace(/[^a-z0-9]+/g, ''));
+  if (!hit) return { error: `No position "${positionIn}"${chart === '*' ? '' : ` in the ${chart} chart`}. Use one of these keys: ${[...new Map(pool.map((x) => [x.key, x.label])).entries()].map(([k, l]) => `${k} = ${l}`).join('; ')}.` };
+  return { chart, position: hit.key };
+}
+// One condition from a tool's input, or { error }. A digit sum is one digit: "ds true" with 52 means the exact 52.
+function conditionOf(input) {
+  if (!Number.isInteger(input.number)) return { error: 'number must be a whole number, like 52 for 52/7' };
+  const spot = resolveSpot(input.chart, input.position);
+  if (spot.error) return spot;
+  return { chart: spot.chart, position: spot.position, number: input.number, ds: !!input.ds && input.number < 10 };
+}
+// The kinds of people in a group (server/people.js marks), each with how many people of the whole vault are that.
+function kindsOf(db, ids) {
+  if (!ids.length) return [];
+  const marks = ids.map(() => '?').join(',');
+  const rows = db.prepare(`SELECT m.type, m.value, count(DISTINCT m.person_id) n FROM person_marks m JOIN person_charts c ON c.person_id = m.person_id
+    WHERE c.image_id IN (${marks}) AND m.type IN ('field', 'flag', 'death') GROUP BY m.type, m.value HAVING n >= 2 ORDER BY n DESC LIMIT 12`).all(...ids);
+  const all = db.prepare('SELECT count(DISTINCT m.person_id) n FROM person_marks m JOIN person_charts c ON c.person_id = m.person_id WHERE m.type = ? AND m.value = ?');
+  return rows.map((r) => ({ kind: markLabel(r.type, r.value), in_group: r.n, in_whole_vault: all.get(r.type, r.value).n }));
+}
+function whatTheyShare(db, input) {
+  let ids = (input.ids || []).filter((n) => Number.isInteger(n)).slice(0, 500);
+  if (!ids.length) {
+    const cond = conditionOf(input);
+    if (cond.error) return cond;
+    ids = listImages(db, { positions: [cond], limit: 500 }).items.map((r) => r.id);
+  }
+  if (!ids.length) return { charts: 0, note: 'No chart is in this group.' };
+  const s = sharesOf(db, { ids, limit: 8, anywhereLimit: 6 });
+  const item = (i) => `${i.name} ${i.number}: ${i.in_group} of ${i.group_of} in the group, ${i.in_rest} of ${i.rest_of} of the other people`;
+  const names = (list) => (list || []).slice(0, 8).map((c) => c.title);
+  return {
+    charts: ids.length, ids: ids.slice(0, 30), people_in_group: s.size, other_people: s.rest,
+    note: s.size < 3 ? 'Fewer than 3 people: too few to say what they share.' : undefined,
+    themes: s.themes.map((t) => ({ theme: t.title, strength: t.strength, people: t.people, positions: t.items.map(item) })),
+    shared_positions: s.cards.map((c) => ({ strength: c.strength, what: c.items.map(item), who: names(c.charts) })),
+    numbers_anywhere: s.anywhere.map((a) => ({ number: a.number, strength: a.strength, in_group: `${a.in_group} of ${a.group_of}`, others: `${a.in_rest} of ${a.rest_of}` })),
+    kinds_of_people: kindsOf(db, ids),
+  };
+}
 
 function brief(db, rows) {
   return rows.map((r) => ({ id: r.id, name: r.title || r.filename, born: (({ day, month, year } = {}) => (day && month && year ? `${day}.${month}.${year}` : null))(getInputs(db, r.id) || {}) }));
@@ -39,11 +101,12 @@ function brief(db, rows) {
 function runTool(db, name, input, shown) {
   switch (name) {
     case 'find_charts': {
-      const chart = CHART_KEYS.has(input.chart) ? input.chart : '*';
-      const position = input.position && /^[A-Za-z*]+$/.test(input.position) ? input.position : '*';
-      const r = listImages(db, { positions: [{ chart, position, number: input.number, ds: !!input.ds }], limit: Math.min(input.limit || 20, 50) });
-      return { matched: r.total, charts: brief(db, r.items) };
+      const cond = conditionOf(input);
+      if (cond.error) return cond;
+      const r = listImages(db, { positions: [cond], limit: Math.min(input.limit || 20, 50) });
+      return { matched: r.total, chart: cond.chart, position: cond.position, charts: brief(db, r.items) };
     }
+    case 'what_they_share': return whatTheyShare(db, input);
     case 'count_by_position': return positionCounts(db, { number: input.number, ds: !!input.ds });
     case 'rank_charts': {
       if (input.by === 'influence' && !input.number) return { error: 'influence needs a number' };
@@ -82,7 +145,8 @@ export async function askVault(db, question) {
   const est = estimate('ask', { inputChars: SYSTEM.length + 4000, outputTokens: 800 }) * 3;
   while (turns < MAX_TURNS) {
     turns++;
-    const r = await callModel('ask', { max_tokens: 2000, output_config: { effort: 'low' }, system: SYSTEM, tools: TOOLS, messages }, { estimateUsd: turns === 1 ? est : 0, what: `ask turn ${turns}` });
+    // The last turn may not search again: it answers with what the tools already found.
+    const r = await callModel('ask', { max_tokens: 2000, output_config: { effort: 'low' }, system: SYSTEM, tools: TOOLS, ...(turns === MAX_TURNS ? { tool_choice: { type: 'none' } } : {}), messages }, { estimateUsd: turns === 1 ? est : 0, what: `ask turn ${turns}` });
     usd += r.usd; seconds += r.seconds;
     const msg = r.message;
     if (msg.stop_reason === 'refusal') throw new AiError('The AI declined to answer this question.');
@@ -103,3 +167,52 @@ export async function askVault(db, question) {
   return { question: q, answer: text, ids: shown, items, usd: Math.round(usd * 10000) / 10000, seconds, turns };
 }
 export const ASK_TOOLS = TOOLS;
+
+// ---- Kept questions (owner 2026-12-07: an answer that failed, or a screen left while it was thinking, was gone
+// with "no way to go back to that question"). Every question is a row in `asks` (migration 13) from the moment it is
+// sent: running, then done (the answer and the chart ids) or failed (the reason, in the screen's words). The answer
+// is written by the server whether or not the screen is still open; the screen only reads the row.
+let running = 0;
+export const asksRunning = () => running;
+
+export function startAsk(db, question, { build = null, log = () => {} } = {}) {
+  const q = String(question || '').trim().replace(/\s+/g, ' ');
+  if (!q) throw new AiError('Type a question first.');
+  if (q.length > MAX_QUESTION) throw new AiError(`Keep the question under ${MAX_QUESTION} characters.`);
+  const id = Number(db.prepare("INSERT INTO asks (question, status, build) VALUES (?, 'running', ?)").run(q, build).lastInsertRowid);
+  running++;
+  askVault(db, q).then((r) => {
+    db.prepare("UPDATE asks SET status = 'done', answer = ?, ids = ?, usd = ?, seconds = ?, turns = ? WHERE id = ?").run(r.answer, JSON.stringify(r.ids), r.usd, r.seconds, r.turns, id);
+    log(`ask #${id}: ${r.ids.length} charts, ${r.turns} turns, $${r.usd}`);
+  }).catch((err) => {
+    const why = err instanceof AiError ? err.message : `Something went wrong inside the app while answering: ${String(err && err.message || err).slice(0, 200)}`;
+    try { db.prepare("UPDATE asks SET status = 'failed', error = ? WHERE id = ?").run(why, id); } catch { /* the database is closing */ }
+    log(`ask #${id} failed: ${why}`);
+  }).finally(() => { running--; });
+  return getAsk(db, id);
+}
+const idsOf = (row) => { try { return JSON.parse(row.ids || '[]').filter((n) => Number.isInteger(n)); } catch { return []; } };
+export function getAsk(db, id) {
+  const row = db.prepare('SELECT * FROM asks WHERE id = ?').get(Number(id));
+  if (!row) return null;
+  const ids = idsOf(row);
+  const items = ids.length ? listImages(db, { ids, limit: 50 }).items : [];
+  const order = new Map(ids.map((x, i) => [x, i]));
+  items.sort((a, b) => order.get(a.id) - order.get(b.id));
+  return { id: row.id, question: row.question, status: row.status, answer: row.answer || '', error: row.error || '', ids, items, usd: row.usd || 0, seconds: row.seconds || 0, turns: row.turns || 0, created_at: row.created_at };
+}
+export function listAsks(db, limit = 60) {
+  return db.prepare('SELECT id, question, status, answer, error, ids, created_at FROM asks ORDER BY id DESC LIMIT ?').all(limit)
+    .map((r) => ({ id: r.id, question: r.question, status: r.status, charts: idsOf(r).length, created_at: r.created_at }));
+}
+export const deleteAsk = (db, id) => db.prepare('DELETE FROM asks WHERE id = ?').run(Number(id)).changes > 0;
+// At startup: a question that was being answered when the app restarted can never finish; say so on its row.
+export function recoverAsks(db) {
+  return db.prepare("UPDATE asks SET status = 'failed', error = 'The app restarted while this was being answered. Tap Ask Again.' WHERE status = 'running'").run().changes;
+}
+export function askReport(db) {
+  const c = db.prepare("SELECT count(*) n, sum(status = 'failed') failed, round(sum(usd), 4) usd FROM asks").get();
+  const out = [`ASK THE VAULT: ${running} running now · ${c.n} kept (Past Questions), ${c.failed || 0} failed, $${c.usd || 0} all time`];
+  for (const r of db.prepare('SELECT id, question, status, error, ids, turns, usd, created_at FROM asks ORDER BY id DESC LIMIT 5').all()) out.push(`  #${r.id} ${r.created_at} ${r.status} "${r.question.slice(0, 90)}"${r.status === 'done' ? ` → ${idsOf(r).length} charts, ${r.turns} turns, $${r.usd}` : r.error ? ` → ${r.error}` : ''}`);
+  return out;
+}

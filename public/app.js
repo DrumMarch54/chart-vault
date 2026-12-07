@@ -2602,7 +2602,7 @@
   const toolsUi = window.Tools ? window.Tools.install({ extraTools: () => (peopleUi ? [peopleUi.homeButton()] : []), routes, h, sv, fill, render, count, toast, api, go, numeroscopeSvg, singleNameSvg, openWord, rowsTable, yearRowLabel, meaningSheet, sheet: wordsSheet, overlay: trackOverlay, overlayGone: untrackOverlay, setCleanup: (fn) => { viewerCleanup = fn; } }) : null;
   if (toolsUi) Object.assign(USAGE_LABELS, toolsUi.USAGE_LABELS);
   // Reading a chart (facts, AI reading, questions), Ask the Vault and the AI settings live in reading.js.
-  const readingUi = window.Reading ? window.Reading.install({ routes, h, fill, api, toast, count, go, render, pageTop }) : null;
+  const readingUi = window.Reading ? window.Reading.install({ routes, h, fill, api, toast, count, go, render, pageTop, sizeControl, holdButton, drawnChart }) : null;
   if (readingUi) Object.assign(USAGE_LABELS, readingUi.USAGE_LABELS);
   // Archetype lines and the Archetype Words tool (public/archetypes.js); the position sheet is the picker's rows.
   const archUi = window.Archetypes ? window.Archetypes.install({ routes, h, fill, api, toast, count, go, render, pageTop, posRows, loadCatalog, catalog: () => catalog, posLabel, numLabel, overlay: trackOverlay, overlayGone: untrackOverlay }) : null;

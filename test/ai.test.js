@@ -193,6 +193,19 @@ test('a model error never shows the key and reads as a sentence', async () => {
   assert.match(snap, /FAILED status 500/); assert.ok(!snap.includes(KEY)); assert.match(snap, /\[secret\]/);
 });
 
+// Ask the Vault answers in the background: send the question, then read its row until it is done or failed.
+async function ask(question) {
+  const sent = await json(await post('/api/ask', { question }));
+  if (sent.status !== 200) return sent;
+  assert.equal(sent.body.status, 'running'); assert.ok(sent.body.id);
+  for (let i = 0; i < 200; i++) {
+    const r = await json(await api(`/api/asks/${sent.body.id}`));
+    if (r.body.status !== 'running') return r;
+    await new Promise((res) => setTimeout(res, 10));
+  }
+  throw new Error('the question never finished');
+}
+
 test('ask the vault: the model calls the tools, the answer carries the charts', async () => {
   script.push(msg([{ type: 'tool_use', id: 't1', name: 'rank_charts', input: { by: 'influence', number: 8, limit: 5 } }], 'tool_use'));
   script.push((params) => {
@@ -202,7 +215,7 @@ test('ask the vault: the model calls the tools, the answer carries the charts', 
     return msg([{ type: 'tool_use', id: 't2', name: 'show_charts', input: { ids } }], 'tool_use');
   });
   script.push(msg([{ type: 'text', text: 'Two charts carry the 8 most strongly.' }]));
-  const r = await json(await post('/api/ask', { question: 'five people most influenced by 8' }));
+  const r = await ask('five people most influenced by 8');
   assert.equal(r.status, 200, JSON.stringify(r.body));
   assert.equal(r.body.answer, 'Two charts carry the 8 most strongly.');
   assert.equal(r.body.turns, 3);
@@ -223,8 +236,73 @@ test('ask the vault: find_charts by position and chart_numbers work as tools', a
     return msg([{ type: 'tool_use', id: 't3', name: 'show_charts', input: { ids: [1] } }], 'tool_use');
   });
   script.push(msg([{ type: 'text', text: 'One chart.' }]));
-  const r = await json(await post('/api/ask', { question: 'who has a 19 day' }));
+  const r = await ask('who has a 19 day');
   assert.equal(r.status, 200, JSON.stringify(r.body)); assert.deepEqual(r.body.ids, [1]);
+});
+
+// Owner 2026-12-07: a question about the big life expression 52/7 came back with no charts although 18 hold it:
+// a position key the app does not know matched nothing, silently. Now a label is taken for its key and an
+// unknown one is refused with the keys to use.
+test('ask the vault: a position named by its label is found; an unknown one is refused with the keys', async () => {
+  const { resolveSpot } = await import('../server/ask.js');
+  assert.deepEqual(resolveSpot('name', 'Big life expression'), { chart: 'name', position: 'big' });
+  assert.deepEqual(resolveSpot('Name chart', 'big'), { chart: 'name', position: 'big' });
+  assert.deepEqual(resolveSpot('name', 'Public aura'), { chart: 'name', position: 'upperLeft' });
+  assert.deepEqual(resolveSpot(undefined, undefined), { chart: '*', position: '*' });
+  assert.deepEqual(resolveSpot('name', 'bigLifeExpression'), { chart: 'name', position: 'big' });
+  assert.match(resolveSpot('name', 'soulUrge').error, /No position "soulUrge" in the name chart\. Use one of these keys: .*big = Big life expression/);
+  assert.match(resolveSpot('soul', 'big').error, /No chart "soul"/);
+  script.push(msg([{ type: 'tool_use', id: 't1', name: 'find_charts', input: { chart: 'essence', position: 'Day vibration', number: 19 } }, { type: 'tool_use', id: 't2', name: 'find_charts', input: { chart: 'essence', position: 'dayNumber', number: 19 } }], 'tool_use'));
+  script.push((params) => {
+    const [good, bad] = params.messages.at(-1).content.map((c) => JSON.parse(c.content));
+    assert.equal(good.matched, 1); assert.equal(good.position, 'day');
+    assert.match(bad.error, /No position "dayNumber"/);
+    return msg([{ type: 'text', text: 'One chart.' }]);
+  });
+  const r = await ask('who has a 19 day vibration');
+  assert.equal(r.body.status, 'done');
+});
+
+test('ask the vault: what a group shares comes from the app, with the kinds of people', async () => {
+  script.push(msg([{ type: 'tool_use', id: 't1', name: 'what_they_share', input: { chart: 'essence', position: 'day', number: 19 } }], 'tool_use'));
+  script.push((params) => {
+    const out = JSON.parse(params.messages.at(-1).content[0].content);
+    assert.equal(out.charts, 1); assert.deepEqual(out.ids, [1]);
+    assert.ok(Array.isArray(out.themes) && Array.isArray(out.shared_positions) && Array.isArray(out.kinds_of_people));
+    assert.match(out.note, /too few/);
+    return msg([{ type: 'text', text: 'Too few to say.' }]);
+  });
+  const r = await ask('what do people with a 19 day share');
+  assert.equal(r.body.answer, 'Too few to say.');
+});
+
+test('ask the vault: every question is kept, a failed one with its reason, and can be removed', async () => {
+  script.push(() => { const e = new Error('boom'); e.status = 500; throw e; });
+  const bad = await ask('this one fails');
+  assert.equal(bad.status, 200); assert.equal(bad.body.status, 'failed');
+  assert.match(bad.body.error, /problem on its side/);
+  const list = await json(await api('/api/asks'));
+  assert.equal(list.body.items[0].id, bad.body.id); assert.equal(list.body.items[0].status, 'failed'); assert.equal(list.body.items[0].question, 'this one fails');
+  assert.ok(list.body.items.some((i) => i.status === 'done' && i.question === 'who has a 19 day'));
+  assert.equal(list.body.running, 0);
+  const snap = await (await api('/api/debug/snapshot?scope=short')).text();
+  assert.match(snap, /ASK THE VAULT: 0 running now/); assert.match(snap, /failed "this one fails"/);
+  assert.equal((await json(await post('/api/ask', { question: '  ' }))).status, 400);
+  const gone = await json(await api(`/api/asks/${bad.body.id}`, { method: 'DELETE' }));
+  assert.equal(gone.body.ok, true);
+  assert.equal((await json(await api(`/api/asks/${bad.body.id}`))).status, 404);
+});
+
+test('ask the vault: the last turn must answer, and a restart closes a question left thinking', async () => {
+  for (let i = 0; i < 9; i++) script.push(msg([{ type: 'tool_use', id: `c${i}`, name: 'count_by_position', input: { number: 19 } }], 'tool_use'));
+  script.push((params) => { assert.deepEqual(params.tool_choice, { type: 'none' }); return msg([{ type: 'text', text: 'Here is what I found.' }]); });
+  const r = await ask('a question that searches too long');
+  assert.equal(r.body.turns, 10); assert.equal(r.body.answer, 'Here is what I found.');
+  const { recoverAsks, getAsk } = await import('../server/ask.js');
+  const id = Number(db.prepare("INSERT INTO asks (question, status) VALUES ('left thinking', 'running')").run().lastInsertRowid);
+  assert.equal(recoverAsks(db), 1);
+  const left = getAsk(db, id);
+  assert.equal(left.status, 'failed'); assert.match(left.error, /restarted while this was being answered\. Tap Ask Again/);
 });
 
 test('facts are free and need no key', async () => {

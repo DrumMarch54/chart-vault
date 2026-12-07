@@ -205,6 +205,23 @@ export const MIGRATIONS = [
   // 12: a research's count, kept (owner 2026-12-01: "why does it recount everything whenever I open ... a research
   //     group I already searched?"). The whole answer as JSON with what it was counted from; a restart keeps it.
   (db) => db.exec('ALTER TABLE research ADD COLUMN counted TEXT'),
+  // 13: Ask the Vault questions, kept (server/ask.js, owner 2026-12-07: "no way to go back to that question").
+  //     A row from the moment the question is sent: running, then done (answer, chart ids) or failed (why).
+  (db) => db.exec(`
+    CREATE TABLE IF NOT EXISTS asks (
+      id INTEGER PRIMARY KEY,
+      question TEXT NOT NULL,
+      status TEXT NOT NULL,
+      answer TEXT,
+      error TEXT,
+      ids TEXT,
+      usd REAL,
+      seconds REAL,
+      turns INTEGER,
+      build TEXT,
+      created_at TEXT NOT NULL DEFAULT (strftime('%Y-%m-%dT%H:%M:%fZ','now'))
+    );
+  `),
 ];
 
 export function migrate(db) {

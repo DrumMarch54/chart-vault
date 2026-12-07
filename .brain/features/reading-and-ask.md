@@ -29,3 +29,19 @@
   Settings → AI Reading → Gemini thinking level (Low / Medium / High / Extra High, default High, `gemini_effort` in
   data/ai.json); the price before the tap adds its thinking tokens (`THINK_TOKENS`). Ask the Vault, Look Up and Research a
   Group stay on Claude (cost ~30x on Gemini high, and their web search is Claude's); the research summary and who-fits check too.
+
+- ASK THE VAULT, KEPT (owner 2026-12-07: could not read what was typed, an answer failed, and after backing out
+  "there was no way to go back to that question"). Rules:
+  - The question box is a tall box that grows with the words (`.askq`, 19 px), Ask is its own full-width button under it.
+    Never a one-line box beside a button. A half-typed question survives leaving the screen (`askDraft`, this session).
+  - Every question is a row in `asks` (migration 13) from the moment it is sent and is answered in the background
+    (`startAsk`): running -> done (answer + chart ids) or failed (the reason in screen words). The screen only reads the
+    row (`GET /api/asks/:id` every 1.5 s while running), so leaving loses nothing. Coming back opens the one still
+    thinking, else the one open last. Past Questions lists them all; a failed one has Ask Again and Edit the Question;
+    Hold to Remove deletes one. A restart marks a thinking one failed (`recoverAsks`). A deploy waits for one (`isBusy`).
+  - A tool call's chart and position go through `resolveSpot`: a label is taken for its key, an unknown key is REFUSED
+    with the keys to use. Never let an unknown key through: it matches nothing and reads as "no charts" (the 52/7 case:
+    18 charts hold it, the answer said none). The last turn (`MAX_TURNS`) may not call tools, so there is always an answer.
+  - "What do they share / the theme of": tool `what_they_share` = the app's own group count (`sharesOf`) + kinds of people.
+    The answer comes from that only; never a number's meaning from the model's own knowledge.
+  - The snapshot's "ASK THE VAULT" lines show the last five questions with status and reason.

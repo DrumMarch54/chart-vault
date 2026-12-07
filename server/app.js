@@ -20,7 +20,7 @@ import { COMMIT } from './build.js';
 import { paths } from './config.js';
 import { aiSettings, setAiSettings, spendState, pendingWarning, markWarningSeen, AiError, spendLog, EFFORTS } from './ai.js';
 import { readingFor, writeReading, answerQuestion, deleteReadings, readingEstimate, readingChoices } from './reading.js';
-import { askVault } from './ask.js';
+import { startAsk, getAsk, listAsks, deleteAsk, recoverAsks, asksRunning } from './ask.js';
 import { lookupPerson, vaultMatches, rememberLookup, storeLookup, pastLookups, pastLookup, deleteLookup } from './lookup.js';
 import { startResearch, moreResearch, checkDates, closeResearch, reopenResearch, findResearch, answerResearch, addFromDatabase, checkFits, CHECK_USD_EACH, recoverResearch, pastResearch, getResearch, deleteResearch, setOff, fixPerson, researchShares, writeSummary, researchCost, summaryEstimate, researchRunning } from './research.js';
 import { factsFor } from './facts.js';
@@ -577,13 +577,20 @@ export function createApp(db, { log = console.log } = {}) {
     const r = await answerQuestion(db, img.id, body.question, { length: body.length });
     return { ...r, spend: spendState(), warning: pendingWarning() };
   }));
-  app.post('/api/ask', express.json({ limit: '4kb' }), async (req, res, next) => {
-    try {
-      const r = await askVault(db, req.body && req.body.question);
-      log(`ask: ${r.ids.length} charts, ${r.turns} turns, $${r.usd}`);
-      res.json({ ...r, spend: spendState(), warning: pendingWarning() });
-    } catch (err) { if (err instanceof AiError) return res.status(400).json({ error: err.message }); next(err); }
+  // Ask the Vault (server/ask.js): the question is kept the moment it is sent and answered in the background, so
+  // leaving the screen loses nothing (owner 2026-12-07). The screen reads the row until it is done or failed.
+  recoverAsks(db);
+  app.post('/api/ask', express.json({ limit: '4kb' }), (req, res, next) => {
+    try { res.json({ ...startAsk(db, req.body && req.body.question, { build: COMMIT, log }), spend: spendState() }); }
+    catch (err) { if (err instanceof AiError) return res.status(400).json({ error: err.message }); next(err); }
   });
+  app.get('/api/asks', (req, res) => res.json({ items: listAsks(db), running: asksRunning(), spend: spendState(), warning: pendingWarning() }));
+  app.get('/api/asks/:id', (req, res) => {
+    const r = getAsk(db, req.params.id);
+    if (!r) return res.status(404).json({ error: 'This question is no longer kept.' });
+    res.json({ ...r, spend: spendState(), warning: r.status === 'running' ? null : pendingWarning() });
+  });
+  app.delete('/api/asks/:id', (req, res) => res.json({ ok: deleteAsk(db, req.params.id) }));
 
   // Look Up Someone: the vault first (free), then the web (paid, through ai.js). Nothing is saved here;
   // the screen draws the chart and the owner taps Save to Vault (PUT /api/quick/save).
@@ -709,7 +716,7 @@ export function createApp(db, { log = console.log } = {}) {
 
 let lastUpload = 0;
 // Busy while a backup runs or a file arrived in the last 20 seconds.
-function isBusy() { return isBackupRunning() || Date.now() - lastUpload < 20_000 || researchRunning() > 0 || cardsWriting() > 0; } // a paid web search in flight is never thrown away by a deploy
+function isBusy() { return isBackupRunning() || Date.now() - lastUpload < 20_000 || researchRunning() > 0 || cardsWriting() > 0 || asksRunning() > 0; } // a paid web search in flight is never thrown away by a deploy
 function appVersion() {
   try { return JSON.parse(fs.readFileSync(path.join(config.root, 'package.json'), 'utf8')).version; } catch { return '?'; }
 }

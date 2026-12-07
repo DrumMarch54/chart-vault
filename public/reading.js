@@ -6,6 +6,7 @@
   const USAGE_LABELS = {
     'reading.write': 'Write an AI reading', 'reading.again': 'Write a reading again', 'reading.ask': 'Ask about a chart',
     'screen.ask': 'Ask the Vault', 'ask.send': 'Ask the Vault a question', 'ask.example': 'Tap an example question',
+    'ask.past': 'Ask the Vault: open a past question', 'ask.again': 'Ask the Vault: Ask Again', 'ask.edit': 'Ask the Vault: Edit the Question', 'ask.remove': 'Ask the Vault: remove a question', 'ask.size': 'Ask the Vault: chart size',
     'screen.ai': 'AI Reading settings', 'ai.save': 'Save the AI settings', 'home.ask': 'Ask the Vault (home)',
     'insights.combo': 'Chart sheet Insights: open a combination', 'insights.watch': 'Chart sheet Insights: open a Watch Out spot',
     'insights.rare_open': 'Chart sheet Insights: How Rare', 'insights.rare': 'Chart sheet Insights: open a rare number',
@@ -228,34 +229,112 @@
     }
 
     // ---------- Ask the Vault ----------
-    const EXAMPLES = ['The five most unbalanced charts', 'Five people most influenced by the number 8', 'Who has 16 in a center and a 1 life path?', 'Charts with 28/1 as life expression', 'Who has the same day vibration as me?'];
+    // Owner 2026-12-07: the question box is a tall box that grows with the words (a one-line box showed only the
+    // last few); every question is kept by the server from the moment it is sent, so a failed answer, or leaving
+    // the screen while it thinks, loses nothing: it is under Past Questions, and the screen opens the newest again.
+    const EXAMPLES = ['The five most unbalanced charts', 'Five people most influenced by the number 8', 'Who has 16 in a center and a 1 life path?', 'Charts with 28/1 as life expression', 'What do people with a 19/1 day vibration share?'];
+    const ASK_MAX = 400;
+    const slabel = (text, hint) => h('div', { class: 'slabel' }, h('b', {}, text), hint ? h('span', {}, hint) : null);
+    const askWhen = (iso) => { const d = new Date(iso); if (isNaN(d)) return ''; const mins = (Date.now() - d) / 60000; return mins < 2 ? 'Just Now' : mins < 60 ? `${Math.round(mins)} Min Ago` : d.toLocaleDateString('en-US', { month: 'short', day: 'numeric' }) + ', ' + d.toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit' }); };
     routes.ask = function askView(_, query) {
       count('screen.ask');
-      const $q = h('input', { type: 'text', placeholder: 'Ask in plain words…', autocomplete: 'off', enterkeyhint: 'send', maxlength: 400, value: query && query.get('q') ? query.get('q') : '' });
-      const $send = h('button', { type: 'button', class: 'btn-primary', onclick: () => send() }, 'Ask');
-      const $out = h('div', { class: 'stack' });
-      const $spend = h('div', {});
-      const cell = (img) => { const label = img.title || (img.tags && img.tags.length ? img.tags[0].display || img.tags[0].name : '') || img.filename; return h('a', { class: 'cell', href: `#/chart/${img.id}` }, img.has_file ? h('img', { class: 'thumb', src: `/thumb/${img.id}`, loading: 'lazy', alt: label }) : h('div', { class: 'nofile' }, 'no file yet'), h('div', { class: 'label' }, label)); };
-      const send = async () => {
-        const q = $q.value.trim(); if (!q) { toast('Type a question first', true); return; }
-        count('ask.send'); $send.disabled = true; $send.textContent = 'Thinking…';
-        fill($out, h('p', { class: 'muted' }, 'Searching the vault… about 10 to 20 seconds.'));
+      const draft = () => { try { return sessionStorage.getItem('askDraft') || ''; } catch { return ''; } };
+      const keepDraft = (v) => { try { sessionStorage.setItem('askDraft', v); } catch {} };
+      const $q = h('textarea', { class: 'askq', rows: 3, placeholder: 'Ask in plain words…', autocomplete: 'off', enterkeyhint: 'send', maxlength: ASK_MAX, 'aria-label': 'Your question' });
+      $q.value = query && query.get('q') ? query.get('q') : draft();
+      const $left = h('div', { class: 'askleft' });
+      const grow = () => { $q.style.height = 'auto'; $q.style.height = `${Math.max($q.scrollHeight + 4, 96)}px`; const n = $q.value.length; fill($left, n >= ASK_MAX - 80 ? `${n} of ${ASK_MAX} letters` : null); };
+      $q.addEventListener('input', () => { keepDraft($q.value); grow(); });
+      $q.addEventListener('keydown', (e) => { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); send(); } });
+      const $send = h('button', { type: 'button', class: 'btn-primary btn-block', onclick: () => send() }, 'Ask');
+      const $warn = h('div', {}), $now = h('div', {}), $past = h('div', {}), $spend = h('div', {});
+      const $grid = h('div', { class: 'grid askgrid' });
+      const size = A.sizeControl ? A.sizeControl('askCols', { min: 2, max: window.innerWidth >= 700 ? 6 : 4, def: 3, countName: 'ask.size', apply: (c) => $grid.style.setProperty('--grid-cols', c) }) : null;
+      if (size) size.node.hidden = true;
+      const $root = h('div', { class: 'screen stack askscreen' }, h('div', { class: 'pagetop' }, h('a', { class: 'btn iconbtn', href: '#/', 'aria-label': 'Back' }, '‹'), h('h1', {}, 'Ask the Vault'), size ? size.node : null),
+        $warn,
+        h('div', { class: 'askbox' }, $q, $left, $send, h('p', { class: 'muted small askhint' }, 'About a cent a question. Every question and its answer is kept below.')),
+        $now, $past,
+        h('div', {}, slabel('Try One'), h('div', { class: 'asktry' }, ...EXAMPLES.map((ex) => h('button', { type: 'button', class: 'askex', onclick: () => { count('ask.example'); $q.value = ex; send(); } }, h('span', {}, ex), h('span', { class: 'isx-go', 'aria-hidden': 'true' }, '›'))))),
+        $spend);
+      const cell = (img) => {
+        const label = img.title || (img.tags && img.tags.length ? img.tags[0].display || img.tags[0].name : '') || img.filename;
+        return h('a', { class: 'cell', href: `#/chart/${img.id}` },
+          img.inputs && img.inputs.name && A.drawnChart ? h('div', { class: 'thumb drawn', role: 'img', 'aria-label': label }, A.drawnChart(img.inputs)) : img.has_file ? h('img', { class: 'thumb', src: `/thumb/${img.id}`, loading: 'lazy', alt: label }) : h('div', { class: 'nofile' }, 'no file yet'),
+          h('div', { class: 'label' }, label));
+      };
+      let open = 0, items = [];
+      const editBtn = (r) => h('button', { type: 'button', class: 'btn', onclick: () => { count('ask.edit'); $q.value = r.question; keepDraft(r.question); grow(); $q.focus(); $root.scrollIntoView({ block: 'start' }); } }, 'Edit the Question');
+      const removeBtn = (r) => (A.holdButton ? A.holdButton('Hold to Remove', async () => { count('ask.remove'); try { await api(`/api/asks/${r.id}`, { method: 'DELETE' }); open = 0; fill($now); if (size) size.node.hidden = true; await list(); } catch (err) { toast(err.message, true); } }) : null);
+      // The question that is open: thinking, answered (with its charts) or failed (why, and Ask Again).
+      function draw(r) {
+        const head = [slabel(r.status === 'failed' ? 'No Answer' : r.status === 'running' ? 'Thinking' : 'Answer', askWhen(r.created_at)), h('p', { class: 'askquestion' }, r.question)];
+        if (size) size.node.hidden = !(r.status === 'done' && r.items.length);
+        if (r.status === 'running') return fill($now, h('div', { class: 'card askcard' }, ...head, h('div', { class: 'askbusy' }, h('span', { class: 'askspin', 'aria-hidden': 'true' }), h('span', {}, 'Searching the vault. About 10 to 20 seconds.')), h('p', { class: 'muted small', style: 'margin:10px 0 0' }, 'You can leave this screen. The answer is kept here.')));
+        if (r.status === 'failed') return fill($now, h('div', { class: 'card askcard' }, ...head, h('p', { class: 'askerr' }, r.error || 'No answer came back.'),
+          h('button', { type: 'button', class: 'btn-primary btn-block', onclick: () => { count('ask.again'); send(r.question); } }, 'Ask Again'),
+          h('div', { class: 'askacts' }, editBtn(r), removeBtn(r))));
+        const n = r.items.length;
+        fill($grid, ...r.items.map(cell));
+        fill($now, h('div', { class: 'card askcard' }, ...head, h('div', { class: 'askanswer' }, ...richText(r.answer)),
+          h('div', { class: 'askmeta' }, h('span', {}, `${n} Chart${n === 1 ? '' : 's'}`), h('span', {}, money(r.usd)), h('span', {}, `${Math.round(r.seconds)} s`)),
+          h('div', { class: 'askacts' }, editBtn(r), removeBtn(r))),
+          n ? slabel('Charts in the Answer', 'Tap One to Open') : null, n ? $grid : null);
+      }
+      const row = (r) => h('button', { type: 'button', class: `isx-row askrow${r.id === open ? ' on' : ''}`, onclick: () => { count('ask.past'); show(r.id, true); } },
+        h('span', { class: 'isx-t' }, h('b', {}, r.question), h('span', { class: r.status === 'failed' ? 'askbad' : '' }, r.status === 'running' ? 'Thinking…' : r.status === 'failed' ? `No answer · ${askWhen(r.created_at)}` : `${r.charts} chart${r.charts === 1 ? '' : 's'} · ${askWhen(r.created_at)}`)),
+        h('span', { class: 'isx-go', 'aria-hidden': 'true' }, '›'));
+      let allPast = false; // six rows, then Show All: a long history never pushes the examples off the screen
+      const drawPast = () => { const shown = allPast ? items : items.slice(0, 6); fill($past, items.length ? slabel('Past Questions', `${items.length} Kept`) : null, items.length ? h('div', { class: 'stack' }, ...shown.map(row), items.length > shown.length ? h('button', { type: 'button', class: 'btn btn-block', onclick: () => { allPast = true; drawPast(); } }, `Show All ${items.length}`) : null) : null); };
+      let again = 0;
+      async function list() {
+        try {
+          const r = await api('/api/asks'); items = r.items; drawPast(); fill($spend, spendLine(r.spend)); fill($warn, warningNode(r.warning));
+          // A question still thinking that is not the open one: read the list again until it has its answer.
+          clearTimeout(again); if (items.some((x) => x.status === 'running' && x.id !== open)) again = setTimeout(() => { if ($root.isConnected) list(); }, 3000);
+          return r;
+        } catch { return null; }
+      }
+      // Open one question and, while it is being answered, read it again every second and a half until it is not.
+      async function show(id, scroll) {
+        open = id; drawPast();
+        try { sessionStorage.setItem('askOpen', String(id)); } catch {}
+        let r;
+        try { r = await api(`/api/asks/${id}`); } catch (err) { if (open === id) { open = 0; fill($now); toast(err.message, true); } return; }
+        if (open !== id) return;
+        draw(r);
+        if (scroll) $now.scrollIntoView({ block: 'start', behavior: 'smooth' });
+        while (r.status === 'running' && open === id && $root.isConnected) {
+          await new Promise((res) => setTimeout(res, 1500));
+          if (open !== id || !$root.isConnected) return;
+          try { r = await api(`/api/asks/${id}`); } catch { continue; }
+          if (open !== id) return;
+          if (r.status !== 'running') { draw(r); list(); }
+        }
+      }
+      async function send(again) {
+        const q = (again || $q.value).trim(); if (!q) { toast('Type a question first', true); $q.focus(); return; }
+        count('ask.send'); $send.disabled = true; $send.textContent = 'Sending…';
         try {
           const r = await postJson('/api/ask', { question: q });
-          fill($out, warningNode(r.warning), h('div', { class: 'card' }, h('p', { style: 'margin:0' }, r.answer), h('div', { class: 'muted small', style: 'margin-top:8px' }, `${r.items.length} chart${r.items.length === 1 ? '' : 's'} · ${money(r.usd)} · ${Math.round(r.seconds)} s`)),
-            r.items.length ? h('div', { class: 'grid' }, ...r.items.map(cell)) : null);
-          fill($spend, spendLine(r.spend));
-        } catch (err) { fill($out, h('p', { class: 'err' }, err.message)); }
+          if (!again || again === $q.value.trim()) { $q.value = ''; keepDraft(''); grow(); }
+          $q.blur();
+          items = [{ id: r.id, question: r.question, status: r.status, charts: 0, created_at: r.created_at }, ...items.filter((x) => x.id !== r.id)];
+          show(r.id, true);
+        } catch (err) { toast(err.message, true); }
         $send.disabled = false; $send.textContent = 'Ask';
-      };
-      $q.addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); send(); } });
-      render(h('div', { class: 'screen stack' }, pageTop('Ask the Vault', '#/'),
-        h('p', { class: 'muted small' }, 'A question in plain words; the answer comes with the charts it found. Only charts whose name and date have been read can be found. About a cent a question.'),
-        h('div', { class: 'row', style: 'flex-wrap:nowrap' }, $q, $send),
-        h('div', { class: 'chips' }, ...EXAMPLES.map((ex) => h('button', { type: 'button', class: 'chip name', onclick: () => { count('ask.example'); $q.value = ex; send(); } }, ex))),
-        $out, $spend));
-      api('/api/ai/settings').then((s) => { if (!s.key_set) fill($out, h('div', { class: 'card stack' }, h('p', { class: 'muted', style: 'margin:0' }, 'Add the AI key first.'), h('a', { class: 'btn btn-block', href: '#/ai' }, 'AI Reading Settings'))); fill($spend, spendLine(s), warningNode(s.warning)); }).catch(() => {});
-      if ($q.value) send();
+      }
+      render($root);
+      grow();
+      api('/api/ai/settings').then((s) => { if (!s.key_set) fill($warn, h('div', { class: 'card stack' }, h('p', { class: 'muted', style: 'margin:0' }, 'Add the AI key first.'), h('a', { class: 'btn btn-block', href: '#/ai' }, 'AI Reading Settings'))); }).catch(() => {});
+      // Coming back: a question still being answered opens by itself, and so does the one that was open last.
+      list().then((r) => {
+        if (query && query.get('q')) { send(); return; }
+        if (!r || !r.items.length) return;
+        let last = 0; try { last = Number(sessionStorage.getItem('askOpen')) || 0; } catch {}
+        const pick = r.items.find((x) => x.status === 'running') || r.items.find((x) => x.id === last);
+        if (pick) show(pick.id, false);
+      });
     };
 
     // ---------- Settings → AI Reading ----------
