@@ -18,7 +18,8 @@ import { linesFor, phrasesFor } from './archetypes.js';
 import { catalog, positionCounts, parseNumber, parseCondition, parseFixed, getInputs, setInputs, clearInputs, valuesFor, recomputeAll, inputStats, tagCheck, InputError } from './positions.js';
 import { COMMIT } from './build.js';
 import { paths } from './config.js';
-import { aiSettings, setAiSettings, spendState, pendingWarning, markWarningSeen, AiError, spendLog, EFFORTS } from './ai.js';
+import { aiSettings, setAiSettings, spendState, pendingWarning, markWarningSeen, AiError, spendLog, EFFORTS, onPaidDone } from './ai.js';
+import { pushState, addSub, removeSub, notify } from './push.js';
 import { readingFor, writeReading, answerQuestion, deleteReadings, readingEstimate, readingChoices } from './reading.js';
 import { startAsk, getAsk, listAsks, deleteAsk, recoverAsks, asksRunning, askLevels } from './ask.js';
 import { lookupPerson, vaultMatches, rememberLookup, storeLookup, pastLookups, pastLookup, deleteLookup } from './lookup.js';
@@ -351,7 +352,7 @@ export function createApp(db, { log = console.log } = {}) {
   app.post('/api/picks/write', express.json({ limit: '8kb' }), async (req, res, next) => {
     const b = req.body || {}, key = String(b.key || '');
     if (!validPickKey(key)) return res.status(400).json({ error: 'Pick two to six numbers the app knows.' });
-    try { sendJob(res, await writeOrWait(key, { label: String(b.label || '').slice(0, 200), effort: EFFORTS.includes(b.effort) ? b.effort : '' }), labeledCard); }
+    try { sendJob(res, await writeOrWait(key, { label: String(b.label || '').slice(0, 200), effort: EFFORTS.includes(b.effort) ? b.effort : '', length: b.length, layout: b.layout, note: b.note, again: b.again === true }), labeledCard); }
     catch (err) { if (err instanceof AiError) return res.status(400).json({ error: err.message }); next(err); }
   });
   app.get('/api/picks/write', (req, res) => {
@@ -365,6 +366,20 @@ export function createApp(db, { log = console.log } = {}) {
     const b = req.body || {};
     try { res.json(await askAboutCombo(String(b.key || ''), b.question, b.history)); }
     catch (err) { if (err instanceof AiError) return res.status(400).json({ error: err.message }); next(err); }
+  });
+  // A notification on the phone when a paid AI call is done (server/push.js, owner 2026-12-07). The phone asks on
+  // Settings -> Notify Me When the AI Is Done; the test waits 5 seconds so the owner can leave the app first.
+  onPaidDone(({ area, ok, seconds }) => { notify({ title: ok ? 'The AI Is Done' : 'The AI Call Failed', body: ok ? `${area} is ready (${seconds} seconds). Tap to open Chart Vault.` : `${area} did not finish. Tap to open Chart Vault.` }); });
+  app.get('/api/push', async (req, res, next) => { try { res.json(await pushState()); } catch (err) { next(err); } });
+  app.post('/api/push/subscribe', express.json({ limit: '8kb' }), (req, res) => {
+    if (!addSub((req.body || {}).subscription)) return res.status(400).json({ error: 'The phone did not hand over a notification address.' });
+    res.json({ ok: true });
+  });
+  app.post('/api/push/unsubscribe', express.json({ limit: '8kb' }), (req, res) => { removeSub(String((req.body || {}).endpoint || '')); res.json({ ok: true }); });
+  app.post('/api/push/test', (req, res) => {
+    const t = setTimeout(() => { notify({ title: 'Chart Vault Test', body: 'Notifications work. This is what you get when the AI is done.', tag: 'test' }); }, 5000);
+    if (t.unref) t.unref();
+    res.json({ ok: true, seconds: 5 });
   });
   // "Open the Document" from a course-words card (server/doc.js): ?source=&text=&heading= opens the document at those
   // words (`at` = the part holding them, null = not found, opened at the top); ?source=&from=&to= reads more of it.

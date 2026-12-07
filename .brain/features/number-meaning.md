@@ -48,8 +48,18 @@
   NEVER say "circle" for a center (owner 2026-11-27): a center's two numbers are "in the center".
 - PICK NUMBERS BY HAND (owner 2026-12-04): press and hold a number on a drawn chart (viewer, Quick Chart) and a tray opens
   (`public/picks.js`); tap more numbers, ANY spots, far apart too, up to six; a plain tap with no tray stays outline-then-page.
-  Diamonds are not drawn: the tray offers the ones the picked numbers help make and "Add a Diamond" lists them all
-  (`chartDiamonds`, server/picks.js). Interpret: two numbers = the SAME cards as With Its Neighbors (same key, same stores);
+  Diamonds are not drawn: the tray offers ONLY the diamond two picked numbers make together ("Add the Diamond 28/1", both
+  its parts picked; `chartDiamonds`, server/picks.js). No other recommendations and no list of every diamond (owner
+  2026-12-07: "a long list of shit I'll never use"): never bring them back.
+  TWO PICKED = THE COURSE ON THE PAIR FIRST (owner 2026-12-07: "pop up what information you have from the source material
+  about that combination ... I understand it's for the mind center, but it will be useful"): `server/pair-course.js`, the
+  Main Combo Guide's whole family section ("2 + 6 Combinations"), every place under its own heading, Open the Document;
+  then other files' lines on the pair, each naming its file; then the two numbers they make side by side with their guide
+  names. Free, no AI, word for word. Shown whatever spots were picked.
+  WRITE IT OPTIONS (owner 2026-12-07: "short ... medium or a large ... bits or bullet points"): Length (Short / Medium /
+  Long), Layout (Paragraphs / Bullet Points / Short Bits), Thinking level, and "Anything to add?" (`styleLines` in
+  combo-write.js; Medium + Paragraphs + nothing typed = the request unchanged). A written card has "Write It Another Way":
+  the new card takes its place, the one before is kept under `earlier` in the same data file (paid work is never lost). Interpret: two numbers = the SAME cards as With Its Neighbors (same key, same stores);
   three or more = a set card (`setRequest` / `writeCard` in combo-write.js, Fable medium, data/combo-sets.json), price on the
   button first, written once per spots + numbers. "Never two far apart" is what the app OFFERS; a hand pick is read anyway.
 - ASK ABOUT THIS READING (owner 2026-12-05: "after it spits out the reading on that screen I would like to be able to ask
@@ -107,3 +117,6 @@
   `server/listed-words.js` and come last on the page. The celebrity statistics PDF IS in the store (`humanity-archetyping-book`).
   A Google Doc exported flat (no headings) hides its numbers from the index: restore the headings in `knowledge/raw/`
   (knowledge/README "Repaired exports") before blaming the ranking.
+- Write It is a JOB (owner 2026-12-07, "Failed to fetch"): Cloudflare cuts a request at 100 s and KIE failing + Google
+  can take minutes. POST waits 45 s then answers `{ writing: true }`; the screen asks `GET .../write?key=` every 5 s.
+  One job per key: a second tap joins it and never pays twice (`startCard`/`cardJob` in server/combo-write.js).

@@ -183,6 +183,33 @@ export function redact(text) {
 
 export class AiError extends Error {}
 
+// --- "the AI is done" (owner 2026-12-07: a notification on the phone when a paid call finishes) ---
+// Every paid call passes through `working`. When the last one in flight ends and nothing new starts for QUIET ms (the
+// rounds of one job follow each other), the listener hears once: { area, ok, seconds } for the whole stretch. Only a
+// stretch of SLOW seconds or more is told: nobody leaves the app for a quick answer. app.js hands it to server/push.js.
+const QUIET = 4000, SLOW = 8;
+let doneListener = null, inFlight = 0, stretch = null, quietTimer = null;
+export function onPaidDone(fn) { doneListener = fn; }
+async function working(what, run) {
+  clearTimeout(quietTimer);
+  if (!stretch) stretch = { t0: Date.now(), ok: true, area: areaOf(what) };
+  inFlight++;
+  try { return await run(); }
+  catch (err) { stretch.ok = false; throw err; }
+  finally {
+    stretch.area = areaOf(what);
+    if (--inFlight === 0) {
+      const done = stretch, end = Date.now();
+      quietTimer = setTimeout(() => {
+        stretch = null;
+        const seconds = Math.round((end - done.t0) / 1000);
+        if (doneListener && seconds >= SLOW) { try { doneListener({ area: done.area, ok: done.ok, seconds }); } catch { /* a notification never breaks a call */ } }
+      }, QUIET);
+      if (quietTimer.unref) quietTimer.unref();
+    }
+  }
+}
+
 // Tests and the dev app hand in a fake client here; the live app makes the real one from the stored key.
 let clientFactory = null;
 export function useClientFactory(fn) { clientFactory = fn; }
@@ -194,7 +221,8 @@ async function client(key) {
 
 // One model call: checks the cap, times it, records it, adds the dollars. `params` is a Messages API
 // request without the model. Returns { message, usd, seconds }. Throws AiError (a screen-ready sentence).
-export async function callModel(kind, params, { estimateUsd = 0, what = '' } = {}) {
+export const callModel = (kind, params, opts = {}) => working(opts.what, () => callModelNow(kind, params, opts));
+async function callModelNow(kind, params, { estimateUsd = 0, what = '' } = {}) {
   const m = MODELS[kind] || MODELS.reading;
   const gate = canSpend(estimateUsd);
   if (!gate.ok) throw new AiError(gate.reason);
@@ -246,7 +274,8 @@ async function postJson(url, body, key) {
 // One card call: { system, user, schema } in, { text, finish, usd, seconds, model, via } out. Every attempt is recorded
 // (a KIE failure too, with its error word for word); only the answer that worked is paid and booked.
 // `schema` is optional: with it the answer is JSON in that shape, without it plain text.
-export async function callGemini(kind, { system, user, schema }, { estimateUsd = 0, what = '', effort: pick = '' } = {}) {
+export const callGemini = (kind, req, opts = {}) => working(opts.what, () => callGeminiNow(kind, req, opts));
+async function callGeminiNow(kind, { system, user, schema }, { estimateUsd = 0, what = '', effort: pick = '' } = {}) {
   const m = MODELS[kind] || MODELS.card;
   const gate = canSpend(estimateUsd, { gemini: true });
   if (!gate.ok) throw new AiError(gate.reason);

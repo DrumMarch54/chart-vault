@@ -7,23 +7,28 @@ import path from 'node:path';
 import { config } from './config.js';
 
 const file = () => path.join(config.dataDir, 'combo-cards-app-v11.json');
-export function appCards() { try { return JSON.parse(fs.readFileSync(file(), 'utf8')).cards || {}; } catch { return {}; } }
+// A card written again another way (owner 2026-12-07: short, long, bullet points) takes the place of the one before;
+// the one before is kept under `earlier` in the same file, newest first, never shown and never lost (it was paid for).
+const whole = (f) => { try { const j = JSON.parse(fs.readFileSync(f, 'utf8')); return { cards: j.cards || {}, earlier: j.earlier || {} }; } catch { return { cards: {}, earlier: {} }; } };
+const put = (o, key, card) => { if (o.cards[key]) o.earlier[key] = [o.cards[key], ...(o.earlier[key] || [])]; o.cards[key] = card; return o; };
+export const earlierCards = (key) => [...(whole(file()).earlier[key] || []), ...(whole(setFile()).earlier[key] || [])];
+export function appCards() { return whole(file()).cards; }
 export function saveAppCard(key, card) {
-  const cards = appCards(); cards[key] = card;
+  const { cards, earlier } = put(whole(file()), key, card);
   fs.mkdirSync(config.dataDir, { recursive: true });
   const tmp = file() + '.tmp';
-  fs.writeFileSync(tmp, JSON.stringify({ about: 'Combination cards written in the app in the v1.1 style (server/combo-write.js), paid, one per pair. The v1 paid cards are the backup in combo-cards-app.json.', cards }, null, 1));
+  fs.writeFileSync(tmp, JSON.stringify({ earlier, about: 'Combination cards written in the app in the v1.1 style (server/combo-write.js), paid, one per pair. The v1 paid cards are the backup in combo-cards-app.json.', cards }, null, 1));
   fs.renameSync(tmp, file());
 }
 
 // SETS: three to six numbers picked by hand on a chart and read together (server/picks.js, owner 2026-12-04: "I want
 // the ability to do three or four"). One paid card per set (spots + numbers, never the person): data/combo-sets.json.
 const setFile = () => path.join(config.dataDir, 'combo-sets.json');
-export function appSets() { try { return JSON.parse(fs.readFileSync(setFile(), 'utf8')).cards || {}; } catch { return {}; } }
+export function appSets() { return whole(setFile()).cards; }
 export function saveAppSet(key, card) {
-  const cards = appSets(); cards[key] = card;
+  const { cards, earlier } = put(whole(setFile()), key, card);
   fs.mkdirSync(config.dataDir, { recursive: true });
   const tmp = setFile() + '.tmp';
-  fs.writeFileSync(tmp, JSON.stringify({ about: 'Cards for three or more numbers picked by hand on a chart (server/combo-write.js writeCard, paid, one per set).', cards }, null, 1));
+  fs.writeFileSync(tmp, JSON.stringify({ earlier, about: 'Cards for three or more numbers picked by hand on a chart (server/combo-write.js writeCard, paid, one per set).', cards }, null, 1));
   fs.renameSync(tmp, setFile());
 }

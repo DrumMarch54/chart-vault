@@ -139,6 +139,31 @@ export function setRequest(key) {
   return { sides, user };
 }
 
+// HOW a card is written this one time (owner 2026-12-07: "sometimes I'll just want it to make a short interpretation ...
+// or a medium or a large ... in bits or bullet points"): length, layout and a line of the owner's own. Medium +
+// paragraphs with no line = the card as it was always written (nothing is added to the request).
+export const LENGTHS = ['short', 'medium', 'long'];
+export const LAYOUTS = ['paragraphs', 'bullets', 'bits'];
+const SHAPE = {
+  paragraphs: { short: 'THE READING is 2 short paragraphs, about 60 words in all: the one thing the person does because both are there, nothing else. best and worst: one short sentence each.',
+    long: 'THE READING is 6 to 8 paragraphs: go deeper than usual. After the usual read, add how it shows at work, in love and close relationships, and under stress, one paragraph each. best and worst: two or three sentences each.' },
+  bullets: { short: '4 or 5', medium: '6 to 8', long: '10 to 14' },
+  bits: { short: '5 or 6', medium: '8 to 10', long: '12 to 16' },
+};
+export function styleOf({ length = '', layout = '', note = '' } = {}) {
+  return { length: LENGTHS.includes(length) ? length : 'medium', layout: LAYOUTS.includes(layout) ? layout : 'paragraphs', note: String(note || '').replace(/\s+/g, ' ').trim().slice(0, 300) };
+}
+export function styleLines(opts) {
+  const { length, layout, note } = styleOf(opts);
+  const out = [];
+  if (layout === 'bullets') out.push(`LAYOUT FOR THIS CARD: BULLET POINTS, not paragraphs. Each item of "reading" is ONE point: one plain sentence a stranger understands on one read, its number in brackets. ${SHAPE.bullets[length]} points, the most telling first. The rule against bullets in THE READING does not apply to this card.`);
+  else if (layout === 'bits') out.push(`LAYOUT FOR THIS CARD: BITS, not paragraphs. Each item of "reading" is one short bit of 3 to 9 words, a phrase and not a sentence, its number in brackets. ${SHAPE.bits[length]} bits, the most telling first. The rule against bullets in THE READING does not apply to this card.`);
+  else if (SHAPE.paragraphs[length]) out.push(`LENGTH FOR THIS CARD: ${SHAPE.paragraphs[length]}`);
+  if (layout !== 'paragraphs' && length !== 'medium') out.push(`best and worst: ${length === 'short' ? 'one short sentence each' : 'two or three sentences each'}.`);
+  if (note) out.push(`THE OWNER ADDS FOR THIS CARD (follow it where it does not break a rule above): ${note}`);
+  return out.length ? ['', ...out].join('\n') : '';
+}
+
 const isSet = (key) => key.split('|').length > 2;
 export function cardEstimate(key, effort = '') {
   const set = isSet(key);
@@ -152,7 +177,8 @@ export const cardsWriting = () => WRITING;
 export const writtenFor = (key) => (isSet(key) ? appSets()[key] : appCards()[key]) || null;
 export async function writeCard(key, opts = {}) {
   if (!validKey(key)) throw new AiError('That pair is not one the app knows.');
-  if (writtenFor(key)) return writtenFor(key);
+  // `again` (owner 2026-12-07): written another way on purpose; the card before is kept in the store, never lost
+  if (writtenFor(key) && !opts.again) return writtenFor(key);
   WRITING++;
   try { return await (isSet(key) ? writeSet(key, opts) : write(key, opts)); } finally { WRITING--; }
 }
@@ -171,13 +197,13 @@ export function startCard(key, opts = {}) {
   return job;
 }
 // { card } written · { writing: true } still going · { error } the last try failed · null never started
+// The job first: "Write It Another Way" runs while the card before is still kept.
 export function cardJob(key) {
-  const done = writtenFor(key);
-  if (done) return { card: done };
   const job = JOBS.get(key);
-  if (!job) return null;
-  if (!job.ended) return { writing: true };
-  return job.card ? { card: job.card } : { error: job.error };
+  if (job && !job.ended) return { writing: true };
+  if (job) return job.card ? { card: job.card } : { error: job.error };
+  const done = writtenFor(key);
+  return done ? { card: done } : null;
 }
 // Start (or join) the job and wait up to `ms` for it; past that the answer is { writing: true } and the screen polls.
 export async function writeOrWait(key, opts = {}, ms = 45_000) {
@@ -188,7 +214,9 @@ export async function writeOrWait(key, opts = {}, ms = 45_000) {
   clearTimeout(t);
   return cardJob(key) || { writing: true };
 }
-async function ask(key, user, schema, label, level = '') {
+async function ask(key, user, schema, label, level = '', opts = {}) {
+  const style = styleOf(opts);
+  user += styleLines(opts);
   const { text, finish, usd, seconds, model, via, effort } = await callGemini('card', { system: system(), user, schema },
     { estimateUsd: cardEstimate(key, level), what: `combo card ${label || key}`, effort: level });
   if (finish === 'content_filter') throw new AiError('The AI declined to write this card.');
@@ -200,19 +228,22 @@ async function ask(key, user, schema, label, level = '') {
     ...(j.course && j.course.text ? { course: { about: j.course.about || '', text: j.course.text } } : {}),
     best: j.best, worst: j.worst, ...(j.made ? { made: j.made } : {}),
   };
-  return { j, body, stamp: { v: '1.1', by: 'app', model: model.label, via, effort, usd, seconds, written: new Date().toISOString().slice(0, 10) } };
+  const how = { ...(style.layout !== 'paragraphs' ? { layout: style.layout } : {}), ...(style.length !== 'medium' ? { length: style.length } : {}), ...(style.note ? { note: style.note } : {}) };
+  return { j, body, stamp: { v: '1.1', by: 'app', model: model.label, via, effort, usd, seconds, written: new Date().toISOString().slice(0, 10), ...how } };
 }
-async function write(key, { label = '', effort = '' } = {}) {
+async function write(key, opts = {}) {
+  const { label = '', effort = '' } = opts;
   const { a, b, user } = cardRequest(key);
-  const { j, body, stamp } = await ask(key, user, SCHEMA, label, effort);
+  const { j, body, stamp } = await ask(key, user, SCHEMA, label, effort, opts);
   const [first, second] = j.primary === 'b' ? [b, a] : [a, b];
   const card = { a: { spot: first.spot, sum: first.sum }, b: { spot: second.spot, sum: second.sum }, ...body, ...stamp };
   saveAppCard(key, card);
   return card;
 }
-async function writeSet(key, { label = '', effort = '' } = {}) {
+async function writeSet(key, opts = {}) {
+  const { label = '', effort = '' } = opts;
   const { sides, user } = setRequest(key);
-  const { j, body, stamp } = await ask(key, user, SET_SCHEMA, label, effort);
+  const { j, body, stamp } = await ask(key, user, SET_SCHEMA, label, effort, opts);
   // the model's order, most dominant first; a letter it left out or said twice keeps its place at the end
   const order = [...new Set((j.order || []).map((l) => LETTERS.indexOf(l)).filter((i) => i >= 0 && i < sides.length))];
   for (let i = 0; i < sides.length; i++) if (!order.includes(i)) order.push(i);

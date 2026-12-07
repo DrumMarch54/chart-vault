@@ -1,5 +1,6 @@
 // Plain-text picture of what the app is doing, for Claude to read with
 // tools/report.mjs. Never includes the password or the cookie secret.
+import { pushReport } from './push.js';
 import fs from 'node:fs';
 import path from 'node:path';
 import os from 'node:os';
@@ -120,6 +121,7 @@ export function snapshot(db, { scope = 'full', id = null, commit = 'unknown', bu
   for (const l of comboReport()) line(l);
   line('');
   for (const l of aiReport()) line(l);
+  line(`NOTIFICATIONS: ${pushReport()}`);
   for (const l of lookupReport(db)) line(redact(l));
   for (const l of researchReport(db)) line(redact(l));
   for (const l of askReport(db)) line(redact(l));

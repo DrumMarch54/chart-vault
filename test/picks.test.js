@@ -14,7 +14,9 @@ const { useGeminiFetch, setAiSettings, spendState } = await import('../server/ai
 const { keyOf, validPickKey, openPicks, chartDiamonds, MAX_PICKS } = await import('../server/picks.js');
 const { writeCard, cardRequest, setRequest, cardEstimate, cardsWriting, writeOrWait, cardJob } = await import('../server/combo-write.js');
 const { validKey, noteOff } = await import('../server/combo-notes.js');
-const { appSets, appCards } = await import('../server/combo-store.js');
+const { appSets, appCards, earlierCards } = await import('../server/combo-store.js');
+const { pairCourse } = await import('../server/pair-course.js');
+const { styleLines } = await import('../server/combo-write.js');
 
 const requests = [];
 const answer = { phrases: ['One', 'Two', 'Three'], reading: ['First (8).', 'Second (18/9).', 'Third (17/8).', 'All of them (8, 18/9, 17/8).'], share: { title: 'What They Share', text: 'Force (8, 18/9, 17/8).' }, course: { about: '', text: '' }, best: 'Best (8).', worst: 'Worst (17/8).', made: '', primary: 'a', order: ['c', 'a'] };
@@ -81,7 +83,7 @@ test('three numbers: one set card, written once, kept, booked as Combination Car
   assert.ok(noteOff(key, 'a set', 'too long'), 'This Is Off is kept for a set');
 });
 
-test('Add a Diamond: every diamond of the chart with the two numbers that make it', () => {
+test('the chart\'s diamonds (the tray offers the one two picked numbers make): every diamond with the two numbers that make it', () => {
   const d = chartDiamonds({ name: 'Kanye Omari West', day: 8, month: 6, year: 1977 });
   const outer = d.find((x) => x.chart === 'essence' && x.position === 'outerDiamond');
   assert.equal(outer.text, '86/5'); assert.deepEqual(outer.parts.map((p) => p.text), ['8', '6']);
@@ -106,5 +108,38 @@ test('a slow card (KIE down, then Google) answers "writing" before Cloudflare\'s
   assert.equal(done.card.phrases[0], 'One');
   assert.equal(requests.length, n + 1, 'one paid call for two taps');
   assert.equal(cardJob(key).card.phrases[0], 'One', 'the screen\'s next ask gets the card');
+});
+
+test('two picked numbers: what the course says about the pair wherever it is written (owner 2026-12-07, day 11 + first name 15)', () => {
+  const r = openPicks([{ chart: 'essence', position: 'day', sum: 11 }, { chart: 'name', position: 'first', sum: 15 }]);
+  assert.match(r.course.guide.heading, /^2 \+ 6 Combinations/, 'the combination guide by family');
+  const mind = r.course.guide.groups.find((g) => g.title === 'In the Mind Center');
+  assert.ok(mind && mind.points.some((p) => /hysterical/.test(p)), 'the mind center words are shown though these are not in a center');
+  assert.ok(r.course.guide.groups.every((g) => g.title && g.points.length), 'every part says the place it was written for');
+  assert.ok(r.course.more.every((m) => m.from && !m.source.startsWith('main-combo-guide')), 'other files, each named, the guide not twice');
+  assert.deepEqual(r.course.made.map((m) => m.text), ['26/8', '62/8']);
+  assert.equal(pairCourse(15, 11).guide.heading, r.course.guide.heading, 'either order');
+  assert.equal(pairCourse(1, 1).guide, null, 'a family the guide does not write has no guide part');
+  assert.equal(openPicks([DAY, FIRST, PUBLIC]).course, null, 'three numbers: no pair words');
+  const d = chartDiamonds({ name: 'Ada Stone', day: 11, month: 3, year: 1990 }).find((x) => x.position === 'publicDiamond' && x.chart === 'name');
+  assert.deepEqual(d.parts.map((p) => `${p.chart}.${p.position}`), ['essence.day', 'name.first'], 'the day and the first name are the two parts of one diamond: the tray offers it');
+});
+
+test('length, layout and a line of the owner\'s own; written again another way, the card before is kept', async () => {
+  assert.equal(styleLines({}), '', 'medium paragraphs: the request as it always was');
+  assert.equal(styleLines({ length: 'huge', layout: 'poem' }), '', 'an unknown choice is the usual card');
+  const key = keyOf([DAY, FIRST]);
+  const first = await writeCard(key, { length: 'short', layout: 'bullets', note: 'focus on  money' });
+  const u = requests.at(-1).messages[1].content;
+  assert.match(u, /BULLET POINTS/); assert.match(u, /4 or 5 points/); assert.match(u, /THE OWNER ADDS FOR THIS CARD.*focus on money/);
+  assert.equal(first.layout, 'bullets'); assert.equal(first.length, 'short'); assert.equal(first.note, 'focus on money');
+  const n = requests.length;
+  await writeCard(key, { length: 'long' });
+  assert.equal(requests.length, n, 'a written card is not written again by a plain tap');
+  const second = await writeCard(key, { length: 'long', again: true });
+  assert.equal(requests.length, n + 1); assert.match(requests.at(-1).messages[1].content, /6 to 8 paragraphs/);
+  assert.equal(second.layout, undefined); assert.equal(appCards()[key].length, 'long');
+  assert.equal(earlierCards(key).length, 1); assert.equal(earlierCards(key)[0].layout, 'bullets', 'the card before is kept');
+  assert.equal(openPicks([DAY, FIRST]).paid.length, 'long');
 });
 after(() => fs.rmSync(tmp, { recursive: true, force: true }));
