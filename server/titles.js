@@ -84,8 +84,11 @@ export function titleStats(db) {
 export function nameSql(word, params) {
   const w = clean(word).toLowerCase();
   if (!w) return '';
-  params.push(`% ${escapeLike(w)}%`);
-  return ` AND (' ' || lower(i.title)) LIKE ? ESCAPE '\\'`;
+  // The name under the picture, the same name run together ("theovon" finds Theo Von), or the name typed into the
+  // chart ("Kurnatowski" finds Theo Von's birth-name chart, owner 2026-12-08).
+  params.push(`% ${escapeLike(w)}%`, `${escapeLike(w.replace(/ /g, ''))}%`, `% ${escapeLike(w)}%`);
+  return ` AND ((' ' || lower(i.title)) LIKE ? ESCAPE '\\' OR replace(lower(i.title), ' ', '') LIKE ? ESCAPE '\\'
+    OR i.id IN (SELECT image_id FROM chart_inputs WHERE (' ' || lower(name)) LIKE ? ESCAPE '\\'))`;
 }
 
 // Name suggestions for the search box: every distinct name with a word starting with what was typed,
@@ -96,7 +99,9 @@ export function suggestNames(db, q, { kind = 'chart', limit = 12 } = {}) {
   const params = [kind];
   const where = `WHERE i.kind = ? AND i.title IS NOT NULL AND i.title != '' ${nameSql(w, params)}`;
   const count = db.prepare(`SELECT count(*) c FROM images i ${where}`).get(...params).c;
-  const names = db.prepare(`SELECT i.title AS name, count(*) AS count FROM images i ${where} GROUP BY i.title ORDER BY count DESC, i.title COLLATE NOCASE LIMIT ?`).all(...params, limit);
+  // One row per person: the count is ALL their charts, not only the ones whose own name matched (owner 2026-12-08).
+  const names = db.prepare(`SELECT i.title AS name, (SELECT count(*) FROM images j WHERE j.kind = i.kind AND lower(trim(j.title)) = lower(trim(i.title))) AS count
+    FROM images i ${where} GROUP BY lower(trim(i.title)) ORDER BY count DESC, i.title COLLATE NOCASE LIMIT ?`).all(...params, limit);
   return { word: w, count, names };
 }
 

@@ -1365,6 +1365,10 @@ span.ns-pill { display: inline-flex; align-items: center; background: none; padd
 .pc-go { font-size: 13px; color: var(--muted); white-space: nowrap; }
 .pchart.here .pc-go { color: var(--green); font-weight: 600; }
 .pchart > button { flex: none; min-height: 40px; }
+.pc-add { margin-top: 8px; }
+/* Quick Chart opened from a person's chart: whose charts Save to Vault adds to (owner 2026-12-08). */
+.qfor { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin: 6px 8px 0; padding: 4px 4px 4px 12px; border-radius: 10px; background: #eef1fb; color: #22252e; font-size: 14px; font-weight: 600; }
+.qfor .iconbtn { min-height: 34px; height: 34px; width: 34px; color: #22252e; background: none; border: none; }
 .chip.addchip { background: none; border: 1.5px dashed var(--line, rgba(128,128,128,.4)); color: var(--muted); }
 .vedit { padding: 12px; border-radius: 14px; background: var(--panel2); margin-top: 14px; }
 .vedit .slabel:first-child { margin-top: 0; }
@@ -1874,5 +1878,7 @@ html.day:where([data-style="glass"]) .reading, :where(html[data-style="glass"]) 
 :where(html[data-style="glass"]) .pt-vault, :where(html[data-style="blueprint"]) .pt-vault { color: rgb(183, 195, 205); }
 :where(html[data-style="glass"]) .tscreen input[type=search], :where(html[data-style="blueprint"]) .tscreen input[type=search] { border: 1px solid var(--line); background-color: var(--panel); color: var(--text); }
 :where(html[data-style="glass"]) .pt-bizrow input, :where(html[data-style="blueprint"]) .pt-bizrow input { border: 1px solid var(--line); background-color: var(--panel); color: var(--text); }
+:where(html[data-style="glass"]) .qfor, :where(html[data-style="blueprint"]) .qfor { background-color: var(--panel); color: var(--text); }
+:where(html[data-style="glass"]) .qfor .iconbtn, :where(html[data-style="blueprint"]) .qfor .iconbtn { color: var(--text); }
 :where(html[data-style="glass"]) .pricebox.pt-pricebox input::placeholder, :where(html[data-style="blueprint"]) .pricebox.pt-pricebox input::placeholder { color: var(--muted); }
 /* ===== END GENERATED ===== */

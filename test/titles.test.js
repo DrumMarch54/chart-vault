@@ -190,3 +190,28 @@ test('search extras: tag coverage and whole kinds with the owner\'s group tags',
   const list = listImages(db, { who: [{ type: 'field', value: 'youtube', label: 'YouTubers' }], limit: 50 });
   assert.equal(list.total, 2);
 });
+
+// Owner 2026-12-08 (Theo Von): one person = one row in the search, found by the stage name, the name run together
+// or the birth name; a chart saved FOR a person joins their charts with their own tags.
+test('one person: found by birth name and run-together name; a chart saved for them joins them with their tags', async () => {
+  const { createQuickChart } = await import('../server/storage.js');
+  const known = addChart(db, 'tv_known.png', ['theovon', 'comedian', 'Theo Von', '19fn']);
+  const birth = addChart(db, 'tv_birth.png', ['theovon', 'Theodor Capitani von Kurnatowski III']);
+  T.setTitle(db, known, 'Theo Von'); T.setTitle(db, birth, 'Theo Von');
+  db.prepare("INSERT INTO chart_inputs (image_id, day, month, year, name, source) VALUES (?, 19, 3, 1980, ?, 'owner')").run(known, 'Theo Von');
+  db.prepare("INSERT INTO chart_inputs (image_id, day, month, year, name, source) VALUES (?, 19, 3, 1980, ?, 'owner')").run(birth, 'Theodor Capitani von Kurnatowski III');
+  for (const q of ['theo von', 'theovon', 'kurnatowski']) {
+    const s = T.suggestNames(db, q);
+    assert.deepEqual(s.names.map((n) => [n.name, n.count]), [['Theo Von', 2]], q);
+  }
+  assert.equal(T.tagCoverage(db, 'theovon', ['theovon']).theovon.named, 2);
+  const made = createQuickChart(db, { name: 'Theodor Capitani von Kurnatowski', date: '1980-03-19', forChart: birth });
+  assert.equal(getImage(db, made.id).title, 'Theo Von');
+  const tags = getImage(db, made.id).tags.map((t) => t.name).sort();
+  // Their tags come along; the other charts' typed-name tags and the position tag do not.
+  assert.deepEqual(tags, ['Theodor Capitani von Kurnatowski', 'comedian', 'theovon']);
+  assert.equal(T.suggestNames(db, 'theo von').names[0].count, 3);
+  // No person (or an unknown one): named from what was typed, as before.
+  const lone = createQuickChart(db, { name: 'Some One Else', date: '1990-01-01', forChart: 999999 });
+  assert.equal(getImage(db, lone.id).title, 'Some Else');
+});

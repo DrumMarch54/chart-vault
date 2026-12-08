@@ -153,7 +153,7 @@ export function cleanTempFiles(log = () => {}) {
 
 // A Quick chart saved to the vault: a new chart record named after the person and date, tagged with
 // the typed name, filed under /Quick chart/. The picture itself then arrives through receiveUpload.
-export function createQuickChart(db, { name, date, title }) {
+export function createQuickChart(db, { name, date, title, forChart }) {
   const person = String(name || '').trim().replace(/\s+/g, ' ');
   if (person.length > 120) throw new UploadError('The name is too long.');
   const when = /^\d{4}-\d{2}-\d{2}$/.test(String(date || '')) ? String(date) : '';
@@ -180,7 +180,30 @@ export function createQuickChart(db, { name, date, title }) {
     // (the title rule in server/titles.js). The owner typed it, so it needs no checking. Look Up Someone
     // hands the name the public knows ("50 Cent"), which the title rule allows as a stage name.
     const given = String(title || '').trim().replace(/\s+/g, ' ').slice(0, 80);
-    if (given || person) setTitle(db, id, given || shortName(person));
+    // Saved FOR a person (owner 2026-12-08: "add another version of a person's chart when I'm in their chart"):
+    // it joins their charts, the same name under the picture, and gets their own tags (never a position or number
+    // tag, never another chart's typed-name tag). Tags are only added, never renamed.
+    const owner = personOf(db, forChart);
+    if (owner) {
+      setTitle(db, id, owner.title);
+      const link = db.prepare("INSERT OR IGNORE INTO image_tags (image_id, tag_id, source) VALUES (?, ?, 'app')");
+      for (const tagId of owner.tagIds) link.run(id, tagId);
+    } else if (given || person) setTitle(db, id, given || shortName(person));
     return { id, filename };
   })();
+}
+
+// The person a chart belongs to (its name under the picture) and the tags that are theirs: every name-kind tag on
+// any of their charts, less the tags that only repeat a chart's typed name ("Asmongold 0", the full birth name).
+export function personOf(db, imageId) {
+  const id = Number(imageId);
+  if (!id) return null;
+  const img = db.prepare("SELECT title FROM images WHERE id = ? AND kind = 'chart'").get(id);
+  if (!img || !img.title || !img.title.trim()) return null;
+  const charts = db.prepare(`SELECT i.id, c.name FROM images i LEFT JOIN chart_inputs c ON c.image_id = i.id
+    WHERE i.kind = 'chart' AND lower(trim(i.title)) = lower(trim(?))`).all(img.title);
+  const typed = new Set(charts.map((c) => String(c.name || '').trim().toLowerCase()).filter(Boolean));
+  const tags = db.prepare(`SELECT DISTINCT t.id, t.name FROM image_tags it JOIN tags t ON t.id = it.tag_id
+    WHERE t.kind = 'name' AND it.image_id IN (${charts.map(() => '?').join(',')})`).all(...charts.map((c) => c.id));
+  return { title: img.title.trim(), tagIds: tags.filter((t) => !typed.has(t.name.trim().toLowerCase())).map((t) => t.id) };
 }

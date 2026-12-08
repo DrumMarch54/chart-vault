@@ -522,7 +522,7 @@ export function createApp(db, { log = console.log } = {}) {
     lastUpload = Date.now();
     let made = null;
     try {
-      made = createQuickChart(db, { name: req.query.name, date: req.query.date, title: req.query.title });
+      made = createQuickChart(db, { name: req.query.name, date: req.query.date, title: req.query.title, forChart: req.query.person });
       const result = await receiveUpload(db, req, { filename: made.filename, sha256Header: req.get('x-sha256') });
       log(`quick chart saved #${result.id} ${made.filename} (${result.size} bytes)`);
       res.json(result);

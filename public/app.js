@@ -57,7 +57,7 @@
     'viewer.show_screenshot': 'See the original screenshot', 'viewer.show_drawn': 'Back to the drawn chart', 'viewer.name_tap': 'Tap a name on a chart', 'viewer.year_rows': 'Year Rows from a chart',
     'position.add_more': 'Tap + Another number', 'reading.show_number': 'Most Often → ring a number on the chart', 'viewer.whole_pyramid': 'Whole Name Pyramid from a chart', 'viewer.share': 'Share Picture from a chart', 'quick.share': 'Share Picture from the Quick Chart', 'quick.whole_pyramid': 'Whole Name Pyramid from the Quick Chart',
     'grid.size': 'Chart size on the grid (− / +)', 'similar.size': 'Chart size on Similar Charts (− / +)', 'duplicates.size': 'Chart size on Possible Duplicates (− / +)',
-    'viewer.similar': 'Similar Charts from a chart', 'viewer.quick': 'Open a chart in the Quick Chart', 'viewer.google': 'Search Google from a chart', 'viewer.more': 'Chart sheet: More', 'viewer.person_chart': 'Chart sheet: open another chart of the person', 'viewer.tab_overview': 'Chart sheet: Overview tab', 'viewer.tab_insights': 'Chart sheet: Insights tab', 'viewer.tab_ai': 'Chart sheet: Ask AI tab', 'screen.group': 'What This Group Shares', 'grid.group': 'Tag results → What This Group Shares', 'group.open_search': 'What This Group Shares: open a find', 'group.open_chart': 'What This Group Shares: open a chart', 'group.show_weak': 'What This Group Shares: show the weaker finds', 'screen.similar': 'Similar Charts', 'similar.by': 'Similar Charts: rank by one chart', 'similar.compare': 'Similar Charts → Compare',
+    'viewer.similar': 'Similar Charts from a chart', 'viewer.quick': 'Open a chart in the Quick Chart', 'viewer.google': 'Search Google from a chart', 'viewer.more': 'Chart sheet: More', 'viewer.person_chart': 'Chart sheet: open another chart of the person', 'viewer.add_chart': 'Chart sheet: Add a Chart for This Person', 'viewer.add_chart_save': 'Add a Chart: save a version', 'viewer.add_chart_other': 'Add a Chart: Another Name or Spelling', 'quick.unlink': 'Quick Chart: stop saving to a person', 'viewer.tab_overview': 'Chart sheet: Overview tab', 'viewer.tab_insights': 'Chart sheet: Insights tab', 'viewer.tab_ai': 'Chart sheet: Ask AI tab', 'screen.group': 'What This Group Shares', 'grid.group': 'Tag results → What This Group Shares', 'group.open_search': 'What This Group Shares: open a find', 'group.open_chart': 'What This Group Shares: open a chart', 'group.show_weak': 'What This Group Shares: show the weaker finds', 'screen.similar': 'Similar Charts', 'similar.by': 'Similar Charts: rank by one chart', 'similar.compare': 'Similar Charts → Compare',
     'viewer.delete': 'Delete a chart from the chart page', 'duplicates.delete': 'Delete a chart from Possible Duplicates', 'duplicates.keep': 'Keep a duplicate group', 'deleted.restore': 'Put a deleted chart back',
     'screen.notify': 'Notify Me When the AI Is Done', 'notify.on': 'Turn on notifications', 'notify.off': 'Turn off notifications', 'notify.test': 'Send a test notification', 'screen.duplicates': 'Possible Duplicates', 'screen.deleted': 'Deleted Charts', 'search.position': 'Search box → a position', 'search.name': 'Search box → a name', 'search.kind': 'Search box → a whole kind of person',
     'viewer.meaning': 'Tap a number on a chart for its meaning', 'quick.meaning': 'Tap a number on the Quick Chart for its meaning', 'meaning.diamond': 'Meaning → open a diamond (The Diamonds)', 'meaning.other_vibration': 'Meaning → open the other number in the same center', 'meaning.combo_off': 'Meaning → This Is Off on a combination card', 'meaning.combo_write': 'Meaning → Write the Reading (a paid combination reading)', 'meaning.show_charts': 'Meaning → show the charts with that number there', 'meaning.course_words': 'Meaning → open the full course words', 'meaning.number_guide': 'Meaning → the number in general (your guide)', 'meaning.open_doc': 'Meaning → Open the Document', 'meaning.ask': 'Meaning → Ask About This (paid)',
@@ -496,7 +496,7 @@
         h('span', { class: 'chip position', style: 'min-height:32px;font-size:15px;pointer-events:none' }, sp.label),
         h('span', { class: 'count' }, `${fmtN(sp.count)} chart${sp.count === 1 ? '' : 's'}`)));
       if (who && who.count) {
-        const one = who.names.length === 1 && who.names[0].count === who.count;
+        const one = who.names.length === 1; // one person found: their row alone (it holds all their charts)
         if (!one) $list.append(h('button', { type: 'button', onclick: () => { count('search.name'); onPickName(q); hide(); } }, h('span', { class: 'chip who', style: 'min-height:32px;font-size:15px;pointer-events:none' }, `Everyone named ${q}`), h('span', { class: 'count' }, `${fmtN(who.count)} chart${who.count === 1 ? '' : 's'}`)));
         for (const n of who.names) $list.append(h('button', { type: 'button', onclick: () => { count('search.name'); onPickName(n.name); hide(); } }, h('span', { class: 'chip who', style: 'min-height:32px;font-size:15px;pointer-events:none' }, n.name), h('span', { class: 'count' }, `${fmtN(n.count)} chart${n.count === 1 ? '' : 's'}`)));
       }
@@ -958,7 +958,10 @@
       const inp = img.inputs;
       if (!inp || !inp.name) { toast('This chart has no name read yet. Swipe up and tap "Type Them".', true); return; }
       count('viewer.quick');
-      try { localStorage.setItem('quickDraft', JSON.stringify({ day: inp.day || '', month: inp.month || '', year: inp.year || '', name: inp.name })); } catch {}
+      // The Quick Chart remembers whose chart it came from (owner 2026-12-08): Save to Vault then adds the new chart to
+      // that person's charts, while the birth date stays theirs.
+      const person = img.title ? { id: img.id, title: img.title, day: inp.day || '', month: inp.month || '', year: inp.year || '' } : null;
+      try { localStorage.setItem('quickDraft', JSON.stringify({ day: inp.day || '', month: inp.month || '', year: inp.year || '', name: inp.name, person })); } catch {}
       go('#/quick');
     };
     $quickItem.onclick = toQuick;
@@ -1026,6 +1029,9 @@
     // One name studied with the birth date (owner 2026-11-25): one word + a number, "MrBeast 16" or "MrBeast 0".
     // The number is the day's digit sum plus nine (the 7th -> 16, the 20th -> 11): `Numeroscope`-free, plain math.
     const STUDY = /^(\S+)\s+(\d+)$/;
+    const SUFFIX = /\s+(jr\.?|sr\.?|ii|iii|iv)$/i;
+    // A word under the picture that is a family label, never a name to chart (owner 2026-11-27).
+    const FAMILY = /^(mom|mum|mother|dad|father|me|myself|grandma|grandpa|grandmother|grandfather|brother|sister|son|daughter|wife|husband|aunt|uncle|cousin|baby)$/i;
     const dayOctave = (day) => { let d = Number(day); if (!d) return null; while (d > 9) d = String(d).split('').reduce((a, c) => a + Number(c), 0); return d + 9; };
     const chartKind = (ch, all, title) => {
       const name = ch.inputs && ch.inputs.name;
@@ -1036,6 +1042,9 @@
         if (n === 0) return 'One Name With 0';
         return dayOctave(ch.inputs.day) === n ? `One Name With the Day (${Number(ch.inputs.day) === n ? n : `${ch.inputs.day} → ${n}`})` : `One Name With ${n}`;
       }
+      const plain = normName(name);
+      const withSuffix = all.find((o) => o.inputs && o.inputs.name && SUFFIX.test(o.inputs.name.trim()) && normName(o.inputs.name.trim().replace(SUFFIX, '')) === plain);
+      if (withSuffix) return `Without ${SUFFIX.exec(withSuffix.inputs.name.trim())[1].replace(/\.$/, '')}`;
       const known = normName(String(title || '').split(' · ')[0]);
       const birthElsewhere = all.some((o) => o.inputs && o.inputs.name && !STUDY.test(o.inputs.name.trim()) && normName(o.inputs.name) !== known);
       return known && normName(name) === known && birthElsewhere ? 'Known As' : 'Birth Name';
@@ -1169,7 +1178,56 @@
             h('span', { class: 'pc-main' }, h('span', { class: 'pc-name' }, (ch.inputs && ch.inputs.name) || ch.title || 'No name'), h('span', { class: 'pc-kind' }, chartKind(ch, all, img.title) + extra)),
             h('span', { class: 'pc-go' }, here ? 'This Chart' : 'Open ›'));
         };
-        fill($charts, slabel(all.length > 1 ? 'Charts of This Person' : 'Drawn From'), h('div', { class: 'pcharts' }, ...all.map(row)));
+        const $add = img.title ? h('button', { type: 'button', class: 'btn-block pc-add', onclick: () => { count('viewer.add_chart'); addChartSheet(all); } }, '+ Add a Chart for This Person') : null;
+        fill($charts, slabel(all.length > 1 ? 'Charts of This Person' : 'Drawn From'), h('div', { class: 'pcharts' }, ...all.map(row)), $add);
+      };
+      // Add a Chart for This Person (owner 2026-12-08): the versions they do not have yet, one tap each, saved with the
+      // same name under the picture and their own tags (server: createQuickChart `forChart`). Anything else opens the
+      // Quick Chart with their name and date, still tied to them.
+      const addChartSheet = (all) => {
+        const has = (name, inp) => all.some((o) => o.inputs && normName(o.inputs.name) === normName(name) && sameDay(o.inputs, inp));
+        const sameDay = (a, b) => a && b && a.day === b.day && a.month === b.month && a.year === b.year;
+        const opts = [];
+        for (const ch of all) {
+          const nm = ch.inputs && ch.inputs.name ? ch.inputs.name.trim() : '';
+          const m = SUFFIX.exec(nm);
+          if (!m || !ch.inputs.day) continue;
+          const plain = nm.replace(SUFFIX, '').replace(/,$/, '').trim();
+          if (!has(plain, ch.inputs) && !opts.some((o) => o.name === plain)) opts.push({ kind: `Without ${m[1].replace(/\.$/, '')}`, name: plain, inputs: ch.inputs });
+        }
+        const birth = all.find((o) => o.inputs && o.inputs.day && o.inputs.name && !STUDY.test(o.inputs.name.trim())) || all.find((o) => o.inputs && o.inputs.day);
+        const known = String(img.title || '').split(' · ')[0].trim();
+        if (birth && /^\S+$/.test(known) && !FAMILY.test(known) && !/^\d+$/.test(known)) {
+          const n = dayOctave(birth.inputs.day);
+          if (n && !has(`${known} ${n}`, birth.inputs)) opts.push({ kind: `One Name With the Day (${Number(birth.inputs.day) === n ? n : `${birth.inputs.day} → ${n}`})`, name: `${known} ${n}`, inputs: birth.inputs });
+          if (!has(`${known} 0`, birth.inputs)) opts.push({ kind: 'One Name With 0', name: `${known} 0`, inputs: birth.inputs });
+        }
+        const bg = h('div', { class: 'sheet-bg', onclick: (e) => { if (e.target === bg) close(); } });
+        const close = () => { bg.remove(); untrackOverlay(bg); };
+        const save = async (o, $b) => {
+          count('viewer.add_chart_save');
+          $b.disabled = true; $b.querySelector('.pc-go').textContent = 'Saving…';
+          const inp = { day: o.inputs.day, month: o.inputs.month, year: o.inputs.year, name: o.name };
+          const date = `${inp.year}-${String(inp.month).padStart(2, '0')}-${String(inp.day).padStart(2, '0')}`;
+          const $tmp = h('div', { class: 'rs-offscreen' }); document.body.append($tmp);
+          try {
+            const svg = drawnChart(inp); fill($tmp, svg);
+            const png = await chartPng(svg);
+            await api(`/api/quick/save?name=${encodeURIComponent(o.name)}&date=${date}&person=${img.id}`, { method: 'PUT', headers: { 'content-type': 'image/png' }, body: png });
+            toast(`Saved “${o.name}” to ${img.title}'s charts`);
+            close(); personList = null;
+            api(`/api/images/${img.id}/charts`).then((r) => { personList = r.charts; drawCharts(personList); }).catch(() => {});
+          } catch (err) { toast(err.message, true); $b.disabled = false; $b.querySelector('.pc-go').textContent = 'Add'; }
+          finally { $tmp.remove(); }
+        };
+        const optRow = (o) => { const $b = h('button', { type: 'button', class: 'pchart', onclick: () => save(o, $b) }, h('span', { class: 'pc-main' }, h('span', { class: 'pc-name' }, o.name), h('span', { class: 'pc-kind' }, o.kind)), h('span', { class: 'pc-go' }, 'Add')); return $b; };
+        const other = h('button', { type: 'button', class: 'pchart', onclick: () => { count('viewer.add_chart_other'); close(); toQuick(); } },
+          h('span', { class: 'pc-main' }, h('span', { class: 'pc-name' }, 'Another Name or Spelling'), h('span', { class: 'pc-kind' }, 'Opens the Quick Chart with their name and date. Save to Vault adds it here.')), h('span', { class: 'pc-go' }, 'Open ›'));
+        bg.append(h('div', { class: 'sheet' }, h('h3', {}, `Add a Chart for ${img.title}`),
+          opts.length ? h('p', { class: 'muted small', style: 'margin:0 0 8px' }, 'Saved under the same name, with their tags.') : null,
+          h('div', { class: 'pcharts' }, ...opts.map(optRow), other),
+          h('button', { type: 'button', onclick: close, style: 'margin-top:10px' }, 'Cancel')));
+        document.body.append(bg); trackOverlay(bg, close);
       };
       drawCharts(personList);
       if (!personList && img.inputs && img.title) api(`/api/images/${img.id}/charts`).then((r) => { personList = r.charts; drawCharts(personList); }).catch(() => {});
@@ -2142,8 +2200,17 @@
     const input = () => ({ day: $day.value, month: $month.value, year: $year.value, name: $name.value, augment });
     // What was typed stays on this device: back out, come back, and it is still there (owner's rule 2026-10-16).
     const DRAFT = 'quickDraft';
-    const saveDraft = () => { try { localStorage.setItem(DRAFT, JSON.stringify({ day: $day.value, month: $month.value, year: $year.value, name: $name.value })); } catch {} };
-    const loadDraft = () => { try { const d = JSON.parse(localStorage.getItem(DRAFT) || 'null'); if (d) { $day.value = d.day || ''; $month.value = d.month || ''; $year.value = d.year || ''; $name.value = d.name || ''; } } catch {} };
+    // Opened from a person's chart: Save to Vault adds to their charts while the date is still theirs (owner 2026-12-08).
+    let person = null;
+    const $for = h('div', { class: 'qfor hidden' });
+    const linked = () => person && String(person.day) === $day.value.trim() && String(person.month) === $month.value.trim() && String(person.year) === $year.value.trim() ? person : null;
+    const drawFor = () => {
+      const p = linked();
+      $for.classList.toggle('hidden', !p);
+      if (p) fill($for, h('span', {}, `Saves to ${p.title}'s charts`), h('button', { type: 'button', class: 'iconbtn', 'aria-label': 'Save as a new person instead', onclick: () => { count('quick.unlink'); person = null; saveDraft(); drawFor(); } }, '×'));
+    };
+    const saveDraft = () => { try { localStorage.setItem(DRAFT, JSON.stringify({ day: $day.value, month: $month.value, year: $year.value, name: $name.value, person })); } catch {} };
+    const loadDraft = () => { try { const d = JSON.parse(localStorage.getItem(DRAFT) || 'null'); if (d) { $day.value = d.day || ''; $month.value = d.month || ''; $year.value = d.year || ''; $name.value = d.name || ''; person = d.person && d.person.id ? d.person : null; } } catch {} };
     const draw = () => {
       data = Numeroscope.numeroscope(input());
       if (picksUi) picksUi.clear();
@@ -2158,7 +2225,7 @@
       if (clearPick(svg)) return;
       const t = e.target.closest && e.target.closest('[data-word]'); if (t) openWord(t.getAttribute('data-word'), data && data.essence.day);
     });
-    for (const el of [$day, $month, $year, $name]) el.addEventListener('input', () => { saveDraft(); draw(); });
+    for (const el of [$day, $month, $year, $name]) el.addEventListener('input', () => { saveDraft(); draw(); drawFor(); });
     // The ⋮ menu sits beside the name field, never on the chart: Full screen and Save to Vault. Taps outside close it.
     const $full = h('button', { type: 'button', class: 'cmenu-item' }, 'Full screen');
     const $save = h('button', { type: 'button', class: 'cmenu-item' }, 'Save to Vault');
@@ -2196,7 +2263,9 @@
       $save.disabled = true; $save.textContent = 'Saving…'; $menu.classList.remove('hidden');
       try {
         const png = await chartPng(svg);
-        const r = await api(`/api/quick/save?name=${encodeURIComponent(name)}&date=${date}`, { method: 'PUT', headers: { 'content-type': 'image/png' }, body: png });
+        const p = linked();
+        const r = await api(`/api/quick/save?name=${encodeURIComponent(name)}&date=${date}${p ? `&person=${p.id}` : ''}`, { method: 'PUT', headers: { 'content-type': 'image/png' }, body: png });
+        if (p) { person = null; saveDraft(); drawFor(); }
         toast(name ? `Saved “${name}” to the vault` : 'Saved to the vault. Add its tags.');
         // The chart opens OVER this screen, which stays drawn underneath: put the button back first, or
         // Back shows "Saving…" stuck forever (owner 2026-11-07).
@@ -2210,12 +2279,12 @@
     viewerCleanup = () => document.documentElement.classList.remove('light');
     render(h('div', { class: 'screen qscreen' },
       h('div', { class: 'row qfields' }, h('a', { class: 'btn iconbtn', href: '#/', 'aria-label': 'Back' }, '‹'), $day, $month, $year),
-      h('div', { class: 'row qfields qname' }, $name, $dots, $menu), $home));
+      h('div', { class: 'row qfields qname' }, $name, $dots, $menu), $for, $home));
     // Opened from the home screen's "My Chart" button: the saved name and birth date fill the boxes.
     const me = query && query.get('me') && toolsUi ? toolsUi.myChart() : null;
-    if (me && me.day) { $day.value = String(me.day); $month.value = String(me.month); $year.value = String(me.year); $name.value = me.name || ''; saveDraft(); }
+    if (me && me.day) { $day.value = String(me.day); $month.value = String(me.month); $year.value = String(me.year); $name.value = me.name || ''; person = null; saveDraft(); }
     else loadDraft();
-    draw();
+    draw(); drawFor();
     if (!$name.value) setTimeout(() => $name.focus(), 50);
   };
 
