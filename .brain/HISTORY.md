@@ -1268,3 +1268,6 @@ with 3. Cause: Quick Chart forgot whose chart it came from. Fix: the link is kep
 "Saves to X's charts" while the date is still theirs), "+ Add a Chart for This Person" offers the missing Without III /
 One Name With the Day / One Name With 0, the search matches the birth name and the run-together name and counts all of
 a person's charts. Live data: 3 split people joined (Theo Von, Handsome Truth, SteveWillDoIt), 23 Without-suffix charts added.
+
+## 2026-12-08 Look Up refused events
+Asked for the Hiroshima and Nagasaki dates, it answered in the note only ("This is an event, not a person or business"): the AI had only two kinds. Added kind "event" (name + day it happened), one card per event.

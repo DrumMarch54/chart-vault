@@ -13,9 +13,10 @@ const MAX_QUERY = 200;
 const MAX_CALLS = 4; // a pause_turn resume is a call too
 const MAX_SEARCHES = 8; // owner 2026-11-22: dig past Wikipedia (social posts, grave and genealogy records) when it has to
 
-const SYSTEM = `You find famous or public people, businesses and organizations for a numerology app. The owner says a name, a nickname, a stage name, a company or brand, or only describes someone or something ("the rapper who got shot nine times"). The words may come from voice-to-text, so a name can be misheard ("fifty cent" = 50 Cent).
+const SYSTEM = `You find famous or public people, businesses, organizations and events for a numerology app. The owner says a name, a nickname, a stage name, a company or brand, or only describes someone or something ("the rapper who got shot nine times"). The words may come from voice-to-text, so a name can be misheard ("fifty cent" = 50 Cent).
 Search the web, then call give_answer exactly once.
-Decide what is meant: a person (kind "person") or a business, company, brand, charity, club, band, team or other organization (kind "business").
+Decide what is meant: a person (kind "person") or a business, company, brand, charity, club, band, team or other organization (kind "business"), or an event: something that happened on a day, like a bombing, a disaster, a battle, an attack, a launch, a signing, an election, a landing, a concert (kind "event").
+For an event (owner 2026-12-08: "I should definitely be allowed to look up events"): known_as and birth_name = the event's name as the sources usually write it ("Atomic bombing of Hiroshima"), birth_date = the day it happened (the day it began when it lasted several days; the local date where it happened), date_what says what the date is ("Bomb dropped", "Began"). Other names it goes by in other_names, other dates sources give in other_dates. Several events asked about together ("Hiroshima and Nagasaki") = one result each, all with match "fits". An event is a result like a person: it goes in people, never only in note.
 For a person: the name they are known by, their FULL BIRTH NAME (every first, middle and last name given at birth, spelled as the sources spell it; not a later married or legal change name; keep a suffix like Jr. or III only if sources include it in the birth name), and their birth date.
 For a business or organization: the name the public knows (the brand), its REGISTERED NAME exactly as the official business register writes it, legal ending included ("Apple Inc.", "Beiersdorf AG"), and its DATE OF INCORPORATION or registration as the register gives it (that is its birth date). Look for the official register first (a US Secretary of State registry, Companies House, OpenCorporates, a national company register, SEC filings), then the company's own site and encyclopedias. An organization that was never registered: its founding date.
 Full transparency (owner 2026-11-14): the owner picks, so never hide a doubt. For a business always give BOTH dates when the sources have them: the founding date and the date of incorporation or registration, each saying what it is. Say where the registered name and date are recorded (register, state or country) in register, and what the main date is in date_what. A founding date known only to the year or month still goes in other_dates as YYYY or YYYY-MM.
@@ -31,7 +32,7 @@ Be discerning (owner 2026-11-22): many people share a name. Every detail the own
 Give one result when the words clearly mean one. Give up to five when several share the name: the ones that fit first, then the maybes, then same-name others last (they are shown folded away, so still list them). If nothing fits, give an empty list and say why in note.
 Never guess a name or date that no source gives; leave it empty instead.
 Anyone in the news counts, including people known for a crime or a tragedy: the app only draws a chart from a name and a date.
-Every person or business you name goes in people, never only in note. An empty list means nothing fits at all.
+Every person, business or event you name goes in people, never only in note. An empty list means nothing fits at all.
 Write in plain American English, short.`;
 
 const ANSWER_TOOL = {
@@ -46,7 +47,7 @@ const ANSWER_TOOL = {
         type: 'object', additionalProperties: false,
         required: ['kind', 'match', 'match_why', 'known_as', 'birth_name', 'name_source', 'birth_date', 'date_what', 'date_source', 'register', 'other_names', 'other_dates', 'who', 'sure', 'note', 'sources'],
         properties: {
-          kind: { type: 'string', enum: ['person', 'business'], description: 'person, or business for any business, company, brand or organization.' },
+          kind: { type: 'string', enum: ['person', 'business', 'event'], description: 'person; business for any business, company, brand or organization; event for something that happened on a day.' },
           match: { type: 'string', enum: ['fits', 'maybe', 'same_name'], description: 'fits = the name and every detail the owner said fit; maybe = could be, the words do not settle it; same_name = same name but a detail said does not fit.' },
           match_why: { type: 'string', description: 'A few words: which detail the owner said fits or does not, like "Is the Aurora theater shooter" or "A football player, not a shooter".' },
           known_as: { type: 'string', description: 'The name the public knows, like "50 Cent" or "Nivea".' },
@@ -163,7 +164,7 @@ export async function lookupPerson(db, query) {
   if (!answer) throw new AiError(errors.length ? `The web search failed (${[...new Set(errors)].join(', ')}). Try again in a minute.` : 'No answer came back. Try saying it another way.');
   const RANK = { fits: 0, maybe: 1, same_name: 2 };
   const people = (Array.isArray(answer.people) ? answer.people : []).slice(0, 5).map((p) => {
-    const kind = p.kind === 'business' ? 'business' : 'person';
+    const kind = p.kind === 'business' || p.kind === 'event' ? p.kind : 'person';
     const person = {
       kind, match: RANK[p.match] !== undefined ? p.match : 'fits', match_why: clean(p.match_why, 160), known_as: clean(p.known_as, 120), birth_name: clean(p.birth_name, 160), birth_date: validDate(p.birth_date),
       who: clean(p.who, 160), sure: !!p.sure, note: clean(p.note, 300), register: kind === 'business' ? clean(p.register, 120) : '',
@@ -190,9 +191,9 @@ export async function lookupPerson(db, query) {
       const key = d || part;
       if (key && !dates.some((x) => x.date === key)) dates.push({ date: key, what: clean(what, 120), ...(part ? { partial: true } : {}), ...(siteOf(src) ? { from: siteOf(src) } : {}) });
     };
-    addName(person.birth_name, kind === 'business' ? 'Registered name' : 'Birth name', p.name_source);
+    addName(person.birth_name, kind === 'business' ? 'Registered name' : kind === 'event' ? 'Event name' : 'Birth name', p.name_source);
     for (const o of Array.isArray(p.other_names) ? p.other_names.slice(0, 5) : []) addName(o && o.name, o && o.what, o && o.source);
-    addDate(person.birth_date, clean(p.date_what, 120) || (kind === 'business' ? 'Registered (incorporated)' : 'Birth date'), p.date_source);
+    addDate(person.birth_date, clean(p.date_what, 120) || (kind === 'business' ? 'Registered (incorporated)' : kind === 'event' ? 'Happened' : 'Birth date'), p.date_source);
     for (const o of Array.isArray(p.other_dates) ? p.other_dates.slice(0, 5) : []) addDate(o && o.date, o && o.what, o && o.source);
     person.names = names; person.dates = dates;
     const drawable = dates.filter((d) => !d.partial).length, realNames = names.filter((n) => !n.with).length;
@@ -229,7 +230,7 @@ export function rememberLookup(entry) { RECENT.push({ at: new Date().toISOString
 export function lookupReport(db) {
   const kept = db ? db.prepare('SELECT count(*) n, max(created_at) last FROM lookups').get() : null;
   const lines = [`LOOK UP SOMEONE: last ${RECENT.length} this process${kept ? ` · ${kept.n} past searches kept (Past Searches on the Look Up screen)${kept.last ? `, newest ${kept.last}` : ''}` : ''}`];
-  for (const e of RECENT.slice().reverse()) lines.push(`  ${e.at} "${e.query}" → ${e.error ? `FAILED ${e.error}` : `${e.people.map((p) => `${p.kind === 'business' ? '[business] ' : ''}${p.known_as || '?'} = ${p.birth_name || '(no birth name)'} ${p.birth_date || '(no date)'}${p.sure ? '' : ' UNSURE'}${p.match && p.match !== 'fits' ? ` · ${p.match === 'same_name' ? 'OTHER PERSON, same name' : 'maybe'}${p.match_why ? ` (${p.match_why})` : ''}` : ''}${p.register ? ` · register: ${p.register}` : ''}${(p.names || []).length > 1 ? ` · names: ${p.names.map((n) => `${n.chart} (${n.what}${n.ending ? `, ${n.with ? 'with' : 'without'} ${n.ending}` : ''})`).join(', ')}` : ''}${(p.dates || []).length > 1 ? ` · dates: ${p.dates.map((d) => `${d.date} (${d.what}${d.partial ? ', not a full date' : ''})`).join(', ')}` : ''}`).join('; ') || 'nobody'}${e.note ? ` · note: ${e.note}` : ''} · ${e.searches} searches · $${e.usd}`}`);
+  for (const e of RECENT.slice().reverse()) lines.push(`  ${e.at} "${e.query}" → ${e.error ? `FAILED ${e.error}` : `${e.people.map((p) => `${p.kind === 'business' || p.kind === 'event' ? `[${p.kind}] ` : ''}${p.known_as || '?'} = ${p.birth_name || '(no birth name)'} ${p.birth_date || '(no date)'}${p.sure ? '' : ' UNSURE'}${p.match && p.match !== 'fits' ? ` · ${p.match === 'same_name' ? 'OTHER PERSON, same name' : 'maybe'}${p.match_why ? ` (${p.match_why})` : ''}` : ''}${p.register ? ` · register: ${p.register}` : ''}${(p.names || []).length > 1 ? ` · names: ${p.names.map((n) => `${n.chart} (${n.what}${n.ending ? `, ${n.with ? 'with' : 'without'} ${n.ending}` : ''})`).join(', ')}` : ''}${(p.dates || []).length > 1 ? ` · dates: ${p.dates.map((d) => `${d.date} (${d.what}${d.partial ? ', not a full date' : ''})`).join(', ')}` : ''}`).join('; ') || 'nobody'}${e.note ? ` · note: ${e.note}` : ''} · ${e.searches} searches · $${e.usd}`}`);
   if (!RECENT.length) lines.push('  none');
   return lines;
 }

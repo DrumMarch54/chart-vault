@@ -158,6 +158,19 @@ test('a business: the registered name without its legal ending, every name and d
   assert.match(snap, /1976 \(year only, not a full date\)/);
 });
 
+test('an event: its name and the day it happened, two events asked together = two results', async () => {
+  const W = 'https://en.wikipedia.org/wiki/Atomic_bombings_of_Hiroshima_and_Nagasaki';
+  const ev = (name, date) => ({ ...fifty, kind: 'event', known_as: name, birth_name: name, name_source: W, birth_date: date, date_what: 'Bomb dropped', date_source: W, register: 'x', who: 'Atomic bombing in World War II', sources: [W] });
+  script.push({ content: [...searched([W]), answer([ev('Atomic bombing of Hiroshima', '1945-08-06'), ev('Atomic bombing of Nagasaki', '1945-08-09')])], stop_reason: 'tool_use', usage: { input_tokens: 100, output_tokens: 10 } });
+  const r = await post('/api/lookup', { query: 'date that Hiroshima and Nagasaki were bombed', web: true });
+  assert.equal(r.status, 200, JSON.stringify(r.body));
+  assert.deepEqual(r.body.people.map((p) => [p.kind, p.birth_name, p.birth_date, p.register]), [['event', 'Atomic bombing of Hiroshima', '1945-08-06', ''], ['event', 'Atomic bombing of Nagasaki', '1945-08-09', '']]);
+  assert.equal(r.body.people[0].names[0].what, 'Event name');
+  assert.match(requests.at(-1).system, /kind "event"/);
+  const snap = await (await fetch(base + '/api/debug/snapshot', { headers: { cookie } })).text();
+  assert.match(snap, /\[event\] Atomic bombing of Hiroshima = Atomic bombing of Hiroshima 1945-08-06/);
+});
+
 test('the legal ending comes off a business name only; Co. and Company stay', async () => {
   const { chartName } = await import('../server/lookup.js');
   assert.equal(chartName('Tesla, Inc.', 'business'), 'Tesla');

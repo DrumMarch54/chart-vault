@@ -21,3 +21,6 @@
   found (`from`, only a page the search returned); a person's lists always show, even with one choice.
 - Past Searches (owner 2026-11-16): every web search's whole answer is kept in `lookups` (migration 9, `storeLookup`);
   the Look Up screen lists them under the box, a tap opens one free (`#/lookup?past=<id>`, vault matches redone), hold to remove.
+- Events too (owner 2026-12-08, "I should definitely be allowed to look up events"; it had answered "This is an event, not a
+  person or business, so no people are listed"): `kind: event` = the event's name + the day it happened (the course: a name can
+  be given to an event, biz-product-numeroscopes). Several events in one ask = one card each. Same card, words say Event name / Happened.
