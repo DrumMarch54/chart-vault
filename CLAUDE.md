@@ -80,6 +80,10 @@ Who they are: `.brain/USER.md`. Why a rule exists: grep `.brain/HISTORY.md`.
   two: "MrBeast 16" (the day's digit sum + 9: the 7th -> 16) and "MrBeast 0". The sheet's Overview lists them all as
   "Charts of This Person" (`GET /api/images/:id/charts`, same `images.title`), each labeled Birth Name / Known As /
   One Name With the Day / One Name With 0 (`chartKind` in app.js).
+  One person = one name under the picture, on EVERY chart of theirs (owner 2026-12-08, Theo Von split in two): the search
+  lists them once (also found by the birth name or the name run together). "+ Add a Chart for This Person" (Overview) and a
+  Quick Chart opened from their chart (`person` in quickDraft, `&person=` on save) add a chart with that name and their tags.
+  A Jr/Sr/II/III name also gets a chart without it ("Without III").
   A family word under the picture (Mom, Dad, Me) is a LABEL, never a known name: no chart is ever made from it
   (owner 2026-11-27: "Mom 18" made by the 2026-11-26 batch). Known-name charts only for a public stage or pen name.
 - The chart sheet is TABBED (owner's design 1, 2026-11-26; design A 2026-12-07): header, Pyramid / Year Rows / Similar / More, then

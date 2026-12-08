@@ -1260,3 +1260,11 @@ notification): the phone dropped the waiting request, and only the LATER asks we
 Fix: the tap's request answers within 1.5 s, every ask after it survives a dropped line, and the screen asks again the
 moment the app is back. Also built: versions of a card on the screen, How It Was Made on every card.
 Not reproduced on the owner's phone; reproduced in a browser by cutting the line mid-request.
+
+## 2026-12-08 One person, one search row (Theo Von)
+Owner saved Theo Von's birth name (without III) from the Quick Chart opened inside his chart; it was named
+"Theodor Kurnatowski" from the typed name, so typing "Theo Von" showed a name row with 2 charts AND the theovon tag
+with 3. Cause: Quick Chart forgot whose chart it came from. Fix: the link is kept (`person` in quickDraft, shown as
+"Saves to X's charts" while the date is still theirs), "+ Add a Chart for This Person" offers the missing Without III /
+One Name With the Day / One Name With 0, the search matches the birth name and the run-together name and counts all of
+a person's charts. Live data: 3 split people joined (Theo Von, Handsome Truth, SteveWillDoIt), 23 Without-suffix charts added.
