@@ -1271,3 +1271,21 @@ a person's charts. Live data: 3 split people joined (Theo Von, Handsome Truth, S
 
 ## 2026-12-08 Look Up refused events
 Asked for the Hiroshima and Nagasaki dates, it answered in the note only ("This is an event, not a person or business"): the AI had only two kinds. Added kind "event" (name + day it happened), one card per event.
+
+## 2026-12-10 Show and Hide Parts on a chart, the ⋮ menu, Compare, My Notes, Look Up rapid fire
+Owner: "when I'm in a chart I was able to click the three dots ... and toggle on and off certain positions ... Whatever
+happened to that". It had only ever been in the Quick Chart's ⋮ (since 2026-11-27); the chart viewer's ⋮ never had it.
+Added to the viewer with the same remembered choice, quick picks for the charts ("Essence + Name Chart", "Sub-Charts Only"
+= vocation + personality, the course's Subnumeroscopes), a bar saying parts are hidden. The ⋮ menu put in groups and Compare
+moved into it ("I don't use it that often"). My Notes: "notes on a particular person's chart", but "being able to find it in
+the search feature nah". Look Up: "type in one person's name and then immediately ... another" (it locked while searching).
+Built without a mockup: the owner said "please implement the things I told you to"; checked by screenshots instead.
+
+## 2026-12-10 Show and Hide Parts wiped the shapes
+Owner's screenshot (Michael Jackson): names and life expressions floating on white, no shapes: "it just wipes out the shape of
+the charts we don't want that ... I also won't ever want to just toggle on the person's names ... we care about the numbers".
+Cause: "Colored Shapes" and "Names on the Line" were switches like any number. Fix: neither is a switch any more (a shown
+chart always keeps its shape; a name goes with its Line Value; an older saved choice for them is ignored), Names Only gone,
+Auras Only and Pillars Only added. With the name chart hidden the sub-charts (and, with the essence hidden too, the psyche
+charts) move together and what is left is drawn up to twice the size. Rings round a number sit in the number's own group
+and skip hidden numbers. Every pick was screenshotted on the dev app.

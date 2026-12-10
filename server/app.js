@@ -38,6 +38,7 @@ import { wordsFor, wordInfo } from './words.js';
 import { personFor, peopleKinds, parseWho, peopleToCheck, suggestKinds } from './people.js';
 import { photoFor, photoFile } from './photos.js';
 import { addLookupPhotos } from './lookup-photos.js';
+import { noteFor, setNote, carryNote } from './notes.js';
 
 const MAX_IMPORT = 50 * 1024 * 1024;
 
@@ -147,6 +148,18 @@ export function createApp(db, { log = console.log } = {}) {
     if (!img) return res.status(404).json({ error: 'No such chart.' });
     res.json(img);
   });
+  // The owner's note on this person (server/notes.js): shared by every chart with the same name under the picture.
+  app.get('/api/images/:id/note', (req, res) => {
+    const img = getImage(db, Number(req.params.id));
+    if (!img) return res.status(404).json({ error: 'No such chart.' });
+    res.json(noteFor(db, img));
+  });
+  app.put('/api/images/:id/note', express.json({ limit: '40kb' }), (req, res) => {
+    const img = getImage(db, Number(req.params.id));
+    if (!img) return res.status(404).json({ error: 'No such chart.' });
+    if (typeof req.body?.text !== 'string') return res.status(400).json({ error: 'Nothing to save: the note is missing.' });
+    try { res.json(setNote(db, img, req.body.text)); } catch (err) { res.status(400).json({ error: err.message }); }
+  });
   app.get('/api/images/:id/charts', (req, res) => {
     const list = personCharts(db, Number(req.params.id));
     if (!list) return res.status(404).json({ error: 'No such chart.' });
@@ -215,6 +228,7 @@ export function createApp(db, { log = console.log } = {}) {
     if (typeof req.body?.title !== 'string') return res.status(400).json({ error: 'Type a name first.' });
     if (req.body.title.trim().length > MAX_TITLE) return res.status(400).json({ error: `That name is too long (${MAX_TITLE} letters at most).` });
     const title = setTitle(db, img.id, req.body.title);
+    carryNote(db, img, getImage(db, img.id));
     log(`name set by owner for #${img.id} ${img.filename}: "${title}" (was "${img.title || ''}")`);
     res.json({ title, image: getImage(db, img.id) });
   });

@@ -25,7 +25,7 @@
     // A solid ring round every picked number that is drawn; a picked diamond rings the two numbers that make it, dashed.
     function ring(t, cls) {
       const b = t.getBBox(), pad = Math.max(6, b.height * 0.28);
-      svg.append(sv('rect', { x: b.x - pad, y: b.y - pad * 0.6, width: b.width + pad * 2, height: b.height + pad * 1.2, rx: (b.height + pad * 1.2) / 2, class: cls }));
+      t.parentNode.append(sv('rect', { x: b.x - pad, y: b.y - pad * 0.6, width: b.width + pad * 2, height: b.height + pad * 1.2, rx: (b.height + pad * 1.2) / 2, class: cls }));
     }
     const textOf = (p) => [...svg.querySelectorAll('text[data-pos]')].find((t) => t.getAttribute('data-pos') === `${p.chart}.${p.position}` && (Number(t.getAttribute('data-n')) || 0) === (p.n || 0) && Number(t.getAttribute('data-num')) === p.sum);
     function rings() {

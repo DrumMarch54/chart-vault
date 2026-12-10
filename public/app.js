@@ -57,7 +57,7 @@
     'viewer.show_screenshot': 'See the original screenshot', 'viewer.show_drawn': 'Back to the drawn chart', 'viewer.name_tap': 'Tap a name on a chart', 'viewer.year_rows': 'Year Rows from a chart',
     'position.add_more': 'Tap + Another number', 'reading.show_number': 'Most Often → ring a number on the chart', 'viewer.whole_pyramid': 'Whole Name Pyramid from a chart', 'viewer.share': 'Share Picture from a chart', 'quick.share': 'Share Picture from the Quick Chart', 'quick.whole_pyramid': 'Whole Name Pyramid from the Quick Chart',
     'grid.size': 'Chart size on the grid (− / +)', 'similar.size': 'Chart size on Similar Charts (− / +)', 'duplicates.size': 'Chart size on Possible Duplicates (− / +)',
-    'viewer.similar': 'Similar Charts from a chart', 'viewer.quick': 'Open a chart in the Quick Chart', 'viewer.google': 'Search Google from a chart', 'viewer.more': 'Chart sheet: More', 'viewer.person_chart': 'Chart sheet: open another chart of the person', 'viewer.add_chart': 'Chart sheet: Add a Chart for This Person', 'viewer.add_chart_save': 'Add a Chart: save a version', 'viewer.add_chart_other': 'Add a Chart: Another Name or Spelling', 'quick.unlink': 'Quick Chart: stop saving to a person', 'viewer.tab_overview': 'Chart sheet: Overview tab', 'viewer.tab_insights': 'Chart sheet: Insights tab', 'viewer.tab_ai': 'Chart sheet: Ask AI tab', 'screen.group': 'What This Group Shares', 'grid.group': 'Tag results → What This Group Shares', 'group.open_search': 'What This Group Shares: open a find', 'group.open_chart': 'What This Group Shares: open a chart', 'group.show_weak': 'What This Group Shares: show the weaker finds', 'screen.similar': 'Similar Charts', 'similar.by': 'Similar Charts: rank by one chart', 'similar.compare': 'Similar Charts → Compare',
+    'viewer.similar': 'Similar Charts from a chart', 'viewer.quick': 'Open a chart in the Quick Chart', 'viewer.google': 'Search Google from a chart', 'viewer.more': 'Chart sheet: More', 'viewer.person_chart': 'Chart sheet: open another chart of the person', 'viewer.add_chart': 'Chart sheet: Add a Chart for This Person', 'viewer.add_chart_save': 'Add a Chart: save a version', 'viewer.add_chart_other': 'Add a Chart: Another Name or Spelling', 'quick.unlink': 'Quick Chart: stop saving to a person', 'viewer.tab_overview': 'Chart sheet: Overview tab', 'viewer.tab_insights': 'Chart sheet: Insights tab', 'viewer.tab_ai': 'Chart sheet: Ask AI tab', 'viewer.show_parts': 'Show and Hide Parts from a chart', 'viewer.parts_change': 'Chart: Change the hidden parts', 'viewer.parts_all': 'Chart: Show All parts', 'viewer.note_edit': 'Chart sheet: open My Notes to write', 'viewer.note_save': 'Chart sheet: save a note', 'screen.group': 'What This Group Shares', 'grid.group': 'Tag results → What This Group Shares', 'group.open_search': 'What This Group Shares: open a find', 'group.open_chart': 'What This Group Shares: open a chart', 'group.show_weak': 'What This Group Shares: show the weaker finds', 'screen.similar': 'Similar Charts', 'similar.by': 'Similar Charts: rank by one chart', 'similar.compare': 'Similar Charts → Compare',
     'viewer.delete': 'Delete a chart from the chart page', 'duplicates.delete': 'Delete a chart from Possible Duplicates', 'duplicates.keep': 'Keep a duplicate group', 'deleted.restore': 'Put a deleted chart back',
     'screen.notify': 'Notify Me When the AI Is Done', 'notify.on': 'Turn on notifications', 'notify.off': 'Turn off notifications', 'notify.test': 'Send a test notification', 'screen.duplicates': 'Possible Duplicates', 'screen.deleted': 'Deleted Charts', 'search.position': 'Search box → a position', 'search.name': 'Search box → a name', 'search.kind': 'Search box → a whole kind of person', 'search.lookup': 'Search box → Look Up on the web', 'grid.lookup': 'No charts named that → Look Up',
     'viewer.meaning': 'Tap a number on a chart for its meaning', 'quick.meaning': 'Tap a number on the Quick Chart for its meaning', 'meaning.diamond': 'Meaning → open a diamond (The Diamonds)', 'meaning.other_vibration': 'Meaning → open the other number in the same center', 'meaning.combo_off': 'Meaning → This Is Off on a combination card', 'meaning.combo_write': 'Meaning → Write the Reading (a paid combination reading)', 'meaning.show_charts': 'Meaning → show the charts with that number there', 'meaning.course_words': 'Meaning → open the full course words', 'meaning.number_guide': 'Meaning → the number in general (your guide)', 'meaning.open_doc': 'Meaning → Open the Document', 'meaning.combo_family': 'Meaning → Every Version of a combination', 'meaning.ask': 'Meaning → Ask About This (paid)',
@@ -470,7 +470,7 @@
     $cmpbar = h('div', { class: 'cmpbar' },
       h('a', { class: 'cmpbar-main', href: `#/chart/${comparePick.id}` },
         h('img', { src: `/thumb/${comparePick.id}`, alt: '' }),
-        h('span', { class: 'cmpbar-text' }, h('b', {}, `Comparing ${comparePick.name || 'a chart'}`), h('span', { class: 'muted small' }, 'Open another chart, tap Compare'))),
+        h('span', { class: 'cmpbar-text' }, h('b', {}, `Comparing ${comparePick.name || 'a chart'}`), h('span', { class: 'muted small' }, 'Open another chart, then ⋮ → Compare With'))),
       h('button', { type: 'button', class: 'iconbtn', 'aria-label': 'Stop comparing', onclick: () => { count('compare.cancel'); setPick(null); } }, '×'));
     document.body.append($cmpbar);
   };
@@ -800,18 +800,41 @@
     const drawnEl = (inp) => { const el = drawnChart(inp); el.classList.add('vimg', 'drawn'); return el; };
     const $count = h('span', { class: 'vcount' }, '');
     const $name = h('span', { class: 'vname' }, '');
-    // The ⋮ menu (like the Quick Chart's): the chart's year rows and day vibrations, and the original screenshot.
-    const $orig = h('button', { type: 'button', class: 'cmenu-item hidden' }, 'Screenshot');
-    const $rows = h('button', { type: 'button', class: 'cmenu-item' }, 'Year Rows and Day Vibrations');
-    const $pyrItem = h('button', { type: 'button', class: 'cmenu-item' }, 'Whole Name Pyramid');
-    const $simItem = h('button', { type: 'button', class: 'cmenu-item' }, 'Similar Charts');
-    const $quickItem = h('button', { type: 'button', class: 'cmenu-item' }, 'Open in Quick Chart');
-    const $shareItem = h('button', { type: 'button', class: 'cmenu-item' }, 'Share Picture');
-    const $delItem = h('button', { type: 'button', class: 'cmenu-item danger' }, 'Delete This Chart');
-    const $menu = h('div', { class: 'cmenu hidden', role: 'menu' }, $rows, $quickItem, $simItem, $pyrItem, $shareItem, $orig, $delItem);
+    // The ⋮ menu (owner 2026-12-10: "intuitively laid out and properly organized"), in groups: what is drawn
+    // (Show and Hide Parts, the screenshot), where to go from this chart, Compare (moved here from the top bar: "I
+    // don't use it that often"), Share, and Delete last on its own. Parts that need the name and date hide without them.
+    const item = (label, cls = '') => h('button', { type: 'button', class: `cmenu-item ${cls}`, role: 'menuitem' }, label);
+    const $partsItem = item('Show and Hide Parts');
+    const $orig = item('Screenshot', 'hidden');
+    const $rows = item('Year Rows and Day Vibrations');
+    const $pyrItem = item('Whole Name Pyramid');
+    const $simItem = item('Similar Charts');
+    const $quickItem = item('Open in Quick Chart');
+    const $cmp = item('Compare'), $cmpOff = item('Clear the Pick', 'hidden');
+    const $shareItem = item('Share Picture');
+    const $delItem = item('Delete This Chart', 'danger');
+    const mlabel = (text) => h('div', { class: 'cmenu-label' }, text);
+    const $drawnGroup = h('div', { class: 'cmenu-group' }, mlabel('This Chart'), $partsItem, $orig, $shareItem);
+    const $openGroup = h('div', { class: 'cmenu-group' }, mlabel('Open'), $rows, $pyrItem, $simItem, $quickItem);
+    const $menu = h('div', { class: 'cmenu cmenu-grouped hidden', role: 'menu' }, $drawnGroup, $openGroup,
+      h('div', { class: 'cmenu-group' }, $cmp, $cmpOff),
+      h('div', { class: 'cmenu-group' }, $delItem));
     const $dots = h('button', { type: 'button', class: 'iconbtn', 'aria-label': 'More', title: 'More', onclick: (e) => { e.stopPropagation(); $menu.classList.toggle('hidden'); } }, '⋮');
-    const $more = h('div', { class: 'vmore hidden' }, $dots, $menu);
-    const $cmp = h('button', { type: 'button', class: 'vbtn hidden' }, 'Compare');
+    const $more = h('div', { class: 'vmore' }, $dots, $menu);
+    // Show and Hide Parts (owner 2026-12-10, "toggle off everything except the essence and name chart"): the same
+    // sheet and the same remembered choice as the Quick Chart's, applied to every drawn chart opened here. While
+    // anything is hidden a small bar says so, with Show All, so a chart never looks broken without a reason.
+    const show = loadShow();
+    const hiddenAny = () => [...SHOW_CHARTS.map(([k]) => !shown(show, 'charts', k)), ...SHOW_KINDS.map(([k]) => !shown(show, 'kinds', k))].some(Boolean);
+    const $partsText = h('span', {}, 'Some parts hidden');
+    const $parts = h('div', { class: 'vparts hidden' }, $partsText,
+      h('button', { type: 'button', onclick: () => { count('viewer.parts_change'); showSheet(show, applyParts); } }, 'Change'),
+      h('button', { type: 'button', onclick: () => { count('viewer.parts_all'); show.charts = {}; show.kinds = {}; saveShow(show); applyParts(); } }, 'Show All'));
+    const applyParts = () => {
+      const drawnNow = mode === 'drawn' && $img && $img.tagName === 'svg';
+      if (drawnNow) { applyShow($img, show); fit(); }
+      $parts.classList.toggle('hidden', !(drawnNow && hiddenAny()));
+    };
     const $prev = h('button', { type: 'button', class: 'iconbtn varrow left hidden', 'aria-label': 'Previous' }, '‹');
     const $next = h('button', { type: 'button', class: 'iconbtn varrow right hidden', 'aria-label': 'Next' }, '›');
     const $sheetBody = h('div', { class: 'vsheet-body stack' });
@@ -832,8 +855,8 @@
     // Nothing over the picture until it is tapped: no back button, no name. The phone's own Back closes it.
     const $root = h('div', { class: 'viewer bare' },
       $stage,
-      h('div', { class: 'vtop' }, h('button', { type: 'button', class: 'iconbtn', 'aria-label': 'Back to the list', onclick: back }, '‹'), $name, $count, $cmp, $more),
-      $prev, $next, $hl, $sheet);
+      h('div', { class: 'vtop' }, h('button', { type: 'button', class: 'iconbtn', 'aria-label': 'Back to the list', onclick: back }, '‹'), $name, $count, $more),
+      $prev, $next, $hl, $parts, $sheet);
     document.body.append($root);
 
     let img, ctx = { prev: null, next: null, index: null, total: 0 }, sheetOpen = false;
@@ -843,6 +866,7 @@
       $img = el; mode = drawn ? 'drawn' : 'photo';
       $root.classList.toggle('drawn', drawn);
       fill($stage, el); if (drawn) trimDrawn(el); fit();
+      applyParts();
       z = zoomable($stage, el, zoomOn);
     };
     const openSheet = () => { sheetOpen = true; $sheet.classList.add('open'); $root.classList.remove('bare'); };
@@ -935,14 +959,16 @@
     const drawOrig = () => {
       const can = !!(img.inputs && img.has_file);
       $orig.classList.toggle('hidden', !can);
-      $more.classList.toggle('hidden', !img.inputs);
+      $openGroup.classList.toggle('hidden', !img.inputs);
+      $partsItem.classList.toggle('hidden', mode !== 'drawn');
       if (!can) return;
-      $orig.textContent = mode === 'drawn' ? 'Screenshot' : 'Drawn';
+      $orig.textContent = mode === 'drawn' ? 'See the Screenshot' : 'Back to the Drawn Chart';
       $orig.setAttribute('aria-label', mode === 'drawn' ? 'See the original screenshot' : 'Back to the drawn chart');
       $orig.onclick = () => { $menu.classList.add('hidden'); if (mode === 'drawn') { count('viewer.show_screenshot'); showPhoto(); } else { count('viewer.show_drawn'); showDrawn(); } drawOrig(); };
     };
     // Year rows and day vibrations for this person (destiny periods, one year's rows, a day), from the
     // chart's own name and date; the same popup as the Quick Chart's. Needs the whole birth date.
+    $partsItem.onclick = () => { $menu.classList.add('hidden'); count('viewer.show_parts'); showSheet(show, applyParts); };
     $rows.onclick = () => {
       $menu.classList.add('hidden');
       count('viewer.year_rows');
@@ -1000,20 +1026,19 @@
     drawOrig();
     const showName = () => { $name.textContent = imgName(img); };
     showName();
-    // Compare: on the first chart "Compare" picks it; on another chart the button opens both side by
-    // side; on the picked chart it says "✓ Picked" and a tap unpicks it.
+    // Compare (in the ⋮ menu since 2026-12-10): with nothing picked, "Pick This Chart to Compare"; on another chart,
+    // "Compare With <picked>" opens both side by side and "Clear the Pick" forgets it; on the picked chart, "Unpick".
     const drawCmp = () => {
       const p = comparePick, mine = !!p && p.id === img.id;
-      $cmp.classList.remove('hidden');
-      $cmp.classList.toggle('go', !!p && !mine);
-      $cmp.classList.toggle('picked', mine);
-      $cmp.textContent = !p ? 'Compare' : mine ? '✓ Picked' : '⇄ Compare';
-      $cmp.setAttribute('aria-label', !p ? 'Pick this chart to compare' : mine ? 'Picked to compare; tap to unpick' : `Compare with ${p.name || 'the picked chart'}`);
+      $cmp.textContent = !p ? 'Pick This Chart to Compare' : mine ? '✓ Picked: Unpick It' : `Compare With ${p.name || 'the Picked Chart'}`;
+      $cmpOff.classList.toggle('hidden', !p || mine);
       $cmp.onclick = () => {
-        if (!p) { count('compare.pick'); setPick({ id: img.id, name: imgName(img) }); toast('Picked. Now open the other chart, tap it, and tap Compare.'); drawCmp(); }
+        $menu.classList.add('hidden');
+        if (!p) { count('compare.pick'); setPick({ id: img.id, name: imgName(img) }); toast('Picked. Open the other chart, then ⋮ → Compare With.'); drawCmp(); }
         else if (mine) { count('compare.unpick'); setPick(null); toast('No chart picked to compare.'); drawCmp(); }
         else { count('compare.open'); compareReturn = location.hash; go(`#/compare/${p.id}/${img.id}`); }
       };
+      $cmpOff.onclick = () => { $menu.classList.add('hidden'); count('compare.cancel'); setPick(null); toast('No chart picked to compare.'); drawCmp(); };
     };
     drawCmp();
     api(`/api/images/${id}/context?${listQ}`).then((c) => {
@@ -1064,7 +1089,7 @@
     const tool = (key, label, run) => h('button', { type: 'button', class: 'vtool', onclick: run },
       h('span', { class: 'vt-ic', html: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">${ICON[key]}</svg>` }), h('span', {}, label));
     const TABS = [['overview', 'Overview'], ['insights', 'Insights'], ['ai', 'Ask AI']];
-    let tab = 'overview', editing = false, addingTag = false, built = {}, personList = null;
+    let tab = 'overview', editing = false, addingTag = false, built = {}, personList = null, note = null, noteEditing = false, noteDraft = null;
     const openGoogle = () => { const who = imgName(img) || (img.inputs && img.inputs.name) || ''; if (!who) { toast('This chart has no name yet.', true); return; } count('viewer.google'); window.open(`https://www.google.com/search?q=${encodeURIComponent(who)}`, '_blank', 'noopener'); };
     const moreSheet = () => {
       count('viewer.more');
@@ -1235,8 +1260,47 @@
           h('button', { type: 'button', onclick: close, style: 'margin-top:10px' }, 'Cancel')));
         document.body.append(bg); trackOverlay(bg, close);
       };
+      // My Notes (owner 2026-12-10): the owner's own words about this person, one note shared by every chart of theirs
+      // (server/notes.js). Under the person's charts; not searchable on purpose. Tap the note, or Edit, to change it.
+      const $note = h('div', { class: 'vsec vnotes' });
+      const shortDay = (iso) => { const d = new Date(iso); return isNaN(d) ? '' : d.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' }); };
+      const editNote = () => { count('viewer.note_edit'); noteEditing = true; drawNote(); };
+      const drawNote = () => {
+        if (!note) { fill($note); return; }
+        const shared = personList && personList.length > 1;
+        if (noteEditing) {
+          const $text = h('textarea', { class: 'vnote-text', rows: 5, maxlength: 5000, placeholder: 'What stands out about this person…', 'aria-label': 'My note' });
+          $text.value = noteDraft ?? note.text;
+          const grow = () => { $text.style.height = 'auto'; $text.style.height = `${Math.min($text.scrollHeight + 2, 420)}px`; };
+          $text.addEventListener('input', () => { noteDraft = $text.value; grow(); });
+          const $msg = h('p', { class: 'err small', style: 'margin:0' });
+          const save = async ($b) => {
+            $b.disabled = true;
+            try {
+              const had = !!note.text;
+              note = await api(`/api/images/${img.id}/note`, { method: 'PUT', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ text: $text.value }) });
+              count('viewer.note_save'); noteEditing = false; noteDraft = null; drawNote();
+              toast(note.text ? 'Note saved' : had ? 'Note removed' : 'Nothing to save');
+            } catch (err) { $msg.textContent = err.message; $b.disabled = false; }
+          };
+          fill($note, slabel('My Notes', shared ? `Shared by all ${personList.length} of their charts` : ''),
+            h('div', { class: 'vnote-edit stack' }, $text, $msg,
+              h('div', { class: 'row vnote-btns' },
+                h('button', { type: 'button', class: 'btn-primary', onclick: (e) => save(e.currentTarget) }, 'Save'),
+                h('button', { type: 'button', onclick: () => { noteEditing = false; noteDraft = null; drawNote(); } }, 'Cancel'))));
+          setTimeout(() => { grow(); $text.focus(); $text.setSelectionRange($text.value.length, $text.value.length); }, 30);
+          return;
+        }
+        if (!note.text) { fill($note, slabel('My Notes'), h('button', { type: 'button', class: 'vnote-add', onclick: editNote }, '+ Add a Note')); return; }
+        fill($note, slabel('My Notes', note.updated_at ? `Edited ${shortDay(note.updated_at)}` : ''),
+          h('button', { type: 'button', class: 'vnote', 'aria-label': 'Edit my note', onclick: editNote },
+            h('span', { class: 'vnote-body' }, note.text),
+            h('span', { class: 'vnote-foot' }, shared ? `On all ${personList.length} of their charts` : '', h('span', { class: 'vnote-go' }, 'Edit'))));
+      };
+      drawNote();
+      if (!note) api(`/api/images/${img.id}/note`).then((r) => { note = r; drawNote(); }).catch((err) => fill($note, slabel('My Notes'), h('p', { class: 'err small' }, `The note could not load: ${err.message}`)));
       drawCharts(personList);
-      if (!personList && img.inputs && img.title) api(`/api/images/${img.id}/charts`).then((r) => { personList = r.charts; drawCharts(personList); }).catch(() => {});
+      if (!personList && img.inputs && img.title) api(`/api/images/${img.id}/charts`).then((r) => { personList = r.charts; drawCharts(personList); if (!noteEditing) drawNote(); }).catch(() => {});
 
       // The other tabs, each built once (their numbers only change with an edit, which empties `built`).
       // A Watch Out row opens that number's page: from the drawn number when it is on the chart, else from the spot.
@@ -1248,7 +1312,7 @@
       const openSet = picksUi ? (parts) => picksUi.openSet(parts) : null;
       if (!built.insights && tab === 'insights') built.insights = readingUi ? readingUi.insights(img, { showNumber, openSpot, openSet }) : h('p', { class: 'muted' }, 'Not available.');
       if (!built.ai && tab === 'ai') built.ai = readingUi ? readingUi.section(img) : h('p', { class: 'muted' }, 'Not available.');
-      if (tab === 'overview') fill($panel, editing ? editForm() : $charts, $tags, peopleUi ? peopleUi.section(img, { compact: true }) : null);
+      if (tab === 'overview') fill($panel, editing ? editForm() : $charts, editing ? null : $note, $tags, peopleUi ? peopleUi.section(img, { compact: true }) : null);
       else fill($panel, built[tab]);
       fill($sheetBody, h('div', { class: 'vsheet2' }, $head, $phBig, $guess, $tools, $tabs, $panel));
     };
@@ -1862,8 +1926,14 @@
   const kindOfSlot = (slot) => { const k = slot.replace(/^(c|v|po|pi)\./, ''); return /^(ul|ur|ll|lr)$/.test(k) ? 'aura' : /^(heart|solar)/.test(k) ? 'center' : /^(first|middle|last)$/.test(k) ? 'line' : k === 'big' ? 'le' : k; };
   // Show sheet: which charts and which parts are drawn. This phone remembers the choice.
   const SHOW_CHARTS = [['ess', 'Essence Chart'], ['psy', 'Psyche Charts'], ['main', 'Name Chart'], ['vow', 'Vocation Chart'], ['con', 'Personality Chart']];
-  const SHOW_KINDS = [['day', 'Day Numbers'], ['aura', 'Auras in the Corners'], ['center', 'Centers'], ['name', 'Names on the Line'], ['line', 'Line Values'], ['spine', 'Spine'], ['le', 'Life Expressions'], ['pillar', 'Pillars'], ['letters', 'Letter Count'], ['shape', 'Colored Shapes']];
-  const SHOW_PRESETS = [['Everything', null], ['Centers only', 'center'], ['Names only', 'name'], ['Life expressions only', 'le']];
+  // The colored shapes are never a switch (owner 2026-12-10: "it just wipes out the shape of the charts we don't want
+  // that"): a shown chart always keeps its shape. The names are not one either ("we don't care about the actual names
+  // we care about the numbers"): a name on the line goes with its Line Value. An older saved choice for either is ignored.
+  const SHOW_KINDS = [['day', 'Day Numbers'], ['aura', 'Auras in the Corners'], ['center', 'Centers'], ['line', 'Line Values'], ['spine', 'Spine'], ['le', 'Life Expressions'], ['pillar', 'Pillars'], ['letters', 'Letter Count']];
+  const SHOW_PRESETS = [['All Numbers', null], ['Centers Only', 'center'], ['Auras Only', 'aura'], ['Life Expressions Only', 'le'], ['Pillars Only', 'pillar']];
+  // Quick picks for the charts (owner 2026-12-10: "everything except the essence and name chart", "everything off
+  // except the subcharts"). The sub-charts are the course's Subnumeroscopes: the vocation and personality charts.
+  const CHART_PRESETS = [['All Charts', null], ['Essence + Name Chart', ['ess', 'main']], ['Name Chart Only', ['main']], ['Sub-Charts Only', ['vow', 'con']], ['Psyche Charts Only', ['psy']]];
   const loadShow = () => { try { const s = JSON.parse(localStorage.getItem('quickShow') || 'null'); if (s && s.charts && s.kinds) return s; } catch {} return { charts: {}, kinds: {} }; };
   const saveShow = (show) => { try { localStorage.setItem('quickShow', JSON.stringify(show)); } catch {} };
   const shown = (show, group, key) => show[group][key] !== false;
@@ -1874,24 +1944,39 @@
     if (!svg.isConnected) return;
     const b = svg.getBBox(); if (!b.height) return;
     const y0 = Math.max(20, Math.floor(b.y - 20)), y1 = Math.min(1290, Math.ceil(b.y + b.height + 20));
-    svg.setAttribute('viewBox', `${371 - 425} ${y0} 850 ${y1 - y0}`);
+    // With charts hidden, what is left is also drawn bigger: the sides close in on it (never more than twice the
+    // size, so one small chart alone does not fill the whole screen).
+    const anyChartOff = SHOW_CHARTS.some(([k]) => !shown(show, 'charts', k));
+    const w = anyChartOff ? Math.min(850, Math.max(425, Math.ceil(b.width + 60))) : 850;
+    const x0 = Math.min(371 + 425 - w, Math.max(371 - 425, Math.round(b.x + b.width / 2 - w / 2)));
+    svg.setAttribute('viewBox', `${x0} ${y0} ${w} ${y1 - y0}`);
   };
   // The sheet itself: tap a chip to show or hide that chart or part; the chart behind updates at once.
   function showSheet(show, onChange) {
     const bg = h('div', { class: 'sheet-bg', onclick: (e) => { if (e.target === bg) close(); } });
     const close = () => { bg.remove(); untrackOverlay(bg); };
-    const $charts = h('div', { class: 'chips' }), $kinds = h('div', { class: 'chips' });
+    const $chartPicks = h('div', { class: 'chips' }), $charts = h('div', { class: 'chips' });
+    const $kindPicks = h('div', { class: 'chips' }), $kinds = h('div', { class: 'chips' });
+    const same = (a, b) => a.length === b.length && a.every((k) => b.includes(k));
+    const onCharts = () => SHOW_CHARTS.filter(([k]) => shown(show, 'charts', k)).map(([k]) => k);
+    const onKinds = () => SHOW_KINDS.filter(([k]) => shown(show, 'kinds', k)).map(([k]) => k);
+    const chip = (label, on, run, cls = '') => h('button', { type: 'button', class: `chip ${cls} ${on ? 'active' : 'off'}`, 'aria-pressed': String(on), onclick: run }, label);
     const draw = () => {
-      fill($charts, ...SHOW_CHARTS.map(([k, label]) => h('button', { type: 'button', class: `chip ${shown(show, 'charts', k) ? 'active' : 'off'}`, onclick: () => { show.charts[k] = !shown(show, 'charts', k); change(); } }, label)));
-      fill($kinds, ...SHOW_KINDS.map(([k, label]) => h('button', { type: 'button', class: `chip ${shown(show, 'kinds', k) ? 'active' : 'off'}`, onclick: () => { show.kinds[k] = !shown(show, 'kinds', k); change(); } }, label)));
+      const c = onCharts(), k = onKinds();
+      fill($chartPicks, ...CHART_PRESETS.map(([label, only]) => chip(label, same(c, only || SHOW_CHARTS.map(([x]) => x)), () => { show.charts = {}; if (only) for (const [x] of SHOW_CHARTS) show.charts[x] = only.includes(x); change(); }, 'preset')));
+      fill($charts, ...SHOW_CHARTS.map(([key, label]) => chip(label, shown(show, 'charts', key), () => { show.charts[key] = !shown(show, 'charts', key); change(); }, 'one')));
+      fill($kindPicks, ...SHOW_PRESETS.map(([label, only]) => chip(label, same(k, only ? [only] : SHOW_KINDS.map(([x]) => x)), () => { show.kinds = {}; if (only) for (const [x] of SHOW_KINDS) show.kinds[x] = x === only; change(); }, 'preset')));
+      fill($kinds, ...SHOW_KINDS.map(([key, label]) => chip(label, shown(show, 'kinds', key), () => { show.kinds[key] = !shown(show, 'kinds', key); change(); }, 'one')));
     };
     const change = () => { saveShow(show); onChange(); draw(); };
-    const preset = (only) => { show.kinds = {}; if (only) for (const [k] of SHOW_KINDS) show.kinds[k] = (k === only || k === 'shape'); change(); };
-    bg.append(h('div', { class: 'sheet showsheet' }, h('h3', {}, 'Show on the chart'),
-      h('div', { class: 'chips' }, ...SHOW_PRESETS.map(([label, only]) => h('button', { type: 'button', class: 'chip preset', onclick: () => preset(only) }, label))),
-      h('div', { class: 'muted small', style: 'margin:12px 0 6px' }, 'Charts'), $charts,
-      h('div', { class: 'muted small', style: 'margin:12px 0 6px' }, 'Numbers'), $kinds,
-      h('button', { type: 'button', class: 'btn-primary done', onclick: close }, 'Done')));
+    const label = (text, hint) => h('div', { class: 'slabel' }, h('b', {}, text), hint ? h('span', {}, hint) : null);
+    bg.append(h('div', { class: 'sheet showsheet' }, h('h3', {}, 'Show and Hide Parts'),
+      h('p', { class: 'muted small', style: 'margin:0' }, 'The chart behind changes as you tap. This phone remembers it for every chart.'),
+      label('Charts'), $chartPicks, h('div', { class: 'showsheet-sub muted small' }, 'Or one at a time'), $charts,
+      label('Numbers'), $kindPicks, h('div', { class: 'showsheet-sub muted small' }, 'Or one at a time'), $kinds,
+      h('div', { class: 'row showsheet-btns' },
+        h('button', { type: 'button', onclick: () => { show.charts = {}; show.kinds = {}; change(); } }, 'Show Everything'),
+        h('button', { type: 'button', class: 'btn-primary', onclick: close }, 'Done'))));
     draw(); document.body.append(bg); trackOverlay(bg, close);
   }
   // One rhombus with its two circles, white center line, pillar triangle and (optionally) the faded "big" circle.
@@ -1917,7 +2002,9 @@
       sv('polygon', { points: `${371 - H.hw},${H.ul} ${371 - H.hw},${H.ll} 371,${H.bottom}`, fill: '#ced0e5' }), sv('polygon', { points: `${371 + H.hw},${H.ul} ${371 + H.hw},${H.ll} 371,${H.bottom}`, fill: '#ced0e5' }),
       sv('polygon', { points: `${371 - H.hw},${H.ul} ${371 + H.hw},${H.ul} 371,${H.bottom}`, fill: '#afafd5' }),
       sv('circle', { cx: 371, cy: H.circle[0], r: H.circle[1], fill: '#efeff7' }), sv('circle', { cx: 371, cy: H.small[0], r: H.small[1], fill: '#d6d7eb' })));
-    svg.append(grp('psy', 'shape', ...[[P.cxL, '#dde6ef'], [P.cxR, '#c3d5e1']].map(([cx, fill]) => rhombusShape(cx, P.cy, P.hw, P.hh, fill, { line: P.line, up: P.up, down: P.down, r: P.r, tri: P.tri }))));
+    // The two psyche charts are a group each (data-side): with the big charts hidden they move together (app.css).
+    const side = (g, s) => { g.setAttribute('data-side', s); return g; };
+    svg.append(...[[P.cxL, '#dde6ef', 'l'], [P.cxR, '#c3d5e1', 'r']].map(([cx, fill, s]) => side(grp('psy', 'shape', rhombusShape(cx, P.cy, P.hw, P.hh, fill, { line: P.line, up: P.up, down: P.down, r: P.r, tri: P.tri })), s)));
     svg.append(grp('main', 'shape', rhombusShape(M.cx, M.lineY, M.hw, M.hh, '#eec186', { line: M.line, up: M.circleUp, down: M.circleDown, r: M.r, tri: M.tri, big: M.big, faded: '#f5efe3' }),
       sv('circle', { cx: M.letter[0], cy: M.letter[1], r: M.letter[2], fill: '#fff', stroke: '#a9c3e4', 'stroke-width': 2.5, class: 'k-letters' })));
     svg.append(grp('con', 'shape', rhombusShape(S.left.cx, S.cy, S.hw, S.hh, '#faddd7', { line: S.line, up: S.up, down: S.down, r: S.r, tri: S.tri, big: [S.left.bigX, S.bigY, S.bigR], faded: '#fef0ed' })));
@@ -1988,7 +2075,7 @@
     svg.append(grp('con', null, ...numbers('c.', data.consonants, { ...S.text, ...S.left }, S.left.cx, day)), grp('vow', null, ...numbers('v.', data.vowels, { ...S.text, ...S.right }, S.right.cx, day)));
     // Psyche Charts: outer psyche in the left blue diamond, inner in the right (confirmed on vault screenshots).
     const bare = (c) => ({ ...c, big: null, middle: [], heartExtra: [], solarExtra: [], heartSubDiamond: [], solarSubDiamond: [], first: c.first && { text: '', value: c.first.value }, last: c.last && { text: '', value: c.last.value } });
-    svg.append(grp('psy', null, ...numbers('po.', bare(data.psyche.outer), { ...P.text, sideDx: P.sideDxL }, P.cxL, day), ...numbers('pi.', bare(data.psyche.inner), { ...P.text, sideDx: P.sideDxR }, P.cxR, day)));
+    svg.append(side(grp('psy', null, ...numbers('po.', bare(data.psyche.outer), { ...P.text, sideDx: P.sideDxL }, P.cxL, day)), 'l'), side(grp('psy', null, ...numbers('pi.', bare(data.psyche.inner), { ...P.text, sideDx: P.sideDxR }, P.cxR, day)), 'r'));
     // Essence numbers: top aura inside the top of the shape, month and year outside the upper corners,
     // little and big life path in the circle, outer and inner auras beside it. The small circle stays empty.
     const e = data.essence, T = H.text;
@@ -2010,8 +2097,10 @@
   function highlightNumber(svg, num) {
     clearPick(svg);
     if (!svg || svg.tagName !== 'svg') return 0;
-    const texts = [...svg.querySelectorAll('text[data-pos]')].filter((t) => t.getAttribute('data-num') === num);
-    for (const t of texts) { const b = t.getBBox(), pad = Math.max(6, b.height * 0.28); svg.append(sv('rect', { x: b.x - pad, y: b.y - pad * 0.6, width: b.width + pad * 2, height: b.height + pad * 1.2, rx: (b.height + pad * 1.2) / 2, class: 'n-hl' })); }
+    // Only numbers that are drawn (Show and Hide Parts may have hidden some); the ring sits in the number's own group,
+    // so it moves and hides with its chart.
+    const texts = [...svg.querySelectorAll('text[data-pos]')].filter((t) => t.getAttribute('data-num') === num && t.getBBox().width > 0);
+    for (const t of texts) { const b = t.getBBox(), pad = Math.max(6, b.height * 0.28); t.parentNode.append(sv('rect', { x: b.x - pad, y: b.y - pad * 0.6, width: b.width + pad * 2, height: b.height + pad * 1.2, rx: (b.height + pad * 1.2) / 2, class: 'n-hl' })); }
     return texts.length;
   }
   function pickNumber(el, open) {
@@ -2021,7 +2110,7 @@
     clearPick(svg);
     const t = [...svg.querySelectorAll('text[data-pos]')].find((x) => pickKey(x) === key) || el;
     const b = t.getBBox(), pad = Math.max(6, b.height * 0.28);
-    svg.append(sv('rect', { x: b.x - pad, y: b.y - pad * 0.6, width: b.width + pad * 2, height: b.height + pad * 1.2, rx: (b.height + pad * 1.2) / 2, class: 'n-sel' }));
+    t.parentNode.append(sv('rect', { x: b.x - pad, y: b.y - pad * 0.6, width: b.width + pad * 2, height: b.height + pad * 1.2, rx: (b.height + pad * 1.2) / 2, class: 'n-sel' }));
     svg.dataset.sel = key;
   }
   // Where a position search matched (owner 2026-12-02), ringed big enough to catch the eye on a small thumbnail while

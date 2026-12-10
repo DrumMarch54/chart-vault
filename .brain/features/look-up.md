@@ -36,3 +36,8 @@
   Card: name + who at the top with the picture beside them (72 px square), tap = the whole picture with who made it and its
   licence, tap again closes; then the chart. No match: no square. Files kept in data/photos/ (found.json lists them).
   Snapshot: LOOK UP PHOTOS. Only Wikidata and Commons are asked (no Wikipedia), so less-known people often have none.
+- Rapid fire (owner 2026-12-10, "type in one person's name and then immediately go and type another person's name"): every
+  search is its own card in `$out`, newest on top, its words as the title ("“Theo Von”" + status: searching / Found: X /
+  Already in your vault / Nobody found); a tap on the title folds it. The box empties at once and keeps the cursor; Search is
+  never locked. A line under the box counts the searches still running. "Search the Web Anyway" re-runs in its own card;
+  "Not right? Tell it more" starts a new card.

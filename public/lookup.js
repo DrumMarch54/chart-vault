@@ -142,7 +142,11 @@
       const $q = h('input', { type: 'text', placeholder: 'A person, a business or an event…', autocomplete: 'off', enterkeyhint: 'search', maxlength: 200, value: query && query.get('q') ? query.get('q') : '' });
       const $go = h('button', { type: 'button', class: 'btn-primary', onclick: () => send(false) }, 'Search');
       const $out = h('div', { class: 'stack' });
-      let searched = false;
+      // Rapid fire (owner 2026-12-10, "type in one person's name and then immediately ... another"): every search is
+      // its own card, newest on top; the box empties at once for the next name while the earlier ones still search.
+      const $running = h('p', { class: 'muted small hidden', style: 'margin:4px 0 0' });
+      let searched = false, running = 0;
+      const tally = (d) => { running += d; $running.textContent = running > 1 ? `${running} searches running. Type the next name any time.` : 'Searching. Type the next name any time.'; $running.classList.toggle('hidden', !running); };
       // "Not right?" (owner 2026-11-14: "I will click what's correct or clarify"): a detail added to the
       // same words, searched again (paid, like any web search).
       const clarifyBox = (q) => {
@@ -151,7 +155,7 @@
           const d = $more.value.trim();
           if (!d) { toast('Type the detail first.', true); $more.focus(); return; }
           count('lookup.clarify');
-          $q.value = `${q}. ${d}`.slice(0, 200); send(true, true);
+          send(true, true, `${q}. ${d}`.slice(0, 200));
         };
         $more.addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); again(); } });
         return h('div', { class: 'card stack' }, h('b', {}, 'Not right? Tell it more'),
@@ -159,7 +163,7 @@
           $more, h('button', { type: 'button', class: 'btn btn-block', onclick: again }, 'Search Again'));
       };
       // The people found, laid out the same way for a new search and for a past one opened again.
-      const showResult = (r) => {
+      const showResult = (r, $box) => {
         // Same name, other person (owner 2026-11-22: "show it on the bottom part"): folded under the ones that fit.
         const main = r.people.filter((p) => p.match !== 'same_name'), others = r.people.filter((p) => p.match === 'same_name');
         const head = main.length ? null : h('div', { class: 'card' }, h('p', { style: 'margin:0' }, others.length ? 'Nobody matched everything you said. Others with that name are below; tap to see them.' : r.note || 'Nobody found. Try saying it another way.'));
@@ -167,7 +171,7 @@
           h('summary', {}, h('b', {}, `Others With This Name (${others.length})`), h('div', { class: 'muted small' }, 'Probably not who you mean. Tap to see them.')),
           h('div', { class: 'stack' }, ...others.map(personCard))) : null;
         const past = r.past ? h('p', { class: 'lookup-past-head small' }, `Past search from ${whenOf(r.past.at)}. Opening it again is free; tap Search to look it up fresh.`) : null;
-        fill($out, past, head, ...main.map(personCard),
+        fill($box, past, head, ...main.map(personCard),
           main.length > 1 ? h('p', { class: 'muted small' }, 'More than one could be them. The best match is first.') : null,
           $others,
           r.people.length && r.note ? h('p', { class: 'muted small' }, r.note) : null,
@@ -178,22 +182,46 @@
             try { await api(`/api/lookups/${r.id}`, { method: 'DELETE' }); count('lookup.past_remove'); toast('Removed from Past Searches'); location.replace('#/lookup'); } catch (err) { toast(err.message, true); }
           }) : null);
       };
-      const send = async (web, quiet) => {
-        const q = $q.value.trim();
-        if (!q) { toast('Type a name first.', true); return; }
+      // One search's card: the words searched as its title (tap to fold it away), then what came back.
+      const runCard = (q) => {
+        const $status = h('span', { class: 'lookup-run-status muted small' }, 'Searching…');
+        const $arrow = h('span', { class: 'arrow hidden' }, '⌃');
+        const $body = h('div', { class: 'stack' });
+        const $head = h('button', { type: 'button', class: 'lookup-run-head', 'aria-expanded': 'true', onclick: () => {
+          if ($arrow.classList.contains('hidden')) return;
+          const fold = !$body.classList.contains('hidden');
+          $body.classList.toggle('hidden', fold); $arrow.textContent = fold ? '⌄' : '⌃'; $head.setAttribute('aria-expanded', String(!fold));
+        } }, h('span', { class: 'lookup-run-q' }, h('b', {}, `“${q}”`), $status), $arrow);
+        const el = h('div', { class: 'lookup-run stack' }, $head, $body);
+        return { el, $body, done: (text) => { $status.textContent = text; $arrow.classList.remove('hidden'); }, busy: (text) => { $status.textContent = text; $arrow.classList.add('hidden'); $body.classList.remove('hidden'); } };
+      };
+      const send = async (web, quiet, text, card) => {
+        const q = (text ?? $q.value).trim();
+        if (!q) { toast('Type a name first.', true); $q.focus(); return; }
         if (!quiet) count(web ? 'lookup.web_anyway' : 'lookup.search');
-        $go.disabled = true; $go.textContent = 'Searching…';
-        searched = true; fill($past);
-        fill($out, h('p', { class: 'muted' }, web ? 'Searching the web… about 10 to 30 seconds.' : 'Looking in your vault, then on the web… about 10 to 30 seconds.'));
+        if (!card) {
+          card = runCard(q);
+          if (!searched) fill($out); // the first search clears the screen's opening note (or a past search)
+          searched = true; fill($past);
+          $out.prepend(card.el);
+          if (text == null) { $q.value = ''; $q.focus(); }
+        }
+        card.busy(web ? 'Searching the web… 10 to 30 s' : 'Vault, then the web… 10 to 30 s');
+        fill(card.$body);
+        tally(1);
         try {
           const r = await postJson('/api/lookup', { query: q, web });
           if (r.vault) {
-            fill($out, h('div', { class: 'card stack' }, h('b', {}, 'Already in your vault'),
-              h('div', { class: 'grid' }, ...r.vault.map(cell)),
-              h('button', { type: 'button', class: 'btn btn-block', onclick: () => send(true) }, 'Search the Web Anyway (about 3 to 10 cents)')));
-          } else showResult(r);
-        } catch (err) { fill($out, h('p', { class: 'err' }, err.message)); }
-        $go.disabled = false; $go.textContent = 'Search';
+            card.done(`Already in your vault: ${r.vault.length}`);
+            fill(card.$body, h('div', { class: 'card stack' }, h('div', { class: 'grid' }, ...r.vault.map(cell)),
+              h('button', { type: 'button', class: 'btn btn-block', onclick: () => send(true, false, q, card) }, 'Search the Web Anyway (about 3 to 10 cents)')));
+          } else {
+            const found = r.people.filter((p) => p.match !== 'same_name').map((p) => p.known_as || p.birth_name).filter(Boolean);
+            card.done(found.length ? `Found: ${found.join(', ')}` : 'Nobody found');
+            showResult(r, card.$body);
+          }
+        } catch (err) { card.done('Did not work'); fill(card.$body, h('p', { class: 'err' }, err.message)); }
+        tally(-1);
       };
       // Past Searches (owner 2026-11-16): every web search is kept; a tap opens it again, free. Newest first.
       const $past = h('div', { class: 'stack' });
@@ -207,14 +235,14 @@
       }).catch((err) => fill($past, h('p', { class: 'err' }, `Past Searches could not load: ${err.message}`)));
       const openPast = (id) => {
         fill($out, h('p', { class: 'muted' }, 'Opening the past search…'));
-        api(`/api/lookups/${encodeURIComponent(id)}`).then((r) => { $q.value = r.query; showResult(r); })
+        api(`/api/lookups/${encodeURIComponent(id)}`).then((r) => { $q.value = r.query; const $box = h('div', { class: 'stack' }); fill($out, $box); showResult(r, $box); })
           .catch((err) => fill($out, h('p', { class: 'err' }, err.message)));
       };
       $q.addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); send(false); } });
       render(h('div', { class: 'screen stack' }, pageTop('Look Up', '#/'),
         h('div', { class: 'row', style: 'flex-wrap:nowrap' }, $q, $go),
         h('p', { class: 'muted small', style: 'margin:0' }, 'Your vault is checked first, for free. A web search finds a person\'s birth name and birth date, a business\'s registered name and founding date, or the day an event happened: about 3 to 10 cents (it digs further when the date is hard to find). Nothing is saved until you tap Save to Vault.'),
-        $out, $past));
+        $running, $out, $past));
       api('/api/ai/settings').then((s) => { if (!s.key_set) fill($out, h('div', { class: 'card stack' }, h('p', { class: 'muted', style: 'margin:0' }, 'Add the AI key first.'), h('a', { class: 'btn btn-block', href: '#/ai' }, 'AI Reading Settings'))); }).catch(() => {});
       if (query && query.get('past')) openPast(query.get('past'));
       else if ($q.value) send(false);

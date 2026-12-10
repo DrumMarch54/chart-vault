@@ -224,6 +224,15 @@ export const MIGRATIONS = [
   `),
   // 14: which strength answered a question (quick / deep / deepest, server/ask.js ASK_LEVELS; owner 2026-12-07).
   (db) => db.exec('ALTER TABLE asks ADD COLUMN level TEXT'),
+  // 15: the owner's own notes on a person (owner 2026-12-10), one per person: every chart with the same name under the
+  //     picture shares it (`key` = that name, lower-cased; a chart with no name has "#<id>"). server/notes.js.
+  (db) => db.exec(`
+    CREATE TABLE IF NOT EXISTS person_notes (
+      key TEXT PRIMARY KEY,
+      text TEXT NOT NULL,
+      updated_at TEXT NOT NULL DEFAULT (strftime('%Y-%m-%dT%H:%M:%fZ','now'))
+    );
+  `),
 ];
 
 export function migrate(db) {
