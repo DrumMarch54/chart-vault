@@ -74,6 +74,12 @@
   MODE: By the Course / Brainstorm (owner 2026-12-07: "bring up things that aren't discussed already ... based on your
   reasoning and knowledge ... new angles and how things play out in life"; "everything to be from your reasoning for this
   mode"; NOT "unusual cases"). `BRAINSTORM` in combo-write.js; no course quote on the card; a dashed note says it is reasoning.
+  SCREEN DESIGN A (owner 2026-12-10, picked from `.brain/mockups/picks-screen-1.html`: "make everything easy to read ... not
+  a cluster fuck of text"): version pills, the card, then ONE card of rows that each open a screen with Back: Write Another
+  Version (the options form), What the Course Says, Ask About This Reading. The card: title + phrase pills, The Reading,
+  At Its Best / At Its Worst (colored edge), What They Share, then two small lines of how it was made + "This Is Off" link.
+  The two numbers are not repeated inside the card; numbers in the text are quiet colored words without brackets.
+  TINY length (same day: "short was actually still too long"): 2 sentences, or 3 points of 8 words or fewer.
   VERSIONS (owner 2026-12-07: "one as a long version and other as a short one is bullet points ... easily pull back up the
   paid API calls I did before"): the picked-numbers screen shows "N Versions You Paid For", a chip a version, newest first
   (`versions` from openPicks). Every card says How It Was Made (length, layout, thinking, the line the owner added).

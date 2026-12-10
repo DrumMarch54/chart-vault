@@ -210,20 +210,22 @@
     // A combination card (owner's parts, never renamed or reordered: combinations.md "How it gets built"): the pair as
     // two chips, the phrases, By Position, What They Share / What Sets Them Apart, What the Course Says, My Reasoning
     // (separate points), At Its Best, At Its Worst, the number they make, and This Is Off. Every "(17/8)" stands out.
-    const withNums = (t) => String(t).split(/(\([^()]*\d[^()]*\))/).filter((x) => x !== '').map((x) => (/^\(.*\d.*\)$/.test(x) ? h('span', { class: 'nc-n' }, x) : x));
-    const HOW = { short: 'Short', medium: 'Medium', long: 'Long', paragraphs: 'Paragraphs', bullets: 'Bullet Points', bits: 'Pithy Points', dodont: 'Do and Don\'t', balance: 'In Balance vs Out', qa: 'Questions and Answers', day: 'A Day in Their Life', plain: 'Plain', lofty: 'Lofty', blunt: 'Blunt', low: 'Low', high: 'High', xhigh: 'Extra High' };
+    const withNums = (t) => String(t).split(/(\s*\([^()]*\d[^()]*\))/).filter((x) => x !== '').map((x) => (/^\s*\(.*\d.*\)$/.test(x) ? h('span', { class: 'nc-n' }, ` ${x.trim().slice(1, -1)}`) : x));
+    const HOW = { tiny: 'Tiny', short: 'Short', medium: 'Medium', long: 'Long', paragraphs: 'Paragraphs', bullets: 'Bullet Points', bits: 'Pithy Points', dodont: 'Do and Don\'t', balance: 'In Balance vs Out', qa: 'Questions and Answers', day: 'A Day in Their Life', plain: 'Plain', lofty: 'Lofty', blunt: 'Blunt', low: 'Low', high: 'High', xhigh: 'Extra High' };
     // The layouts that carry a lead word on each item (owner 2026-12-07): Do / Don't and In Balance / Out of Balance as two
     // colored groups, Questions and Answers as a question in bold over its answer. An item without its lead word is a plain point.
-    const ptRow = (t) => h('div', { class: 'mpt' }, h('i', { class: 'mdot', 'aria-hidden': 'true' }), h('div', { class: 'mpt-x' }, ...withNums(t)));
+    const ptRow = (t) => h('li', {}, ...withNums(t));
     const twoGroups = (list, sides) => h('div', { class: 'nc-two' }, ...sides.map(([re, title, cls]) => {
       const mine = list.filter((t) => re.test(t)).map((t) => t.replace(re, '').trim());
-      return mine.length ? h('div', { class: `mgrp ns-strip ${cls}` }, h('div', { class: 'mgrp-h' }, title), h('div', { class: 'mblk mpts' }, ...mine.map(ptRow))) : null;
-    }), ...list.filter((t) => !sides.some(([re]) => re.test(t))).map(ptRow));
+      return mine.length ? h('div', { class: `nc-grp ${cls}` }, h('span', { class: 'nc-pl' }, title), h('ul', { class: 'nc-list' }, ...mine.map(ptRow))) : null;
+    }), h('ul', { class: 'nc-list' }, ...list.filter((t) => !sides.some(([re]) => re.test(t))).map(ptRow)));
     const LAID = {
       dodont: (list) => twoGroups(list, [[/^\s*do\s*:\s*/i, 'Do', 'ok'], [/^\s*don[’']?t\s*:\s*/i, 'Don\'t', 'err']]),
       balance: (list) => twoGroups(list, [[/^\s*in balance\s*:\s*/i, 'In Balance', 'ok'], [/^\s*out of balance\s*:\s*/i, 'Out of Balance', 'err']]),
       qa: (list) => h('div', { class: 'nc-qa' }, ...list.map((t) => { const m = /^\s*Q:\s*(.*?)\s*A:\s*([\s\S]*)$/.exec(t); return m ? h('div', { class: 'nc-qai' }, h('b', {}, ...withNums(m[1])), h('p', {}, ...withNums(m[2]))) : h('p', {}, ...withNums(t)); })),
     };
+    const PILL = { paragraphs: 'Paragraphs', bullets: 'Bullets', bits: 'Pithy', dodont: 'Do and Don\'t', balance: 'Balance', qa: 'Q and A', day: 'A Day' };
+    const pillOf = (c) => [c.mode === 'brainstorm' ? 'Brainstorm' : null, HOW[c.length || 'medium'], PILL[c.layout || 'paragraphs'], c.voice ? HOW[c.voice] : null].filter(Boolean).join(' · ');
     const howMade = (c) => [c.mode === 'brainstorm' ? 'Brainstorm' : null, HOW[c.length || 'medium'], HOW[c.layout || 'paragraphs'], c.voice ? `${HOW[c.voice]} Voice` : null, c.effort ? `${HOW[c.effort] || 'Medium'} Thinking` : null].filter(Boolean);
     const ncPart = (title, ...body) => h('div', { class: 'nc-part' }, h('div', { class: 'nc-pl' }, title), ...body.filter(Boolean));
     // Writing a paid card (owner 2026-12-07: "Failed to fetch" after leaving the app while it wrote). The tap only STARTS
@@ -252,13 +254,13 @@
     }
     // past 2 min the first AI service is usually stuck and the backup takes over (owner 2026-12-07: "is it running up a bill?")
     const waitWords = (s, lost) => (lost > 2 ? 'No signal… still trying' : s < 90 ? `Writing… ${s} s (about a minute)` : s < 150 ? `Still writing… ${Math.floor(s / 60)} min ${s % 60} s` : `${Math.floor(s / 60)} min ${s % 60} s: the first AI service is slow, the backup takes over. Only a finished reading is charged.`);
+    // A combination card, design A (owner 2026-12-10, .brain/mockups/picks-screen-1.html: "make everything easy to read ...
+    // not a cluster fuck of text"): the title and two phrases, The Reading, At Its Best / At Its Worst, What They Share,
+    // then two small lines saying how it was made with This Is Off beside them. The two numbers are NOT repeated inside
+    // the card: the screen's header says them. Numbers in the text are quiet colored words, not white boxes.
     function comboCard(c, key, pairName) {
-      // one line a side, the number first (owner 2026-12-07: chips "stacked on top of each other instead of looking right")
-      const chip = (x) => h('div', { class: 'nc-side' }, h('b', {}, x.text), h('span', {}, titleCase(x.short).replace(/ Main Vibration$/, '')));
-      // no "New · For You to Grade" on a paid card (owner 2026-12-07: "I don't get why that's there. Get rid of it")
-      const tag = !c.graded ? null
-        : c.unreviewed && c.unreviewed.length ? h('span', { class: 'nc-tag' }, `Not Graded Yet: ${c.unreviewed.map((u) => ({ phrases: 'Two Phrases', best: 'At Its Best', worst: 'At Its Worst' }[u] || u)).join(', ')}`) : null;
-      const $note = h('textarea', { class: 'maskq', rows: 3, maxlength: 1000, placeholder: 'What is wrong with this card? Your words go to the next writing chat.' });
+      const tag = c.graded && c.unreviewed && c.unreviewed.length ? h('span', { class: 'nc-tag' }, `Not Graded Yet: ${c.unreviewed.map((u) => ({ phrases: 'Two Phrases', best: 'At Its Best', worst: 'At Its Worst' }[u] || u)).join(', ')}`) : null;
+      const $note = h('textarea', { class: 'maskq', rows: 3, maxlength: 1000, placeholder: 'What is wrong with this reading? Your words go to the next writing chat.' });
       const $said = h('div', { class: 'muted small' });
       const $send = h('button', { type: 'button', class: 'btn btn-block' }, 'Send');
       const $offBox = h('div', { class: 'nc-offbox', hidden: true }, $note, $send, $said);
@@ -272,29 +274,32 @@
         } catch (err) { $said.textContent = err.message; }
         $send.disabled = false;
       };
+      const points = (list) => h('ul', { class: 'nc-list' }, ...list.map((t) => h('li', {}, ...withNums(t))));
+      const reading = !(c.reading && c.reading.length) ? null
+        : LAID[c.layout] ? LAID[c.layout](c.reading)
+        : c.layout === 'bullets' || c.layout === 'bits' ? h('div', { class: `nc-${c.layout}` }, points(c.reading))
+        : h('div', { class: 'nc-read' }, ...c.reading.map((t) => h('p', {}, ...withNums(t))));
+      const sec = (title, ...body) => h('div', { class: 'nc-sec' }, h('div', { class: 'nc-pl' }, title), ...body.filter(Boolean));
+      const how = c.by === 'app' ? [howMade(c).join(' · '), [c.model, c.written ? dateShort(c.written) : '', c.usd ? cents(c.usd) : ''].filter(Boolean).join(' · ')] : [];
       return h('div', { class: 'nc-card' },
-        // two sides, or a set picked by hand on the chart (public/picks.js): three to six chips
-        h('div', { class: 'nc-head nc-sides' }, ...(c.spots || [c.a, c.b]).map(chip), tag),
-        h('div', { class: 'nc-phr' }, h('span', { class: 'main' }, c.phrases[0]), c.phrases.length > 1 ? h('span', { class: 'alt' }, c.phrases.slice(1).join(' · ')) : null),
-        // v1.1 (owner 2026-11-30): The Reading, plain paragraphs, in place of By Position and My Reasoning
-        // written as bullet points or short bits (owner 2026-12-07, the picked-numbers Write It): one point a line
-        c.mode === 'brainstorm' ? h('div', { class: 'nc-brain' }, 'Brainstorm: every line here is the AI\'s own reasoning from the numbers and the course, past what the course says. The course\'s own words are under the reading.') : null,
-        c.reading && c.reading.length ? ncPart('The Reading', LAID[c.layout] ? LAID[c.layout](c.reading) : c.layout === 'bullets' || c.layout === 'bits'
-          ? h('div', { class: `mblk mpts nc-pts nc-${c.layout}` }, ...c.reading.map((t) => h('div', { class: 'mpt' }, h('i', { class: 'mdot', 'aria-hidden': 'true' }), h('div', { class: 'mpt-x' }, ...withNums(t)))))
-          : h('div', { class: 'nc-read' }, ...c.reading.map((t) => h('p', {}, ...withNums(t))))) : null,
-        !(c.reading && c.reading.length) && c.position ? ncPart('By Position', h('p', {}, ...withNums(c.position))) : null,
-        c.share ? ncPart(c.share.title, h('p', {}, ...withNums(c.share.text))) : null,
-        c.course ? ncPart('What the Course Says', h('div', { class: 'nc-quote' }, c.course.about ? h('small', {}, `Of ${c.course.about}:`) : null, h('div', {}, ...withNums(c.course.text)))) : null,
-        !(c.reading && c.reading.length) && c.reasoning && c.reasoning.length ? ncPart('My Reasoning', h('div', { class: 'mblk mpts nc-pts' }, ...c.reasoning.map((t) => h('div', { class: 'mpt' }, h('i', { class: 'mdot', 'aria-hidden': 'true' }), h('div', { class: 'mpt-x' }, ...withNums(t))))),
-          h('div', { class: 'nc-mine' }, 'Past the course: reasoning from the two numbers.')) : null,
-        c.best ? ncPart('At Its Best', h('div', { class: 'nc-best' }, ...withNums(c.best))) : null,
-        c.worst ? ncPart('At Its Worst', h('div', { class: 'nc-worst' }, ...withNums(c.worst))) : null,
-        c.made ? h('div', { class: 'nc-made' }, ...withNums(c.made)) : null,
-        // how this card was made (owner 2026-12-07: "it says the settings of how it was made like short bullet points")
-        c.by === 'app' ? h('div', { class: 'nc-made nc-how' }, h('b', {}, 'How It Was Made: '), howMade(c).join(' · '), c.note ? h('div', {}, `You added: “${c.note}”`) : null) : null,
-        c.by === 'app' ? h('div', { class: 'nc-made' }, `Written in the app by ${c.model} on ${c.written} · cost ${money(c.usd)}`) : null,
-        h('div', { class: 'nc-foot' }, h('button', { type: 'button', class: 'btn btn-block', onclick: () => { $offBox.hidden = !$offBox.hidden; if (!$offBox.hidden) $note.focus(); } }, 'This Is Off'), $offBox));
+        h('div', { class: 'nc-top' }, h('h2', { class: 'nc-title' }, c.phrases[0]),
+          c.phrases.length > 1 ? h('div', { class: 'nc-alts' }, ...c.phrases.slice(1).map((p) => h('span', {}, p))) : null, tag),
+        reading ? sec('The Reading', reading) : null,
+        !reading && c.position ? sec('By Position', h('p', { class: 'nc-p' }, ...withNums(c.position))) : null,
+        !reading && c.reasoning && c.reasoning.length ? sec('My Reasoning', points(c.reasoning)) : null,
+        c.best || c.worst ? h('div', { class: 'nc-bw' },
+          c.best ? h('div', { class: 'nc-best' }, h('span', { class: 'nc-pl' }, 'At Its Best'), h('div', {}, ...withNums(c.best))) : null,
+          c.worst ? h('div', { class: 'nc-worst' }, h('span', { class: 'nc-pl' }, 'At Its Worst'), h('div', {}, ...withNums(c.worst))) : null) : null,
+        c.share ? sec(c.share.title, h('p', { class: 'nc-p' }, ...withNums(c.share.text))) : null,
+        c.course ? sec('What the Course Says', h('div', { class: 'nc-quote' }, c.course.about ? h('small', {}, `Of ${c.course.about}:`) : null, h('div', {}, ...withNums(c.course.text)))) : null,
+        c.made ? h('p', { class: 'nc-p nc-madeline' }, ...withNums(c.made)) : null,
+        c.note ? h('div', { class: 'nc-you' }, `You added: “${c.note}”`) : null,
+        h('div', { class: 'nc-foot' },
+          h('div', { class: 'nc-how' }, ...how.map((l) => h('div', {}, l))),
+          h('button', { type: 'button', class: 'nc-offlink', onclick: () => { $offBox.hidden = !$offBox.hidden; if (!$offBox.hidden) $note.focus(); } }, 'This Is Off')),
+        $offBox);
     }
+    const dateShort = (d) => { const t = new Date(`${d}T12:00:00`); return Number.isNaN(t.getTime()) ? d : t.toLocaleDateString('en-US', { month: 'short', day: 'numeric' }); };
     const short = (x) => titleCase(x.short || x.label);
     const money = (n) => `$${Number(n || 0).toFixed(2)}`;
     const cents = (n) => (Number(n) < 1 ? `${Math.max(1, Math.round(Number(n) * 100))}¢` : money(n));
@@ -567,7 +572,7 @@
       try { inputs = svg && svg.getAttribute('data-inputs') ? JSON.parse(svg.getAttribute('data-inputs')) : null; } catch { inputs = null; }
       return { chart, position, sum: Number(el.getAttribute('data-num')), pair, rel, n: Number(el.getAttribute('data-n')) || 0, at: el.getAttribute('data-at') || null, inputs };
     };
-    return { open, fromEl, openDoc, comboCard, howMade, subScreen, askPanel, wordsBody, cardWrite: Object.assign(cardWrite, { waitWords }) };
+    return { open, fromEl, openDoc, comboCard, howMade, pillOf, subScreen, askPanel, wordsBody, cardWrite: Object.assign(cardWrite, { waitWords }) };
   }
   root.Meaning = { install };
 })(window);

@@ -9,7 +9,7 @@
    hold(el) / tap(el). */
 (function (root) {
   'use strict';
-  function install({ h, sv, api, count, toast, comboCard, subScreen, askPanel, wordsBody, openDoc, cardWrite, howMade }) {
+  function install({ h, sv, api, count, toast, comboCard, subScreen, askPanel, wordsBody, openDoc, cardWrite, howMade, pillOf }) {
     const MAX = 6;
     const cents = (usd) => (usd >= 1 ? `$${usd.toFixed(2)}` : `${Math.round(usd * 100)}¢`);
     const titleCase = (s) => String(s).replace(/(^|[\s(+])([a-z])/g, (m, pre, c) => pre + c.toUpperCase());
@@ -122,29 +122,23 @@
       let r;
       try { r = await api('/api/picks/open', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ picks: list.map((p) => ({ chart: p.chart, position: p.position, sum: p.sum })) }) }); }
       catch (err) { toast(err.message, true); return; }
-      const $box = h('div', { class: 'stack' });
-      // Every version paid for, newest first (owner 2026-12-07: "one as a long version and other as a short one is bullet
-      // points ... I need to be able to easily pull back up the paid API calls I did before"): a row of chips, one a version.
+      // Design A (owner 2026-12-10, .brain/mockups/picks-screen-1.html): one clean page. The version pills, the reading,
+      // then ONE card of three rows that each open their own screen with Back: Write Another Version, What the Course
+      // Says (owner 2026-12-07: the paid reading first, the course second) and Ask About This Reading.
+      const $box = h('div', { class: 'stack pk-page' });
+      // Every version paid for, newest first (owner 2026-12-07: "easily pull back up the paid API calls I did before"):
+      // one pill a version, saying how it was made ("Brainstorm · Short · Bullets").
       let shown = 0;
       const versionBar = () => {
         const v = r.versions || [];
         if (v.length < 2) return null;
-        return h('div', { class: 'pk-vers' }, h('div', { class: 'pk-versl' }, `${v.length} Versions You Paid For`),
-          h('div', { class: 'pk-chips' }, ...v.map((c, i) => h('button', { type: 'button', class: `chip ${i === shown ? 'active' : 'off'}`, onclick: () => { count('picks.version'); shown = i; show(); } }, howMade(c).filter((x) => !/ Thinking$/.test(x)).join(' · ')))));
-      };
-      const show = () => {
-        // the chat-written readings are kept on the server but not shown (owner 2026-12-07, as on the number screen)
-        const old = null;
-        if (r.paid) $box.replaceChildren(...[versionBar(), comboCard((r.versions || [])[shown] || r.paid, r.key, r.label), againBox(), old ? h('div', { class: 'nc-before' }, 'The Card Written Before') : null, old].filter(Boolean));
-        else $box.replaceChildren(...[old ? null : h('div', { class: 'ns-src none' }, h('i', { class: 'ns-src-i', 'aria-hidden': 'true' }), h('div', { class: 'ns-src-t' }, h('b', {}, 'Not Written Yet'), h('span', {}, r.sides.length > 2 ? `No one has read these ${r.sides.length} numbers together yet. Written once, then free on every chart that has them in these spots.` : 'No one has read these two together yet. Written once, then free on every chart that has them in these spots.'))),
-          writeBox(old ? 'Write It in the New Style' : 'Write It'), old].filter(Boolean));
+        return h('div', { class: 'pk-vers', role: 'group', 'aria-label': `${v.length} versions you paid for` },
+          ...v.map((c, i) => h('button', { type: 'button', class: `chip ${i === shown ? 'active' : 'off'}`, 'aria-pressed': String(i === shown), onclick: () => { count('picks.version'); shown = i; show(); } }, pillOf(c))));
       };
       // What the course says about these two numbers, wherever it is written (server/pair-course.js): the combination
       // guide's whole family section, each place under its own heading; other files' lines; the numbers they make.
-      const courseBox = () => {
-        const c = r.course;
-        if (!c) return null;
-        const [a, b] = r.sides;
+      const courseParts = () => {
+        const c = r.course, [a, b] = r.sides;
         const parts = [];
         if (!c.guide && !c.more.length) parts.push(h('div', { class: 'ns-empty' }, `The course has no words on ${a.text} and ${b.text} together.`));
         if (c.guide) parts.push(h('div', { class: 'ns-says' }, `${c.guide.heading}. Each part says the place it was written for.`),
@@ -153,25 +147,41 @@
         if (c.more.length) parts.push(h('div', { class: 'ns-says' }, 'Elsewhere in the course'),
           h('div', { class: 'ns-card ns-pairc' }, wordsBody({ bits: { groups: [{ title: '', points: c.more.map((m) => `${m.text} (${m.from})`) }], sources: [] }, passages: [] })));
         if (c.made.length) parts.push(h('div', { class: 'nc-made' }, `Side by side they make ${c.made.map((m) => `${m.text} ${m.name}`).join(' and ')}.`));
-        // Folded (owner 2026-12-07: "the biggest priority is the paid API call readings. The course material is second
-        // priority ... a drop down button"): under the reading, one button that opens it in place.
-        const $in = h('div', { class: 'stack pk-course', hidden: true }, ...parts);
-        const $arrow = h('span', { class: 'pk-fold-a', 'aria-hidden': 'true' }, '▾');
-        const $btn = h('button', { type: 'button', class: 'btn btn-block pk-fold', 'aria-expanded': 'false', onclick: () => {
-          $in.hidden = !$in.hidden; $btn.setAttribute('aria-expanded', String(!$in.hidden)); $arrow.textContent = $in.hidden ? '▾' : '▴';
-          if (!$in.hidden) count('picks.course');
-        } }, h('span', {}, `What the Course Says About ${a.text} and ${b.text}`), $arrow);
-        return h('div', { class: 'pk-coursewrap' }, $btn, $in);
+        return parts;
       };
-      const writeBox = (title, again = false) => {
+      // Ask About This Reading (owner 2026-12-05): made once, so its questions and answers are still there when reopened
+      const $ask = askPanel ? askPanel({ title: 'Ask About This Reading', count: 'picks.ask', placeholder: 'Ask about these numbers together, like “how does this show up at work?”',
+        intro: 'The AI answers from this reading and the course\'s words on these numbers. Ask again to follow up: it remembers the questions before.',
+        from: 'Answered from this reading and the course',
+        send: (question, history) => api('/api/picks/ask', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ key: r.key, question, history }) }) }) : null;
+      const sideLine = r.sides.map((s) => titleCase(s.short).replace(/ Main Vibration$/, '')).join(' · ');
+      const row = (title, sub, onclick) => h('button', { type: 'button', class: 'pk-row', onclick }, h('span', { class: 'pk-rowt' }, h('b', {}, title), sub ? h('small', {}, sub) : null), h('i', { 'aria-hidden': 'true' }, '›'));
+      const rows = (written) => {
+        const [a, b] = r.sides;
+        const list = [
+          written ? row('Write Another Version', 'Shorter, longer, another layout or voice', () => {
+            let close = null;
+            close = subScreen('+', 'Write Another Version', `${r.title} · ${sideLine}`, writeBox('Write It', true, () => close()));
+          }) : null,
+          r.course ? row('What the Course Says', `About ${a.text} and ${b.text}, word for word`, () => { count('picks.course'); subScreen(String(r.sides.length), 'What the Course Says', `${r.title} · ${sideLine}`, ...courseParts()); }) : null,
+          $ask ? row('Ask About This Reading', 'About 2 to 3 cents a question', () => subScreen('?', 'Ask About This Reading', `${r.title} · ${sideLine}`, $ask)) : null,
+        ].filter(Boolean);
+        return list.length ? h('div', { class: 'pk-rows' }, ...list) : null;
+      };
+      const show = () => {
+        if (r.paid) $box.replaceChildren(...[versionBar(), comboCard((r.versions || [])[shown] || r.paid, r.key, r.label), rows(true)].filter(Boolean));
+        else $box.replaceChildren(...[h('div', { class: 'ns-src none' }, h('i', { class: 'ns-src-i', 'aria-hidden': 'true' }), h('div', { class: 'ns-src-t' }, h('b', {}, 'Not Written Yet'), h('span', {}, r.sides.length > 2 ? `No one has read these ${r.sides.length} numbers together yet. Written once, then free on every chart that has them in these spots.` : 'No one has read these two together yet. Written once, then free on every chart that has them in these spots.'))),
+          writeBox('Write It'), rows(false)].filter(Boolean));
+      };
+      const writeBox = (title, again = false, done = null) => {
         // Thinking level for this one card (owner 2026-12-07: "default high, but what if I want it on medium or low"); starts on Settings'
         const LEVELS = [['low', 'Low'], ['medium', 'Medium'], ['high', 'High'], ['xhigh', 'Extra High']];
         const $effort = h('select', { class: 'pickbox', 'aria-label': 'Thinking level' }, ...LEVELS.map(([v, l]) => h('option', { value: v }, l)));
         $effort.value = r.effort || 'high';
         const price = () => cents((r.usdBy && r.usdBy[$effort.value]) || r.usd);
-        // Length, layout and a line of your own, for this one card (owner 2026-12-07: short, medium or long; bits or bullet points)
+        // Length, layout, voice, mode and a line of your own, for this one card (owner 2026-12-07, Tiny 2026-12-10)
         const pick = (label, list, start) => { const $s = h('select', { class: 'pickbox', 'aria-label': label, onchange: () => count('picks.style') }, ...list.map(([v, l]) => h('option', { value: v }, l))); $s.value = start; return $s; };
-        const $length = pick('Length', [['short', 'Short'], ['medium', 'Medium'], ['long', 'Long']], 'medium');
+        const $length = pick('Length', [['tiny', 'Tiny'], ['short', 'Short'], ['medium', 'Medium'], ['long', 'Long']], 'medium');
         const $layout = pick('Layout', [['paragraphs', 'Paragraphs'], ['bullets', 'Bullet Points'], ['bits', 'Pithy Points (a Few Words Each)'], ['dodont', 'Do and Don\'t'], ['balance', 'In Balance vs Out'], ['qa', 'Questions and Answers'], ['day', 'A Day in Their Life']], 'paragraphs');
         // Brainstorm (owner 2026-12-07): the AI reasons past the course; the whole card is its own reasoning
         const $mode = pick('Mode', [['course', 'By the Course'], ['brainstorm', 'Brainstorm']], 'course');
@@ -186,23 +196,14 @@
           try {
             const w = await cardWrite('/api/picks/write', { key: r.key, label: r.label, effort: $effort.value, length: $length.value, layout: $layout.value, voice: $voice.value, mode: $mode.value, note: $add.value.trim(), again }, (sec, lost) => { $btn.textContent = cardWrite.waitWords(sec, lost); });
             r.paid = w.card; r.versions = [w.card, ...(r.versions || [])]; shown = 0; show();
+            if (done) done();
           } catch (err) { $btn.disabled = false; $btn.textContent = `${title} · about ${price()}`; $note.textContent = err.message; $note.className = 'err small'; }
         };
         const opt = (label, $s) => h('label', { class: 'nc-effort muted small' }, `${label} `, $s);
         return h('div', { class: 'nc-write' }, h('div', { class: 'pk-opts' }, opt('Length', $length), opt('Voice', $voice), opt('Thinking level', $effort)), h('div', { class: 'pk-opts two' }, opt('Mode', $mode), opt('Layout', $layout)), $add, $btn, $note);
       };
-      // A written card can be written again another way (shorter, longer, as bullet points); the one before is kept on the server.
-      const againBox = () => {
-        const $box = h('div', { hidden: true }, writeBox('Write It Again', true));
-        return h('div', { class: 'pk-again' }, h('button', { type: 'button', class: 'btn btn-block', onclick: () => { $box.hidden = !$box.hidden; } }, 'Write Another Version'), $box);
-      };
       show();
-      // Ask About This Reading (owner 2026-12-05): questions and follow-ups about this reading, under it (server/combo-ask.js)
-      const $ask = askPanel ? askPanel({ title: 'Ask About This Reading', count: 'picks.ask', placeholder: 'Ask about these numbers together, like “how does this show up at work?”',
-        intro: 'The AI answers from this reading and the course\'s words on these numbers. Ask again to follow up: it remembers the questions before.',
-        from: 'Answered from this reading and the course',
-        send: (question, history) => api('/api/picks/ask', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ key: r.key, question, history }) }) }) : null;
-      subScreen(String(r.sides.length), r.title, r.sides.map((s) => titleCase(s.short).replace(/ Main Vibration$/, '')).join(' · '), $box, courseBox(), ...($ask ? [$ask] : []));
+      subScreen(String(r.sides.length), r.title, sideLine, $box);
     }
 
     // Press and hold on a chart that is not inside the viewer's zoom box (the Quick Chart): 450 ms without moving.
