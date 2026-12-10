@@ -274,6 +274,7 @@ html[data-style="glass"] .pyr .n-blue, html[data-style="blueprint"] .pyr .n-blue
 .suggest .shead { padding: 10px 14px 4px; color: var(--muted); font-size: 14px; }
 .suggest .rsearch { min-height: 52px; margin: 0; border-bottom: 1px solid var(--panel2); }
 .suggest a.rsearch { display: flex; align-items: center; justify-content: space-between; text-decoration: none; color: var(--text); padding: 0 14px; border-bottom: 0; }
+.suggest a.lookrow { min-height: 52px; border-top: 1px solid var(--panel2); font-weight: 600; }
 /* All tags screen */
 .tabs { padding: 2px 0 8px; }
 .tabs .chip.off { background: var(--panel2); color: var(--muted); }

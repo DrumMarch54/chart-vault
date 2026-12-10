@@ -24,3 +24,7 @@
 - Events too (owner 2026-12-08, "I should definitely be allowed to look up events"; it had answered "This is an event, not a
   person or business, so no people are listed"): `kind: event` = the event's name + the day it happened (the course: a name can
   be given to an event, biz-product-numeroscopes). Several events in one ask = one card each. Same card, words say Event name / Happened.
+- From the home search (owner 2026-12-10, "a button I can click ... if I don't find what I'm looking for"): every name typed in
+  the search box ends its drop-down with "Look Up “<name>” on the web" (`lookrow`, not a number), and a name search with no
+  charts shows "Look Up “<name>” on the Web" under "No charts match." Both open `#/lookup?q=`, which searches at once
+  (vault first, free; then the web). Enter in the search box never picks it: a web search costs money.
