@@ -466,8 +466,49 @@
           return [slab(`${a.text} and ${b.text} Together`, 'pair'), h('div', { class: 'ns-says' }, 'The two numbers in this center, read together'),
             h('div', { class: 'ns-card ns-pairc' }, h('div', { class: 'nc-head' }, chipOf(a), h('span', { class: 'nc-plus' }, '+'), chipOf(b)),
               h('div', { class: 'ns-cardh pair' }, 'What the Course Says'),
-              wordsBody({ bits: pw ? pairSplit(pw.bits, [m.text, x.text]) : null, passages: pw ? pw.passages : [], empty: `The course has no words on ${a.text} and ${b.text} together in this center.` })),
+              wordsBody({ bits: pw ? pairSplit(pw.bits, [m.text, x.text]) : null, passages: pw ? pw.passages : [], empty: `The course has no words on ${a.text} and ${b.text} together in this center.` }),
+              h('button', { type: 'button', class: 'cf-row', onclick: () => openFamily(a, b) },
+                h('span', { class: 'cf-row-t' }, h('b', {}, `Every Version of ${a.text} + ${b.text}`), h('span', {}, 'Each octave · all the Main Combo Guide says')), h('span', { class: 'ns-chev' }, '›'))),
             $reading];
+        };
+        // EVERY VERSION OF THE PAIR (owner 2026-12-10, design A, `.brain/mockups/combo-family.html`): the Main Combo Guide's
+        // whole family, word for word, one card a version (7 + 9, 16/7 + 9, 16/7 + 18/9), this chart's own first and green,
+        // its place marked This Spot; chips on top show one version or all (GET /api/combo/family, server/pair-course.js).
+        const openFamily = async (a, b) => {
+          count('meaning.combo_family');
+          const root = (t) => { let n = parseInt(t, 10); while (n > 9) n = String(n).split('').reduce((s, d) => s + Number(d), 0); return n; };
+          const [p, q] = root(a.text) <= root(b.text) ? [a.text, b.text] : [b.text, a.text];
+          const own = `${p} + ${q}`;
+          const center = (/(Mind|Emotion) Center/.exec(spotName(m)) || [])[0];
+          let fam = null;
+          try { fam = (await api('/api/combo/family?' + new URLSearchParams({ a: parseInt(a.text, 10), b: parseInt(b.text, 10) }))).family; } catch { fam = null; }
+          if (!fam || !fam.versions.length) {
+            subScreen(`${p} + ${q}`, 'Every Version', 'Main Combo Guide', h('div', { class: 'ns-empty' }, `The Main Combo Guide has no section on ${p} and ${q} together.`));
+            return;
+          }
+          const vs = [...fam.versions].sort((u, v) => (u.label === own ? -1 : v.label === own ? 1 : 0));
+          const why = (v) => {
+            if (v.label === own) return "This chart's own numbers";
+            if (v.label === 'The Whole Family') return 'The guide names no one version';
+            if (/ or /.test(v.label)) return 'Written for either octave';
+            const [s, t] = v.label.split(' + ');
+            const ds = [s !== p, t !== q];
+            return ds[0] && ds[1] ? 'Both numbers in another octave' : `${ds[0] ? s : t} is another octave of ${ds[0] ? p : q}`;
+          };
+          const cards = vs.map((v) => h('div', { class: `cf-card${v.label === own ? ' mine' : ''}` },
+            h('div', { class: 'cf-vhead' }, h('span', { class: 'n' }, v.label), h('span', { class: 'w' }, why(v))),
+            ...v.places.flatMap((pl) => [
+              h('div', { class: 'cf-place' }, pl.title, center && v.label === own && pl.title.includes(center) ? h('span', { class: 'cf-tag' }, 'This Spot') : null),
+              ...pl.points.map((t) => h('p', { class: 'cf-words' }, ...boldParts(t)))])));
+          const chips = [h('button', { type: 'button', 'aria-pressed': 'true' }, 'All', h('small', {}, `${vs.length} Version${vs.length === 1 ? '' : 's'}`)),
+            ...vs.map((v) => h('button', { type: 'button', 'aria-pressed': 'false' }, v.label, h('small', {}, v.label === own ? 'This Chart' : v.label === 'The Whole Family' ? 'Any' : 'Octave')))];
+          chips.forEach(($c, i) => { $c.onclick = () => {
+            chips.forEach(($d, j) => $d.setAttribute('aria-pressed', String(i === j)));
+            cards.forEach(($k, j) => { $k.hidden = i !== 0 && j !== i - 1; });
+          }; });
+          subScreen(`${p} + ${q}`, 'Every Version', 'Main Combo Guide · Word for Word',
+            vs.length > 1 ? h('div', { class: 'cf-vers' }, ...chips) : null, ...cards,
+            h('button', { type: 'button', class: 'cf-doc', onclick: () => openDoc({ source: fam.source, title: fam.title, heading: fam.heading, text: fam.heading }) }, 'Open the Document'));
         };
         // Write the Reading (owner 2026-11-27: a paid call, one card, the price on the button before the tap and on the
         // card after it; kept for every chart with this pair). done() redraws the place the button was in.

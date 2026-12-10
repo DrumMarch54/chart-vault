@@ -140,3 +140,10 @@
 - Write It is a JOB (owner 2026-12-07, "Failed to fetch"): Cloudflare cuts a request at 100 s and KIE failing + Google
   can take minutes. POST waits 45 s then answers `{ writing: true }`; the screen asks `GET .../write?key=` every 5 s.
   One job per key: a second tap joins it and never pays twice (`startCard`/`cardJob` in server/combo-write.js).
+- EVERY VERSION OF A PAIR (owner 2026-12-10: "if it's a combination of 7 with 9, then I want to be able to see the combination
+  for 16 and 9 as well ... 16 is another octave of 7 ... include everything said about the combination in the main combo doc";
+  design A picked, `.brain/mockups/combo-family.html`): a row "Every Version of 7 + 9" in the "7 and 9 Together" card opens a
+  screen with the Main Combo Guide's WHOLE family section, word for word, one card per version (this chart's own first, green,
+  its place marked This Spot), chips on top (All / each version). `familyVersions` in server/pair-course.js sorts the points
+  (place title "(A + B)", a "**A + B:**" lead, a lone "**A + B**" line, else the numbers named; nothing named = the point
+  before it, else "The Whole Family"); GET /api/combo/family; test/combo-family.test.js. Never reworded, never dropped.

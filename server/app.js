@@ -29,6 +29,7 @@ import { meaningFor, countWith } from './meaning.js';
 import { noteWanted, noteOff, validKey } from './combo-notes.js';
 import { cardEstimate, cardsWriting, writeOrWait, cardJob } from './combo-write.js';
 import { openPicks, validPickKey, chartDiamonds, labeledCard } from './picks.js';
+import { familyVersions } from './pair-course.js';
 import { paidCardFor } from './neighbors.js';
 import { findInDoc, docWindow, findNumberSection, findPhrase } from './doc.js';
 import { askAboutSpot, spotContext } from './spot-ask.js';
@@ -380,6 +381,12 @@ export function createApp(db, { log = console.log } = {}) {
     const t = setTimeout(() => { notify({ title: 'Chart Vault Test', body: 'Notifications work. This is what you get when the AI is done.', tag: 'test' }); }, 5000);
     if (t.unref) t.unref();
     res.json({ ok: true, seconds: 5 });
+  });
+  // Every Version of a pair (owner 2026-12-10): the Main Combo Guide's whole family, sorted by version (server/pair-course.js)
+  app.get('/api/combo/family', (req, res) => {
+    const a = Number(req.query.a), b = Number(req.query.b);
+    if (!(a >= 1 && a <= 99 && b >= 1 && b <= 99)) return res.status(400).json({ error: 'Two numbers, 1 to 99.' });
+    res.json({ family: familyVersions(a, b) });
   });
   // "Open the Document" from a course-words card (server/doc.js): ?source=&text=&heading= opens the document at those
   // words (`at` = the part holding them, null = not found, opened at the top); ?source=&from=&to= reads more of it.

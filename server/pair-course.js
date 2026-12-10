@@ -75,3 +75,67 @@ export function pairCourse(a, b) {
   const made = [...new Set([x * 10 + y, y * 10 + x])].map((n) => ({ text: fmt(n), name: (guideFor(n) || {}).name || '' })).filter((m) => m.name);
   return { guide, more, made };
 }
+
+// EVERY VERSION OF A PAIR (owner 2026-12-10: "if it's a combination of 7 with 9, then I want to be able to see the
+// combination for 16 and 9 as well ... 16 is another octave of 7 ... include everything said about the combination in the
+// main combo doc"; design A, `.brain/mockups/combo-family.html`). The guide's whole family section, word for word, sorted
+// by the version each point is about ("7 + 9", "16/7 + 9", "16/7 + 18/9"), each keeping the place it is written under.
+// A point's version: a "(16/7 + 11/2)" in its place's title, a "**16/7 + 9:**" lead or a lone "**11/2 + 16/7**" line
+// (which also holds for the lines after it), else the family's numbers the point names; a point naming none, or only one
+// side, carries on the version of the point before it in the same place, else goes under "The Whole Family".
+//
+//   familyVersions(a, b) -> { source, title, heading, versions: [{ label, nums, places: [{ title, points }] }] } | null
+const NUM = /(?<![\d/])(\d{1,2})(?:\/(\d))?(?![\d/])/g;
+const LEAD = /^\*\*\s*(\d{1,2}(?:\/\d)?(?:\s*(?:or|\/)\s*\d{1,2}\/\d)?)\s*(?:\+|and|&)\s*(\d{1,2}(?:\/\d)?)\s*:?\s*\*\*\s*:?\s*/;
+export function familyVersions(a, b) {
+  const [x, y] = [ds(a), ds(b)].sort((p, q) => p - q);
+  const f = families().get(`${x}+${y}`);
+  if (!f) return null;
+  const roots = x === y ? [x] : [x, y];
+  // the family's numbers named in a text, in the guide's own spelling ("16/7", "9"), per side
+  const named = (text) => {
+    const side = new Map(roots.map((r) => [r, []]));
+    for (const m of String(text).replace(/\*\*/g, '').matchAll(NUM)) {
+      const n = Number(m[1]);
+      if (n < 1 || (m[2] && ds(n) !== Number(m[2]))) continue;
+      if (!m[2] && n > 9 && !/^(1[0-9]|2[0-9]|3[0-9]|4[0-9])$/.test(m[1])) continue;
+      const r = ds(n), list = side.get(r);
+      if (!list) continue;
+      const t = fmt(n);
+      if (!list.includes(t)) list.push(t);
+    }
+    return side;
+  };
+  const labelOf = (side) => {
+    if (x === y) { const l = side.get(x); return l.length >= 2 ? `${l[0]} + ${l[1]}` : l.length === 1 ? `${l[0]} + ${l[0]}` : null; }
+    const p = side.get(x), q = side.get(y);
+    if (!p.length || !q.length) return null;
+    return `${p.join(' or ')} + ${q.join(' or ')}`;
+  };
+  const versions = new Map();
+  const put = (label, place, point) => {
+    if (!versions.has(label)) versions.set(label, { label, places: [] });
+    const v = versions.get(label);
+    let pl = v.places.find((p) => p.title === place);
+    if (!pl) { pl = { title: place, points: [] }; v.places.push(pl); }
+    pl.points.push(point);
+  };
+  for (const g of f.groups) {
+    const fromTitle = labelOf(named((/\(([^)]*\d[^)]*)\)/.exec(g.title) || [])[1] || ''));
+    const place = fromTitle ? g.title.replace(/\s*\([^)]*\d[^)]*\)\s*$/, '') : g.title;
+    let last = fromTitle;
+    for (const raw of g.points) {
+      const lone = /^\*\*([^*]+)\*\*:?$/.exec(raw.trim());
+      if (lone && /\d/.test(lone[1]) && labelOf(named(lone[1]))) { last = labelOf(named(lone[1])); continue; }
+      let point = raw, label = fromTitle;
+      const lead = LEAD.exec(raw);
+      if (lead) { label = labelOf(named(`${lead[1]} ${lead[2]}`)) || label; point = raw.slice(lead[0].length); }
+      if (!label) label = labelOf(named(raw)) || last || 'The Whole Family';
+      last = label;
+      put(label, place, point);
+    }
+  }
+  const rank = (l) => (l === 'The Whole Family' ? 1e6 : l.split(/\s*\+\s*|\s+or\s+/).reduce((s, t) => s * 100 + parseInt(t, 10), 0));
+  const list = [...versions.values()].sort((p, q) => rank(p.label) - rank(q.label));
+  return { source: 'main-combo-guide', title: 'Main Combo Guide', heading: f.heading, versions: list };
+}
