@@ -22,7 +22,7 @@ import { aiSettings, setAiSettings, spendState, pendingWarning, markWarningSeen,
 import { pushState, addSub, removeSub, notify } from './push.js';
 import { readingFor, writeReading, answerQuestion, deleteReadings, readingEstimate, readingChoices } from './reading.js';
 import { startAsk, getAsk, listAsks, deleteAsk, recoverAsks, asksRunning, askLevels } from './ask.js';
-import { lookupPerson, vaultMatches, rememberLookup, storeLookup, pastLookups, pastLookup, deleteLookup } from './lookup.js';
+import { lookupPerson, vaultMatches, rememberLookup, storeLookup, pastLookups, pastLookup, deleteLookup, keepLookupResult } from './lookup.js';
 import { startResearch, moreResearch, checkDates, closeResearch, reopenResearch, findResearch, answerResearch, addFromDatabase, checkFits, CHECK_USD_EACH, recoverResearch, pastResearch, getResearch, deleteResearch, setOff, fixPerson, researchShares, writeSummary, researchCost, summaryEstimate, researchRunning } from './research.js';
 import { factsFor } from './facts.js';
 import { meaningFor, countWith } from './meaning.js';
@@ -37,6 +37,7 @@ import { askAboutCombo } from './combo-ask.js';
 import { wordsFor, wordInfo } from './words.js';
 import { personFor, peopleKinds, parseWho, peopleToCheck, suggestKinds } from './people.js';
 import { photoFor, photoFile } from './photos.js';
+import { addLookupPhotos } from './lookup-photos.js';
 
 const MAX_IMPORT = 50 * 1024 * 1024;
 
@@ -642,6 +643,8 @@ export function createApp(db, { log = console.log } = {}) {
         if (vault.length) return res.json({ query: String(body.query || '').trim(), vault, people: null, spend: spendState() });
       }
       const r = await lookupPerson(db, body.query);
+      // A picture of each one found (server/lookup-photos.js, free); kept with the search so a past one shows it too.
+      await addLookupPhotos(paths.photos, r.people); r.photos_checked = true;
       rememberLookup({ query: r.query, people: r.people, note: r.note, searches: r.searches, usd: r.usd });
       const id = storeLookup(db, r, COMMIT);
       log(`lookup #${id}: ${r.people.length} people, ${r.searches} searches, $${r.usd}`);
@@ -654,9 +657,11 @@ export function createApp(db, { log = console.log } = {}) {
 
   // Past searches: the list (newest first), one opened again (free, nothing re-searched), one removed.
   app.get('/api/lookups', (req, res) => res.json({ items: pastLookups(db) }));
-  app.get('/api/lookups/:id', (req, res) => {
+  app.get('/api/lookups/:id', async (req, res) => {
     const r = pastLookup(db, Number(req.params.id));
     if (!r) return res.status(404).json({ error: 'That past search is gone.' });
+    // A search kept before pictures were looked for (2026-12-10) gets them the first time it is opened, once.
+    if (!r.photos_checked && (r.people || []).length) { await addLookupPhotos(paths.photos, r.people); r.photos_checked = true; keepLookupResult(db, r.id, r); }
     res.json(r);
   });
   app.delete('/api/lookups/:id', (req, res) => {

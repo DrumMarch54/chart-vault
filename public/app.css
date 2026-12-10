@@ -1181,6 +1181,12 @@ span.ns-pill { display: inline-flex; align-items: center; background: none; padd
 
 /* Look Up Someone (lookup.js): the found person's card. */
 .lookup-who { margin: 0; font-size: 22px; }
+.lookup-head { display: flex; align-items: center; gap: 12px; }
+.lookup-headtext { flex: 1; min-width: 0; }
+.lookup-photo { flex: 0 0 72px; width: 72px; height: 72px; border-radius: 16px; }
+.lookup-photo.logo, .pbig.logo img { background: #fff; }
+.lookup-photo.logo img { object-fit: contain; padding: 8px; }
+.pbig.logo img { max-height: 220px; padding: 20px; }
 .lookup-facts { display: flex; flex-direction: column; gap: 2px; }
 .lookup-warn { margin: 0; padding: 8px 10px; border-radius: 10px; background: var(--warn-bg); color: var(--text); }
 .lookup-card .nscope-box { margin-top: 0; }

@@ -19,6 +19,7 @@ import { askReport } from './ask.js';
 import { listDeleted, findDuplicates } from './trash.js';
 import { peopleReport, personFor } from './people.js';
 import { photosReport } from './photos.js';
+import { lookupPhotosReport } from './lookup-photos.js';
 import { comboReport } from './combo-notes.js';
 
 const started = Date.now();
@@ -118,6 +119,7 @@ export function snapshot(db, { scope = 'full', id = null, commit = 'unknown', bu
   line('');
   for (const l of peopleReport(db)) line(l);
   for (const l of photosReport(paths.photos)) line(l);
+  for (const l of lookupPhotosReport()) line(l);
   for (const l of comboReport()) line(l);
   line('');
   for (const l of aiReport()) line(l);

@@ -222,6 +222,12 @@ export function pastLookup(db, id) {
   for (const p of r.people || []) p.vault = inVault(db, p).map((i) => ({ id: i.id, title: i.title || i.filename, has_file: !!i.has_file }));
   return { ...r, id: row.id, past: { at: row.created_at, build: row.build } };
 }
+// Rewrites a kept search's answer (its pictures added); what was searched, who came back and the cost stay.
+export function keepLookupResult(db, id, r) {
+  const { id: _id, past: _past, ...rest } = r;
+  const people = (rest.people || []).map(({ vault: _v, ...p }) => p);
+  db.prepare('UPDATE lookups SET result = ? WHERE id = ?').run(JSON.stringify({ ...rest, people }), id);
+}
 export function deleteLookup(db, id) { return db.prepare('DELETE FROM lookups WHERE id = ?').run(id).changes > 0; }
 
 // The last lookups this process ran, for the snapshot: what was said, who came back, the cost.

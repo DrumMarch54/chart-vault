@@ -12,7 +12,7 @@
     'lookup.search': 'Look Up: search the web', 'lookup.web_anyway': 'Look Up: search the web anyway', 'lookup.save': 'Look Up: Save to Vault',
     'lookup.quick': 'Look Up: open in Quick Chart', 'lookup.pick_name': 'Look Up: pick a name', 'lookup.pick_date': 'Look Up: pick a date',
     'lookup.clarify': 'Look Up: add a detail and search again', 'lookup.others': 'Look Up: open Others With This Name', 'lookup.past_open': 'Look Up: open a past search',
-    'lookup.past_remove': 'Look Up: remove a past search',
+    'lookup.past_remove': 'Look Up: remove a past search', 'lookup.photo': 'Look Up: the picture opened or closed',
   };
 
   function install(A) {
@@ -91,9 +91,31 @@
         go('#/quick');
       } }, 'Open in Quick Chart');
       draw();
+      // Their picture (owner 2026-12-10, server/lookup-photos.js): a square beside the name, a tap shows it whole with
+      // who took it, a tap closes it. A business shows its logo whole on white. No picture found: no square at all.
+      const ph = p.photo;
+      const $thumb = ph ? h('button', { type: 'button', class: 'pthumb lookup-photo hidden' + (biz ? ' logo' : ''), 'aria-label': 'Show the picture' }) : null;
+      const $big = ph ? h('div', { class: 'pbig hidden' + (biz ? ' logo' : '') }) : null;
+      if (ph) {
+        const $img = h('img', { src: ph.url, alt: p.known_as || 'Picture', decoding: 'async' });
+        $img.onerror = () => { $thumb.remove(); $big.remove(); };
+        $img.onload = () => $thumb.classList.remove('hidden');
+        fill($thumb, $img);
+        const credit = h('div', { class: 'muted small pcredit' }, 'Picture: ', ph.credit ? `${ph.credit} · ` : '',
+          ph.license_url ? h('a', { href: ph.license_url, target: '_blank', rel: 'noopener noreferrer' }, ph.license) : ph.license, ' · ',
+          h('a', { href: ph.page, target: '_blank', rel: 'noopener noreferrer' }, 'Wikimedia Commons'));
+        $thumb.onclick = () => {
+          count('lookup.photo');
+          if (!$big.children.length) fill($big, h('img', { src: ph.url, alt: p.known_as || 'Picture', onclick: () => $thumb.click() }), credit);
+          const open = $big.classList.toggle('hidden') === false;
+          $thumb.classList.toggle('on', open); $thumb.setAttribute('aria-label', open ? 'Hide the picture' : 'Show the picture');
+        };
+      }
+      // Who it is first (owner 2026-12-10: the picture where it is seen at once), then the chart.
       return h('div', { class: 'card stack lookup-card' },
+        h('div', { class: 'lookup-head' }, $thumb, h('div', { class: 'lookup-headtext' }, h('h2', { class: 'lookup-who' }, p.known_as || p.birth_name), p.who ? h('div', { class: 'muted small' }, p.who) : null)),
+        $big,
         $chart,
-        h('div', {}, h('h2', { class: 'lookup-who' }, p.known_as || p.birth_name), p.who ? h('div', { class: 'muted small' }, p.who) : null),
         h('div', { class: 'lookup-facts' },
           h('div', {}, h('span', { class: 'muted small' }, biz ? 'Registered name ' : ev ? 'Event name ' : 'Birth name '), h('b', {}, p.birth_name || 'not found')),
           biz && p.register ? h('div', {}, h('span', { class: 'muted small' }, 'Recorded in '), h('b', {}, p.register)) : null,

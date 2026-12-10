@@ -28,3 +28,11 @@
   the search box ends its drop-down with "Look Up “<name>” on the web" (`lookrow`, not a number), and a name search with no
   charts shows "Look Up “<name>” on the Web" under "No charts match." Both open `#/lookup?q=`, which searches at once
   (vault first, free; then the web). Enter in the search box never picks it: a web search costs money.
+- A picture of each result (owner 2026-12-10, "whenever I use the lookup feature, it shows me an image of the person"):
+  `server/lookup-photos.js`, free (Wikidata + Commons, the same rule as the chart photos: a picture ONLY when exactly one
+  Wikidata item with the name was born / founded / happened on the result's date; a wrong face is worse than none). A person:
+  their photo; a business: its logo on white (else its picture); an event: its picture. Found in about 1-2 s after the web
+  search, kept with the search (`photos_checked`); an older past search gets its pictures the first time it is opened.
+  Card: name + who at the top with the picture beside them (72 px square), tap = the whole picture with who made it and its
+  licence, tap again closes; then the chart. No match: no square. Files kept in data/photos/ (found.json lists them).
+  Snapshot: LOOK UP PHOTOS. Only Wikidata and Commons are asked (no Wikipedia), so less-known people often have none.

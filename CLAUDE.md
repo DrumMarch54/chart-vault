@@ -23,7 +23,7 @@ Who they are: `.brain/USER.md`. Why a rule exists: grep `.brain/HISTORY.md`.
 - Status screen and `GET /api/deploy-guard` say whether the installed copy is
   `current` / `stale` / `missing` and when it last ran.
 - Live at https://charts.tiktok-automation.com (Cloudflare Tunnel → 127.0.0.1:8090).
-  Down = Cloudflare 502. See SETUP.md. No GitHub Actions. Outside calls: the AI (server/ai.js), Wikidata (free), Commons photos (server/photos.js, free) and the phone's push service (server/push.js, free).
+  Down = Cloudflare 502. See SETUP.md. No GitHub Actions. Outside calls: the AI (server/ai.js), Wikidata (free), Commons photos (server/photos.js, lookup-photos.js; free) and the phone's push service (server/push.js, free).
 - A reply that changed code ends with `Build: <short commit>`; the phone shows
   "Updated to build <commit>, tap to reload" within 15 s of the deploy.
 

@@ -40,11 +40,35 @@ export function photoFor(title) {
     page: `https://commons.wikimedia.org/wiki/File:${encodeURIComponent(e.file.replace(/ /g, '_'))}` };
 }
 
+// Photos found for Look Up results (server/lookup-photos.js), kept in data/photos/found.json so a past search's picture
+// can still be fetched after a restart. Only a file found this way or named in the seed can ever be fetched.
+const FOUND = new Map(); let foundDir = null;
+const foundFile = (dir) => path.join(dir, 'found.json');
+function loadFound(dir) {
+  if (foundDir === dir) return;
+  foundDir = dir; FOUND.clear();
+  try { for (const e of JSON.parse(fs.readFileSync(foundFile(dir), 'utf8'))) if (e && e.id) FOUND.set(e.id, e); } catch { /* none yet */ }
+}
+// Adds a found photo and returns what the screen needs (the same shape as photoFor).
+export function registerPhoto(dir, e) {
+  loadFound(dir);
+  const x = { qid: e.qid, file: e.file, title: e.title, credit: e.credit || null, license: e.license || null, license_url: e.license_url || null };
+  x.id = idOf(x);
+  if (!FOUND.has(x.id)) {
+    FOUND.set(x.id, x);
+    fs.mkdirSync(dir, { recursive: true });
+    const tmp = `${foundFile(dir)}.${process.pid}.tmp`;
+    fs.writeFileSync(tmp, JSON.stringify([...FOUND.values()])); fs.renameSync(tmp, foundFile(dir));
+  }
+  return { url: `/api/photos/${x.id}.jpg`, credit: x.credit, license: x.license, license_url: x.license_url,
+    page: `https://commons.wikimedia.org/wiki/File:${encodeURIComponent(x.file.replace(/ /g, '_'))}` };
+}
+
 const inflight = new Map();
 // The file on disk for a photo id, fetching it the first time. null = not a known photo. Throws when Commons fails.
 export async function photoFile(dir, id, { fetchFn = fetch } = {}) {
-  index();
-  const e = byId.get(id);
+  index(); loadFound(dir);
+  const e = byId.get(id) || FOUND.get(id);
   if (!e) return null;
   const file = path.join(dir, `${e.id}.jpg`);
   if (fs.existsSync(file)) return file;
@@ -77,7 +101,7 @@ export function photosReport(dir) {
   let cached = 0;
   try { cached = fs.readdirSync(dir).filter((f) => f.endsWith('.jpg')).length; } catch { /* none yet */ }
   const lines = [`PHOTOS (server/photos.js; Wikimedia Commons, free; seed server/chart-photos.json from tools/people/photos.mjs)`,
-    `people with a photo ${byTitle.size}   fetched and kept on this server ${cached}`];
+    `people with a photo ${byTitle.size}   found for Look Up ${(loadFound(dir), FOUND.size)}   fetched and kept on this server ${cached}`];
   for (const c of CALLS.slice().reverse()) lines.push(`  ${c.at} ${c.ok ? 'ok' : 'FAILED'} ${c.what} ${c.status ?? '-'} ${c.seconds}s${c.error ? ` ${c.error}` : ''}`);
   return lines;
 }
