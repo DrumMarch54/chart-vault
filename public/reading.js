@@ -9,6 +9,7 @@
     'ask.past': 'Ask the Vault: open a past question', 'ask.again': 'Ask the Vault: Ask Again', 'ask.edit': 'Ask the Vault: Edit the Question', 'ask.remove': 'Ask the Vault: remove a question', 'ask.size': 'Ask the Vault: chart size', 'ask.level': 'Ask the Vault: pick a strength (Quick, Deep, Deepest)',
     'screen.ai': 'AI Reading settings', 'ai.save': 'Save the AI settings', 'home.ask': 'Ask the Vault (home)',
     'insights.combo': 'Chart sheet Insights: open a combination', 'insights.watch': 'Chart sheet Insights: open a Watch Out spot',
+    'insights.pair': 'Chart sheet Insights: open a hard pair or good sign', 'insights.pair_places': 'Chart sheet Insights: show where a pair sits',
     'insights.rare_open': 'Chart sheet Insights: How Rare', 'insights.rare': 'Chart sheet Insights: open a rare number',
   };
   const money = (usd) => `$${Number(usd || 0).toFixed(2)}`;
@@ -138,8 +139,8 @@
     const numText = (p) => (p.sum > 9 && p.ds && p.sum !== p.ds ? `${p.sum}/${p.ds}` : String(p.sum));
 
     function insights(img, hooks = {}) {
-      const $most = h('div', {}), $combos = h('div', {}), $watch = h('div', {}), $centers = h('div', {}), $rare = h('div', {});
-      const $root = h('div', { class: 'isx stack' }, $most, $combos, $watch, $centers, $rare);
+      const $most = h('div', {}), $combos = h('div', {}), $good = h('div', {}), $watch = h('div', {}), $pairs = h('div', {}), $centers = h('div', {}), $rare = h('div', {});
+      const $root = h('div', { class: 'isx stack' }, $most, $combos, $good, $watch, $pairs, $centers, $rare);
       const slabel = (text, hint) => h('div', { class: 'slabel' }, h('b', {}, text), hint ? h('span', {}, hint) : null);
       const row = (badge, cls, title, sub, onclick) => h('button', { type: 'button', class: 'isx-row', onclick },
         badge ? h('span', { class: `isx-bd ${cls}` }, badge) : null,
@@ -211,6 +212,48 @@
             h('button', { type: 'button', class: 'isx-row', onclick: () => { count('insights.rare_open'); const open = $list.classList.toggle('hidden') === false; $n.textContent = open ? '⌃' : '›'; } }, h('span', { class: 'isx-t' }, h('b', {}, 'How Rare Its Main Numbers Are')), $n), $list));
         }
       }).catch((err) => fill($watch, h('p', { class: 'err small' }, err.message)));
+
+      // Hard pairs, sets, illness, addiction (under Watch Out) and Good Signs (under Key Combinations): the owner's approved
+      // list from the Main Combo Guide (server/pair-rules.js, 2026-12-10). One row per line of the list, the teacher's words
+      // as the title, where it sits under them; a tap opens the combination card (the places first when there are several).
+      api(`/api/images/${img.id}/pairs`).then((r) => {
+        if (!r || r.missing) return;
+        const where = (ps) => {
+          const charts = [...new Set(ps.map((p) => p.chart))];
+          const own = charts.length === 1 ? `${titleCase(String(ps[0].chartLabel).replace(/ chart$/i, ''))}: ` : '';
+          return own + ps.map((p) => `${shortLabel(String(p.label).replace(/ \(.*\)$/, ''))}${charts.length > 1 ? ` (${titleCase(String(p.chartLabel).replace(/ chart$/i, ''))})` : ''}`).join(' + ');
+        };
+        const groups = new Map();
+        for (const x of r.pairs) {
+          const k = `${x.kind}|${x.words}`;
+          if (!groups.has(k)) groups.set(k, { kind: x.kind, words: x.words, hits: [] });
+          groups.get(k).hits.push(x);
+        }
+        const by = (kind) => [...groups.values()].filter((g) => g.kind === kind).sort((a, b) => b.hits.length - a.hits.length);
+        const capw = (t) => String(t).replace(/[a-z]/, (c) => c.toUpperCase()); // '"perfect storm"' -> '"Perfect storm"'
+        const open = (x) => () => { count('insights.pair'); hooks.openSet && hooks.openSet(x.positions); };
+        const groupRow = (g, cls) => {
+          const first = g.hits[0];
+          const badge = [...new Set(g.hits.map((x) => x.numbers.join(' + ')))][0];
+          if (g.hits.length === 1) return row(badge, cls, capw(g.words), where(first.positions), open(first));
+          const $places = h('div', { class: 'stack hidden isx-places' }, ...g.hits.map((x) => row(x.numbers.join(' + '), cls, where(x.positions), '', open(x))));
+          const $go = h('span', { class: 'isx-go', 'aria-hidden': 'true' }, '›');
+          return h('div', { class: 'stack' }, h('button', { type: 'button', class: 'isx-row', onclick: () => { count('insights.pair_places'); const shut = $places.classList.toggle('hidden'); $go.textContent = shut ? '›' : '⌃'; } },
+            h('span', { class: `isx-bd ${cls}` }, badge), h('span', { class: 'isx-t' }, h('b', {}, capw(g.words)), h('span', {}, `In ${g.hits.length} places · tap to see them`)), $go), $places);
+        };
+        const block = (title, hint, list, cls) => {
+          if (!list.length) return [];
+          const first = list.slice(0, 3), rest = list.slice(3);
+          const $rest = h('div', { class: 'stack hidden' }, ...rest.map((g) => groupRow(g, cls)));
+          const $more = rest.length ? h('button', { type: 'button', class: 'btn-block isx-more', onclick: () => { const shown = $rest.classList.toggle('hidden') === false; $more.textContent = shown ? 'Show Less' : `Show ${rest.length} More`; } }, `Show ${rest.length} More`) : null;
+          return [slabel(`${title} · ${list.length}`, hint), h('div', { class: 'stack' }, ...first.map((g) => groupRow(g, cls)), $rest, $more)];
+        };
+        const note = h('p', { class: 'muted small' }, "The teacher's themes for numbers side by side, from the Main Combo Guide. They show when the numbers are out of balance; illness lines are themes, not a diagnosis.");
+        const bad = [...block('Hard Pairs', 'Numbers Side by Side', by('hard'), 'bad'), ...block('Three or More Together', '', by('set'), 'bad'), ...block('Illness', '', by('illness'), 'meh'), ...block('Addiction', '', by('addiction'), 'meh')];
+        if (bad.length) fill($pairs, ...bad, note);
+        const good = block('Good Signs', 'Numbers Side by Side', by('good'), 'ok');
+        if (good.length) fill($good, ...good);
+      }).catch(() => {});
 
       // Key Combinations: the archetype lines; the positions and numbers in gold, the words under them.
       api(`/api/images/${img.id}/archetypes`).then((r) => {

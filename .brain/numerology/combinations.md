@@ -414,3 +414,16 @@ both" and then passed four cards written that way ("this is really good", "ok it
 - Diamonds can be picked too ("what if I want to do two different diamonds"): from the tray's list, since they are not drawn.
 - "I don't think that much is actually written in general so I'm not even really worried about that": missing cards are
   expected; the paid Write It (Fable, medium) is the way they get written.
+2026-12-10, after a chat re-read the whole Main Combo Guide (the owner sent it as "really good training data to get you to
+understand how certain numbers interact with other numbers in particular positions"; the goal: "ultimately how to interpret a chart"):
+- THREE-NUMBER SETS (Money Triad 3-5-8, World Conqueror 4-5-8, 13/4 + 6 + 7 and the like) count only when the numbers "need
+  to be in proximity or relationship to each other": next to each other, or tied by the chart's own math (month 8 + year 5
+  making dharma line 13/4). Never three numbers scattered over the chart.
+- GOOD SIDE OR BAD SIDE of a pair on a real person: "both" the chart's other numbers and what is known of the life, "but you
+  got to understand that certain number combinations are just inherently imbalanced and difficult in different ways". A pair
+  the course calls hard (12/3 with anything, 4 with 8, 16/7 with 11/2 ...) is read as hard first; the life only says how it showed.
+- The other course material is there to be used for context ("you definitely have the ability to use the other source
+  material which there's plenty of it").
+- Illness and disorder lines ("cancer combination", psychopathy): given as the teacher's words, never as a fact about the
+  person ("ok").
+- Reading a WHOLE chart: `.brain/numerology/whole-chart.md`.
