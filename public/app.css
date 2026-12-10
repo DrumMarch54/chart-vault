@@ -933,6 +933,11 @@ span.ns-pill { display: inline-flex; align-items: center; background: none; padd
 /* the bold opening words of a point (owner 2026-12-05, pick B: "hard to make out when you're scrolling"): heavier,
    a little bigger and full-strength ink, in every look */
 .mpop .mpt-x b { font-weight: 800; font-size: 1.07em; color: var(--text); }
+/* Owner 2026-12-10: the bold openings must catch the eye on a quick scan: heavier, bigger, and in the strip's own color
+   (green for In Balance, red for Out of Balance, blue for the other groups). */
+.mpop .mpt-x b { font-weight: 900; font-size: 1.12em; letter-spacing: .005em; color: var(--blue); }
+.mpop .ns-strip.ok .mpt-x b { color: var(--green); }
+.mpop .ns-strip.err .mpt-x b { color: var(--red); }
 /* In Balance / Out of Balance stays in reach while a long list scrolls under it */
 .nsub .ns-seg { position: sticky; top: 64px; z-index: 2; box-shadow: 0 0 0 6px var(--bg); }
 .ns-gname { padding: 12px 14px 2px; }

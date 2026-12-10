@@ -13,7 +13,7 @@
   then rows that open a screen with Back, never a fold: The Numbers (N in General, the other vibration in the same center: its
   spot words + general), The Diamonds (only the ones the number comes from; a center's main vibration also its sub diamond),
   each general guide with In Balance / Out of Balance one at a time. Never a "Numbers Beside It" list, aura rows on a center
-  or a diamond's parts (owner: "if I want the public aura I'll back out and tap it"). Bold opening words: heavier, bigger,
+  or a diamond's parts (owner: "if I want the public aura I'll back out and tap it"). Bold opening words: heavier, bigger, in the strip's color (green In Balance, red Out of Balance, blue others; owner 2026-12-10 "stick out more"),
   full ink (pick B, `.mpop .mpt-x b`). No Path to Integration on a day page.
 - The number screen (owner's design 2026-11-27, `.brain/PLAN-number-screen.md`, step 1 built): the band once, "What this spot
   is" (`server/spot-what.js`, positions.md words only, no line rather than a guess), the spot's points, About N in General
