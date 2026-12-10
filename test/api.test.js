@@ -666,3 +666,25 @@ test('similar charts: scored per chart by positions holding the same number; ran
   assert.equal((await json(await api(`/api/images/${a.id}/similar?by=nonsense`))).body.by, 'all');
   for (const id of [a.id, b.id, c.id]) { db.prepare('DELETE FROM chart_inputs WHERE image_id = ?').run(id); db.prepare('DELETE FROM chart_values WHERE image_id = ?').run(id); }
 });
+
+test('My Notes: one note per person, shared by every chart with the same name, carried along a rename', async () => {
+  const mk = (file, title) => db.prepare("INSERT INTO images (filename, taken_at, kind, title) VALUES (?, '2026-12-10T10:00:00', 'chart', ?)").run(file, title).lastInsertRowid;
+  const a = mk('note-a.jpg', 'Note Person'), b = mk('note-b.jpg', 'Note Person'), lone = mk('note-c.jpg', null);
+  const put = async (id, text) => json(await api(`/api/images/${id}/note`, { method: 'PUT', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ text }) }));
+  const get = async (id) => (await json(await api(`/api/images/${id}/note`))).body;
+  assert.deepEqual(await get(a), { text: '', updated_at: null });
+  let r = await put(a, '  Strong 8.\r\nLost it all at 40.  ');
+  assert.equal(r.status, 200); assert.equal(r.body.text, 'Strong 8.\nLost it all at 40.');
+  assert.equal((await get(b)).text, 'Strong 8.\nLost it all at 40.'); // the other chart of the same person shows it
+  assert.equal((await get(lone)).text, ''); // a chart with no name keeps its own
+  assert.equal((await put(lone, 'x'.repeat(5001))).status, 400);
+  // renaming one of two charts leaves the note with the other; renaming the last one carries it along
+  await api(`/api/images/${a}/title`, { method: 'PUT', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ title: 'Other Name' }) });
+  assert.equal((await get(a)).text, ''); assert.ok((await get(b)).text);
+  await api(`/api/images/${b}/title`, { method: 'PUT', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ title: 'New Name' }) });
+  assert.equal((await get(b)).text, 'Strong 8.\nLost it all at 40.');
+  // an empty note removes it
+  r = await put(b, '   '); assert.deepEqual(r.body, { text: '', updated_at: null });
+  assert.equal(db.prepare("SELECT count(*) AS n FROM person_notes WHERE key = 'new name'").get().n, 0);
+  assert.equal((await api('/api/images/999999/note')).status, 404);
+});

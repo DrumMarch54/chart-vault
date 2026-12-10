@@ -21,6 +21,7 @@ import { peopleReport, personFor } from './people.js';
 import { photosReport } from './photos.js';
 import { lookupPhotosReport } from './lookup-photos.js';
 import { comboReport } from './combo-notes.js';
+import { noteCount } from './notes.js';
 
 const started = Date.now();
 const fmtB = (b) => (b >= 1e9 ? (b / 1e9).toFixed(2) + ' GB' : b >= 1e6 ? (b / 1e6).toFixed(1) + ' MB' : Math.round((b || 0) / 1e3) + ' KB');
@@ -79,7 +80,7 @@ export function snapshot(db, { scope = 'full', id = null, commit = 'unknown', bu
   line(`distinct tags ${s.tags}   image-tag links ${s.links}   added in app ${s.added_in_app}   removed in app ${s.removed_in_app}`);
   line(`screenshot bytes ${fmtB(s.bytes)}   lost files (recorded but not on disk) ${s.lost_files ? s.lost_files.length : 0}`);
   const ts = titleStats(db);
-  line(`chart names: ${ts.named} named (${ts.by_owner} by the owner)   ${ts.unnamed} without a name   ${ts.to_check} waiting for the owner to check`);
+  line(`chart names: ${ts.named} named (${ts.by_owner} by the owner)   ${ts.unnamed} without a name   ${ts.to_check} waiting for the owner to check   people with a note ${noteCount(db)}`);
   const deleted = listDeleted(db), dups = findDuplicates(db);
   line(`deleted charts (in the trash, restorable) ${deleted.length}   possible duplicates: ${dups.groups.length} groups (${dups.groups.filter((g) => g.why === 'same picture').length} same picture), ${dups.kept} kept on purpose`);
   for (const d of deleted.slice(0, 10)) line(`  deleted ${d.deleted_at} build ${d.build || '?'} ${d.filename} "${d.title || ''}" ${d.reason ? `(${d.reason})` : ''}`);

@@ -254,8 +254,16 @@ html[data-style="glass"] .pyr .n-blue, html[data-style="blueprint"] .pyr .n-blue
 .showsheet { max-height: 70vh; overflow: auto; }
 .showsheet .chips button { width: auto; min-height: 40px; margin: 0; font-size: 15px; padding: 0 12px; }
 .showsheet .chip.off { background: var(--panel2); color: var(--muted); }
-.showsheet .chip.preset { background: var(--chip-pos); }
-.showsheet .done { margin-top: 16px; }
+.showsheet .chip.one { border: 1.5px solid transparent; font-weight: 500; }
+.showsheet .chip.one.active { background: var(--panel2); color: var(--text); border-color: var(--accent); }
+.showsheet .chip.one.active::before { content: '✓ '; color: var(--text); }
+.showsheet .chip.one.off { background: none; color: var(--muted); border: 1.5px dashed var(--line, rgba(128,128,128,.4)); text-decoration: line-through; }
+.showsheet .chip.preset.off { background: var(--panel2); color: var(--text); }
+.showsheet .chip.preset.active { background: var(--accent); color: var(--accent-text); }
+.showsheet .slabel:first-of-type { margin-top: 14px; }
+.showsheet-sub { margin: 10px 0 6px; }
+.showsheet-btns { flex-wrap: nowrap; margin-top: 18px; }
+.showsheet-btns > button { flex: 1; }
 /* home screen: the title row, a tall search box, the quick chart button, then the recently opened charts */
 .hometop { justify-content: space-between; padding: 8px 0 12px; }
 .hometop h1 { font-size: 26px; letter-spacing: -.3px; }
@@ -638,6 +646,16 @@ html.day .bignum { flex-wrap: nowrap; } html.day .bignum .ty { max-width: 42%; w
 .vmore .cmenu { min-width: 290px; }
 .vmore .cmenu-item { white-space: nowrap; text-align: left; min-height: 46px; }
 .viewer.bare .vmore { opacity: 0; pointer-events: none; }
+/* The chart's ⋮ menu in groups (owner 2026-12-10): a small label over each group, a thin line between groups. */
+.vmore .cmenu-grouped { max-height: calc(100vh - 90px); overflow-y: auto; padding: 4px 0; }
+.cmenu-group + .cmenu-group { border-top: 1px solid var(--line, rgba(128,128,128,.25)); margin-top: 4px; padding-top: 4px; }
+.cmenu-group.hidden + .cmenu-group { border-top: 0; margin-top: 0; }
+.cmenu-label { padding: 8px 18px 2px; font-size: 11px; letter-spacing: .08em; text-transform: uppercase; font-weight: 700; color: var(--muted); }
+/* "Some parts hidden" bar on a chart (Show and Hide Parts): says why numbers are missing, Change or Show All. */
+.vparts { position: absolute; left: 50%; transform: translateX(-50%); bottom: calc(18px + env(safe-area-inset-bottom)); display: flex; align-items: center; gap: 8px; background: rgba(40,40,50,.92); color: #fff; border-radius: 22px; padding: 6px 8px 6px 16px; font-size: 15px; max-width: calc(100% - 32px); white-space: nowrap; z-index: 5; }
+.vparts span { overflow: hidden; text-overflow: ellipsis; }
+.vparts button { min-height: 32px; padding: 0 12px; border-radius: 16px; background: rgba(255,255,255,.18); color: #fff; font-size: 14px; }
+.viewer.dragging .vparts, .viewer:has(.vsheet.open) .vparts, .viewer:has(.vhl:not(.hidden)) .vparts, body.picking .vparts { display: none; }
 
 /* Search by position: the conditions a chart must meet (one chip each; tap the words to change it, × to drop it)
    and the dashed "+ Another number" chip that narrows the charts by a second position. */
@@ -1397,6 +1415,25 @@ span.ns-pill { display: inline-flex; align-items: center; background: none; padd
 .qfor { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin: 6px 8px 0; padding: 4px 4px 4px 12px; border-radius: 10px; background: #eef1fb; color: #22252e; font-size: 14px; font-weight: 600; }
 .qfor .iconbtn { min-height: 34px; height: 34px; width: 34px; color: #22252e; background: none; border: none; }
 .chip.addchip { background: none; border: 1.5px dashed var(--line, rgba(128,128,128,.4)); color: var(--muted); }
+/* Look Up rapid fire (owner 2026-12-10): one card per search, its words as a title that folds it away. */
+.lookup-run { gap: 10px; }
+.lookup-run + .lookup-run { border-top: 1px solid var(--line, rgba(128,128,128,.25)); padding-top: 14px; }
+.lookup-run-head { display: flex; align-items: center; gap: 10px; width: 100%; min-height: 52px; padding: 8px 14px; border-radius: 14px; background: var(--panel2); color: var(--text); text-align: left; justify-content: flex-start; font-weight: 400; }
+.lookup-run-q { display: flex; flex-direction: column; gap: 2px; min-width: 0; flex: 1; }
+.lookup-run-q b { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 16px; }
+.lookup-run-status { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.lookup-run-head .arrow { flex: none; color: var(--muted); font-size: 18px; }
+/* My Notes on the chart sheet (owner 2026-12-10): the note reads as a card, a tap edits it in place. */
+.vnote { display: flex; flex-direction: column; align-items: stretch; gap: 10px; width: 100%; padding: 14px 16px; border-radius: 14px; background: var(--panel2); color: var(--text); text-align: left; justify-content: flex-start; font-weight: 400; min-height: 0; }
+.vnote-body { white-space: pre-wrap; overflow-wrap: anywhere; font-size: 16px; line-height: 1.45; }
+.vnote-foot { display: flex; justify-content: space-between; align-items: center; gap: 10px; font-size: 13px; color: var(--muted); }
+.vnote-go { margin-left: auto; font-weight: 600; color: var(--blue); }
+.vnote-add { width: 100%; min-height: 52px; border-radius: 14px; background: none; border: 1.5px dashed var(--line, rgba(128,128,128,.4)); color: var(--muted); font-size: 16px; font-weight: 500; }
+.vnote-edit { padding: 12px; border-radius: 14px; background: var(--panel2); }
+.vnote-text { width: 100%; box-sizing: border-box; min-height: 120px; font: inherit; font-size: 16px; line-height: 1.45; padding: 10px 12px; border-radius: 12px; border: 2px solid var(--line, rgba(128,128,128,.3)); background: var(--panel); color: var(--text); resize: none; }
+.vnote-text:focus { outline: none; border-color: var(--blue); }
+.vnote-btns { flex-wrap: nowrap; }
+.vnote-btns > button { flex: 1; }
 .vedit { padding: 12px; border-radius: 14px; background: var(--panel2); margin-top: 14px; }
 .vedit .slabel:first-child { margin-top: 0; }
 .vedit .slabel { margin: 8px 0 0; }
