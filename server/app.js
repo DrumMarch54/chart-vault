@@ -25,7 +25,7 @@ import { startAsk, getAsk, listAsks, deleteAsk, recoverAsks, asksRunning, askLev
 import { lookupPerson, vaultMatches, rememberLookup, storeLookup, pastLookups, pastLookup, deleteLookup, keepLookupResult } from './lookup.js';
 import { startResearch, moreResearch, checkDates, closeResearch, reopenResearch, findResearch, answerResearch, addFromDatabase, checkFits, CHECK_USD_EACH, recoverResearch, pastResearch, getResearch, deleteResearch, setOff, fixPerson, researchShares, writeSummary, researchCost, summaryEstimate, researchRunning } from './research.js';
 import { factsFor } from './facts.js';
-import { meaningFor, countWith } from './meaning.js';
+import { meaningFor, countWith, numberLookup } from './meaning.js';
 import { noteWanted, noteOff, validKey } from './combo-notes.js';
 import { cardEstimate, cardsWriting, writeOrWait, cardJob } from './combo-write.js';
 import { openPicks, validPickKey, chartDiamonds, labeledCard } from './picks.js';
@@ -318,6 +318,12 @@ export function createApp(db, { log = console.log } = {}) {
       n: Number(req.query.n) || 0, at: String(req.query.at || 'name'), inputs: inputsOf(req.query) });
     if (!m) return res.status(400).json({ error: 'That position or number is not one the app knows.' });
     res.json({ ...m, count: countWith(db, m.chart, m.position, m.sum), related: m.related.map((r) => ({ ...r, count: countWith(db, r.chart, r.position, r.sum) })) });
+  });
+  // Look Up a Number (home tool): one number in general, free, no chart.
+  app.get('/api/number-guide', (req, res) => {
+    const m = numberLookup(Number(req.query.n));
+    if (!m) return res.status(400).json({ error: 'Pick a number from 1 to 99.' });
+    res.json(m);
   });
   // Combination cards (server/neighbors.js): a pair opened while it had no card, and "This Is Off" notes. Kept for the
   // next writing chat (server/combo-notes.js, the snapshot's COMBINATION CARDS). Names and numbers only; free.

@@ -350,6 +350,12 @@ export function guideFor(n) {
   if (!GUIDE) { try { GUIDE = JSON.parse(fs.readFileSync(new URL('./number-guide.json', import.meta.url), 'utf8')).numbers || {}; } catch { GUIDE = {}; } }
   return GUIDE[n] || null;
 }
+// Look Up a Number (home tool, owner 2026-12-10): one number in general, with no chart and no spot. The same words
+// as "N in General" on the number screen; null for a number outside 1 to 99.
+export function numberLookup(n) {
+  if (!(Number.isInteger(n) && n >= 1 && n <= 99)) return null;
+  return { sum: n, text: fmt(n, reduce(n)), name: nameOf(n), guide: guideFor(n) };
+}
 // A position's name on the screen: the catalog's label without its bracket ("Public aura (upper left)" -> "Public
 // aura"); the nexus keeps its course name.
 export const shortLabel = (chart, position) => (position === 'nexus' ? 'Nexus' : positionLabel(chart, position).replace(/\s*\([^)]*\)/g, '').trim());

@@ -469,6 +469,16 @@
   const NF_LEVELS = [['main', 'Physical'], ['essence', 'Emotional'], ['integration', 'Spiritual']];
   // Where Number Fun was when All Numbers opened, so its ‹ goes back there (one step in the phone's Back history).
   let nfFromNumber = false;
+  // Look Up a Number (owner 2026-12-10, "just look up a number ... nothing to do with someone's chart"): 1 to 99,
+  // ten across like Number Fun's picker; a tap opens the number in general (meaning.js `lookup`), Back comes here.
+  function lookupNumberView() {
+    const cells = [];
+    for (let x = 0; x <= 99; x++) cells.push(x === 0 ? A.h('span', {}) : A.h('button', { type: 'button', 'aria-label': T.val(x).text, onclick: () => { A.count('lookupnumber.open'); A.lookupNumber(x); } }, String(x)));
+    light();
+    A.render(A.h('div', { class: 'screen qscreen tscreen pt' }, top('Look Up a Number', '#/', A.h('span', { class: 'pt-spacer', 'aria-hidden': 'true' })),
+      A.h('p', { class: 'pt-hint' }, 'Tap a number to read about it in general.'),
+      A.h('div', { class: 'nf-pad nl-pad' }, ...cells)));
+  }
   function numberFunView(arg) {
     if (arg === 'all') return allNumbersView();
     nfFromNumber = false;
@@ -1374,12 +1384,14 @@
         btn('#/price', '$', 'Price Tool', '', 'home.price'),
         btn('#/today', '☀', 'Today', e ? `${MON[now.m - 1]} ${now.d} · ${e.dv.text}` : '', 'home.today'),
         $me,
+        btn('#/lookupnumber', '#', 'Look Up a Number', 'any number 1 to 99', 'home.lookupnumber'),
         btn('#/archetype', '✦', 'Archetype Words', 'numbers to words', 'home.archetype'),
         ...(A.extraTools ? A.extraTools() : [])),
       $more, $rest);
   }
 
   const USAGE_LABELS = {
+    'screen.lookupnumber': 'Look Up a Number', 'home.lookupnumber': 'Home → Look Up a Number', 'lookupnumber.open': 'Look Up a Number: open a number',
     'screen.today': 'Today', 'screen.coming': 'Coming Days', 'screen.numberfun': 'Number Fun', 'screen.price': 'Price Tool', 'screen.relation': 'Relationship', 'screen.karmic': 'Karmic Connections', 'screen.mychart': 'My Chart (settings)',
     'home.today': 'Home → Today', 'home.coming': 'Home → Coming Days', 'home.numberfun': 'Home → Number Fun', 'home.price': 'Home → Price Tool', 'home.relation': 'Home → Relationship', 'home.karmic': 'Home → Karmic Connections', 'home.mychart': 'Home → My Chart',
     'today.psyche': 'Today: psyche charts on or off', 'today.full': 'Today: full screen day', 'today.ruler': 'Today: ruler of the day', 'today.company': 'Today: a company started this day', 'dayfull.move': 'Full screen day: previous or next day', 'coming.open_day': 'Coming Days: open a day', 'coming.size': 'Coming Days: chart size', 'coming.super_only': 'Coming Days: super dates only', 'numberfun.pick_open': 'Number Fun: Pick button', 'numberfun.pick': 'Number Fun: pick a number', 'numberfun.step': 'Number Fun: previous or next number', 'numberfun.grid': 'Number Fun: All Numbers button', 'numberfun.size': 'All Numbers: chart size', 'numberfun.jump': 'All Numbers: Jump To', 'numberfun.tap_cell': 'All Numbers: open a number', 'numberfun.open_from_sheet': 'Number Fun: open a number from its sheet', 'numberfun.tap_diamond': 'Number Fun: tap a diamond', 'numberfun.tap_other': 'Number Fun: open a number it sits in', 'numberfun.tab_diamond': 'Number Fun: Diamond tab', 'numberfun.tab_levels': 'Number Fun: Levels tab', 'numberfun.tab_meaning': 'Number Fun: Meaning tab', 'numberfun.tab_found': 'Number Fun: Found In tab', 'numberfun.level': 'Number Fun: Physical / Emotional / Spiritual',
@@ -1395,7 +1407,7 @@
 
   function install(app) {
     A = app;
-    Object.assign(A.routes, { today: todayView, coming: comingView, numberfun: numberFunView, price: priceView, relation: relationView, karmic: karmicView, mychart: myChartView, house: houseView, phone: phoneView, words: wordsView, finddate: findDateView, planrows: planRowsView, famous: famousView });
+    Object.assign(A.routes, { today: todayView, coming: comingView, numberfun: numberFunView, lookupnumber: lookupNumberView, price: priceView, relation: relationView, karmic: karmicView, mychart: myChartView, house: houseView, phone: phoneView, words: wordsView, finddate: findDateView, planrows: planRowsView, famous: famousView });
     return { homeButtons, USAGE_LABELS, dayFull, myChart: () => recall('mychart', null) };
   }
   root.Tools = { install, bigDiamondEl, planetScene };

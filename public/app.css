@@ -1417,7 +1417,7 @@ span.ns-pill { display: inline-flex; align-items: center; background: none; padd
 .nf-go { color: var(--muted); font-size: 20px; }
 .nf-picksheet .slabel:first-child, .nf-taptop .slabel:first-child { margin-top: 0; }
 .nf-pad { display: grid; grid-template-columns: repeat(10, minmax(0, 1fr)); gap: 4px; }
-.sheet .nf-pad button { width: auto; min-height: 38px; height: 38px; margin: 0; padding: 0; justify-content: center; border-radius: 9px; font-size: 15px; font-weight: 600; }
+.sheet .nf-pad button, .nl-pad button { width: auto; min-height: 38px; height: 38px; margin: 0; padding: 0; justify-content: center; border-radius: 9px; font-size: 15px; font-weight: 600; }
 .sheet .nf-pad button.on { background: var(--accent); color: var(--accent-text); font-weight: 800; }
 .sheet h3.nf-taptitle { margin: 12px 0 0; font-size: 21px; word-break: normal; }
 .nf-taptitle span { color: var(--other-ink); }
