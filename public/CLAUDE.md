@@ -31,8 +31,10 @@
 ## Designing a change you can see (owner 2026-11-26: "you just slopped it in there")
 1. Mockup FIRST: any change to how a screen looks or is laid out gets a picture (two or three options, drawn at
    390 px with the real data) and the owner picks before a line is built. Design on Fable, build on Opus.
-   Draw every mockup in GLASS ON COLOR, the look the owner uses (owner 2026-12-07: a Light mockup was "a theme I no
-   longer use"): sheet #261a5c, cards white at 15 %, white text, the tab that is on = white.
+   Draw every mockup in GLASS ON COLOR and BLUEPRINT NIGHT, the two looks the owner uses, never a white one (owner
+   2026-12-07: a Light mockup was "a theme I no longer use"; 2026-12-10, after a second white mockup: "I'm never in the
+   white app theme. Please remember this"). Link the app's own `public/app.css`, set `data-style` (glass / blueprint) +
+   `data-theme="dark"` on <html> and use its variables only: `.brain/mockups/combo-family.html` is the pattern.
 2. After building: screenshot the real screen at 390x844 in EVERY look (Glass, Blueprint, Light, Classic Dark,
    Classic Light), read the PNGs, compare with the picked mockup, fix what differs, then say done.
 3. Checklist for every screen: nothing squeezed beside buttons (text gets its own line); buttons in one row are the

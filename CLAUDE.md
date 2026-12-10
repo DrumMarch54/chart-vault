@@ -259,5 +259,6 @@ every skill twice), no Context7 MCP; this file stays under ~25k chars; a new fea
   a rule that stays ambiguous): STOP before building on a guess and give the
   owner a ready-to-paste question for NotebookLM, which has the whole course.
   The charts must follow the course exactly; a guess costs more than a question.
-- Big change: brainstorm and get the design approved first.
+- Big change: brainstorm and get the design approved first. A mockup is drawn in Glass on Color and Blueprint Night,
+  never white: read `public/CLAUDE.md` "Designing" BEFORE drawing one (owner 2026-12-10).
 - A durable lesson = one short rule here (or in the feature's `.brain/features/` file) + the full story in `.brain/HISTORY.md`.

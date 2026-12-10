@@ -5,72 +5,63 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Every Version of a Combination: Mockup</title>
 <!-- Owner 2026-12-10: on a center's number page, see everything the Main Combo Guide says about the pair AND its other
-     octaves (7 + 9, 16/7 + 9, 16/7 + 18/9). Open with ?v=a (by version) or ?v=b (by place, as the guide is written).
+     octaves (7 + 9, 16/7 + 9, 16/7 + 18/9). Open with ?v=entry|a|b and ?look=glass|blueprint.
      Real words: Main Combo Guide, "7 + 9 Combinations (and 16/7 + 9, 7 + 18/9, etc.)". -->
+<link rel="stylesheet" href="../../public/app.css">
 <style>
-:root {
-  --bg: #f3f4f8; --panel: #fff; --panel2: #e6e8f0; --text: #1d2130; --muted: #5f6475; --accent: #f0b64a;
-  --band: #1f2533; --ok: #1d7a43; --ok-bg: #e4f4ea; --pair: #6d45c4; --pair-bg: #f0ebfb; --line: #dfe2ec; --gen: #2563c9;
-}
-* { box-sizing: border-box; }
-body { margin: 0; background: var(--bg); color: var(--text); font: 16px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
-button { font: inherit; color: inherit; }
-.label { background: #11141c; color: #fff; padding: 10px 14px; font-weight: 800; font-size: 15px; }
-.label span { display: block; font-weight: 500; font-size: 13px; color: #b9bfd0; }
-.phone { max-width: 390px; margin: 0 auto; padding-bottom: 24px; }
-.head { display: flex; gap: 8px; padding: 10px 10px 8px; align-items: stretch; }
-.back { width: 46px; flex: none; border: 0; border-radius: 12px; background: var(--panel2); font-size: 22px; }
-.band { flex: 1; background: var(--band); color: #fff; border-radius: 14px; padding: 10px 12px; display: flex; gap: 10px; align-items: center; }
-.tile { background: var(--accent); color: #1b1f2a; font-weight: 800; font-size: 19px; border-radius: 9px; padding: 5px 9px; flex: none; }
-.band h1 { margin: 0; font-size: 18px; line-height: 1.2; }
-.band .sub { font-size: 12.5px; opacity: .85; margin-top: 2px; }
-.sec { padding: 0 12px; margin-top: 16px; }
-.slabel { font-size: 12px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; color: var(--pair); margin: 0 0 7px; }
-.says { font-size: 13.5px; color: var(--muted); margin: -3px 0 8px; }
-.card { background: var(--panel); border-radius: 14px; overflow: hidden; margin-top: 10px; }
-.card.mine { box-shadow: inset 0 0 0 2px var(--ok); }
-
-/* the entry row on the number's own page */
-.rowbtn { display: flex; width: 100%; align-items: center; gap: 12px; text-align: left; border: 0; border-top: 1px solid var(--line); background: var(--panel); padding: 12px 14px; min-height: 60px; }
-.rowbtn .t { flex: 1; } .rowbtn .t b { display: block; color: var(--pair); } .rowbtn .t span { font-size: 13px; color: var(--muted); }
-.rowbtn .go { font-size: 22px; color: var(--muted); }
-.pad { padding: 12px 14px; }
-.chips { display: flex; align-items: center; gap: 8px; }
-.chip { flex: 1; background: var(--pair-bg); border-radius: 10px; padding: 7px 10px; }
-.chip .n { font-weight: 800; font-size: 18px; color: var(--pair); } .chip .w { font-size: 12px; color: var(--muted); }
-.plus { font-weight: 800; color: var(--pair); }
-.cardh { font-size: 12px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); padding: 12px 14px 0; }
-
+/* Drawn with the app's OWN stylesheet and variables: ?look=glass (Glass on Color) or ?look=blueprint (Blueprint Night),
+   the two looks the owner uses (owner 2026-12-10). Every color below is an app variable. */
+html { --p-pair: #b79cff; --p-gen: #6fb3ff; }
+body { margin: 0; color: var(--text); font: 16px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+.cf-label { background: #000; color: #fff; padding: 10px 14px; font-weight: 800; font-size: 15px; }
+.cf-label span { display: block; font-weight: 500; font-size: 13px; opacity: .75; }
+.cf-phone { max-width: 390px; margin: 0 auto; padding: 8px 12px 24px; background: var(--bg); min-height: 100vh; }
+.cf-head { display: flex; gap: 8px; padding: 0 0 8px; align-items: stretch; }
+.cf-back { width: 48px; flex: none; border: 0; border-radius: 12px; background: var(--panel2); color: var(--text); font-size: 22px; }
+.cf-band { flex: 1; background: var(--band); color: var(--band-text); border-radius: 12px; padding: 8px 12px; display: flex; gap: 12px; align-items: center; }
+.cf-tile { background: var(--accent); color: var(--accent-text); font-weight: 800; font-size: 20px; border-radius: 10px; padding: 5px 9px; flex: none; }
+.cf-band h1 { margin: 0; font-size: 18px; line-height: 1.2; }
+.cf-band .sub { font-size: 13px; opacity: .85; }
+.cf-slab { font-size: 12px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: var(--p-pair); margin: 10px 0 4px; }
+.cf-says { font-size: 13.5px; color: var(--muted); margin: 0 0 8px; }
+.cf-card { background: var(--panel); border-radius: var(--radius); overflow: hidden; margin-top: 10px; }
+.cf-card.mine { box-shadow: inset 0 0 0 2px var(--ok-ink); }
+.cf-row { border-radius: 0; display: flex; width: 100%; align-items: center; gap: 12px; text-align: left; border: 0; border-top: 1px solid var(--line); background: none; color: var(--text); padding: 12px 14px; min-height: 60px; }
+.cf-row .t { flex: 1; } .cf-row .t b { display: block; font-size: 16px; color: var(--p-pair); } .cf-row .t span { font-size: 13px; color: var(--muted); }
+.cf-row .go { font-size: 22px; color: var(--muted); }
+.cf-pad { padding: 12px 14px; }
+.cf-chips { display: flex; align-items: center; gap: 8px; }
+.cf-chip { flex: 1; background: var(--panel2); border-radius: 10px; padding: 7px 10px; }
+.cf-chip .n { font-weight: 800; font-size: 18px; color: var(--p-pair); } .cf-chip .w { font-size: 12px; color: var(--muted); }
+.cf-plus { font-weight: 800; color: var(--p-pair); }
+.cf-cardh { font-size: 12px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: var(--p-pair); padding: 12px 14px 0; }
 /* A: the version picker */
-.vers { display: flex; gap: 6px; padding: 8px 12px; overflow-x: auto; position: sticky; top: 0; background: var(--bg); border-bottom: 1px solid var(--line); }
-.vers button { flex: none; min-height: 46px; border: 2px solid var(--pair); border-radius: 12px; background: var(--panel); color: var(--pair); font-weight: 800; font-size: 15px; padding: 0 13px; }
-.vers button[aria-pressed="true"] { background: var(--pair); color: #fff; }
-.vers button small { display: block; font-size: 10.5px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; opacity: .85; }
-.vhead { display: flex; align-items: center; gap: 10px; padding: 11px 14px; background: var(--pair); color: #fff; }
-.vhead.mine { background: var(--ok); }
-.vhead .n { font-weight: 800; font-size: 20px; flex: none; }
-.vhead .w { font-size: 13px; line-height: 1.3; opacity: .95; }
-.place { font-size: 12px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); padding: 12px 14px 0; display: flex; align-items: center; gap: 8px; }
-.tag { background: var(--ok); color: #fff; border-radius: 6px; font-size: 10.5px; padding: 2px 7px; letter-spacing: .05em; }
-.words { margin: 0; padding: 5px 14px 13px; font-size: 16px; }
-.words + .place { border-top: 1px solid var(--line); }
-.src { font-size: 12.5px; color: var(--muted); padding: 9px 14px; border-top: 1px solid var(--line); }
-.more { display: block; width: 100%; min-height: 48px; border: 0; border-top: 1px solid var(--line); background: var(--panel); color: var(--gen); font-weight: 700; }
-
+.cf-vers { display: flex; gap: 6px; padding: 4px 0 8px; overflow-x: auto; border-bottom: 1px solid var(--line); }
+.cf-vers button { flex: none; min-height: 48px; border: 0; border-radius: 12px; background: var(--panel); color: var(--text); font-weight: 800; font-size: 15px; padding: 0 13px; }
+.cf-vers button[aria-pressed="true"] { background: var(--accent); color: var(--accent-text); }
+.cf-vers button small { display: block; font-size: 10.5px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; opacity: .8; }
+.cf-vhead { display: flex; align-items: center; gap: 10px; padding: 11px 14px; background: var(--panel2); }
+.cf-vhead.mine { background: var(--ok-solid); color: var(--solid-text); }
+.cf-vhead .n { font-weight: 800; font-size: 20px; flex: none; color: var(--p-pair); }
+.cf-vhead.mine .n { color: inherit; }
+.cf-vhead .w { font-size: 13px; line-height: 1.3; opacity: .9; }
+.cf-place { font-size: 12px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); padding: 12px 14px 0; display: flex; align-items: center; gap: 8px; }
+.cf-tag { background: var(--ok-solid); color: var(--solid-text); border-radius: 6px; font-size: 10.5px; padding: 2px 7px; letter-spacing: .05em; }
+.cf-words { margin: 0; padding: 5px 14px 13px; font-size: 16px; }
+.cf-words + .cf-place { border-top: 1px solid var(--line); }
+.cf-more { border-radius: 0; display: block; width: 100%; min-height: 48px; border: 0; border-top: 1px solid var(--line); background: none; color: var(--blue); font-weight: 700; font-size: 16px; }
 /* B: by place, a badge per point */
-.phead { padding: 11px 14px; background: var(--band); color: #fff; font-weight: 800; font-size: 15.5px; display: flex; align-items: center; gap: 8px; }
-.pt { padding: 12px 14px; border-top: 1px solid var(--line); }
-.pt:first-of-type { border-top: 0; }
-.badge { display: inline-block; background: var(--pair-bg); color: var(--pair); font-weight: 800; font-size: 14.5px; border-radius: 8px; padding: 3px 9px; margin-bottom: 5px; }
-.badge.mine { background: var(--ok); color: #fff; }
-.badge small { font-weight: 700; font-size: 11px; margin-left: 6px; letter-spacing: .04em; text-transform: uppercase; }
-.pt p { margin: 0; }
-[hidden] { display: none !important; }
+.cf-phead { padding: 11px 14px; background: var(--panel2); font-weight: 800; font-size: 15.5px; display: flex; align-items: center; gap: 8px; }
+.cf-pt { padding: 12px 14px; border-top: 1px solid var(--line); }
+.cf-badge { display: inline-block; background: var(--panel2); color: var(--p-pair); font-weight: 800; font-size: 14.5px; border-radius: 8px; padding: 3px 9px; margin-bottom: 5px; }
+.cf-badge.mine { background: var(--ok-solid); color: var(--solid-text); }
+.cf-badge small { font-weight: 700; font-size: 11px; margin-left: 6px; letter-spacing: .04em; text-transform: uppercase; }
+.cf-pt p { margin: 0; }
 </style>
 </head>
 <body>
-<div class="label" id="label"></div>
-<div class="phone" id="phone"></div>
+<div class="cf-label" id="label"></div>
+<div class="cf-phone" id="phone"></div>
 <script>
 // Main Combo Guide, word for word
 const W = {
@@ -81,43 +72,44 @@ const W = {
   gen1: 'The "hustle" vibrations (16/7 and 18/9 together or just 18/9 alone) are often seen in successful people as they can take you far - but you also work hard for it.',
   gen2: '16/7 and 18/9 add a strong element of industriousness (ranging from hard work to workaholism...)... the road is often filled with resistance and discomfort.',
 };
-const v = new URLSearchParams(location.search).get('v') || 'a';
-const head = `<div class="head"><button class="back" type="button">‹</button><div class="band"><span class="tile">7 + 9</span>
-  <div><h1>Every Version of 7 + 9</h1><div class="sub">Main Combo Guide · Word for Word</div></div></div></div>`;
-const foot = `<div class="sec"><div class="card"><button class="more" type="button" style="border-top:0">Open the Document</button></div></div>`;
+const Q = new URLSearchParams(location.search), v = Q.get('v') || 'a', look = Q.get('look') || 'glass';
+document.documentElement.dataset.style = look; document.documentElement.dataset.theme = 'dark';
+const head = `<div class="cf-head"><button class="cf-back" type="button">‹</button><div class="cf-band"><span class="cf-tile">7 + 9</span>
+  <div><h1>Every Version of 7 + 9</h1><div class="sub">Combo Guide · Word for Word</div></div></div></div>`;
+const foot = `<div><div class="cf-card"><button class="cf-more" type="button" style="border-top:0">Open the Document</button></div></div>`;
 
-const entry = `<div class="sec"><p class="slabel">7 and 9 Together</p><p class="says">The two numbers in this center, read together</p>
-  <div class="card"><div class="pad"><div class="chips"><div class="chip"><div class="n">7</div><div class="w">Main Vibration</div></div><span class="plus">+</span>
-  <div class="chip"><div class="n">9</div><div class="w">Sub Vibration</div></div></div></div>
-  <div class="cardh">What the Course Says</div><p class="words">Good ability to <b>observe and think deeply</b>. Very <b>self-critical</b>, and critical of others.</p>
-  <button class="more" type="button">Course Words</button>
-  <button class="rowbtn" type="button"><span class="t"><b>Every Version of 7 + 9</b><span>16/7 + 9 · 16/7 + 18/9 · all the guide says</span></span><span class="go">›</span></button></div></div>`;
+const entry = `<div><p class="cf-slab">7 and 9 Together</p><p class="cf-says">The two numbers in this center, read together</p>
+  <div class="cf-card"><div class="cf-pad"><div class="cf-chips"><div class="cf-chip"><div class="n">7</div><div class="w">Main Vibration</div></div><span class="cf-plus">+</span>
+  <div class="cf-chip"><div class="n">9</div><div class="w">Sub Vibration</div></div></div></div>
+  <div class="cf-cardh">What the Course Says</div><p class="cf-words">Good ability to <b>observe and think deeply</b>. Very <b>self-critical</b>, and critical of others.</p>
+  <button class="cf-more" type="button">Course Words</button>
+  <button class="cf-row" type="button"><span class="t"><b>Every Version of 7 + 9</b><span>16/7 + 9 · 16/7 + 18/9 · all the guide says</span></span><span class="go">›</span></button></div></div>`;
 
 const A = `${head}
-  <div class="vers"><button aria-pressed="true" type="button">All<small>3 Versions</small></button><button aria-pressed="false" type="button">7 + 9<small>This Chart</small></button>
+  <div class="cf-vers"><button aria-pressed="true" type="button">All<small>3 Versions</small></button><button aria-pressed="false" type="button">7 + 9<small>This Chart</small></button>
     <button aria-pressed="false" type="button">16/7 + 9<small>Octave</small></button><button aria-pressed="false" type="button">16/7 + 18/9<small>Octave</small></button></div>
-  <div class="sec">
-  <div class="card mine"><div class="vhead mine"><span class="n">7 + 9</span><span class="w">This chart's own numbers</span></div>
-    <div class="place">In the Mind Center <span class="tag">This Spot</span></div><p class="words">${W.mind79}</p>
-    <div class="place">In the Emotion Center</div><p class="words">${W.emo79}</p></div>
-  <div class="card"><div class="vhead"><span class="n">16/7 + 9</span><span class="w">16/7 is another octave of 7</span></div>
-    <div class="place">In the Mind Center</div><p class="words">${W.mind169}</p>
-    <div class="place">In the Emotion Center</div><p class="words">${W.emo169}</p></div>
-  <div class="card"><div class="vhead"><span class="n">16/7 + 18/9</span><span class="w">Both numbers in another octave</span></div>
-    <div class="place">General · Hustle</div><p class="words">${W.gen1}</p><p class="words">${W.gen2}</p></div>
+  <div>
+  <div class="cf-card mine"><div class="cf-vhead mine"><span class="n">7 + 9</span><span class="w">This chart's own numbers</span></div>
+    <div class="cf-place">In the Mind Center <span class="cf-tag">This Spot</span></div><p class="cf-words">${W.mind79}</p>
+    <div class="cf-place">In the Emotion Center</div><p class="cf-words">${W.emo79}</p></div>
+  <div class="cf-card"><div class="cf-vhead"><span class="n">16/7 + 9</span><span class="w">16/7 is another octave of 7</span></div>
+    <div class="cf-place">In the Mind Center</div><p class="cf-words">${W.mind169}</p>
+    <div class="cf-place">In the Emotion Center</div><p class="cf-words">${W.emo169}</p></div>
+  <div class="cf-card"><div class="cf-vhead"><span class="n">16/7 + 18/9</span><span class="w">Both numbers in another octave</span></div>
+    <div class="cf-place">General · Hustle</div><p class="cf-words">${W.gen1}</p><p class="cf-words">${W.gen2}</p></div>
   </div>${foot}`;
 
-const pt = (n, mine, t) => `<div class="pt"><span class="badge ${mine ? 'mine' : ''}">${n}<small>${mine ? 'This Chart' : 'Octave'}</small></span><p>${t}</p></div>`;
+const pt = (n, mine, t) => `<div class="cf-pt"><span class="cf-badge ${mine ? 'mine' : ''}">${n}<small>${mine ? 'This Chart' : 'Octave'}</small></span><p>${t}</p></div>`;
 const B = `${head}
-  <div class="sec">
-  <div class="card mine"><div class="phead">In the Mind Center <span class="tag">This Spot</span></div>${pt('7 + 9', 1, W.mind79)}${pt('16/7 + 9', 0, W.mind169)}</div>
-  <div class="card"><div class="phead">In the Emotion Center</div>${pt('7 + 9', 1, W.emo79)}${pt('16/7 + 9', 0, W.emo169)}</div>
-  <div class="card"><div class="phead">General · Hustle</div>${pt('16/7 + 18/9', 0, W.gen1)}${pt('16/7 + 18/9', 0, W.gen2)}</div>
+  <div>
+  <div class="cf-card mine"><div class="cf-phead">In the Mind Center <span class="cf-tag">This Spot</span></div>${pt('7 + 9', 1, W.mind79)}${pt('16/7 + 9', 0, W.mind169)}</div>
+  <div class="cf-card"><div class="cf-phead">In the Emotion Center</div>${pt('7 + 9', 1, W.emo79)}${pt('16/7 + 9', 0, W.emo169)}</div>
+  <div class="cf-card"><div class="cf-phead">General · Hustle</div>${pt('16/7 + 18/9', 0, W.gen1)}${pt('16/7 + 18/9', 0, W.gen2)}</div>
   </div>${foot}`;
 
 const L = { entry: ['Where It Starts', 'A new row on the 7\'s own page, under what is there today'], a: ['Design A · By Version', 'Your chart\'s pair first, then each octave'], b: ['Design B · By Place', 'The guide\'s own order, a badge on each point'] };
-document.getElementById('label').innerHTML = `${L[v][0]}<span>${L[v][1]}</span>`;
-document.getElementById('phone').innerHTML = v === 'entry' ? entry : v === 'b' ? B : A;
+document.querySelector('.cf-label').innerHTML = `${L[v][0]} · ${look === 'glass' ? 'Glass on Color' : 'Blueprint Night'}<span>${L[v][1]}</span>`;
+document.querySelector('.cf-phone').innerHTML = v === 'entry' ? entry : v === 'b' ? B : A;
 </script>
 </body>
 </html>
