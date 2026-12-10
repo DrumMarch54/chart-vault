@@ -1280,3 +1280,12 @@ Added to the viewer with the same remembered choice, quick picks for the charts 
 moved into it ("I don't use it that often"). My Notes: "notes on a particular person's chart", but "being able to find it in
 the search feature nah". Look Up: "type in one person's name and then immediately ... another" (it locked while searching).
 Built without a mockup: the owner said "please implement the things I told you to"; checked by screenshots instead.
+
+## 2026-12-10 Show and Hide Parts wiped the shapes
+Owner's screenshot (Michael Jackson): names and life expressions floating on white, no shapes: "it just wipes out the shape of
+the charts we don't want that ... I also won't ever want to just toggle on the person's names ... we care about the numbers".
+Cause: "Colored Shapes" and "Names on the Line" were switches like any number. Fix: neither is a switch any more (a shown
+chart always keeps its shape; a name goes with its Line Value; an older saved choice for them is ignored), Names Only gone,
+Auras Only and Pillars Only added. With the name chart hidden the sub-charts (and, with the essence hidden too, the psyche
+charts) move together and what is left is drawn up to twice the size. Rings round a number sit in the number's own group
+and skip hidden numbers. Every pick was screenshotted on the dev app.

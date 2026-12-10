@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Picked Numbers Screen: Three Layouts (2026-12-10)</title>
+<!-- Mockup for the owner to pick from (public/CLAUDE.md "Designing"): the screen after Interpret 2 Together, drawn at
+     390 px in Glass on Color with the owner's real 12/3 + 8 Brainstorm reading. Nothing here is the app's code. -->
+<style>
+* { box-sizing: border-box; }
+body { margin: 0; padding: 24px; background: #0e0a24; font: 16px/1.5 Inter, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; color: #fff; display: flex; gap: 28px; align-items: flex-start; }
+.phone { width: 390px; flex: none; background:
+    radial-gradient(420px 300px at 0% 0%, rgba(255,120,90,.30), transparent 70%),
+    radial-gradient(420px 320px at 100% 10%, rgba(170,90,255,.30), transparent 70%), #261a5c;
+  padding: 0 14px 22px; }
+.tag { margin: 0 -14px 12px; padding: 9px 14px; background: #fff; color: #261a5c; font-weight: 800; font-size: 15px; letter-spacing: .02em; }
+.tag small { display: block; font-weight: 500; font-size: 13px; opacity: .8; }
+.top { display: flex; gap: 10px; align-items: center; padding: 4px 0 14px; }
+.back { width: 46px; height: 46px; border-radius: 13px; background: rgba(255,255,255,.15); display: grid; place-items: center; font-size: 22px; flex: none; }
+.who { flex: 1; min-width: 0; }
+.who b { display: block; font-size: 22px; line-height: 1.15; }
+.who span { font-size: 13px; color: rgba(255,255,255,.72); }
+.card { background: rgba(255,255,255,.15); border: 1px solid rgba(255,255,255,.14); border-radius: 18px; }
+.lab { font-size: 11.5px; font-weight: 700; letter-spacing: .09em; text-transform: uppercase; color: rgba(255,255,255,.62); }
+.muted { color: rgba(255,255,255,.7); }
+.n { color: #c9b8ff; font-weight: 600; font-size: .86em; white-space: nowrap; }
+h2 { margin: 0; font-size: 25px; line-height: 1.15; letter-spacing: -.01em; }
+.alt { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+.alt span { font-size: 13px; padding: 4px 10px; border-radius: 999px; background: rgba(255,255,255,.12); }
+ul.pts { list-style: none; margin: 0; padding: 0; }
+ul.pts li { position: relative; padding: 11px 0 11px 18px; border-top: 1px solid rgba(255,255,255,.12); }
+ul.pts li:first-child { border-top: 0; padding-top: 2px; }
+ul.pts li::before { content: ""; position: absolute; left: 0; top: 21px; width: 7px; height: 7px; border-radius: 50%; background: #b79bff; }
+ul.pts li:first-child::before { top: 12px; }
+.bw { border-radius: 12px; padding: 10px 12px 11px; border-left: 4px solid; }
+.bw .lab { display: block; margin-bottom: 3px; }
+.best { background: rgba(52,199,123,.16); border-color: #34c77b; } .best .lab { color: #7be3ad; }
+.worst { background: rgba(255,92,92,.16); border-color: #ff6b6b; } .worst .lab { color: #ffa3a3; }
+.row { display: flex; align-items: center; justify-content: space-between; gap: 10px; min-height: 54px; padding: 0 16px; font-weight: 600; }
+.row + .row { border-top: 1px solid rgba(255,255,255,.12); }
+.row i { font-style: normal; color: rgba(255,255,255,.6); }
+.row small { display: block; font-weight: 400; font-size: 13px; color: rgba(255,255,255,.68); }
+.foot { font-size: 12.5px; color: rgba(255,255,255,.62); line-height: 1.45; display: flex; justify-content: space-between; gap: 12px; align-items: flex-end; }
+.foot u { color: #fff; text-underline-offset: 3px; white-space: nowrap; }
+.pill { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 600; padding: 6px 12px; border-radius: 999px; background: rgba(255,255,255,.14); }
+.pill.on { background: #fff; color: #261a5c; }
+.badge { display: inline-block; font-size: 11.5px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; padding: 3px 9px; border-radius: 999px; border: 1px solid #c9b8ff; color: #e0d6ff; }
+.tabs { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 4px; padding: 4px; border-radius: 14px; background: rgba(255,255,255,.12); margin-bottom: 14px; }
+.tabs span { text-align: center; padding: 9px 0; border-radius: 10px; font-weight: 600; font-size: 15px; color: rgba(255,255,255,.8); }
+.tabs .on { background: #fff; color: #261a5c; }
+.btn { display: grid; place-items: center; min-height: 50px; border-radius: 14px; background: rgba(255,255,255,.15); font-weight: 600; }
+.gap { height: 14px; } .gap8 { height: 8px; }
+.pad { padding: 16px; }
+.two { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.two .bw { font-size: 14.5px; line-height: 1.4; }
+</style>
+</head>
+<body>
+
+<!-- ================= A ================= -->
+<div class="phone" id="A">
+  <div class="tag">A · One Clean Page<small>Everything in one scroll, the reading on top, three rows at the bottom</small></div>
+  <div class="top"><div class="back">‹</div><div class="who"><b>12/3 + 8</b><span>Mind Center · Mind Center Sub Vibration</span></div></div>
+
+  <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px">
+    <span class="pill on">Brainstorm · Short · Bullets</span><span class="pill">Medium · Paragraphs</span>
+  </div>
+
+  <div class="card pad">
+    <h2>Big Ideas, Cold Realism</h2>
+    <div class="alt"><span>Guarded Big Thinker</span><span>Ambition Behind a Wall</span></div>
+    <div class="gap"></div>
+    <div class="lab" style="margin-bottom:8px">The Reading</div>
+    <ul class="pts">
+      <li>At work, they keep reaching for bigger projects to grow their income <span class="n">12/3</span>, while a quiet dread of unfair deals or sudden loss keeps them guarding every dollar <span class="n">8</span>.</li>
+      <li>When they share a bold, unconventional idea <span class="n">12/3</span>, a flat, guarded tone slips in that makes them sound colder than they actually feel <span class="n">8</span>.</li>
+      <li>When making a decision, they look at the problem from a fresh angle <span class="n">12/3</span>, while an all-or-nothing streak treats even a small mistake like total ruin <span class="n">8</span>.</li>
+      <li class="muted" style="font-size:14px">… two more points</li>
+    </ul>
+    <div class="gap"></div>
+    <div class="bw best"><span class="lab">At Its Best</span>Sees an angle everyone else missed <span class="n">12/3</span> and builds it into something solid that pays off <span class="n">8</span>.</div>
+    <div class="gap8"></div>
+    <div class="bw worst"><span class="lab">At Its Worst</span>Spends their energy pushing a big idea nobody understands <span class="n">12/3</span> and turns bitter and rigid when results do not come <span class="n">8</span>.</div>
+    <div class="gap"></div>
+    <div class="lab" style="margin-bottom:4px">What Sets Them Apart</div>
+    <div>One side wants to grow, experiment, and look at things from fresh angles <span class="n">12/3</span>, while a quieter side wants fixed structure, hard proof, and tight control <span class="n">8</span>.</div>
+    <div class="gap"></div>
+    <div class="foot"><span>Brainstorm · Short · Bullet Points · High Thinking<br>Gemini 4 Neon · Dec 7 · 15¢</span><u>This Is Off</u></div>
+  </div>
+
+  <div class="gap"></div>
+  <div class="card">
+    <div class="row"><span>Write Another Version</span><i>›</i></div>
+    <div class="row"><span>What the Course Says<small>About 12/3 and 8, word for word</small></span><i>›</i></div>
+    <div class="row"><span>Ask About This Reading<small>About 2 to 3 cents a question</small></span><i>›</i></div>
+  </div>
+</div>
+
+<!-- ================= B ================= -->
+<div class="phone" id="B">
+  <div class="tag">B · Three Tabs<small>Reading, Course and Ask each get their own tab; nothing sits under the reading</small></div>
+  <div class="top"><div class="back">‹</div><div class="who"><b>12/3 + 8</b><span>Mind Center · Mind Center Sub Vibration</span></div></div>
+
+  <div class="tabs"><span class="on">Reading</span><span>Course</span><span>Ask</span></div>
+
+  <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px">
+    <span class="pill on">Version 1 of 2 ▾</span><span class="badge">Brainstorm</span>
+  </div>
+
+  <div class="card pad">
+    <h2>Big Ideas, Cold Realism</h2>
+    <div class="muted" style="margin-top:6px;font-size:14.5px">Guarded Big Thinker · Ambition Behind a Wall</div>
+    <div class="gap"></div>
+    <div class="two">
+      <div class="bw best"><span class="lab">At Its Best</span>Sees an angle everyone else missed and builds it into something solid that pays off.</div>
+      <div class="bw worst"><span class="lab">At Its Worst</span>Pushes a big idea nobody understands, then turns bitter and rigid.</div>
+    </div>
+    <div class="gap"></div>
+    <div class="lab" style="margin-bottom:8px">The Reading</div>
+    <ul class="pts">
+      <li>At work, they keep reaching for bigger projects to grow their income <span class="n">12/3</span>, while a quiet dread of unfair deals or sudden loss keeps them guarding every dollar <span class="n">8</span>.</li>
+      <li>When they share a bold, unconventional idea <span class="n">12/3</span>, a flat, guarded tone slips in that makes them sound colder than they actually feel <span class="n">8</span>.</li>
+      <li>When making a decision, they look at the problem from a fresh angle <span class="n">12/3</span>, while an all-or-nothing streak treats even a small mistake like total ruin <span class="n">8</span>.</li>
+      <li class="muted" style="font-size:14px">… two more points</li>
+    </ul>
+    <div class="gap"></div>
+    <div class="lab" style="margin-bottom:4px">What Sets Them Apart</div>
+    <div>One side wants to grow, experiment, and look at things from fresh angles <span class="n">12/3</span>, while a quieter side wants fixed structure, hard proof, and tight control <span class="n">8</span>.</div>
+    <div class="gap"></div>
+    <div class="foot"><span>Short · Bullet Points · High Thinking<br>Gemini 4 Neon · Dec 7 · 15¢</span><u>This Is Off</u></div>
+  </div>
+  <div class="gap"></div>
+  <div class="btn">Write Another Version</div>
+</div>
+
+<!-- ================= C ================= -->
+<div class="phone" id="C">
+  <div class="tag">C · Glance First<small>The short take on top; every longer part is a row you open</small></div>
+  <div class="top"><div class="back">‹</div><div class="who"><b>12/3 + 8</b><span>Mind Center · Mind Center Sub Vibration</span></div></div>
+
+  <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px">
+    <span class="pill on">Brainstorm · Short · Bullets</span><span class="pill">Medium · Paragraphs</span>
+  </div>
+
+  <div class="card pad">
+    <div class="lab" style="margin-bottom:6px">At a Glance</div>
+    <h2>Big Ideas, Cold Realism</h2>
+    <div class="alt"><span>Guarded Big Thinker</span><span>Ambition Behind a Wall</span></div>
+    <div class="gap"></div>
+    <div class="bw best"><span class="lab">At Its Best</span>Sees an angle everyone else missed <span class="n">12/3</span> and builds it into something solid that pays off <span class="n">8</span>.</div>
+    <div class="gap8"></div>
+    <div class="bw worst"><span class="lab">At Its Worst</span>Spends their energy pushing a big idea nobody understands <span class="n">12/3</span> and turns bitter and rigid when results do not come <span class="n">8</span>.</div>
+  </div>
+
+  <div class="gap"></div>
+  <div class="card">
+    <div class="row"><span>The Reading<small>5 points</small></span><i>▾</i></div>
+    <div class="row"><span>What Sets Them Apart</span><i>▾</i></div>
+    <div class="row"><span>What the Course Says<small>About 12/3 and 8, word for word</small></span><i>▾</i></div>
+    <div class="row"><span>Ask About This Reading<small>About 2 to 3 cents a question</small></span><i>▾</i></div>
+  </div>
+
+  <div class="gap"></div>
+  <div class="btn">Write Another Version</div>
+  <div class="gap"></div>
+  <div class="foot"><span>Brainstorm · Short · Bullet Points · High Thinking<br>Gemini 4 Neon · Dec 7 · 15¢</span><u>This Is Off</u></div>
+</div>
+
+</body>
+</html>

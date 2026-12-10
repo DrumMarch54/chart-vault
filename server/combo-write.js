@@ -149,7 +149,8 @@ export function setRequest(key) {
 // HOW a card is written this one time (owner 2026-12-07: "sometimes I'll just want it to make a short interpretation ...
 // or a medium or a large ... in bits or bullet points"): length, layout and a line of the owner's own. Medium +
 // paragraphs with no line = the card as it was always written (nothing is added to the request).
-export const LENGTHS = ['short', 'medium', 'long'];
+// Tiny (owner 2026-12-10: "short was actually still too long")
+export const LENGTHS = ['tiny', 'short', 'medium', 'long'];
 export const LAYOUTS = ['paragraphs', 'bullets', 'bits', 'dodont', 'balance', 'qa', 'day'];
 // The voice (owner 2026-12-07: "something more lofty"; no Literal: the course's own words are already on the screen above).
 export const VOICES = ['plain', 'lofty', 'blunt'];
@@ -169,13 +170,14 @@ const LAYOUT_RULE = {
   qa: (n) => `LAYOUT FOR THIS CARD: QUESTIONS AND ANSWERS, not paragraphs. Each item of "reading" is "Q: <a question a person with these numbers would ask> A: <the answer in one to three plain sentences>", numbers in brackets in the answer. ${n} items.`,
   day: (n) => `LAYOUT FOR THIS CARD: A DAY IN THEIR LIFE. THE READING is ${n} short paragraphs that follow this person through one ordinary day (morning, work, people, evening) and show where each number comes out, its number in brackets at each place. A story, not a list of traits.`,
 };
-const COUNT = { short: '4 or 5', medium: '6 to 8', long: '10 to 14' };
-const DAY_PARAS = { short: '2 or 3', medium: '4', long: '6 or 7' };
+const COUNT = { tiny: '3', short: '4 or 5', medium: '6 to 8', long: '10 to 14' };
+const DAY_PARAS = { tiny: '1', short: '2 or 3', medium: '4', long: '6 or 7' };
 const SHAPE = {
-  paragraphs: { short: 'THE READING is 2 short paragraphs, about 60 words in all: the one thing the person does because both are there, nothing else. best and worst: one short sentence each.',
+  paragraphs: { tiny: 'THE READING is ONE paragraph of exactly 2 sentences: the one thing the person does because both are there. best and worst: under 8 words each. share: one short sentence. phrases: three, 2 to 4 words each.',
+    short: 'THE READING is 2 short paragraphs, about 60 words in all: the one thing the person does because both are there, nothing else. best and worst: one short sentence each.',
     long: 'THE READING is 6 to 8 paragraphs: go deeper than usual. After the usual read, add how it shows at work, in love and close relationships, and under stress, one paragraph each. best and worst: two or three sentences each.' },
-  bullets: { short: '4 or 5', medium: '6 to 8', long: '10 to 14' },
-  bits: { short: '5 or 6', medium: '8 to 10', long: '12 to 16' },
+  bullets: { tiny: '3', short: '4 or 5', medium: '6 to 8', long: '10 to 14' },
+  bits: { tiny: '3 or 4', short: '5 or 6', medium: '8 to 10', long: '12 to 16' },
 };
 export function styleOf({ length = '', layout = '', note = '', voice = '', mode = '' } = {}) {
   return { mode: MODES.includes(mode) ? mode : 'course', voice: VOICES.includes(voice) ? voice : 'plain', length: LENGTHS.includes(length) ? length : 'medium', layout: LAYOUTS.includes(layout) ? layout : 'paragraphs', note: String(note || '').replace(/\s+/g, ' ').trim().slice(0, 300) };
@@ -190,7 +192,8 @@ export function styleLines(opts) {
   else if (layout === 'bits') out.push(`LAYOUT FOR THIS CARD: PITHY POINTS, not paragraphs. The same reading you would write, DISTILLED: each item of "reading" is 1 to 6 words, a word or a phrase, never a full sentence, no filler words, its number in brackets at the end. ${SHAPE.bits[length]} points, the most telling first; every point must say something a different point does not. The rule against bullets in THE READING does not apply to this card.`);
   else if (LAYOUT_RULE[layout]) out.push(`${LAYOUT_RULE[layout](layout === 'day' ? DAY_PARAS[length] : COUNT[length])} The rule against bullets in THE READING does not apply to this card.`);
   else if (SHAPE.paragraphs[length]) out.push(`LENGTH FOR THIS CARD: ${SHAPE.paragraphs[length]}`);
-  if (layout !== 'paragraphs' && length !== 'medium') out.push(`best and worst: ${length === 'short' ? 'one short sentence each' : 'two or three sentences each'}.`);
+  if (layout !== 'paragraphs' && length === 'tiny') out.push('LENGTH FOR THIS CARD: TINY. Every item of "reading" 8 words or fewer. best and worst: under 8 words each. share: one short sentence. phrases: three, 2 to 4 words each.');
+  else if (layout !== 'paragraphs' && length !== 'medium') out.push(`best and worst: ${length === 'short' ? 'one short sentence each' : 'two or three sentences each'}.`);
   if (note) out.push(`THE OWNER ADDS FOR THIS CARD (follow it where it does not break a rule above): ${note}`);
   return out.length ? ['', ...out].join('\n') : '';
 }
