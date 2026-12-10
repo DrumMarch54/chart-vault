@@ -1,3 +1,4 @@
+import { pairRulesFor } from './pair-rules.js';
 import express from 'express';
 import path from 'node:path';
 import fs from 'node:fs';
@@ -598,6 +599,13 @@ export function createApp(db, { log = console.log } = {}) {
   app.get('/api/ai/spend', (req, res) => res.json({ ...spendState(), warning: pendingWarning() }));
   app.post('/api/ai/warning-seen', express.json({ limit: '1kb' }), (req, res) => { markWarningSeen(req.body && req.body.level); res.json({ ok: true }); });
   // Rule-based facts about one chart: free, instant, no AI.
+  // Hard pairs, sets, illness, addiction and good signs (server/pair-rules.js, the owner's approved list 2026-12-10)
+  app.get('/api/images/:id/pairs', (req, res) => {
+    const img = getImage(db, Number(req.params.id));
+    if (!img) return res.status(404).json({ error: 'No such chart.' });
+    const rows = db.prepare('SELECT chart, position, n, sum, ds FROM chart_values WHERE image_id = ?').all(img.id);
+    res.json({ missing: !rows.length, pairs: rows.length ? pairRulesFor(rows) : [] });
+  });
   app.get('/api/images/:id/facts', (req, res) => {
     const img = getImage(db, Number(req.params.id));
     if (!img) return res.status(404).json({ error: 'No such chart.' });

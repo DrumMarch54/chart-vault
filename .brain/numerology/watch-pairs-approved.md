@@ -1,6 +1,6 @@
 # Hard pairs, sets, illness, addiction and good signs: the list the owner approved (2026-12-10, "Build it all")
 
-From the Main Combo Guide. To be built: Watch Out rows on the chart sheet (Insights) for the hard ones, a "Good Signs" list for the good
+From the Main Combo Guide. BUILT 2026-12-10 (server/pair-rules.js): Watch Out rows on the chart sheet (Insights) for the hard ones, a "Good Signs" list for the good
 ones. Only when the numbers are close together or tied by the chart's math (`diamondsOf` / the neighbors list); one row per pair, worst
 first, the teacher's line in quotes, a tap opens the combination card. Illness lines are IN (owner: "the illness thing should definitely
 be in there"), worded as the teacher's themes, never a fact about the person. Today Watch Out knows one pair only: 4 with 8 (facts.js).

@@ -51,3 +51,11 @@
     list; the screen reads it from `GET /api/asks`. The Ask button always shows the price of the pick. Deep and Deepest
     may search longer and answer in full. The row keeps its `level` (migration 14). Prices are an estimate from the
     measured Quick question; the real cost shows on each answer.
+
+- HARD PAIRS AND GOOD SIGNS (owner 2026-12-10, "Build it all"): `server/pair-rules.js` holds the approved list
+  (`.brain/numerology/watch-pairs-approved.md`, from the Main Combo Guide): hard pairs, three or more together, illness,
+  addiction, good signs. `GET /api/images/:id/pairs`. A line counts only when its numbers are linked: neighbors.js's pairs,
+  names side by side, or an essence aura with its two parents ("in proximity or relationship"). A plain digit is its family
+  up to 45; a compound is itself; the more exact line wins over a looser one of the same kind or the other side.
+  Insights: Good Signs under Key Combinations; Hard Pairs / Three or More / Illness / Addiction under Watch Out, one row per
+  line, "In N places" opens the places, a tap opens the combination card. Illness lines are IN, worded as themes.
