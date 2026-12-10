@@ -250,7 +250,13 @@ html[data-style="glass"] .pyr .n-blue, html[data-style="blueprint"] .pyr .n-blue
 /* Show sheet: hide whole charts or kinds of numbers on the quick chart */
 .nscope.hide-c-ess [data-chart=ess], .nscope.hide-c-psy [data-chart=psy], .nscope.hide-c-main [data-chart=main], .nscope.hide-c-vow [data-chart=vow], .nscope.hide-c-con [data-chart=con] { display: none; }
 .nscope.hide-c-ess.hide-c-main [data-chart=day] { display: none; }
-.nscope.hide-k-day .k-day, .nscope.hide-k-aura .k-aura, .nscope.hide-k-center .k-center, .nscope.hide-k-name .k-name, .nscope.hide-k-line .k-line, .nscope.hide-k-spine .k-spine, .nscope.hide-k-le .k-le, .nscope.hide-k-pillar .k-pillar, .nscope.hide-k-letters .k-letters, .nscope.hide-k-shape [data-kind=shape] { display: none; }
+/* With the name chart hidden, the two sub-charts beside it move together (and the psyche charts too once the essence
+   chart between them is hidden as well), so what is left is drawn bigger (applyShow closes the sides in on it). */
+.nscope.hide-c-main [data-chart=con] { transform: translateX(110px); }
+.nscope.hide-c-main [data-chart=vow] { transform: translateX(-110px); }
+.nscope.hide-c-main.hide-c-ess [data-chart=psy][data-side=l] { transform: translateX(90px); }
+.nscope.hide-c-main.hide-c-ess [data-chart=psy][data-side=r] { transform: translateX(-90px); }
+.nscope.hide-k-day .k-day, .nscope.hide-k-aura .k-aura, .nscope.hide-k-center .k-center, .nscope.hide-k-line .k-name, .nscope.hide-k-line .k-line, .nscope.hide-k-spine .k-spine, .nscope.hide-k-le .k-le, .nscope.hide-k-pillar .k-pillar, .nscope.hide-k-letters .k-letters { display: none; }
 .showsheet { max-height: 70vh; overflow: auto; }
 .showsheet .chips button { width: auto; min-height: 40px; margin: 0; font-size: 15px; padding: 0 12px; }
 .showsheet .chip.off { background: var(--panel2); color: var(--muted); }

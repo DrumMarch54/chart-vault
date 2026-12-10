@@ -1926,8 +1926,11 @@
   const kindOfSlot = (slot) => { const k = slot.replace(/^(c|v|po|pi)\./, ''); return /^(ul|ur|ll|lr)$/.test(k) ? 'aura' : /^(heart|solar)/.test(k) ? 'center' : /^(first|middle|last)$/.test(k) ? 'line' : k === 'big' ? 'le' : k; };
   // Show sheet: which charts and which parts are drawn. This phone remembers the choice.
   const SHOW_CHARTS = [['ess', 'Essence Chart'], ['psy', 'Psyche Charts'], ['main', 'Name Chart'], ['vow', 'Vocation Chart'], ['con', 'Personality Chart']];
-  const SHOW_KINDS = [['day', 'Day Numbers'], ['aura', 'Auras in the Corners'], ['center', 'Centers'], ['name', 'Names on the Line'], ['line', 'Line Values'], ['spine', 'Spine'], ['le', 'Life Expressions'], ['pillar', 'Pillars'], ['letters', 'Letter Count'], ['shape', 'Colored Shapes']];
-  const SHOW_PRESETS = [['All Numbers', null], ['Centers Only', 'center'], ['Names Only', 'name'], ['Life Expressions Only', 'le']];
+  // The colored shapes are never a switch (owner 2026-12-10: "it just wipes out the shape of the charts we don't want
+  // that"): a shown chart always keeps its shape. The names are not one either ("we don't care about the actual names
+  // we care about the numbers"): a name on the line goes with its Line Value. An older saved choice for either is ignored.
+  const SHOW_KINDS = [['day', 'Day Numbers'], ['aura', 'Auras in the Corners'], ['center', 'Centers'], ['line', 'Line Values'], ['spine', 'Spine'], ['le', 'Life Expressions'], ['pillar', 'Pillars'], ['letters', 'Letter Count']];
+  const SHOW_PRESETS = [['All Numbers', null], ['Centers Only', 'center'], ['Auras Only', 'aura'], ['Life Expressions Only', 'le'], ['Pillars Only', 'pillar']];
   // Quick picks for the charts (owner 2026-12-10: "everything except the essence and name chart", "everything off
   // except the subcharts"). The sub-charts are the course's Subnumeroscopes: the vocation and personality charts.
   const CHART_PRESETS = [['All Charts', null], ['Essence + Name Chart', ['ess', 'main']], ['Name Chart Only', ['main']], ['Sub-Charts Only', ['vow', 'con']], ['Psyche Charts Only', ['psy']]];
@@ -1941,7 +1944,12 @@
     if (!svg.isConnected) return;
     const b = svg.getBBox(); if (!b.height) return;
     const y0 = Math.max(20, Math.floor(b.y - 20)), y1 = Math.min(1290, Math.ceil(b.y + b.height + 20));
-    svg.setAttribute('viewBox', `${371 - 425} ${y0} 850 ${y1 - y0}`);
+    // With charts hidden, what is left is also drawn bigger: the sides close in on it (never more than twice the
+    // size, so one small chart alone does not fill the whole screen).
+    const anyChartOff = SHOW_CHARTS.some(([k]) => !shown(show, 'charts', k));
+    const w = anyChartOff ? Math.min(850, Math.max(425, Math.ceil(b.width + 60))) : 850;
+    const x0 = Math.min(371 + 425 - w, Math.max(371 - 425, Math.round(b.x + b.width / 2 - w / 2)));
+    svg.setAttribute('viewBox', `${x0} ${y0} ${w} ${y1 - y0}`);
   };
   // The sheet itself: tap a chip to show or hide that chart or part; the chart behind updates at once.
   function showSheet(show, onChange) {
@@ -1957,7 +1965,7 @@
       const c = onCharts(), k = onKinds();
       fill($chartPicks, ...CHART_PRESETS.map(([label, only]) => chip(label, same(c, only || SHOW_CHARTS.map(([x]) => x)), () => { show.charts = {}; if (only) for (const [x] of SHOW_CHARTS) show.charts[x] = only.includes(x); change(); }, 'preset')));
       fill($charts, ...SHOW_CHARTS.map(([key, label]) => chip(label, shown(show, 'charts', key), () => { show.charts[key] = !shown(show, 'charts', key); change(); }, 'one')));
-      fill($kindPicks, ...SHOW_PRESETS.map(([label, only]) => chip(label, same(k, only ? [only, 'shape'] : SHOW_KINDS.map(([x]) => x)), () => { show.kinds = {}; if (only) for (const [x] of SHOW_KINDS) show.kinds[x] = (x === only || x === 'shape'); change(); }, 'preset')));
+      fill($kindPicks, ...SHOW_PRESETS.map(([label, only]) => chip(label, same(k, only ? [only] : SHOW_KINDS.map(([x]) => x)), () => { show.kinds = {}; if (only) for (const [x] of SHOW_KINDS) show.kinds[x] = x === only; change(); }, 'preset')));
       fill($kinds, ...SHOW_KINDS.map(([key, label]) => chip(label, shown(show, 'kinds', key), () => { show.kinds[key] = !shown(show, 'kinds', key); change(); }, 'one')));
     };
     const change = () => { saveShow(show); onChange(); draw(); };
@@ -1994,7 +2002,9 @@
       sv('polygon', { points: `${371 - H.hw},${H.ul} ${371 - H.hw},${H.ll} 371,${H.bottom}`, fill: '#ced0e5' }), sv('polygon', { points: `${371 + H.hw},${H.ul} ${371 + H.hw},${H.ll} 371,${H.bottom}`, fill: '#ced0e5' }),
       sv('polygon', { points: `${371 - H.hw},${H.ul} ${371 + H.hw},${H.ul} 371,${H.bottom}`, fill: '#afafd5' }),
       sv('circle', { cx: 371, cy: H.circle[0], r: H.circle[1], fill: '#efeff7' }), sv('circle', { cx: 371, cy: H.small[0], r: H.small[1], fill: '#d6d7eb' })));
-    svg.append(grp('psy', 'shape', ...[[P.cxL, '#dde6ef'], [P.cxR, '#c3d5e1']].map(([cx, fill]) => rhombusShape(cx, P.cy, P.hw, P.hh, fill, { line: P.line, up: P.up, down: P.down, r: P.r, tri: P.tri }))));
+    // The two psyche charts are a group each (data-side): with the big charts hidden they move together (app.css).
+    const side = (g, s) => { g.setAttribute('data-side', s); return g; };
+    svg.append(...[[P.cxL, '#dde6ef', 'l'], [P.cxR, '#c3d5e1', 'r']].map(([cx, fill, s]) => side(grp('psy', 'shape', rhombusShape(cx, P.cy, P.hw, P.hh, fill, { line: P.line, up: P.up, down: P.down, r: P.r, tri: P.tri })), s)));
     svg.append(grp('main', 'shape', rhombusShape(M.cx, M.lineY, M.hw, M.hh, '#eec186', { line: M.line, up: M.circleUp, down: M.circleDown, r: M.r, tri: M.tri, big: M.big, faded: '#f5efe3' }),
       sv('circle', { cx: M.letter[0], cy: M.letter[1], r: M.letter[2], fill: '#fff', stroke: '#a9c3e4', 'stroke-width': 2.5, class: 'k-letters' })));
     svg.append(grp('con', 'shape', rhombusShape(S.left.cx, S.cy, S.hw, S.hh, '#faddd7', { line: S.line, up: S.up, down: S.down, r: S.r, tri: S.tri, big: [S.left.bigX, S.bigY, S.bigR], faded: '#fef0ed' })));
@@ -2065,7 +2075,7 @@
     svg.append(grp('con', null, ...numbers('c.', data.consonants, { ...S.text, ...S.left }, S.left.cx, day)), grp('vow', null, ...numbers('v.', data.vowels, { ...S.text, ...S.right }, S.right.cx, day)));
     // Psyche Charts: outer psyche in the left blue diamond, inner in the right (confirmed on vault screenshots).
     const bare = (c) => ({ ...c, big: null, middle: [], heartExtra: [], solarExtra: [], heartSubDiamond: [], solarSubDiamond: [], first: c.first && { text: '', value: c.first.value }, last: c.last && { text: '', value: c.last.value } });
-    svg.append(grp('psy', null, ...numbers('po.', bare(data.psyche.outer), { ...P.text, sideDx: P.sideDxL }, P.cxL, day), ...numbers('pi.', bare(data.psyche.inner), { ...P.text, sideDx: P.sideDxR }, P.cxR, day)));
+    svg.append(side(grp('psy', null, ...numbers('po.', bare(data.psyche.outer), { ...P.text, sideDx: P.sideDxL }, P.cxL, day)), 'l'), side(grp('psy', null, ...numbers('pi.', bare(data.psyche.inner), { ...P.text, sideDx: P.sideDxR }, P.cxR, day)), 'r'));
     // Essence numbers: top aura inside the top of the shape, month and year outside the upper corners,
     // little and big life path in the circle, outer and inner auras beside it. The small circle stays empty.
     const e = data.essence, T = H.text;
@@ -2087,8 +2097,10 @@
   function highlightNumber(svg, num) {
     clearPick(svg);
     if (!svg || svg.tagName !== 'svg') return 0;
-    const texts = [...svg.querySelectorAll('text[data-pos]')].filter((t) => t.getAttribute('data-num') === num);
-    for (const t of texts) { const b = t.getBBox(), pad = Math.max(6, b.height * 0.28); svg.append(sv('rect', { x: b.x - pad, y: b.y - pad * 0.6, width: b.width + pad * 2, height: b.height + pad * 1.2, rx: (b.height + pad * 1.2) / 2, class: 'n-hl' })); }
+    // Only numbers that are drawn (Show and Hide Parts may have hidden some); the ring sits in the number's own group,
+    // so it moves and hides with its chart.
+    const texts = [...svg.querySelectorAll('text[data-pos]')].filter((t) => t.getAttribute('data-num') === num && t.getBBox().width > 0);
+    for (const t of texts) { const b = t.getBBox(), pad = Math.max(6, b.height * 0.28); t.parentNode.append(sv('rect', { x: b.x - pad, y: b.y - pad * 0.6, width: b.width + pad * 2, height: b.height + pad * 1.2, rx: (b.height + pad * 1.2) / 2, class: 'n-hl' })); }
     return texts.length;
   }
   function pickNumber(el, open) {
@@ -2098,7 +2110,7 @@
     clearPick(svg);
     const t = [...svg.querySelectorAll('text[data-pos]')].find((x) => pickKey(x) === key) || el;
     const b = t.getBBox(), pad = Math.max(6, b.height * 0.28);
-    svg.append(sv('rect', { x: b.x - pad, y: b.y - pad * 0.6, width: b.width + pad * 2, height: b.height + pad * 1.2, rx: (b.height + pad * 1.2) / 2, class: 'n-sel' }));
+    t.parentNode.append(sv('rect', { x: b.x - pad, y: b.y - pad * 0.6, width: b.width + pad * 2, height: b.height + pad * 1.2, rx: (b.height + pad * 1.2) / 2, class: 'n-sel' }));
     svg.dataset.sel = key;
   }
   // Where a position search matched (owner 2026-12-02), ringed big enough to catch the eye on a small thumbnail while

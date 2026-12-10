@@ -93,7 +93,7 @@ Who they are: `.brain/USER.md`. Why a rule exists: grep `.brain/HISTORY.md`.
   one edit form: name under the picture + typed name + date). Design rules: `public/CLAUDE.md` "Designing".
 - Chart viewer ⋮ (owner 2026-12-10): groups This Chart (Show and Hide Parts, Screenshot, Share) / Open / Compare (moved off
   the top bar) / Delete. Show and Hide Parts = the Quick Chart's sheet and saved choice (`quickShow`), with a "Some parts
-  hidden" bar + Show All. My Notes (Overview, under the charts): one note per person (`server/notes.js`), never searchable.
+  hidden" bar + Show All; shapes and names are never switches (a shown chart keeps its shape). My Notes (Overview, under the charts): one note per person (`server/notes.js`), never searchable.
 - Never lose or mix up a chart or a tag. Filename = identity. Tags are kept
   exactly as written, never renamed or "fixed". How a tag READS is separate:
   `server/tagnames.js` splits run-together names ("alexjones" → "Alex Jones");
