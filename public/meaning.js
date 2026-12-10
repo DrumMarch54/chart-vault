@@ -339,6 +339,17 @@
       pick(ok, $ok);
       return [h('div', { class: 'ns-seg', role: 'group' }, $ok, $err), h('div', { class: 'ns-card ns-bal' }, $g)];
     };
+    // the number anywhere: its name and opening lines, In Balance / Out of Balance one at a time, the rest as cards
+    const general = (g, text) => {
+      if (!g) return [slab(`${text} in General`, 'gen'), h('div', { class: 'ns-empty' }, `Your guide has no entry for ${text} yet.`)];
+      const groups = [...(g.groups || []), ...(g.notes || []).map((x) => ({ title: x.title ? `Your Notes on ${x.title}` : 'Your Number Notes', points: x.points }))];
+      const ok = groups.find((x) => kindOf(x.title) === 'ok'), err = groups.find((x) => kindOf(x.title) === 'err');
+      return [slab(`${text} in General`, 'gen'),
+        card2(h('div', { class: 'ns-gname' }, h('b', {}, g.name || text), g.alt ? h('small', {}, g.alt) : null), g.intro ? h('div', { class: 'mblk mguide-i ns-gintro' }, ...boldParts(g.intro)) : null),
+        ...(ok && err ? balance(ok, err) : [ok, err].filter(Boolean).map((x) => card2(group(x)))),
+        ...groups.filter((x) => x !== ok && x !== err).map((x) => card2(group(x))),
+        h('div', { class: 'muted small' }, `From ${[g.book ? `your ${g.book}` : null, g.notes ? 'your Number Notes' : null].filter(Boolean).join(' and ')}`)];
+    };
     // The words of one spot: the short points (plain first, then In Balance / Out of Balance, then titled groups), the
     // full course words behind "Course Words", and the charts with the same number there.
     const words = (x, { onShow } = {}) => {
@@ -376,6 +387,12 @@
       overlay($s, close); document.body.append($s);
       return close;
     }
+    // Look Up a Number (home tool, owner 2026-12-10): the number in general on a screen of its own, the same words as
+    // "N in General" on the number screen, with no chart behind it (GET /api/number-guide).
+    function lookup(num) {
+      api(`/api/number-guide?n=${num}`).then((g) => subScreen(g.text, `${g.text} in General`, g.name || '', ...general(g.guide, g.text)))
+        .catch((err) => subScreen(String(num), 'Look Up a Number', '', h('p', { class: 'err' }, err.message)));
+    }
     function open({ chart, position, sum, pair, rel, n, at, inputs }) {
       if (document.querySelector('.mpop')) return; // one at a time
       const $band = h('div', { class: 'ns-band' }, h('span', { class: 'ns-num' }, String(sum)), h('div', { class: 'ns-t' }, h('h1', { class: 'mtitle' }, '…')));
@@ -412,17 +429,6 @@
           slab(`${x.text} in the ${spotName(x)}${verdictText(x)}`, 'spot'), srcBox(x, short(x)),
           ...(statusOf(x) === 'none' ? [x.count ? h('div', { class: 'ns-pills' }, h('button', { type: 'button', class: 'ns-pill', onclick: showCharts(x, closeSub) }, `${x.count} Chart${x.count === 1 ? '' : 's'} With ${x.text} Here ›`)) : null]
             : words(x, { onShow: () => showCharts(x, closeSub)() }))];
-        // the number anywhere: its name and opening lines, In Balance / Out of Balance one at a time, the rest as cards
-        const general = (g, text) => {
-          if (!g) return [slab(`${text} in General`, 'gen'), h('div', { class: 'ns-empty' }, `Your guide has no entry for ${text} yet.`)];
-          const groups = [...(g.groups || []), ...(g.notes || []).map((x) => ({ title: x.title ? `Your Notes on ${x.title}` : 'Your Number Notes', points: x.points }))];
-          const ok = groups.find((x) => kindOf(x.title) === 'ok'), err = groups.find((x) => kindOf(x.title) === 'err');
-          return [slab(`${text} in General`, 'gen'),
-            card2(h('div', { class: 'ns-gname' }, h('b', {}, g.name || text), g.alt ? h('small', {}, g.alt) : null), g.intro ? h('div', { class: 'mblk mguide-i ns-gintro' }, ...boldParts(g.intro)) : null),
-            ...(ok && err ? balance(ok, err) : [ok, err].filter(Boolean).map((x) => card2(group(x)))),
-            ...groups.filter((x) => x !== ok && x !== err).map((x) => card2(group(x))),
-            h('div', { class: 'muted small' }, `From ${[g.book ? `your ${g.book}` : null, g.notes ? 'your Number Notes' : null].filter(Boolean).join(' and ')}`)];
-        };
         const item = (numText, title, sub, onclick) => h('button', { type: 'button', class: 'ns-item', onclick },
           h('span', { class: 'ns-n' }, numText), h('div', { class: 'ns-it' }, h('b', {}, title), sub ? h('small', {}, sub) : null), h('span', { class: 'ns-chev', 'aria-hidden': 'true' }, '›'));
         const openGeneral = () => { count('meaning.number_guide'); subScreen(m.text, `${m.text} in General`, `${short(m)} · ${chartName(m)}`, ...general(m.guide, m.text)); };
@@ -572,7 +578,7 @@
       try { inputs = svg && svg.getAttribute('data-inputs') ? JSON.parse(svg.getAttribute('data-inputs')) : null; } catch { inputs = null; }
       return { chart, position, sum: Number(el.getAttribute('data-num')), pair, rel, n: Number(el.getAttribute('data-n')) || 0, at: el.getAttribute('data-at') || null, inputs };
     };
-    return { open, fromEl, openDoc, comboCard, howMade, pillOf, subScreen, askPanel, wordsBody, cardWrite: Object.assign(cardWrite, { waitWords }) };
+    return { open, lookup, fromEl, openDoc, comboCard, howMade, pillOf, subScreen, askPanel, wordsBody, cardWrite: Object.assign(cardWrite, { waitWords }) };
   }
   root.Meaning = { install };
 })(window);
