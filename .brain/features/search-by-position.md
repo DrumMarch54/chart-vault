@@ -57,6 +57,8 @@
 - Whole Name Pyramid (owner 2026-10-17): every name run together with no spaces as one word, pyramid only
   (`openWord(..., { wholeName: true })`); "Pyramid" beside the name in the viewer's sheet, in the viewer's ⋮ menu
   and in the Quick Chart's ⋮ menu.
+- Clear (owner 2026-12-14, picked over a swipe on the boxes): a × beside the ⋮, shown only when something is typed;
+  one tap empties day, month, year and name (and the person link); "Cleared · Undo" for 5 s puts them back.
 - The Quick Chart keeps what was typed on the device (`quickDraft`) and brings it back on the next visit;
   "My Chart" overwrites it.
 - Open in Quick Chart (owner 2026-11-25): chart sheet "Quick Chart" button and viewer ⋮ hand the chart's name and date

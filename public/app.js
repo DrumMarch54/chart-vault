@@ -22,9 +22,11 @@
   const fmtDate = (iso) => (iso ? new Date(iso.endsWith('Z') || iso.includes('+') ? iso : iso + 'Z').toLocaleString() : '—');
   const niceDate = (iso) => (iso ? iso.slice(0, 10) : '');
   let toastTimer;
-  const toast = (msg, isErr = false) => {
+  // A toast may carry one button (Undo after Clear in the Quick Chart, owner 2026-12-14): it stays 5 s and a tap runs it once.
+  const toast = (msg, isErr = false, action = null) => {
     $toast.textContent = msg; $toast.className = isErr ? 'err' : '';
-    clearTimeout(toastTimer); toastTimer = setTimeout(() => $toast.classList.add('hidden'), isErr ? 6000 : 3000);
+    if (action) $toast.append(' ', h('button', { type: 'button', class: 'toast-act', onclick: () => { $toast.classList.add('hidden'); action.run(); } }, action.label));
+    clearTimeout(toastTimer); toastTimer = setTimeout(() => $toast.classList.add('hidden'), isErr ? 6000 : action ? 5000 : 3000);
   };
 
   async function api(path, opts = {}) {
@@ -52,7 +54,7 @@
     'screen.home': 'Home Screen', 'screen.chart': 'Chart Viewer', 'screen.settings': 'Settings', 'settings.search': 'Settings: search', 'settings.look': 'Settings: change the look', 'screen.quick': 'Quick Chart',
     'screen.tags': 'All Tags', 'screen.upload': 'Upload Screenshots', 'screen.import': 'Import Tags', 'screen.status': 'Status and backup',
     'viewer.add_tag': 'Add a tag to a chart', 'quick.save': 'Save a quick chart', 'quick.full_screen': 'Quick Chart full screen',
-    'quick.year_rows': 'Year Rows and Day Vibrations', 'rows.on_date': 'Year Rows: pick a date', 'rows.life_event': 'Year Rows: a life event tapped', 'rows.day_charts': 'Year Rows: charts of a date opened', 'rows.day_open': 'Year Rows: Day Vibrations opened', 'rows.meaning': 'Year Rows: tap a number for its meaning', 'quick.show_parts': 'Show and Hide Parts', 'quick.augment': 'Augmentation On or Off', 'status.backup': 'Back up now', 'status.logout': 'Log out',
+    'quick.year_rows': 'Year Rows and Day Vibrations', 'rows.on_date': 'Year Rows: pick a date', 'rows.life_event': 'Year Rows: a life event tapped', 'rows.day_charts': 'Year Rows: charts of a date opened', 'rows.day_open': 'Year Rows: Day Vibrations opened', 'rows.meaning': 'Year Rows: tap a number for its meaning', 'quick.show_parts': 'Show and Hide Parts', 'quick.augment': 'Augmentation On or Off', 'quick.clear': 'Quick Chart: Clear', 'quick.clear_undo': 'Quick Chart: Undo a Clear', 'status.backup': 'Back up now', 'status.logout': 'Log out',
     'screen.position': 'Search by Position', 'home.quick': 'Home → Quick Chart', 'home.recent_all': 'Home → Recently Opened: Show All', 'app.back_to_start': 'Back to the home screen after a while away', 'home.position': 'Home → Search by Position', 'viewer.fix_inputs': 'Fix a chart\'s name or date', 'status.recompute': 'Recompute chart numbers',
     'viewer.show_screenshot': 'See the original screenshot', 'viewer.show_drawn': 'Back to the drawn chart', 'viewer.name_tap': 'Tap a name on a chart', 'viewer.year_rows': 'Year Rows from a chart',
     'position.add_more': 'Tap + Another number', 'reading.show_number': 'Most Often → ring a number on the chart', 'viewer.whole_pyramid': 'Whole Name Pyramid from a chart', 'viewer.share': 'Share Picture from a chart', 'quick.share': 'Share Picture from the Quick Chart', 'quick.whole_pyramid': 'Whole Name Pyramid from the Quick Chart',
@@ -2336,6 +2338,21 @@
     } }, augmentLabel());
     const $menu = h('div', { class: 'cmenu hidden', role: 'menu' }, $full, $showBtn, $rows, $pyrItem, $share, $augment, $save);
     const $dots = h('button', { type: 'button', class: 'iconbtn', 'aria-label': 'More', title: 'More', onclick: (e) => { e.stopPropagation(); $menu.classList.toggle('hidden'); } }, '⋮');
+    // Clear (owner 2026-12-14): one tap empties day, month, year and name; "Cleared · Undo" puts them back for 5 s.
+    // Shown only when something is typed. A swipe on the boxes was turned down: the phone uses it to move the cursor.
+    const $clearAll = h('button', { type: 'button', class: 'iconbtn', 'aria-label': 'Clear everything', title: 'Clear everything', onclick: () => {
+      count('quick.clear');
+      const was = { day: $day.value, month: $month.value, year: $year.value, name: $name.value, person };
+      $day.value = $month.value = $year.value = $name.value = ''; person = null;
+      saveDraft(); draw(); drawFor(); drawClear(); $day.focus();
+      toast('Cleared', false, { label: 'Undo', run: () => {
+        count('quick.clear_undo');
+        $day.value = was.day; $month.value = was.month; $year.value = was.year; $name.value = was.name; person = was.person;
+        saveDraft(); draw(); drawFor(); drawClear();
+      } });
+    } }, '×');
+    const drawClear = () => $clearAll.classList.toggle('hidden', ![$day, $month, $year, $name].some((el) => el.value.trim()));
+    for (const el of [$day, $month, $year, $name]) el.addEventListener('input', drawClear);
     document.addEventListener('click', (e) => { if (!$menu.contains(e.target)) $menu.classList.add('hidden'); });
     const $home = h('div', { class: 'nscope-home' }, $chart);
     // Full screen: the chart alone, edge to edge, until the X is tapped. The chart element moves into the
@@ -2375,12 +2392,12 @@
     viewerCleanup = () => document.documentElement.classList.remove('light');
     render(h('div', { class: 'screen qscreen' },
       h('div', { class: 'row qfields' }, h('a', { class: 'btn iconbtn', href: '#/', 'aria-label': 'Back' }, '‹'), $day, $month, $year),
-      h('div', { class: 'row qfields qname' }, $name, $dots, $menu), $for, $home));
+      h('div', { class: 'row qfields qname' }, $name, $clearAll, $dots, $menu), $for, $home));
     // Opened from the home screen's "My Chart" button: the saved name and birth date fill the boxes.
     const me = query && query.get('me') && toolsUi ? toolsUi.myChart() : null;
     if (me && me.day) { $day.value = String(me.day); $month.value = String(me.month); $year.value = String(me.year); $name.value = me.name || ''; person = null; saveDraft(); }
     else loadDraft();
-    draw(); drawFor();
+    draw(); drawFor(); drawClear();
     if (!$name.value) setTimeout(() => $name.focus(), 50);
   };
 
