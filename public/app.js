@@ -22,11 +22,9 @@
   const fmtDate = (iso) => (iso ? new Date(iso.endsWith('Z') || iso.includes('+') ? iso : iso + 'Z').toLocaleString() : '—');
   const niceDate = (iso) => (iso ? iso.slice(0, 10) : '');
   let toastTimer;
-  // A toast may carry one button (Undo after Clear in the Quick Chart, owner 2026-12-14): it stays 5 s and a tap runs it once.
-  const toast = (msg, isErr = false, action = null) => {
+  const toast = (msg, isErr = false) => {
     $toast.textContent = msg; $toast.className = isErr ? 'err' : '';
-    if (action) $toast.append(' ', h('button', { type: 'button', class: 'toast-act', onclick: () => { $toast.classList.add('hidden'); action.run(); } }, action.label));
-    clearTimeout(toastTimer); toastTimer = setTimeout(() => $toast.classList.add('hidden'), isErr ? 6000 : action ? 5000 : 3000);
+    clearTimeout(toastTimer); toastTimer = setTimeout(() => $toast.classList.add('hidden'), isErr ? 6000 : 3000);
   };
 
   async function api(path, opts = {}) {
@@ -2338,20 +2336,28 @@
     } }, augmentLabel());
     const $menu = h('div', { class: 'cmenu hidden', role: 'menu' }, $full, $showBtn, $rows, $pyrItem, $share, $augment, $save);
     const $dots = h('button', { type: 'button', class: 'iconbtn', 'aria-label': 'More', title: 'More', onclick: (e) => { e.stopPropagation(); $menu.classList.toggle('hidden'); } }, '⋮');
-    // Clear (owner 2026-12-14): one tap empties day, month, year and name; "Cleared · Undo" puts them back for 5 s.
-    // Shown only when something is typed. A swipe on the boxes was turned down: the phone uses it to move the cursor.
+    // Clear (owner 2026-12-14): one tap empties day, month, year and name. The × then becomes "Undo" in the same spot
+    // until anything is typed; no pop-up (owner: the Undo bar covered the boxes). A swipe on the boxes was turned down:
+    // the phone uses it to move the cursor.
+    let undoWas = null;
     const $clearAll = h('button', { type: 'button', class: 'iconbtn', 'aria-label': 'Clear everything', title: 'Clear everything', onclick: () => {
       count('quick.clear');
-      const was = { day: $day.value, month: $month.value, year: $year.value, name: $name.value, person };
+      undoWas = { day: $day.value, month: $month.value, year: $year.value, name: $name.value, person };
       $day.value = $month.value = $year.value = $name.value = ''; person = null;
       saveDraft(); draw(); drawFor(); drawClear(); $day.focus();
-      toast('Cleared', false, { label: 'Undo', run: () => {
-        count('quick.clear_undo');
-        $day.value = was.day; $month.value = was.month; $year.value = was.year; $name.value = was.name; person = was.person;
-        saveDraft(); draw(); drawFor(); drawClear();
-      } });
     } }, '×');
-    const drawClear = () => $clearAll.classList.toggle('hidden', ![$day, $month, $year, $name].some((el) => el.value.trim()));
+    const $undo = h('button', { type: 'button', class: 'iconbtn qundo hidden', 'aria-label': 'Undo the clear', onclick: () => {
+      count('quick.clear_undo');
+      const w = undoWas; undoWas = null; if (!w) return;
+      $day.value = w.day; $month.value = w.month; $year.value = w.year; $name.value = w.name; person = w.person;
+      saveDraft(); draw(); drawFor(); drawClear();
+    } }, 'Undo');
+    const drawClear = () => {
+      const typed = [$day, $month, $year, $name].some((el) => el.value.trim());
+      if (typed) undoWas = null;
+      $clearAll.classList.toggle('hidden', !typed);
+      $undo.classList.toggle('hidden', typed || !undoWas);
+    };
     for (const el of [$day, $month, $year, $name]) el.addEventListener('input', drawClear);
     document.addEventListener('click', (e) => { if (!$menu.contains(e.target)) $menu.classList.add('hidden'); });
     const $home = h('div', { class: 'nscope-home' }, $chart);
@@ -2392,7 +2398,7 @@
     viewerCleanup = () => document.documentElement.classList.remove('light');
     render(h('div', { class: 'screen qscreen' },
       h('div', { class: 'row qfields' }, h('a', { class: 'btn iconbtn', href: '#/', 'aria-label': 'Back' }, '‹'), $day, $month, $year),
-      h('div', { class: 'row qfields qname' }, $name, $clearAll, $dots, $menu), $for, $home));
+      h('div', { class: 'row qfields qname' }, $name, $clearAll, $undo, $dots, $menu), $for, $home));
     // Opened from the home screen's "My Chart" button: the saved name and birth date fill the boxes.
     const me = query && query.get('me') && toolsUi ? toolsUi.myChart() : null;
     if (me && me.day) { $day.value = String(me.day); $month.value = String(me.month); $year.value = String(me.year); $name.value = me.name || ''; person = null; saveDraft(); }

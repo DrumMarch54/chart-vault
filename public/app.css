@@ -137,7 +137,6 @@ input[type=file] { display: none; }
 
 #toast { position: fixed; left: 12px; right: 12px; top: calc(12px + env(safe-area-inset-top)); pointer-events: none; background: var(--toast); color: #f3f4f8; padding: 12px 16px; border-radius: var(--radius); z-index: 60; box-shadow: 0 8px 24px var(--shadow); text-align: center; }
 #toast.err { background: #5a2a2a; color: #ffd3d3; }
-#toast .toast-act { pointer-events: auto; margin-left: 10px; background: none; border: 0; color: inherit; font: inherit; font-weight: 700; text-decoration: underline; padding: 4px 6px; cursor: pointer; }
 #newver { position: fixed; left: 50%; transform: translateX(-50%); top: calc(12px + env(safe-area-inset-top)); z-index: 55; box-shadow: 0 8px 24px var(--shadow); }
 
 /* full-screen viewer */
@@ -197,6 +196,7 @@ html.light, html.light body { background: #fff; color: #22252e; }
 .qfields input:focus { border-color: var(--blue); }
 .qfields .iconbtn { width: 40px; min-width: 40px; background: #eef0f4; color: #3a3f52; font-size: 20px; }
 .qname { position: relative; }
+.qfields .iconbtn.qundo { width: auto; min-width: 40px; padding: 0 12px; font-size: 15px; font-weight: 600; }
 .qname input { flex: 1; min-width: 0; }
 html.light .nscope-box { border-radius: 0; padding: 0; margin-top: 4px; }
 /* The chart's white runs to the foot of the screen: with the look's backdrop under a short chart, a colored band
