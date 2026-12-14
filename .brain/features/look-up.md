@@ -41,3 +41,10 @@
   Already in your vault / Nobody found); a tap on the title folds it. The box empties at once and keeps the cursor; Search is
   never locked. A line under the box counts the searches still running. "Search the Web Anyway" re-runs in its own card;
   "Not right? Tell it more" starts a new card.
+- Ask a Question (owner 2026-12-13, "something somewhere where I could actually ask a question ... about the date ... type it in
+  the text box and then it goes and searches the web"; design B picked: `.brain/mockups/lookup-ask.html`): ONE box under the
+  whole search (after the cards, above "Not right? Tell it more"), only on a web search that was kept (has an id). `askLookup` in
+  server/lookup.js, `POST /api/lookups/:id/ask`: Claude (the lookup model) is handed everything the search found and the last
+  six questions, searches the web only when it needs to (up to 4 searches, about 1 to 5 cents), answers facts only (no
+  numerology). Sources shown = cited pages the search returned (or the kept search's own). Every answer kept in the search's
+  result (`asks`, last 20) and its cost added to the search's; a past search opened again shows them free. Snapshot: QUESTION lines.

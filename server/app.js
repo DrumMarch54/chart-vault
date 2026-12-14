@@ -23,7 +23,7 @@ import { aiSettings, setAiSettings, spendState, pendingWarning, markWarningSeen,
 import { pushState, addSub, removeSub, notify } from './push.js';
 import { readingFor, writeReading, answerQuestion, deleteReadings, readingEstimate, readingChoices } from './reading.js';
 import { startAsk, getAsk, listAsks, deleteAsk, recoverAsks, asksRunning, askLevels } from './ask.js';
-import { lookupPerson, vaultMatches, rememberLookup, storeLookup, pastLookups, pastLookup, deleteLookup, keepLookupResult } from './lookup.js';
+import { lookupPerson, vaultMatches, rememberLookup, storeLookup, pastLookups, pastLookup, deleteLookup, keepLookupResult, askLookup } from './lookup.js';
 import { startResearch, moreResearch, checkDates, closeResearch, reopenResearch, findResearch, answerResearch, addFromDatabase, checkFits, CHECK_USD_EACH, recoverResearch, pastResearch, getResearch, deleteResearch, setOff, fixPerson, researchShares, writeSummary, researchCost, summaryEstimate, researchRunning } from './research.js';
 import { factsFor } from './facts.js';
 import { meaningFor, countWith, numberLookup } from './meaning.js';
@@ -691,6 +691,18 @@ export function createApp(db, { log = console.log } = {}) {
     // A search kept before pictures were looked for (2026-12-10) gets them the first time it is opened, once.
     if (!r.photos_checked && (r.people || []).length) { await addLookupPhotos(paths.photos, r.people); r.photos_checked = true; keepLookupResult(db, r.id, r); }
     res.json(r);
+  });
+  // Ask a Question under a kept search (owner 2026-12-13): paid (web search when needed), the answer kept with the search.
+  app.post('/api/lookups/:id/ask', express.json({ limit: '4kb' }), async (req, res, next) => {
+    const question = String((req.body || {}).question || '');
+    try {
+      const a = await askLookup(db, Number(req.params.id), question);
+      log(`lookup #${req.params.id} question: ${a.searches} searches, $${a.usd}`);
+      res.json({ ...a, spend: spendState(), warning: pendingWarning() });
+    } catch (err) {
+      if (err instanceof AiError) { rememberLookup({ query: `#${req.params.id}`, question: question.slice(0, 200), error: err.message }); return res.status(400).json({ error: err.message }); }
+      next(err);
+    }
   });
   app.delete('/api/lookups/:id', (req, res) => {
     if (!deleteLookup(db, Number(req.params.id))) return res.status(404).json({ error: 'That past search is gone.' });

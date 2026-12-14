@@ -148,6 +148,15 @@ useClientFactory(() => ({ messages: { create: async (params) => {
   }
   // Look Up Someone: a fake web search and answer (the dev app never searches the real web).
   if (params.tools && params.tools.some((t) => t.type && t.type.startsWith('web_search'))) {
+    // Ask a Question under a search: a fake answer citing a page the fake search returned.
+    if (params.tools.length === 1) {
+      const url = 'https://www.britannica.com/biography/50-Cent';
+      return { content: [
+        { type: 'server_tool_use', id: 'srv1', name: 'web_search', input: { query: '50 Cent birth year' } },
+        { type: 'web_search_tool_result', tool_use_id: 'srv1', content: [{ type: 'web_search_result', url, title: '50 Cent | Britannica' }] },
+        { type: 'text', text: '1975 is right. Britannica and his record label both say July 6, 1975. The 1976 comes from one fan page; no reliable source says it.', citations: [{ type: 'web_search_result_location', url }] },
+      ], stop_reason: 'end_turn', usage: { input_tokens: 6000, output_tokens: 120, server_tool_use: { web_search_requests: 1 } } };
+    }
     // Same name, two people (say "james holmes shooter"): the one that fits, and a same-name other folded below.
     if (/holmes/i.test(String(params.messages[0].content))) {
       const u1 = 'https://en.wikipedia.org/wiki/James_Eagan_Holmes', u2 = 'https://en.wikipedia.org/wiki/James_Holmes_(footballer)';

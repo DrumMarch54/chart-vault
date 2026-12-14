@@ -12,7 +12,7 @@
     'lookup.search': 'Look Up: search the web', 'lookup.web_anyway': 'Look Up: search the web anyway', 'lookup.save': 'Look Up: Save to Vault',
     'lookup.quick': 'Look Up: open in Quick Chart', 'lookup.pick_name': 'Look Up: pick a name', 'lookup.pick_date': 'Look Up: pick a date',
     'lookup.clarify': 'Look Up: add a detail and search again', 'lookup.others': 'Look Up: open Others With This Name', 'lookup.past_open': 'Look Up: open a past search',
-    'lookup.past_remove': 'Look Up: remove a past search', 'lookup.photo': 'Look Up: the picture opened or closed',
+    'lookup.past_remove': 'Look Up: remove a past search', 'lookup.photo': 'Look Up: the picture opened or closed', 'lookup.ask': 'Look Up: Ask a Question',
   };
 
   function install(A) {
@@ -162,6 +162,37 @@
           h('div', { class: 'muted small' }, 'Add a detail and it searches again: about 3 to 10 cents.'),
           $more, h('button', { type: 'button', class: 'btn btn-block', onclick: again }, 'Search Again'));
       };
+      // Ask a Question (owner's design B, 2026-12-13): one box under the whole search, about anything it found ("is that
+      // year right?"). The AI knows what the search found and searches the web when it needs to; every answer is kept
+      // with the search, so a past search opened again shows them free.
+      const askBox = (r) => {
+        const bubble = (a) => [h('div', { class: 'lookup-q' }, a.q),
+          h('div', { class: 'lookup-a' }, h('div', { class: 'lookup-atext' }, a.a),
+            h('div', { class: 'muted small' }, ...(a.sources || []).flatMap((s, i) => [i ? ' · ' : 'Found on ', h('a', { href: s.url, target: '_blank', rel: 'noopener noreferrer' }, s.site)]),
+              (a.sources || []).length ? ' · ' : '', money(a.usd || 0)))];
+        const $list = h('div', { class: 'stack' }, ...(r.asks || []).flatMap(bubble));
+        const $in = h('input', { type: 'text', placeholder: 'Ask about this search…', autocomplete: 'off', enterkeyhint: 'send', maxlength: 300 });
+        const ask = async () => {
+          const q = $in.value.trim();
+          if (!q) { toast('Type a question first.', true); $in.focus(); return; }
+          count('lookup.ask');
+          $in.value = '';
+          const $q = h('div', { class: 'lookup-q' }, q), $wait = h('div', { class: 'lookup-a muted' }, 'Looking into it… 5 to 30 s');
+          $list.append($q, $wait);
+          try {
+            const a = await postJson(`/api/lookups/${r.id}/ask`, { question: q });
+            $q.remove(); $wait.replaceWith(...bubble(a));
+            r.asks = [...(r.asks || []), a];
+            if (a.warning) toast(a.warning.text);
+          } catch (err) { $wait.className = 'lookup-a err'; $wait.textContent = `Did not work: ${err.message}`; }
+        };
+        $in.addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); ask(); } });
+        return h('div', { class: 'card stack lookup-ask' },
+          h('div', { class: 'slabel', style: 'margin:0' }, h('b', {}, 'Ask a Question'), h('span', {}, 'About this search')),
+          $list,
+          h('div', { class: 'row', style: 'flex-wrap:nowrap' }, $in, h('button', { type: 'button', class: 'btn-primary', onclick: ask }, 'Ask')),
+          h('div', { class: 'muted small' }, 'It searches the web if it needs to: about 1 to 5 cents. Kept with the search.'));
+      };
       // The people found, laid out the same way for a new search and for a past one opened again.
       const showResult = (r, $box) => {
         // Same name, other person (owner 2026-11-22: "show it on the bottom part"): folded under the ones that fit.
@@ -177,6 +208,7 @@
           r.people.length && r.note ? h('p', { class: 'muted small' }, r.note) : null,
           h('div', { class: 'muted small' }, `${r.past ? 'It cost ' : ''}${money(r.usd)} · ${r.searches} web search${r.searches === 1 ? '' : 'es'} · ${Math.round(r.seconds)} s${r.spend ? ` · $${r.spend.spent.toFixed(2)} of $${r.spend.cap.toFixed(2)} this month` : ''}`),
           r.warning ? h('p', { class: 'lookup-warn small' }, r.warning.text) : null,
+          r.id && r.people.length ? askBox(r) : null,
           clarifyBox(r.query),
           r.past ? holdButton('Hold to Remove From Past Searches', async () => {
             try { await api(`/api/lookups/${r.id}`, { method: 'DELETE' }); count('lookup.past_remove'); toast('Removed from Past Searches'); location.replace('#/lookup'); } catch (err) { toast(err.message, true); }

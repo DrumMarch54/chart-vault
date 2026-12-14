@@ -233,6 +233,35 @@ test('no strict tool schema uses a keyword the API refuses', async () => {
   for (const t of strict) walk(t.input_schema, t.name);
 });
 
+test('Ask a Question: the AI gets what the search found, may search, shows only returned sources, and the answer is kept', async () => {
+  const list = (await (await fetch(base + '/api/lookups', { headers: { cookie } })).json()).items;
+  const row = list.find((x) => x.query === 'fifty cent');
+  const BRIT = 'https://www.britannica.com/biography/50-Cent';
+  script.push({ stop_reason: 'end_turn', usage: { input_tokens: 2000, output_tokens: 100, server_tool_use: { web_search_requests: 1 } }, content: [
+    ...searched([BRIT]),
+    { type: 'text', text: '1975 is right. Britannica says July 6, 1975.', citations: [{ type: 'web_search_result_location', url: BRIT }, { type: 'web_search_result_location', url: 'https://made-up.example/x' }] },
+  ] });
+  const r = await post(`/api/lookups/${row.id}/ask`, { question: 'Is 1975 right?' });
+  assert.equal(r.status, 200, JSON.stringify(r.body));
+  assert.match(r.body.a, /1975 is right/);
+  assert.deepEqual(r.body.sources.map((x) => x.site), ['britannica.com']); // the made-up link is dropped
+  assert.ok(r.body.usd >= 0.01);
+  const sent = requests[requests.length - 1];
+  assert.match(JSON.stringify(sent.messages), /Curtis James Jackson III/); // it knows what the search found
+  assert.ok(sent.tools.some((t) => t.type === 'web_search_20250305'));
+  // A second question carries the first as the conversation.
+  script.push({ stop_reason: 'end_turn', usage: { input_tokens: 100, output_tokens: 20 }, content: [{ type: 'text', text: 'Queens, New York.' }] });
+  const r2 = await post(`/api/lookups/${row.id}/ask`, { question: 'Where was he born?' });
+  assert.equal(r2.body.a, 'Queens, New York.');
+  assert.equal(requests[requests.length - 1].messages.length, 3);
+  const kept = await (await fetch(base + `/api/lookups/${row.id}`, { headers: { cookie } })).json();
+  assert.deepEqual(kept.asks.map((a) => a.q), ['Is 1975 right?', 'Where was he born?']);
+  assert.equal((await post(`/api/lookups/${row.id}/ask`, { question: '  ' })).status, 400);
+  assert.equal((await post('/api/lookups/99999/ask', { question: 'x' })).status, 400);
+  const snap = await (await fetch(base + '/api/debug/snapshot', { headers: { cookie } })).text();
+  assert.match(snap, /QUESTION "Is 1975 right\?" → 1975 is right/);
+});
+
 test('every web search is kept: listed newest first, opened again free with today\'s vault, removable', async () => {
   const spentBefore = requests.length;
   const list = (await (await fetch(base + '/api/lookups', { headers: { cookie } })).json()).items;

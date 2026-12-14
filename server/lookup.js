@@ -228,6 +228,74 @@ export function keepLookupResult(db, id, r) {
   const people = (rest.people || []).map(({ vault: _v, ...p }) => p);
   db.prepare('UPDATE lookups SET result = ? WHERE id = ?').run(JSON.stringify({ ...rest, people }), id);
 }
+// Ask a Question (owner 2026-12-13, "a question about the date ... type it in the text box and then it goes and searches
+// the web"): under a kept search's results, a question about what came back. The AI is handed everything that search
+// found (names, dates, where each was found, the earlier questions and answers) and searches the web only when that
+// does not settle it. Each answer is kept with the search (`asks` in its result), so opening it again shows them free.
+// A source is shown only if a search in this answer returned it, or the kept search already listed it.
+const MAX_QUESTION = 300, ASK_SEARCHES = 4, ASK_KEEP = 20;
+const ASK_SYSTEM = `You answer the owner's question about a web search they just ran in a numerology app. The app looked up a person, business or event to find the birth name (or registered name) and the birth date (or the day it was founded or happened); what it found is given below. The owner is not a programmer and may use voice-to-text, so a word can be misheard.
+Answer the question directly, first, in plain American English: two to five short sentences, no headings, no lists unless they ask for one.
+Use what the search found first. Search the web when the question needs something it does not settle (a date the sources disagree on, a detail about the person, whether a name is right). Check carefully: when the owner doubts a name or a date, look for the most reliable sources (official records, encyclopedias, the person's own pages, major news) and say which agree.
+Never make up a name, a date or a source. If you cannot find it, say so plainly.
+Do not interpret numbers or give numerology meanings: only facts.`;
+function lookupContext(r) {
+  const lines = [`What the owner searched: "${r.query}"`];
+  if (r.note) lines.push(`Note: ${r.note}`);
+  (r.people || []).forEach((p, i) => {
+    lines.push(`Result ${i + 1}${p.match === 'same_name' ? ' (same name, probably someone else)' : p.match === 'maybe' ? ' (maybe)' : ''}: ${p.known_as || '?'} (${p.kind || 'person'}${p.who ? `, ${p.who}` : ''})`);
+    lines.push(`  ${p.kind === 'business' ? 'Registered name' : p.kind === 'event' ? 'Event name' : 'Birth name'}: ${p.birth_name || 'not found'} · Date: ${p.birth_date || 'not found'}${p.register ? ` · Recorded in ${p.register}` : ''}`);
+    for (const n of p.names || []) if (!n.with) lines.push(`  Name option: ${n.chart} (${n.what}${n.from ? `, found on ${n.from.site}` : ''})`);
+    for (const d of p.dates || []) lines.push(`  Date option: ${d.date} (${d.what}${d.from ? `, found on ${d.from.site}` : ''})`);
+    if (p.note) lines.push(`  Doubt: ${p.note}`);
+    if (p.sources && p.sources.length) lines.push(`  Sources: ${p.sources.map((s) => s.url).join(' , ')}`);
+  });
+  return lines.join('\n');
+}
+export async function askLookup(db, id, question) {
+  const row = db.prepare('SELECT result FROM lookups WHERE id = ?').get(id);
+  if (!row) throw new AiError('That past search is gone.');
+  const q = clean(question, MAX_QUESTION);
+  if (!q) throw new AiError('Type a question first.');
+  const r = JSON.parse(row.result);
+  const asks = Array.isArray(r.asks) ? r.asks : [];
+  // The kept search's own sources may be shown too: the search returned them.
+  const found = new Map();
+  for (const p of r.people || []) for (const s of p.sources || []) found.set(s.url, s.title || '');
+  const messages = [];
+  asks.slice(-6).forEach((a, i) => { messages.push({ role: 'user', content: i ? a.q : `${lookupContext(r)}\n\nQuestion: ${a.q}` }); messages.push({ role: 'assistant', content: a.a }); });
+  messages.push({ role: 'user', content: messages.length ? q : `${lookupContext(r)}\n\nQuestion: ${q}` });
+  let usd = 0, seconds = 0, calls = 0, searches = 0, text = '';
+  const cited = new Set();
+  const est = estimate('lookup', { inputChars: 30000, outputTokens: 600 }) + ASK_SEARCHES * WEB_SEARCH_USD;
+  while (calls < MAX_CALLS) {
+    calls++;
+    const res = await callModel('lookup', {
+      max_tokens: 2000, output_config: { effort: 'medium' }, system: ASK_SYSTEM,
+      tools: [{ type: 'web_search_20250305', name: 'web_search', max_uses: ASK_SEARCHES }], messages,
+    }, { estimateUsd: calls === 1 ? est : 0, what: `lookup question "${q.slice(0, 40)}" call ${calls}` });
+    usd += res.usd; seconds += res.seconds;
+    const msg = res.message;
+    searches += msg.usage?.server_tool_use?.web_search_requests || 0;
+    searchResults(msg.content, found);
+    if (msg.stop_reason === 'refusal') throw new AiError('The AI declined this question.');
+    for (const b of msg.content || []) if (b.type === 'text') {
+      text += b.text;
+      for (const c of b.citations || []) if (c.url) cited.add(c.url);
+    }
+    if (msg.stop_reason !== 'pause_turn') break;
+    messages.push({ role: 'assistant', content: msg.content }); // the server resumes its own search turn
+    text = '';
+  }
+  const a = String(text).replace(/\n{3,}/g, '\n\n').trim().slice(0, 3000);
+  if (!a) throw new AiError('No answer came back. Try asking it another way.');
+  const sources = [...cited].filter((u) => found.has(u)).slice(0, 4).map((url) => ({ url, site: hostOf(url), title: found.get(url) }));
+  const entry = { q, a, sources, usd: Math.round(usd * 10000) / 10000, searches, seconds, at: new Date().toISOString() };
+  r.asks = [...asks, entry].slice(-ASK_KEEP);
+  db.prepare('UPDATE lookups SET result = ?, usd = COALESCE(usd, 0) + ? WHERE id = ?').run(JSON.stringify(r), entry.usd, id);
+  rememberLookup({ query: r.query, question: q, answer: a, searches, usd: entry.usd });
+  return entry;
+}
 export function deleteLookup(db, id) { return db.prepare('DELETE FROM lookups WHERE id = ?').run(id).changes > 0; }
 
 // The last lookups this process ran, for the snapshot: what was said, who came back, the cost.
@@ -236,7 +304,7 @@ export function rememberLookup(entry) { RECENT.push({ at: new Date().toISOString
 export function lookupReport(db) {
   const kept = db ? db.prepare('SELECT count(*) n, max(created_at) last FROM lookups').get() : null;
   const lines = [`LOOK UP SOMEONE: last ${RECENT.length} this process${kept ? ` · ${kept.n} past searches kept (Past Searches on the Look Up screen)${kept.last ? `, newest ${kept.last}` : ''}` : ''}`];
-  for (const e of RECENT.slice().reverse()) lines.push(`  ${e.at} "${e.query}" → ${e.error ? `FAILED ${e.error}` : `${e.people.map((p) => `${p.kind === 'business' || p.kind === 'event' ? `[${p.kind}] ` : ''}${p.known_as || '?'} = ${p.birth_name || '(no birth name)'} ${p.birth_date || '(no date)'}${p.sure ? '' : ' UNSURE'}${p.match && p.match !== 'fits' ? ` · ${p.match === 'same_name' ? 'OTHER PERSON, same name' : 'maybe'}${p.match_why ? ` (${p.match_why})` : ''}` : ''}${p.register ? ` · register: ${p.register}` : ''}${(p.names || []).length > 1 ? ` · names: ${p.names.map((n) => `${n.chart} (${n.what}${n.ending ? `, ${n.with ? 'with' : 'without'} ${n.ending}` : ''})`).join(', ')}` : ''}${(p.dates || []).length > 1 ? ` · dates: ${p.dates.map((d) => `${d.date} (${d.what}${d.partial ? ', not a full date' : ''})`).join(', ')}` : ''}`).join('; ') || 'nobody'}${e.note ? ` · note: ${e.note}` : ''} · ${e.searches} searches · $${e.usd}`}`);
+  for (const e of RECENT.slice().reverse()) if (e.question) lines.push(`  ${e.at} "${e.query}" QUESTION "${e.question}" → ${e.error ? `FAILED ${e.error}` : `${e.answer.slice(0, 160)} · ${e.searches} searches · $${e.usd}`}`); else lines.push(`  ${e.at} "${e.query}" → ${e.error ? `FAILED ${e.error}` : `${e.people.map((p) => `${p.kind === 'business' || p.kind === 'event' ? `[${p.kind}] ` : ''}${p.known_as || '?'} = ${p.birth_name || '(no birth name)'} ${p.birth_date || '(no date)'}${p.sure ? '' : ' UNSURE'}${p.match && p.match !== 'fits' ? ` · ${p.match === 'same_name' ? 'OTHER PERSON, same name' : 'maybe'}${p.match_why ? ` (${p.match_why})` : ''}` : ''}${p.register ? ` · register: ${p.register}` : ''}${(p.names || []).length > 1 ? ` · names: ${p.names.map((n) => `${n.chart} (${n.what}${n.ending ? `, ${n.with ? 'with' : 'without'} ${n.ending}` : ''})`).join(', ')}` : ''}${(p.dates || []).length > 1 ? ` · dates: ${p.dates.map((d) => `${d.date} (${d.what}${d.partial ? ', not a full date' : ''})`).join(', ')}` : ''}`).join('; ') || 'nobody'}${e.note ? ` · note: ${e.note}` : ''} · ${e.searches} searches · $${e.usd}`}`);
   if (!RECENT.length) lines.push('  none');
   return lines;
 }
