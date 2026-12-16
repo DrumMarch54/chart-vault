@@ -44,6 +44,9 @@
     18 charts hold it, the answer said none). The last turn (`MAX_TURNS`) may not call tools, so there is always an answer.
   - "What do they share / the theme of": tool `what_they_share` = the app's own group count (`sharesOf`) + kinds of people.
     The answer comes from that only; never a number's meaning from the model's own knowledge.
+  - BIRTH DATE (owner 2026-12-16, "celebrities born on the 17th" came back with a written tool call and no charts): tool
+    `find_by_birth` (day / month / year, any of them) filters the whole vault by the typed date. A `show_charts(...)` the model
+    writes as words is taken as the charts to show and cut from the answer (`takeWrittenShow`); never shown to the owner.
   - The snapshot's "ASK THE VAULT" lines show the last five questions with status and reason.
   - STRENGTH (owner 2026-12-07: "I should be able to adjust the model ... I may want to do something big"): three buttons
     under the question box, remembered on the phone (`askLevel`): Quick (Haiku 5.5, low effort, about 1 cent), Deep

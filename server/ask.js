@@ -26,7 +26,7 @@ const FULL = `\nThis is a DEEP question: the owner chose a stronger model and pa
 const SYSTEM = `You answer questions about a private collection of numerology charts (Chaldean five-chart numeroscopes). You have tools that search the collection; use them, never guess numbers or names. A compound number like 15/6 has sum 15 and digit sum 6; a one-digit number means a digit sum. "Center" means the mind center (heart) or the emotion center (solar); "LP" is the life path; "LE" the life expression; "worst" or "most unbalanced" means rank_charts by imbalance (the rule-based score: unbalanced numbers 11, 12, 16, 18 and the compromises of each position, weighted by how much the position counts); "most influenced by N" means rank_charts by influence with that number.
 Charts and positions (chart key, then position keys):
 ${CATALOG}
-Use the chart and position KEYS exactly as listed; a tool tells you when a key is wrong. "52 over 7" or "52/7" is the compound 52: number 52, ds false. A question about what a group of charts has in common, shares, or its theme: call what_they_share for that group and answer only from what it returns (the numbers the group shares more than the other charts do, and the kinds of people in it); never add a meaning of a number from your own knowledge.
+Use the chart and position KEYS exactly as listed; a tool tells you when a key is wrong. "52 over 7" or "52/7" is the compound 52: number 52, ds false. A question about what a group of charts has in common, shares, or its theme: call what_they_share for that group and answer only from what it returns (the numbers the group shares more than the other charts do, and the kinds of people in it); never add a meaning of a number from your own knowledge. A question about a birth date ("born on the 17th", "born in May", "born in 1971", "born 17 September"): call find_by_birth once with the parts named; it filters the whole collection.
 Work in as few tool calls as you can. When you have the charts to show, call show_charts with their ids (at most 30) and then answer in 1 to 4 short sentences, in plain American English, naming people by the name the tools returned and numbers like 15/6. If nothing matches, say so and show nothing. Never make up a chart.`;
 
 const TOOLS = [
@@ -42,6 +42,8 @@ const TOOLS = [
     input_schema: { type: 'object', properties: { name: { type: 'string' }, limit: { type: 'integer' } }, required: ['name'], additionalProperties: false }, strict: true },
   { name: 'what_they_share', description: 'What a group of charts has in common, measured against every other chart: the numbers and positions the group holds more often than the others (with how many in the group and how many elsewhere), themes, and the kinds of people in it. Give the group as a number in a position (chart, position, number, ds: the same as find_charts) or as ids. Returns the group\'s ids too.',
     input_schema: { type: 'object', properties: { chart: { type: 'string' }, position: { type: 'string' }, number: { type: 'integer' }, ds: { type: 'boolean' }, ids: { type: 'array', items: { type: 'integer' } } }, required: [], additionalProperties: false } },
+  { name: 'find_by_birth', description: 'Charts whose typed birth date has the given day, month and/or year (give any of them; month 1-12). Filters the whole collection. Returns how many matched and the charts with name and born (day.month.year).',
+    input_schema: { type: 'object', properties: { day: { type: 'integer' }, month: { type: 'integer' }, year: { type: 'integer' }, limit: { type: 'integer' } }, required: [], additionalProperties: false } },
   { name: 'show_charts', description: 'The charts to show the owner as the answer, in order. Call once, right before the final answer.',
     input_schema: { type: 'object', properties: { ids: { type: 'array', items: { type: 'integer' } } }, required: ['ids'], additionalProperties: false }, strict: true },
 ];
@@ -107,6 +109,25 @@ function whatTheyShare(db, input) {
 function brief(db, rows) {
   return rows.map((r) => ({ id: r.id, name: r.title || r.filename, born: (({ day, month, year } = {}) => (day && month && year ? `${day}.${month}.${year}` : null))(getInputs(db, r.id) || {}) }));
 }
+// Born on a day, in a month or a year (owner 2026-12-16: "born on the 17th" had no tool, the model paged through
+// 797 charts by name and gave up). One query over chart_inputs, the typed birth date.
+export function findByBirth(db, input) {
+  const parts = ['day', 'month', 'year'].filter((k) => Number.isInteger(input[k]));
+  if (!parts.length) return { error: 'give a day, a month or a year' };
+  const rows = db.prepare(`SELECT i.id, i.title, i.filename FROM images i JOIN chart_inputs c ON c.image_id = i.id
+    WHERE i.kind = 'chart' AND ${parts.map((k) => `c.${k} = ?`).join(' AND ')} ORDER BY lower(coalesce(i.title, i.filename))`).all(...parts.map((k) => input[k]));
+  return { matched: rows.length, charts: brief(db, rows.slice(0, Math.min(input.limit || 50, 50))) };
+}
+// A tool call the model wrote as words on the last turn ('show_charts({"ids":[1,2]})', owner 2026-12-16): the ids are
+// taken as shown and the call is cut out of the answer, never shown to the owner.
+const WRITTEN_SHOW = /show_charts\s*\(\s*(\{[\s\S]*?\})\s*\)/;
+export function takeWrittenShow(text) {
+  const m = WRITTEN_SHOW.exec(text || '');
+  if (!m) return { text, ids: null };
+  let ids = null;
+  try { ids = (JSON.parse(m[1]).ids || []).filter((n) => Number.isInteger(n)).slice(0, 30); } catch { /* not JSON: just cut it */ }
+  return { text: text.replace(m[0], '').replace(/\n{3,}/g, '\n\n').trim(), ids };
+}
 function runTool(db, name, input, shown) {
   switch (name) {
     case 'find_charts': {
@@ -131,6 +152,7 @@ function runTool(db, name, input, shown) {
       const img = listImages(db, { ids: [input.id], limit: 1 }).items[0];
       return { name: img ? img.title || img.filename : `#${input.id}`, typed: inp, charts: valuesFor(db, input.id).map((c) => ({ chart: c.label, values: c.values.map((v) => `${v.label}${v.n ? ' ' + (v.n + 1) : ''} ${v.sum < 10 ? v.sum : v.text}`) })) };
     }
+    case 'find_by_birth': return findByBirth(db, input);
     case 'find_people': {
       const r = listImages(db, { name: String(input.name || '').slice(0, 80), limit: Math.min(input.limit || 20, 50) });
       return { matched: r.total, charts: brief(db, r.items) };
@@ -171,6 +193,9 @@ export async function askVault(db, question, level = 'quick') {
       return { type: 'tool_result', tool_use_id: u.id, content: JSON.stringify(out).slice(0, 20000) };
     }) });
   }
+  const written = takeWrittenShow(text);
+  text = written.text;
+  if (written.ids && written.ids.length && !shown.length) shown.push(...written.ids);
   if (!text) text = shown.length ? `${shown.length} chart${shown.length === 1 ? '' : 's'} found.` : 'No answer came back. Try asking another way.';
   const items = shown.length ? listImages(db, { ids: shown, limit: 50 }).items : [];
   const order = new Map(shown.map((id, i) => [id, i]));
