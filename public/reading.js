@@ -153,9 +153,9 @@
         const facts = f.facts || [];
         // Most Often: the five most repeated numbers, as even boxes.
         const reps = facts.filter((x) => x.kind === 'repeated' && /^\S+ appears \d+ times/.test(x.title)).slice(0, 5)
-          .map((x) => { const m = /^(\S+) appears (\d+) times/.exec(x.title); return { label: m[1], sum: m[1].split('/')[0], times: Number(m[2]) }; });
+          .map((x) => { const m = /^(\S+) appears (\d+) times/.exec(x.title); return { label: m[1], sum: m[1].split('/')[0], times: Number(m[2]), spots: x.spots || null }; });
         if (reps.length) fill($most, slabel('Most Often', hooks.showNumber ? 'Tap One to See It on the Chart' : ''),
-          h('div', { class: 'isx-most' }, ...reps.map((r) => h('button', { type: 'button', class: 'isx-box', disabled: !hooks.showNumber, 'aria-label': `${r.label}, ${r.times} times; show on the chart`, onclick: () => { count('reading.show_number'); hooks.showNumber(r.sum, r.label); } },
+          h('div', { class: 'isx-most' }, ...reps.map((r) => h('button', { type: 'button', class: 'isx-box', disabled: !hooks.showNumber, 'aria-label': `${r.label}, ${r.times} times; show on the chart`, onclick: () => { count('reading.show_number'); hooks.showNumber(r.sum, r.label, r.spots); } },
             h('b', {}, r.label), h('span', {}, `${r.times} times`)))));
 
         // Watch Out: unbalanced, karmic and tension facts, one row per spot, the worst first.

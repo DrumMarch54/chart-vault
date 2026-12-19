@@ -844,12 +844,15 @@
     const $hlText = h('span', {});
     const $hl = h('div', { class: 'vhl hidden' }, $hlText, h('button', { type: 'button', onclick: () => clearHighlight() }, 'Clear'));
     const clearHighlight = () => { $hl.classList.add('hidden'); if ($img && $img.tagName === 'svg') clearPick($img); };
-    const showNumber = (sum, label) => {
+    // A number that sits in a diamond (never drawn) rings the two numbers that make it, dashed (owner 2026-12-19, 41/5).
+    const showNumber = (sum, label, spots) => {
       if (!img || !img.inputs) return;
       closeSheet();
       if (mode !== 'drawn') { showDrawn(); drawOrig(); }
       const n = highlightNumber($img, String(sum));
-      $hlText.textContent = n ? `${label} ringed in ${n} spot${n === 1 ? '' : 's'}` : `${label} is not drawn on the chart`;
+      const made = spots ? highlightMade($img, spots.filter((s) => s.made)) : 0;
+      $hlText.textContent = !made ? (n ? `${label} ringed in ${n} spot${n === 1 ? '' : 's'}` : `${label} is not drawn on the chart`)
+        : `${label}${n ? `: ${n} ringed` : ''} · dashed = makes it`;
       $hl.classList.remove('hidden'); $root.classList.remove('bare');
     };
     const $sheet = h('div', { class: 'vsheet' }, h('div', { class: 'vsheet-grip', onclick: () => closeSheet() }, h('span', {})), $sheetBody);
@@ -2103,6 +2106,20 @@
     const texts = [...svg.querySelectorAll('text[data-pos]')].filter((t) => t.getAttribute('data-num') === num && t.getBBox().width > 0);
     for (const t of texts) { const b = t.getBBox(), pad = Math.max(6, b.height * 0.28); t.parentNode.append(sv('rect', { x: b.x - pad, y: b.y - pad * 0.6, width: b.width + pad * 2, height: b.height + pad * 1.2, rx: (b.height + pad * 1.2) / 2, class: 'n-hl' })); }
     return texts.length;
+  }
+  // A dashed ring round each drawn number that makes a diamond holding the number (spots from the facts, `made`).
+  function highlightMade(svg, spots) {
+    if (!svg || svg.tagName !== 'svg' || !spots.length) return 0;
+    const texts = [...svg.querySelectorAll('text[data-pos]')], done = new Set();
+    for (const s of spots) for (const t of texts) {
+      if (t.getAttribute('data-pos') !== s.pos || t.getBBox().width === 0) continue;
+      if (s.n !== null && s.n !== undefined && (t.getAttribute('data-n') || '0') !== String(s.n)) continue;
+      if (s.pos === 'essence.day' && (t.getAttribute('data-at') || 'name') !== (s.at || 'name')) continue;
+      if (done.has(t)) continue; done.add(t);
+      const b = t.getBBox(), pad = Math.max(6, b.height * 0.28);
+      t.parentNode.append(sv('rect', { x: b.x - pad, y: b.y - pad * 0.6, width: b.width + pad * 2, height: b.height + pad * 1.2, rx: (b.height + pad * 1.2) / 2, class: 'n-hl made' }));
+    }
+    return done.size;
   }
   function pickNumber(el, open) {
     const svg = el.ownerSVGElement || el.closest('svg');
