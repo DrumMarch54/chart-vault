@@ -281,3 +281,20 @@ test('every web search is kept: listed newest first, opened again free with toda
   const snap = await (await fetch(base + '/api/debug/snapshot', { headers: { cookie } })).text();
   assert.match(snap, /past searches kept/);
 });
+
+// Owner 2026-12-19: a married woman shows her birth name AND her married name, how it changed, and the name she goes by,
+// each one a name to tap and chart.
+test('a married woman: birth name, married name with how it changed, the name she goes by', async () => {
+  const URL2 = 'https://en.wikipedia.org/wiki/Michelle_Obama';
+  script.push({ content: [...searched([URL2]), answer([{ kind: 'person', match: 'fits', known_as: 'Michelle Obama', birth_name: 'Michelle LaVaughn Robinson', name_source: URL2, birth_date: '1964-01-17', who: 'Former First Lady', sure: true, note: '', sources: [URL2],
+    name_changes: [{ name: 'Michelle LaVaughn Robinson Obama', what: 'Married name (1992, to Barack Obama)', how: 'Kept Robinson as a middle name, took Obama', source: URL2 }],
+    name_story: 'Married Barack Obama in 1992. Kept Robinson as a middle name, took Obama as her last name.' }])], stop_reason: 'tool_use', usage: { input_tokens: 100, output_tokens: 10 } });
+  const r = await post('/api/lookup', { query: 'Michelle Obama' });
+  assert.equal(r.status, 200, JSON.stringify(r.body));
+  const p = r.body.people[0];
+  assert.deepEqual(p.names.map((n) => n.chart), ['Michelle LaVaughn Robinson', 'Michelle LaVaughn Robinson Obama', 'Michelle Obama']);
+  assert.match(p.names[1].what, /Married name \(1992.*Kept Robinson as a middle name/);
+  assert.equal(p.name_changes[0].from.site, 'en.wikipedia.org');
+  assert.match(p.name_story, /Kept Robinson/);
+  assert.equal(p.sure, false); // more than one name = check it
+});

@@ -54,15 +54,19 @@
       const where = (it) => (it.from ? `found on ${it.from.site}` : 'no page given for it');
       const nameSub = (n) => [n.what, where(n), n.ending ? (n.with ? `with “${n.ending}”, as registered` : `without “${n.ending}”, the course leaves it out`) : '',
         n.long ? 'over 34 letters: the course uses the shorter name it goes by' : ''].filter(Boolean).join(' · ');
-      const nameOpts = optList(biz || ev ? 'Which name goes on the chart? Tap one.' : 'Which birth name? Tap the right one.', names, (n) => n.chart, nameSub, (n) => { count('lookup.pick_name'); $name.value = n.chart; });
+      const changes = p.name_changes || [];
+      const nameOpts = optList(biz || ev || changes.length ? 'Which name goes on the chart? Tap one.' : 'Which birth name? Tap the right one.', names, (n) => n.chart, nameSub, (n) => { count('lookup.pick_name'); $name.value = n.chart; fresh(); });
       const dateOpts = optList(biz || ev ? 'Which date goes on the chart? Tap one.' : 'Which birth date? Tap the right one.', dates, (d) => longDate(d.date) || partialDate(d.date), (d) => [d.what, where(d)].filter(Boolean).join(' · '), (d) => {
         count('lookup.pick_date'); const [y, mo, dd] = d.date.split('-'); $day.value = String(+dd); $month.value = String(+mo); $year.value = y;
       });
-      $name.addEventListener('input', () => nameOpts.clear());
+      $name.addEventListener('input', () => { nameOpts.clear(); fresh(); });
       for (const el of [$day, $month, $year]) el.addEventListener('input', () => dateOpts.clear());
       for (const el of [$name, $day, $month, $year]) el.addEventListener('input', draw);
       const $save = h('button', { type: 'button', class: 'btn-primary btn-block' }, 'Save to Vault');
-      $save.onclick = async () => {
+      // A married woman has a chart per name (owner 2026-12-19): once one is saved, another name picked or typed
+      // makes the button save a new chart again (same name under the picture = the same person).
+      const fresh = () => { if ($save.onclick !== saveIt) { $save.onclick = saveIt; $save.textContent = 'Save to Vault'; } };
+      const saveIt = async () => {
         const name = $name.value.trim();
         if (!name) { toast('Type a name first.', true); $name.focus(); return; }
         const d = Number($day.value), mo = Number($month.value), y = Number($year.value);
@@ -85,6 +89,7 @@
           go(`#/chart/${r.id}?sheet=1`);
         } catch (err) { toast(err.message, true); $save.disabled = false; $save.textContent = 'Save to Vault'; }
       };
+      $save.onclick = saveIt;
       const $quick = h('button', { type: 'button', class: 'btn btn-block', onclick: () => {
         count('lookup.quick');
         try { localStorage.setItem('quickDraft', JSON.stringify(inp())); } catch {}
@@ -118,15 +123,19 @@
         $chart,
         h('div', { class: 'lookup-facts' },
           h('div', {}, h('span', { class: 'muted small' }, biz ? 'Registered name ' : ev ? 'Event name ' : 'Birth name '), h('b', {}, p.birth_name || 'not found')),
+          // Her names (owner 2026-12-19): birth name, then each married name with how it changed, then the name she goes by.
+          ...changes.map((c) => h('div', {}, h('span', { class: 'muted small' }, `${c.what} `), h('b', {}, c.name))),
+          changes.length && p.known_as ? h('div', {}, h('span', { class: 'muted small' }, 'Goes by '), h('b', {}, p.known_as)) : null,
           biz && p.register ? h('div', {}, h('span', { class: 'muted small' }, 'Recorded in '), h('b', {}, p.register)) : null,
           h('div', {}, h('span', { class: 'muted small' }, biz || ev ? `${(dates[0] && dates[0].what) || (ev ? 'Happened' : 'Registered')} ` : 'Born '), h('b', {}, longDate(p.birth_date) || 'date not found'))),
+        p.name_story ? h('p', { class: 'lookup-warn small' }, p.name_story, changes.length ? ' Each name has its own chart: tap one below, Save to Vault, then tap the next and save again.' : '') : null,
         biz && names[0] && names[0].ending ? h('p', { class: 'lookup-warn small' }, `The registered name ends in “${names[0].ending}”. The course leaves that out of the chart. Both ways are below: tap the one you want.`) : null,
         biz && dates.length > 1 ? h('p', { class: 'lookup-warn small' }, 'More than one date came back (for example founded and registered). Each one is below with what it is: tap the one you want.') : null,
         biz && names[0] && names[0].long ? h('p', { class: 'lookup-warn small' }, 'This name is over 34 letters. The course uses the shorter name the business goes by: fix it in the box.') : null,
         p.match === 'maybe' ? h('p', { class: 'lookup-warn small' }, `Could be the one you mean${p.match_why ? `: ${p.match_why}` : ''}. Check it is the right ${ev ? 'event' : biz ? 'one' : 'person'} before saving.`) : null,
         p.match === 'same_name' ? h('p', { class: 'lookup-warn small' }, `Same name, probably someone else${p.match_why ? `: ${p.match_why}` : ''}.`) : null,
         p.match === 'fits' && p.match_why ? h('div', { class: 'muted small' }, `Matches what you said: ${p.match_why}`) : null,
-        p.sure || (p.match !== 'fits' && !p.note && names.length < 2 && dates.length < 2) ? null : h('p', { class: 'lookup-warn small' }, p.note || (names.length > 1 || dates.length > 1 ? 'More than one answer came back. Tap the right name and date below.' : 'The sources do not agree, or none were found. Check before saving.')),
+        p.sure || (changes.length && !p.note) || (p.match !== 'fits' && !p.note && names.length < 2 && dates.length < 2) ? null : h('p', { class: 'lookup-warn small' }, p.note || (names.length > 1 || dates.length > 1 ? 'More than one answer came back. Tap the right name and date below.' : 'The sources do not agree, or none were found. Check before saving.')),
         p.sure && p.note ? h('p', { class: 'muted small', style: 'margin:0' }, p.note) : null,
         p.sources && p.sources.length ? h('div', { class: 'muted small' }, 'Found on ', ...p.sources.flatMap((s, i) => [i ? ' · ' : '', h('a', { href: s.url, target: '_blank', rel: 'noopener noreferrer' }, s.site)])) : null,
         nameOpts.el, dateOpts.el,
