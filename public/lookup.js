@@ -259,7 +259,7 @@
           if (r.vault) {
             card.done(`Already in your vault: ${r.vault.length}`);
             fill(card.$body, h('div', { class: 'card stack' }, h('div', { class: 'grid' }, ...r.vault.map(cell)),
-              h('button', { type: 'button', class: 'btn btn-block', onclick: () => send(true, false, q, card) }, 'Search the Web Anyway (about 3 to 10 cents)')));
+              h('button', { type: 'button', class: 'btn btn-block', onclick: () => send(true, false, q, card) }, 'Search the Web Anyway (about 3 to 20 cents)')));
           } else {
             const found = r.people.filter((p) => p.match !== 'same_name').map((p) => p.known_as || p.birth_name).filter(Boolean);
             card.done(found.length ? `Found: ${found.join(', ')}` : 'Nobody found');
@@ -286,7 +286,7 @@
       $q.addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); send(false); } });
       render(h('div', { class: 'screen stack' }, findTop ? findTop('person') : pageTop('Look Up', '#/'),
         h('div', { class: 'row', style: 'flex-wrap:nowrap' }, $q, $go),
-        h('p', { class: 'muted small', style: 'margin:0' }, 'Your vault is checked first, for free. A web search finds a person\'s birth name and birth date, a business\'s registered name and founding date, the day an event happened, or a country\'s official name and every start date: about 3 to 10 cents (it digs further when the date is hard to find). Nothing is saved until you tap Save to Vault.'),
+        h('p', { class: 'muted small', style: 'margin:0' }, 'Your vault is checked first, for free. A web search finds a person\'s birth name and birth date, a business\'s registered name and founding date, the day an event happened, or a country\'s official name and every start date: about 3 to 20 cents (it digs further when the date is hard to find). Nothing is saved until you tap Save to Vault.'),
         $running, $out, $past));
       api('/api/ai/settings').then((s) => { if (!s.key_set) fill($out, h('div', { class: 'card stack' }, h('p', { class: 'muted', style: 'margin:0' }, 'Add the AI key first.'), h('a', { class: 'btn btn-block', href: '#/ai' }, 'AI Reading Settings'))); }).catch(() => {});
       if (query && query.get('past')) openPast(query.get('past'));
