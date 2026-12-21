@@ -171,6 +171,24 @@ test('an event: its name and the day it happened, two events asked together = tw
   assert.match(snap, /\[event\] Atomic bombing of Hiroshima = Atomic bombing of Hiroshima 1945-08-06/);
 });
 
+test('a country: its official name and every start date to pick from', async () => {
+  const W = 'https://en.wikipedia.org/wiki/Japan';
+  const jp = { ...fifty, kind: 'country', known_as: 'Japan', birth_name: 'Japan', name_source: W, birth_date: '1947-05-03', date_what: 'Current constitution took effect', date_source: W, register: 'x', who: 'Island country in East Asia', sources: [W],
+    other_names: [{ name: 'Nihon-koku', what: 'Official name in Japanese', source: W }, { name: 'Empire of Japan', what: 'Official name 1868-1947', source: W }],
+    other_dates: [{ date: '1946-11-03', what: 'Constitution signed', source: W }, { date: '1952-04-28', what: 'Sovereignty restored', source: W }, { date: '1956-12-18', what: 'Joined the United Nations', source: W }] };
+  script.push({ content: [...searched([W]), answer([jp])], stop_reason: 'tool_use', usage: { input_tokens: 100, output_tokens: 10 } });
+  const r = await post('/api/lookup', { query: 'Japan', web: true });
+  assert.equal(r.status, 200, JSON.stringify(r.body));
+  const p = r.body.people[0];
+  assert.equal(p.kind, 'country'); assert.equal(p.register, '');
+  assert.deepEqual(p.names.map((n) => [n.chart, n.what]), [['Japan', 'Official name'], ['Nihon-koku', 'Official name in Japanese'], ['Empire of Japan', 'Official name 1868-1947']]);
+  assert.deepEqual(p.dates.map((d) => d.date), ['1947-05-03', '1946-11-03', '1952-04-28', '1956-12-18']);
+  assert.equal(p.sure, false);
+  assert.match(requests.at(-1).system, /kind "country"/);
+  const snap = await (await fetch(base + '/api/debug/snapshot', { headers: { cookie } })).text();
+  assert.match(snap, /\[country\] Japan = Japan 1947-05-03/);
+});
+
 test('the legal ending comes off a business name only; Co. and Company stay', async () => {
   const { chartName } = await import('../server/lookup.js');
   assert.equal(chartName('Tesla, Inc.', 'business'), 'Tesla');
