@@ -1544,6 +1544,16 @@ html[data-style="glass"] .nc-card { --nc-num: #d4c4ff; }
 .askrow.on { box-shadow: inset 0 0 0 2px var(--accent); }
 .askrow .isx-t b { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; font-weight: 600; }
 .askrow .isx-t > .askbad { color: var(--red); }
+/* Find (owner 2026-12-21, layout A of .brain/mockups/find-screen.html): four tabs under the title, one row, same size. */
+.findtop { display: flex; flex-direction: column; gap: 10px; }
+.findtabs { display: grid; grid-template-columns: 1.3fr 1.05fr 1fr .8fr; gap: 4px; padding: 4px; background: var(--panel); border-radius: 14px; }
+.findtab { min-height: 48px; min-width: 0; border: 0; border-radius: 10px; background: none; color: var(--muted); font-weight: 700; font-size: 14.5px; white-space: nowrap; padding: 0 2px; }
+.findtab.on { background: var(--panel2); color: var(--text); box-shadow: inset 0 0 0 2px var(--accent); }
+.bothlist { padding: 0; overflow: hidden; }
+.bothrow { display: flex; flex-direction: column; gap: 2px; padding: 11px 14px; border-top: 1px solid var(--line); color: var(--text); text-decoration: none; }
+.bothrow:first-child { border-top: 0; }
+.bothrow b { font-size: 16px; }
+.bothmore { padding: 11px 14px; border-top: 1px solid var(--line); }
 .asktry { display: flex; flex-direction: column; gap: 8px; }
 .askex { justify-content: space-between; width: 100%; text-align: left; min-height: 48px; padding: 10px 14px; font-size: 16px; line-height: 1.3; background: var(--panel); border-radius: 12px; }
 .isx-bd { flex: none; min-width: 58px; height: 38px; padding: 0 6px; border-radius: 10px; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 15px; background: var(--panel); }

@@ -304,7 +304,7 @@
       const $grid = h('div', { class: 'grid askgrid' });
       const size = A.sizeControl ? A.sizeControl('askCols', { min: 2, max: window.innerWidth >= 700 ? 6 : 4, def: 3, countName: 'ask.size', apply: (c) => $grid.style.setProperty('--grid-cols', c) }) : null;
       if (size) size.node.hidden = true;
-      const $root = h('div', { class: 'screen stack askscreen' }, h('div', { class: 'pagetop' }, h('a', { class: 'btn iconbtn', href: '#/', 'aria-label': 'Back' }, '‹'), h('h1', {}, 'Ask the Vault'), size ? size.node : null),
+      const $root = h('div', { class: 'screen stack askscreen' }, A.findTop ? A.findTop('vault', size ? size.node : null) : h('div', { class: 'pagetop' }, h('a', { class: 'btn iconbtn', href: '#/', 'aria-label': 'Back' }, '‹'), h('h1', {}, 'Ask the Vault'), size ? size.node : null),
         $warn,
         h('div', { class: 'askbox' }, $q, $left, slabel('Strength', 'Stronger Costs More'), $levels, $send, h('p', { class: 'muted small askhint' }, 'Every question and its answer is kept below.')),
         $now, $past,

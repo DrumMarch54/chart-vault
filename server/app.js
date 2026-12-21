@@ -22,9 +22,9 @@ import { paths } from './config.js';
 import { aiSettings, setAiSettings, spendState, pendingWarning, markWarningSeen, AiError, spendLog, EFFORTS, onPaidDone } from './ai.js';
 import { pushState, addSub, removeSub, notify } from './push.js';
 import { readingFor, writeReading, answerQuestion, deleteReadings, readingEstimate, readingChoices } from './reading.js';
-import { startAsk, getAsk, listAsks, deleteAsk, recoverAsks, asksRunning, askLevels } from './ask.js';
+import { startAsk, getAsk, listAsks, deleteAsk, recoverAsks, asksRunning, askLevels, listBoth } from './ask.js';
 import { lookupPerson, vaultMatches, rememberLookup, storeLookup, pastLookups, pastLookup, deleteLookup, keepLookupResult, askLookup } from './lookup.js';
-import { startResearch, moreResearch, checkDates, closeResearch, reopenResearch, findResearch, answerResearch, addFromDatabase, checkFits, CHECK_USD_EACH, recoverResearch, pastResearch, getResearch, deleteResearch, setOff, fixPerson, researchShares, writeSummary, researchCost, summaryEstimate, researchRunning } from './research.js';
+import { startResearch, moreResearch, checkDates, closeResearch, reopenResearch, findResearch, answerResearch, addFromDatabase, checkFits, CHECK_USD_EACH, recoverResearch, pastResearch, getResearch, deleteResearch, setOff, fixPerson, researchShares, writeSummary, researchCost, summaryEstimate, researchRunning, RESEARCH_LEVELS } from './research.js';
 import { factsFor } from './facts.js';
 import { meaningFor, countWith, numberLookup } from './meaning.js';
 import { noteWanted, noteOff, validKey } from './combo-notes.js';
@@ -660,6 +660,20 @@ export function createApp(db, { log = console.log } = {}) {
     res.json({ ...r, spend: spendState(), warning: r.status === 'running' ? null : pendingWarning() });
   });
   app.delete('/api/asks/:id', (req, res) => res.json({ ok: deleteAsk(db, req.params.id) }));
+  // Find → Both (owner 2026-12-21): one question answered from the vault AND the internet. The vault question and the
+  // research start together; the same category already researched is reused (never a twin), so only new rounds cost.
+  app.get('/api/both', (req, res) => res.json({ items: listBoth(db), levels: askLevels(), spend: spendState(), cost: researchCost(db) }));
+  app.post('/api/both', express.json({ limit: '4kb' }), (req, res, next) => {
+    const b = req.body || {}, level = RESEARCH_LEVELS[b.level] ? b.level : 'quick';
+    try {
+      const q = String(b.question || '').trim();
+      if (!q) throw new AiError('Type a question first.');
+      if (q.length > 400) throw new AiError('Keep the question under 400 characters.');
+      const have = findResearch(db, q);
+      const rid = have || startResearch(db, q, { build: COMMIT, log, level });
+      res.json({ ...startAsk(db, q, { build: COMMIT, log, level, researchId: rid }), existing: !!have, spend: spendState() });
+    } catch (err) { if (err instanceof AiError) return res.status(400).json({ error: err.message }); next(err); }
+  });
 
   // Look Up Someone: the vault first (free), then the web (paid, through ai.js). Nothing is saved here;
   // the screen draws the chart and the owner taps Save to Vault (PUT /api/quick/save).
@@ -714,14 +728,14 @@ export function createApp(db, { log = console.log } = {}) {
   const aiFail = (res, next) => (err) => { if (err instanceof AiError) return res.status(400).json({ error: err.message }); next(err); };
   const interrupted = recoverResearch(db);
   if (interrupted) log(`research: ${interrupted} search(es) were running at the restart; what they found is kept`);
-  app.get('/api/research', (req, res) => res.json({ running: researchRunning(), items: pastResearch(db), cost: researchCost(db), summary_cost: summaryEstimate(db), spend: spendState() }));
+  app.get('/api/research', (req, res) => res.json({ running: researchRunning(), items: pastResearch(db), levels: askLevels(), cost: researchCost(db), summary_cost: summaryEstimate(db), spend: spendState() }));
   // Starts the search on the server and answers at once: the phone watches it (GET /api/research/:id), so leaving
   // the app or a dropped connection loses nothing.
   app.post('/api/research', express.json({ limit: '4kb' }), (req, res, next) => {
     // A category the owner already researched opens that research (to add to it) instead of starting a twin.
     const have = (req.body || {}).fresh ? null : findResearch(db, (req.body || {}).query);
     if (have) return res.json({ id: have, existing: true, spend: spendState() });
-    try { res.json({ id: startResearch(db, (req.body || {}).query, { build: COMMIT, log }), spend: spendState() }); } catch (err) { aiFail(res, next)(err); }
+    try { res.json({ id: startResearch(db, (req.body || {}).query, { build: COMMIT, log, level: String((req.body || {}).level || 'quick') }), spend: spendState() }); } catch (err) { aiFail(res, next)(err); }
   });
   app.post('/api/research/:id/more', express.json({ limit: '2kb' }), (req, res, next) => {
     const id = researchId(req, res); if (id === null) return;

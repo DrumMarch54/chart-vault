@@ -211,12 +211,12 @@ export const ASK_TOOLS = TOOLS;
 let running = 0;
 export const asksRunning = () => running;
 
-export function startAsk(db, question, { build = null, log = () => {}, level = 'quick' } = {}) {
+export function startAsk(db, question, { build = null, log = () => {}, level = 'quick', researchId = null } = {}) {
   if (!ASK_LEVELS[level]) level = 'quick';
   const q = String(question || '').trim().replace(/\s+/g, ' ');
   if (!q) throw new AiError('Type a question first.');
   if (q.length > MAX_QUESTION) throw new AiError(`Keep the question under ${MAX_QUESTION} characters.`);
-  const id = Number(db.prepare("INSERT INTO asks (question, status, build, level) VALUES (?, 'running', ?, ?)").run(q, build, level).lastInsertRowid);
+  const id = Number(db.prepare("INSERT INTO asks (question, status, build, level, research_id) VALUES (?, 'running', ?, ?, ?)").run(q, build, level, Number.isInteger(researchId) ? researchId : null).lastInsertRowid);
   running++;
   askVault(db, q, level).then((r) => {
     db.prepare("UPDATE asks SET status = 'done', answer = ?, ids = ?, usd = ?, seconds = ?, turns = ? WHERE id = ?").run(r.answer, JSON.stringify(r.ids), r.usd, r.seconds, r.turns, id);
@@ -236,11 +236,18 @@ export function getAsk(db, id) {
   const items = ids.length ? listImages(db, { ids, limit: 50 }).items : [];
   const order = new Map(ids.map((x, i) => [x, i]));
   items.sort((a, b) => order.get(a.id) - order.get(b.id));
-  return { id: row.id, question: row.question, status: row.status, level: ASK_LEVELS[row.level] ? row.level : 'quick', level_label: (ASK_LEVELS[row.level] || ASK_LEVELS.quick).label, answer: row.answer || '', error: row.error || '', ids, items, usd: row.usd || 0, seconds: row.seconds || 0, turns: row.turns || 0, created_at: row.created_at };
+  return { id: row.id, question: row.question, status: row.status, level: ASK_LEVELS[row.level] ? row.level : 'quick', level_label: (ASK_LEVELS[row.level] || ASK_LEVELS.quick).label, answer: row.answer || '', error: row.error || '', research_id: row.research_id || null, ids, items, usd: row.usd || 0, seconds: row.seconds || 0, turns: row.turns || 0, created_at: row.created_at };
 }
+// My Vault's own questions; a "Both" search (research_id set) is listed on the Both tab (`listBoth`), never twice.
 export function listAsks(db, limit = 60) {
-  return db.prepare('SELECT id, question, status, answer, error, ids, created_at FROM asks ORDER BY id DESC LIMIT ?').all(limit)
+  return db.prepare('SELECT id, question, status, answer, error, ids, created_at FROM asks WHERE research_id IS NULL ORDER BY id DESC LIMIT ?').all(limit)
     .map((r) => ({ id: r.id, question: r.question, status: r.status, charts: idsOf(r).length, created_at: r.created_at }));
+}
+// The Both tab (owner 2026-12-21): each row = a vault question + the internet research that answered it together.
+export function listBoth(db, limit = 60) {
+  return db.prepare(`SELECT a.id, a.question, a.status, a.ids, a.created_at, a.research_id, json_array_length(json_extract(r.result, '$.people')) found, json_extract(r.result, '$.status') rstatus
+    FROM asks a LEFT JOIN research r ON r.id = a.research_id WHERE a.research_id IS NOT NULL ORDER BY a.id DESC LIMIT ?`).all(limit)
+    .map((r) => ({ id: r.id, question: r.question, status: r.status, charts: idsOf(r).length, research_id: r.research_id, found: r.found || 0, research_status: r.rstatus || (r.found == null ? 'gone' : 'done'), created_at: r.created_at }));
 }
 export const deleteAsk = (db, id) => db.prepare('DELETE FROM asks WHERE id = ?').run(Number(id)).changes > 0;
 // At startup: a question that was being answered when the app restarted can never finish; say so on its row.

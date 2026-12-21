@@ -650,11 +650,11 @@
     if (position) rememberSearch([], kind, { conds });
     if (name) rememberSearch([], kind, { name });
     if (!namesLoaded) loadTagNames().then(() => { if (tag && document.activeElement !== $input) $input.value = pretty(tag); });
-    // Under the search bar: the two buttons the owner uses most, Quick Chart and Look Up (owner 2026-11-20);
-    // By Position and Ask the Vault are the first tiles of the Tools grid (tools.js homeButtons).
+    // Under the search bar: the two buttons the owner uses most, Quick Chart and Find (owner 2026-11-20 Look Up; 2026-12-21
+    // Find = Look Up + Ask the Vault + Research a Group + Both, opening on One Person). By Position leads the Tools grid.
     const $acts = h('div', { class: 'acts' },
       h('a', { class: 'act primary', href: '#/quick', onclick: () => count('home.quick') }, h('span', { class: 'qicon' }, '◈'), h('span', { class: 'al' }, 'Quick Chart')),
-      lookupUi ? lookupUi.homeButton() : null);
+      findUi ? findUi.homeButton() : lookupUi ? lookupUi.homeButton() : null);
     drawCmpBar(true);
     render(h('div', { class: `screen ${home ? 'home' : ''}` },
       // No app name on home (owner 2026-11-27): the gear sits beside the search box, Tools come before Recently Opened.
@@ -2858,17 +2858,21 @@
   const toolsUi = window.Tools ? window.Tools.install({ lookupNumber: (n) => meaningUi && meaningUi.lookup(n), extraTools: () => (peopleUi ? [peopleUi.homeButton()] : []), routes, h, sv, fill, render, count, toast, api, go, numeroscopeSvg, singleNameSvg, openWord, rowsTable, yearRowLabel, meaningSheet, sheet: wordsSheet, overlay: trackOverlay, overlayGone: untrackOverlay, setCleanup: (fn) => { viewerCleanup = fn; } }) : null;
   if (toolsUi) Object.assign(USAGE_LABELS, toolsUi.USAGE_LABELS);
   // Reading a chart (facts, AI reading, questions), Ask the Vault and the AI settings live in reading.js.
-  const readingUi = window.Reading ? window.Reading.install({ routes, h, fill, api, toast, count, go, render, pageTop, sizeControl, holdButton, drawnChart }) : null;
+  // Find (public/find.js, owner 2026-12-21): the title and tabs over Look Up, Ask the Vault, Research a Group and Both.
+  const findUi = window.Find ? window.Find.install({ routes, h, fill, api, toast, count, go, swap, render, drawnChart, holdButton, sizeControl }) : null;
+  if (findUi) Object.assign(USAGE_LABELS, findUi.USAGE_LABELS);
+  const findTop = findUi ? findUi.top : null;
+  const readingUi = window.Reading ? window.Reading.install({ routes, h, fill, api, toast, count, go, render, pageTop, sizeControl, holdButton, drawnChart, findTop }) : null;
   if (readingUi) Object.assign(USAGE_LABELS, readingUi.USAGE_LABELS);
   // Archetype lines and the Archetype Words tool (public/archetypes.js); the position sheet is the picker's rows.
   const archUi = window.Archetypes ? window.Archetypes.install({ routes, h, fill, api, toast, count, go, render, pageTop, posRows, loadCatalog, catalog: () => catalog, posLabel, numLabel, overlay: trackOverlay, overlayGone: untrackOverlay }) : null;
   if (archUi) Object.assign(USAGE_LABELS, archUi.USAGE_LABELS);
   // What a number means where it sits (public/meaning.js): a tap on a number of a drawn chart.
   // Look Up Someone (say a name, the web finds the birth name and date, the chart is drawn): lookup.js.
-  lookupUi = window.Lookup ? window.Lookup.install({ routes, h, fill, api, toast, count, go, render, pageTop, drawnChart, chartPng, holdButton }) : null;
+  lookupUi = window.Lookup ? window.Lookup.install({ routes, h, fill, api, toast, count, go, render, pageTop, drawnChart, chartPng, holdButton, findTop }) : null;
   if (lookupUi) Object.assign(USAGE_LABELS, lookupUi.USAGE_LABELS);
   // Research a Group (a category searched on the web, the charts drawn, what the group shares): research.js.
-  const researchUi = window.Research ? window.Research.install({ routes, h, fill, api, toast, count, go, swap, render, pageTop, drawnChart, chartPng, holdButton, sizeControl, groupFinds, fmtN }) : null;
+  const researchUi = window.Research ? window.Research.install({ routes, h, fill, api, toast, count, go, swap, render, pageTop, drawnChart, chartPng, holdButton, sizeControl, groupFinds, fmtN, findTop, levelPicker: findUi && findUi.levelPicker, internetAbout: findUi && findUi.internetAbout }) : null;
   if (researchUi) Object.assign(USAGE_LABELS, researchUi.USAGE_LABELS);
   peopleUi = window.People ? window.People.install({ routes, h, fill, api, count, go, render, pageTop, fmtN, openEvent: (img, ev) => yearRowsFor(img, ev) }) : null;
   if (peopleUi) Object.assign(USAGE_LABELS, peopleUi.USAGE_LABELS);

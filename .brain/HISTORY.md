@@ -1296,3 +1296,10 @@ and skip hidden numbers. Every pick was screenshotted on the dev app.
 - Vault pass over the public women (20 researched): added with owner's yes #1055 Onika Tanya Maraj, #1056 Shirley Lynn Phelps,
   #1057 Gwendolyn Kay Henley, #1058 Gwendolyn Henley Shamblin Lara, #1059 Vangeliya Gushterova (married surname only).
   Not confirmed, left alone: Lilly Gaddis "Coleman", Savannah Craven "Antao", JZ Knight, Lindsay Clancy married full names.
+
+## 2026-12-21 Find: one place for every AI search
+- Owner asked "Celebrities born on the 17th" in Ask the Vault: no birth-date tool, the model ran out of turns and wrote
+  its show_charts call as words (fixed 2026-12-16: `find_by_birth`, `takeWrittenShow`).
+- Then: "sometimes I want to search ... on the internet ... sometimes in my chart vault ... other times both".
+  Mockups one-place-to-ask.html (design 2 picked) and find-screen.html (layout A picked, Strength per tab, none on Look Up).
+- Built: Home "Find" tile, four tabs, Internet Strength, Both search (`.brain/features/find.md`).

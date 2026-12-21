@@ -16,7 +16,7 @@
   };
 
   function install(A) {
-    const { routes, h, fill, api, toast, count, go, render, pageTop, drawnChart, chartPng, holdButton } = A;
+    const { routes, h, fill, api, toast, count, go, render, pageTop, drawnChart, chartPng, holdButton, findTop } = A;
     const whenOf = (iso) => { const d = new Date(iso); return isNaN(d) ? '' : d.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' }) + ', ' + d.toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit' }); };
     const money = (usd) => { const c = Math.round(usd * 100); return usd < 0.005 ? 'under a cent' : c === 1 ? '1 cent' : usd < 1 ? `${c} cents` : `$${usd.toFixed(2)}`; };
     const postJson = (url, body) => api(url, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(body) });
@@ -281,7 +281,7 @@
           .catch((err) => fill($out, h('p', { class: 'err' }, err.message)));
       };
       $q.addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); send(false); } });
-      render(h('div', { class: 'screen stack' }, pageTop('Look Up', '#/'),
+      render(h('div', { class: 'screen stack' }, findTop ? findTop('person') : pageTop('Look Up', '#/'),
         h('div', { class: 'row', style: 'flex-wrap:nowrap' }, $q, $go),
         h('p', { class: 'muted small', style: 'margin:0' }, 'Your vault is checked first, for free. A web search finds a person\'s birth name and birth date, a business\'s registered name and founding date, the day an event happened, or a country\'s official name and every start date: about 3 to 10 cents (it digs further when the date is hard to find). Nothing is saved until you tap Save to Vault.'),
         $running, $out, $past));

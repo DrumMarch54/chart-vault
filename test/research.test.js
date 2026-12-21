@@ -419,3 +419,30 @@ test('removing a research, and the snapshot never shows a secret', async () => {
   assert.equal((await call('DELETE', `/api/research/${id}`)).status, 200);
   assert.equal((await call('GET', `/api/research/${id}`)).status, 404);
 });
+
+// Find (owner 2026-12-21): the Internet tab's Strength picks the model of every paid step; Both starts the vault
+// question and the research together, linked, listed on the Both tab and never among My Vault's questions.
+test('find: a research keeps its Strength and asks that model; Both links a vault question to a research', async () => {
+  const { MODELS } = await import('../server/ai.js');
+  const from = requests.length;
+  script.push(none());
+  const r = await call('POST', '/api/research', { query: 'Opera singers deep', level: 'deep', fresh: true });
+  assert.equal(r.status, 200, JSON.stringify(r.body));
+  await settle();
+  const g = await call('GET', `/api/research/${r.body.id}`);
+  assert.equal(g.body.level, 'deep');
+  const made = requests.slice(from);
+  assert.ok(made.length >= 2 && made.every((q) => q.model === MODELS.ask_deep.id), made.map((q) => q.model).join(','));
+  assert.ok((await call('GET', '/api/research')).body.items.some((i) => i.id === r.body.id && i.level === 'deep'));
+
+  script.push(none());
+  const b = await call('POST', '/api/both', { question: 'Opera singers deep', level: 'quick' });
+  assert.equal(b.status, 200, JSON.stringify(b.body));
+  assert.equal(b.body.existing, true); assert.equal(b.body.research_id, r.body.id); // the same words reuse the research
+  for (let i = 0; i < 200; i++) { const a = await call('GET', `/api/asks/${b.body.id}`); if (a.body.status !== 'running') break; await new Promise((ok) => setTimeout(ok, 20)); }
+  const both = await call('GET', '/api/both');
+  assert.equal(both.body.items[0].id, b.body.id); assert.equal(both.body.items[0].research_id, r.body.id);
+  assert.ok(!(await call('GET', '/api/asks')).body.items.some((i) => i.id === b.body.id), 'a Both search is not listed under My Vault');
+  assert.equal((await call('POST', '/api/both', { question: '  ' })).status, 400);
+  script.length = 0;
+});

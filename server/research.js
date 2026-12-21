@@ -33,6 +33,10 @@ const DRY = 5;
 const MAX_ROUNDS = 80;     // the money limit is the real brake: it asks at every dollar
 const MAX_PEOPLE = 1500;   // owner 2026-11-23: "we need a much bigger database"
 const DRY_WAYS = 3;        // Search Everything stops after this many ways in a row found nobody new
+// Strength (owner 2026-12-21: "I might want to change the model when it comes to searching the internet for many
+// different people"): the model of every paid step of a research. Quick = Haiku, as before.
+export const RESEARCH_LEVELS = { quick: { kind: 'lookup', label: 'Quick' }, deep: { kind: 'ask_deep', label: 'Deep' }, deepest: { kind: 'ask_deepest', label: 'Deepest' } };
+const kindOf = (r) => (RESEARCH_LEVELS[r && r.level] || RESEARCH_LEVELS.quick).kind;
 export const LIMIT_USD = 2; // owner 2026-11-25: up to $2 before it asks (was $1)
 const SUMMARY_GUESS_USD = 0.12;
 const MAX_QUERY = 200;
@@ -124,16 +128,16 @@ export function researchCost(db) {
 }
 
 // One paid round: the web search for up to ROUND people, not repeating `known`. Returns what it found, cleaned.
-async function findRound(q, { known = [], personal = false, roundNo = 1, angle = '', tried = [], counts = '' } = {}) {
+async function findRound(q, { known = [], personal = false, roundNo = 1, angle = '', tried = [], counts = '', kind = 'lookup' } = {}) {
   const n = ROUND;
   const messages = [{ role: 'user', content: `The category: ${q}${counts ? `\nWHAT COUNTS (the owner's definition; nobody who does not fit it): ${counts}` : ''}${angle ? `\nANGLE: ${angle}` : ''}\nHow many to find: ${n}${known.length ? `\nALREADY FOUND (find others): ${known.join('; ')}` : ''}${tried.length ? `\nANGLES ALREADY TRIED: ${tried.join('; ')}` : ''}` }];
   const found = new Map();
   let usd = 0, seconds = 0, calls = 0, searches = 0, answer = null, nudged = false;
   const errors = [];
-  const est = estimate('lookup', { inputChars: 120000 + n * 6000, outputTokens: 400 + n * 160 }) + ROUND_SEARCHES * WEB_SEARCH_USD;
+  const est = estimate(kind, { inputChars: 120000 + n * 6000, outputTokens: 400 + n * 160 }) + ROUND_SEARCHES * WEB_SEARCH_USD;
   while (calls < MAX_CALLS && !answer) {
     calls++;
-    const r = await callModel('lookup', {
+    const r = await callModel(kind, {
       max_tokens: 2000 + n * 300, output_config: { effort: 'medium' }, system: systemFor(n),
       tools: [{ type: 'web_search_20250305', name: 'web_search', max_uses: ROUND_SEARCHES }, GROUP_TOOL],
       messages,
@@ -187,10 +191,10 @@ const loadResult = (db, id) => { const row = db.prepare('SELECT result FROM rese
 const isSame = (a, b) => sameName(a.known_as, b.known_as) || (!!a.birth_date && a.birth_date === b.birth_date && sameName(a.chart_name, b.chart_name));
 
 // Starts a search and returns its id at once. `limit` is the dollars this research may spend before it asks.
-export function startResearch(db, query, { build = null, log = () => {} } = {}) {
+export function startResearch(db, query, { build = null, log = () => {}, level = 'quick' } = {}) {
   const q = clean(query, MAX_QUERY);
   if (!q) throw new AiError('Type a category first.');
-  const r = { query: q, category: q, personal: PERSONAL.test(q), dropped: 0, note: '', vault_kinds: [], people: [], usd: 0, seconds: 0, calls: 0, searches: 0, rounds: 0, limit: LIMIT_USD, status: 'running', stop: '' };
+  const r = { query: q, category: q, personal: PERSONAL.test(q), dropped: 0, note: '', vault_kinds: [], people: [], usd: 0, seconds: 0, calls: 0, searches: 0, rounds: 0, limit: LIMIT_USD, status: 'running', stop: '', level: RESEARCH_LEVELS[level] ? level : 'quick' };
   const id = Number(db.prepare('INSERT INTO research (query, category, size, result, off, usd, build) VALUES (?, ?, 0, ?, ?, 0, ?)').run(q, q, JSON.stringify(r), JSON.stringify({ p: [], v: [] }), build).lastInsertRowid);
   runPlan(db, id, log);
   return id;
@@ -211,7 +215,7 @@ const PLAN_TOOL = { name: 'give_plan', description: 'The research plan.', strict
 
 async function makePlan(r) {
   const said = [`The category: ${r.query}`, r.answer ? `The owner's answer to your question "${r.asked || ''}": ${r.answer}` : '', r.what_counts_owner ? `The owner's own definition: ${r.what_counts_owner}` : ''].filter(Boolean).join('\n');
-  const res = await callModel('lookup', { max_tokens: 1500, system: PLAN_SYSTEM, tools: [PLAN_TOOL], messages: [{ role: 'user', content: said }] }, { estimateUsd: 0.01, what: `research plan "${r.query.slice(0, 40)}"` });
+  const res = await callModel(kindOf(r), { max_tokens: 1500, system: PLAN_SYSTEM, tools: [PLAN_TOOL], messages: [{ role: 'user', content: said }] }, { estimateUsd: 0.01, what: `research plan "${r.query.slice(0, 40)}"` });
   const use = (res.message.content || []).find((b) => b.type === 'tool_use' && b.name === 'give_plan');
   if (!use) throw Object.assign(new AiError('The plan came back empty. Try again.'), { usd: res.usd });
   const p = use.input || {};
@@ -427,7 +431,7 @@ async function runRounds(db, id, log) {
       const each = r.rounds ? r.usd / r.rounds : ROUND_GUESS_USD;
       if (r.rounds && r.usd + each > r.limit) { stopWith('paused', `Another round would pass $${r.limit.toFixed(2)}.`); break; }
       let got;
-      try { got = await findRound(r.query, { known: r.people.slice(-600).map((p) => p.known_as), personal: r.personal, roundNo: r.rounds + 1, angle: r.angle || '', tried: r.tried || [], counts: r.what_counts || '' }); }
+      try { got = await findRound(r.query, { known: r.people.slice(-600).map((p) => p.known_as), personal: r.personal, roundNo: r.rounds + 1, angle: r.angle || '', tried: r.tried || [], counts: r.what_counts || '', kind: kindOf(r) }); }
       catch (err) {
         const now = loadResult(db, id); if (!now) return;
         now.usd = round(now.usd + (err.usd || 0));
@@ -506,7 +510,7 @@ async function runChecks(db, id, log) {
       const messages = [{ role: 'user', content: batch.map(({ p, ref }) => `ref ${ref}: ${p.known_as}${p.birth_name && p.birth_name !== p.known_as ? ` (birth name given as ${p.birth_name})` : ''}${p.birth_date ? `, date given as ${p.birth_date}` : ''}${p.who ? `, ${p.who}` : ''}${p.kind === 'business' ? ' [a business]' : ''}`).join('\n') }];
       try {
         for (let calls = 1; calls <= 4 && !answer; calls++) {
-          const res = await callModel('lookup', { max_tokens: 4000, output_config: { effort: 'low' }, system: CHECK_SYSTEM, tools: [{ type: 'web_search_20250305', name: 'web_search', max_uses: batch.length + 4 }, CHECK_TOOL], messages },
+          const res = await callModel(kindOf(r), { max_tokens: 4000, output_config: { effort: 'low' }, system: CHECK_SYSTEM, tools: [{ type: 'web_search_20250305', name: 'web_search', max_uses: batch.length + 4 }, CHECK_TOOL], messages },
             { estimateUsd: calls === 1 ? batch.length * CHECK_USD_EACH : 0, what: `research #${id} check ${batch.length} dates call ${calls}` });
           usd += res.usd;
           searchResults(res.message.content, found);
@@ -574,7 +578,7 @@ export function recoverResearch(db) {
 // ---------- storage (migration 11) ----------
 export function pastResearch(db, limit = 100) {
   return db.prepare('SELECT id, query, category, result, usd, created_at FROM research ORDER BY id DESC LIMIT ?').all(limit)
-    .map((row) => { const r = parse(row.result, {}); return { id: row.id, query: row.query, category: row.category, found: (r.people || []).length, status: r.status || 'done', usd: row.usd, created_at: row.created_at }; });
+    .map((row) => { const r = parse(row.result, {}); return { id: row.id, query: row.query, category: row.category, found: (r.people || []).length, status: r.status || 'done', level: r.level || 'quick', usd: row.usd, created_at: row.created_at }; });
 }
 export function deleteResearch(db, id) { return db.prepare('DELETE FROM research WHERE id = ?').run(id).changes > 0; }
 const rowOf = (db, id) => db.prepare('SELECT * FROM research WHERE id = ?').get(id) || null;
@@ -620,7 +624,7 @@ export function getResearch(db, id) {
   const vault = vaultMembers(db, r.vault_kinds || []).filter((v) => !taken.has(v.id)).map((v) => ({ ...v, on: !offV.has(v.id) }));
   const stored = parse(row.summary, null);
   const summary = stored && stored.v === READING_V ? stored : null; // an older kind of summary is not shown: the reading is written anew
-  return { id: row.id, query: r.query, category: r.category, status: r.status || 'done', stop: r.stop || '', closed: !!r.closed, auto: !!r.auto, what_counts: r.what_counts || '', question: r.question || '', planned: !!r.planned, wikidata_used: r.wikidata_used || [], wikidata_done: !!r.wikidata_done, filling: r.filling || null, angles: r.angles || [], tried: r.tried || [], angle: r.angle || '', checking: r.checking || null, rounds: r.rounds ?? 1, limit: r.limit || LIMIT_USD, personal: !!r.personal, dropped: r.dropped || 0, note: r.note || '',
+  return { id: row.id, query: r.query, category: r.category, status: r.status || 'done', stop: r.stop || '', closed: !!r.closed, auto: !!r.auto, what_counts: r.what_counts || '', question: r.question || '', planned: !!r.planned, wikidata_used: r.wikidata_used || [], wikidata_done: !!r.wikidata_done, filling: r.filling || null, angles: r.angles || [], tried: r.tried || [], angle: r.angle || '', checking: r.checking || null, rounds: r.rounds ?? 1, limit: r.limit || LIMIT_USD, level: r.level || 'quick', personal: !!r.personal, dropped: r.dropped || 0, note: r.note || '',
     vault_kinds: parseWho(r.vault_kinds || []).map((k) => k.label), people, vault, summary,
     usd: r.usd || 0, seconds: r.seconds || 0, searches: r.searches || 0, at: row.created_at, build: row.build };
 }

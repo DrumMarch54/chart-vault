@@ -19,7 +19,7 @@
   };
 
   function install(A) {
-    const { routes, h, fill, api, toast, count, go, swap, render, pageTop, drawnChart, chartPng, holdButton, sizeControl, groupFinds, fmtN } = A;
+    const { routes, h, fill, api, toast, count, go, swap, render, pageTop, drawnChart, chartPng, holdButton, sizeControl, groupFinds, fmtN, findTop, levelPicker, internetAbout } = A;
     const MON = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
     const money = (usd) => { const c = Math.round(usd * 100); return usd < 0.005 ? 'under a cent' : c === 1 ? '1 cent' : usd < 1 ? `${c} cents` : `$${usd.toFixed(2)}`; };
     const longDate = (iso) => { const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(iso || ''); return m ? `${MON[+m[2] - 1]} ${+m[3]}, ${m[1]}` : ''; };
@@ -40,6 +40,9 @@
       const $go = h('button', { type: 'button', class: 'btn-primary btn-block' }, 'Search');
       const $out = h('div', { class: 'stack' }), $past = h('div', { class: 'stack' });
       const $cost = h('p', { class: 'muted small', style: 'margin:0' }, 'It keeps searching until no new ones turn up, and asks you before spending more than $2.');
+      // Strength (owner 2026-12-21): the model of every paid step of a new search, remembered on this phone.
+      let cost = null;
+      const pick = levelPicker ? levelPicker('researchLevel', { countName: 'research.level', about: (k) => internetAbout(cost)(k) }) : null;
       let busy = false;
       // The search runs on the server; this only starts it and opens the screen that watches it.
       const run = async () => {
@@ -48,7 +51,7 @@
         if (busy) return;
         count('research.search');
         busy = true; $go.disabled = true; $go.textContent = 'Starting…';
-        try { const r = await send('/api/research', 'POST', { query: q }); if (r.existing) toast('You already have this group. Opening it: What Next? finds more.'); go(`#/research?id=${r.id}&view=who`); }
+        try { const r = await send('/api/research', 'POST', { query: q, level: pick ? pick.get() : 'quick' }); if (r.existing) toast('You already have this group. Opening it: What Next? finds more.'); go(`#/research?id=${r.id}&view=who`); }
         catch (err) { fail($out, err instanceof TypeError ? new Error('The connection dropped. Look in Past Research below: if the search is there, it started; if not, tap Search again.') : err); pastList(); }
         busy = false; $go.disabled = false; $go.textContent = 'Search';
       };
@@ -56,6 +59,7 @@
       $q.addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); $q.blur(); } });
       const STATUS = { running: 'Searching now…', paused: 'Waiting for you: keep going?', interrupted: 'Cut short by a restart', failed: 'Failed' };
       const pastList = () => api('/api/research').then((d) => {
+        if (d.cost) { cost = d.cost; if (pick) { if (d.levels) pick.setLevels(d.levels); else pick.redraw(); } }
         if (d.cost) $cost.textContent = `It searches in rounds of 30 (about ${money(d.cost.round_usd)} each) until no new ones turn up, and asks you before spending more than $${d.cost.limit_usd.toFixed(0)}.`;
         if (!d.items.length) return;
         fill($past, h('h3', { class: 'lookup-past-title' }, 'Past Research'),
@@ -64,8 +68,8 @@
             h('span', { class: 'muted small' }, `${it.found} found · “${it.query}”${STATUS[it.status] ? ` · ${STATUS[it.status]}` : ''}`),
             h('span', { class: 'muted small' }, `${whenOf(it.created_at)} · ${money(it.usd || 0)}`)))));
       }).catch((err) => fail($past, new Error(`Past Research could not load: ${err.message}`)));
-      render(h('div', { class: 'screen stack' }, pageTop('Research a Group', '#/'),
-        $q, $go, $cost,
+      render(h('div', { class: 'screen stack' }, findTop ? findTop('internet') : pageTop('Research a Group', '#/'),
+        $q, pick ? pick.node : null, $go, $cost,
         h('p', { class: 'muted small', style: 'margin:0' }, 'It finds as many well-known examples as it can, with their birth name and birth date (a business: its registered name and start date), draws every chart and counts what the group shares against your whole vault. Only public figures; nothing is saved until you tap Save to Vault.'),
         $out, $past));
       api('/api/ai/settings').then((s) => { if (!s.key_set) fill($out, h('div', { class: 'card stack' }, h('p', { class: 'muted', style: 'margin:0' }, 'Add the AI key first.'), h('a', { class: 'btn btn-block', href: '#/ai' }, 'AI Reading Settings'))); }).catch(() => {});

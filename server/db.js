@@ -233,6 +233,9 @@ export const MIGRATIONS = [
       updated_at TEXT NOT NULL DEFAULT (strftime('%Y-%m-%dT%H:%M:%fZ','now'))
     );
   `),
+  // 16: a "Both" search on the Find screen (owner 2026-12-21): the vault question and the internet research that answer
+  //     one question together. The ask row holds the research's id; a plain vault question has none.
+  (db) => db.exec('ALTER TABLE asks ADD COLUMN research_id INTEGER'),
 ];
 
 export function migrate(db) {
