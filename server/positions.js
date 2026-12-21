@@ -441,6 +441,19 @@ function drawnParts(chart, key, n) {
     return { pos: `${chart}.${p}`, n: p === 'middle' && /SubDiamond$/.test(key) ? n : null };
   });
 }
+// Collects the drawn spots to ring for chart values: a drawn number itself, a diamond (never drawn) as its two parts, `made`.
+function spotRinger() {
+  const spots = [], seen = new Set();
+  const add = (s, made) => { const k = `${s.pos}|${s.n ?? ''}|${s.at || ''}|${made ? 1 : 0}`; if (!seen.has(k)) { seen.add(k); spots.push({ pos: s.pos, n: s.n ?? null, at: s.at || (s.pos === 'essence.day' ? 'name' : null), made: !!made }); } };
+  const ring = (v, made) => {
+    if (NOT_DRAWN.has(v.position)) return;
+    if (DIAMONDS.has(v.position)) { for (const s of drawnParts(v.chart, v.position, v.n)) add(s, true); return; }
+    add({ pos: `${v.chart}.${v.position}`, n: v.n }, made);
+  };
+  return { spots, ring, add };
+}
+// The spots to ring for a list of chart values (Most Often: every place a repeated number sits, owner 2026-12-19).
+export function spotsOf(values) { const { spots, ring } = spotRinger(); for (const v of values) ring(v, false); return spots; }
 export function matchedSpots(db, ids, conditions) {
   const out = new Map();
   if (!ids.length || !conditions || !conditions.length) return out;
@@ -449,13 +462,7 @@ export function matchedSpots(db, ids, conditions) {
   for (const r of rows) byId.get(r.image_id).push(r);
   const fits = (v, part) => (part.ds ? v.ds === part.number : v.sum === part.number);
   for (const id of ids) {
-    const vals = byId.get(id), spots = [], seen = new Set();
-    const add = (s, made) => { const k = `${s.pos}|${s.n ?? ''}|${s.at || ''}|${made ? 1 : 0}`; if (!seen.has(k)) { seen.add(k); spots.push({ pos: s.pos, n: s.n ?? null, at: s.at || (s.pos === 'essence.day' ? 'name' : null), made: !!made }); } };
-    const ring = (v, made) => {
-      if (NOT_DRAWN.has(v.position)) return;
-      if (DIAMONDS.has(v.position)) { for (const s of drawnParts(v.chart, v.position, v.n)) add(s, true); return; }
-      add({ pos: `${v.chart}.${v.position}`, n: v.n }, made);
-    };
+    const vals = byId.get(id), { spots, ring, add } = spotRinger();
     const at = (c, k) => vals.filter((v) => v.chart === c && v.position === k);
     for (const c of conditions) {
       if (c.combo) {

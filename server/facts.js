@@ -27,7 +27,7 @@
 //                  whose compound number is a "teenage" number 10-18 (17/8 counts more for 8 than 26/8).
 //   rankCharts by influence with a compound number N (10-99): influence of N's digit sum, plus 1 for each
 //                  position holding exactly N.
-import { POSITIONS, positionLabel, chartLabel, getInputs, NOT_A_REPEAT } from './positions.js';
+import { POSITIONS, positionLabel, chartLabel, getInputs, NOT_A_REPEAT, spotsOf } from './positions.js';
 
 // ---------------------------------------------------------------------------------------------------
 // The lists. Source: .brain/numerology/number-balance.md (Undernumeroscopes powerpoint, Module 10;
@@ -212,7 +212,7 @@ export function factsFor(db, imageId) {
     facts.push({
       kind: 'repeated', title: `${fmt(sum, l[0].ds)} appears ${l.length} times`, severity: l.length >= 3 ? 'note' : 'info',
       text: `${named(sum, l[0].ds)} sits in the ${list(l.map((r) => where(r.chart, r.position)))}.`,
-      positions: l.map(pos),
+      positions: l.map(pos), spots: spotsOf(l),
     });
   }
   const dominant = [...byDs.entries()].filter(([, l]) => l.length >= 4).sort((a, b) => b[1].length - a[1].length).slice(0, 3);

@@ -30,9 +30,9 @@
     function personCard(p) {
       const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(p.birth_date || '');
       const box = (ph, value, attrs = {}) => h('input', { type: 'text', inputmode: 'numeric', placeholder: ph, autocomplete: 'off', value, ...attrs });
-      const biz = p.kind === 'business', ev = p.kind === 'event';
+      const biz = p.kind === 'business', ev = p.kind === 'event', land = p.kind === 'country';
       const names = p.names || [], dates = p.dates || [];
-      const $name = h('input', { type: 'text', placeholder: biz ? 'Registered name' : ev ? 'Event name' : 'Full birth name', autocomplete: 'off', autocapitalize: 'words', spellcheck: 'false', value: names[0] ? names[0].chart : (p.birth_name || p.known_as || '') });
+      const $name = h('input', { type: 'text', placeholder: biz ? 'Registered name' : ev ? 'Event name' : land ? 'Official name' : 'Full birth name', autocomplete: 'off', autocapitalize: 'words', spellcheck: 'false', value: names[0] ? names[0].chart : (p.birth_name || p.known_as || '') });
       const $day = box('day', m ? String(+m[3]) : '', { maxlength: 2 }), $month = box('month', m ? String(+m[2]) : '', { maxlength: 2 }), $year = box('year', m ? m[1] : '', { maxlength: 4 });
       const $chart = h('div', { class: 'nscope-box' });
       let svg = null;
@@ -54,15 +54,19 @@
       const where = (it) => (it.from ? `found on ${it.from.site}` : 'no page given for it');
       const nameSub = (n) => [n.what, where(n), n.ending ? (n.with ? `with “${n.ending}”, as registered` : `without “${n.ending}”, the course leaves it out`) : '',
         n.long ? 'over 34 letters: the course uses the shorter name it goes by' : ''].filter(Boolean).join(' · ');
-      const nameOpts = optList(biz || ev ? 'Which name goes on the chart? Tap one.' : 'Which birth name? Tap the right one.', names, (n) => n.chart, nameSub, (n) => { count('lookup.pick_name'); $name.value = n.chart; });
-      const dateOpts = optList(biz || ev ? 'Which date goes on the chart? Tap one.' : 'Which birth date? Tap the right one.', dates, (d) => longDate(d.date) || partialDate(d.date), (d) => [d.what, where(d)].filter(Boolean).join(' · '), (d) => {
+      const changes = p.name_changes || [];
+      const nameOpts = optList(biz || ev || land || changes.length ? 'Which name goes on the chart? Tap one.' : 'Which birth name? Tap the right one.', names, (n) => n.chart, nameSub, (n) => { count('lookup.pick_name'); $name.value = n.chart; fresh(); });
+      const dateOpts = optList(biz || ev || land ? 'Which date goes on the chart? Tap one.' : 'Which birth date? Tap the right one.', dates, (d) => longDate(d.date) || partialDate(d.date), (d) => [d.what, where(d)].filter(Boolean).join(' · '), (d) => {
         count('lookup.pick_date'); const [y, mo, dd] = d.date.split('-'); $day.value = String(+dd); $month.value = String(+mo); $year.value = y;
       });
-      $name.addEventListener('input', () => nameOpts.clear());
+      $name.addEventListener('input', () => { nameOpts.clear(); fresh(); });
       for (const el of [$day, $month, $year]) el.addEventListener('input', () => dateOpts.clear());
       for (const el of [$name, $day, $month, $year]) el.addEventListener('input', draw);
       const $save = h('button', { type: 'button', class: 'btn-primary btn-block' }, 'Save to Vault');
-      $save.onclick = async () => {
+      // A married woman has a chart per name (owner 2026-12-19): once one is saved, another name picked or typed
+      // makes the button save a new chart again (same name under the picture = the same person).
+      const fresh = () => { if ($save.onclick !== saveIt) { $save.onclick = saveIt; $save.textContent = 'Save to Vault'; } };
+      const saveIt = async () => {
         const name = $name.value.trim();
         if (!name) { toast('Type a name first.', true); $name.focus(); return; }
         const d = Number($day.value), mo = Number($month.value), y = Number($year.value);
@@ -85,6 +89,7 @@
           go(`#/chart/${r.id}?sheet=1`);
         } catch (err) { toast(err.message, true); $save.disabled = false; $save.textContent = 'Save to Vault'; }
       };
+      $save.onclick = saveIt;
       const $quick = h('button', { type: 'button', class: 'btn btn-block', onclick: () => {
         count('lookup.quick');
         try { localStorage.setItem('quickDraft', JSON.stringify(inp())); } catch {}
@@ -117,16 +122,21 @@
         $big,
         $chart,
         h('div', { class: 'lookup-facts' },
-          h('div', {}, h('span', { class: 'muted small' }, biz ? 'Registered name ' : ev ? 'Event name ' : 'Birth name '), h('b', {}, p.birth_name || 'not found')),
+          h('div', {}, h('span', { class: 'muted small' }, biz ? 'Registered name ' : ev ? 'Event name ' : land ? 'Official name ' : 'Birth name '), h('b', {}, p.birth_name || 'not found')),
+          // Her names (owner 2026-12-19): birth name, then each married name with how it changed, then the name she goes by.
+          ...changes.map((c) => h('div', {}, h('span', { class: 'muted small' }, `${c.what} `), h('b', {}, c.name))),
+          changes.length && p.known_as ? h('div', {}, h('span', { class: 'muted small' }, 'Goes by '), h('b', {}, p.known_as)) : null,
           biz && p.register ? h('div', {}, h('span', { class: 'muted small' }, 'Recorded in '), h('b', {}, p.register)) : null,
-          h('div', {}, h('span', { class: 'muted small' }, biz || ev ? `${(dates[0] && dates[0].what) || (ev ? 'Happened' : 'Registered')} ` : 'Born '), h('b', {}, longDate(p.birth_date) || 'date not found'))),
+          h('div', {}, h('span', { class: 'muted small' }, biz || ev || land ? `${(dates[0] && dates[0].what) || (ev ? 'Happened' : land ? 'Founded' : 'Registered')} ` : 'Born '), h('b', {}, longDate(p.birth_date) || 'date not found'))),
+        p.name_story ? h('p', { class: 'lookup-warn small' }, p.name_story, changes.length ? ' Each name has its own chart: tap one below, Save to Vault, then tap the next and save again.' : '') : null,
         biz && names[0] && names[0].ending ? h('p', { class: 'lookup-warn small' }, `The registered name ends in “${names[0].ending}”. The course leaves that out of the chart. Both ways are below: tap the one you want.`) : null,
         biz && dates.length > 1 ? h('p', { class: 'lookup-warn small' }, 'More than one date came back (for example founded and registered). Each one is below with what it is: tap the one you want.') : null,
+        land && dates.length > 1 ? h('p', { class: 'lookup-warn small' }, 'A country has more than one start date (founded, independence, constitution, and so on). Each one is below with what it is: tap the one you want.') : null,
         biz && names[0] && names[0].long ? h('p', { class: 'lookup-warn small' }, 'This name is over 34 letters. The course uses the shorter name the business goes by: fix it in the box.') : null,
-        p.match === 'maybe' ? h('p', { class: 'lookup-warn small' }, `Could be the one you mean${p.match_why ? `: ${p.match_why}` : ''}. Check it is the right ${ev ? 'event' : biz ? 'one' : 'person'} before saving.`) : null,
+        p.match === 'maybe' ? h('p', { class: 'lookup-warn small' }, `Could be the one you mean${p.match_why ? `: ${p.match_why}` : ''}. Check it is the right ${ev ? 'event' : land ? 'country' : biz ? 'one' : 'person'} before saving.`) : null,
         p.match === 'same_name' ? h('p', { class: 'lookup-warn small' }, `Same name, probably someone else${p.match_why ? `: ${p.match_why}` : ''}.`) : null,
         p.match === 'fits' && p.match_why ? h('div', { class: 'muted small' }, `Matches what you said: ${p.match_why}`) : null,
-        p.sure || (p.match !== 'fits' && !p.note && names.length < 2 && dates.length < 2) ? null : h('p', { class: 'lookup-warn small' }, p.note || (names.length > 1 || dates.length > 1 ? 'More than one answer came back. Tap the right name and date below.' : 'The sources do not agree, or none were found. Check before saving.')),
+        p.sure || (changes.length && !p.note) || (p.match !== 'fits' && !p.note && names.length < 2 && dates.length < 2) ? null : h('p', { class: 'lookup-warn small' }, p.note || (names.length > 1 || dates.length > 1 ? 'More than one answer came back. Tap the right name and date below.' : 'The sources do not agree, or none were found. Check before saving.')),
         p.sure && p.note ? h('p', { class: 'muted small', style: 'margin:0' }, p.note) : null,
         p.sources && p.sources.length ? h('div', { class: 'muted small' }, 'Found on ', ...p.sources.flatMap((s, i) => [i ? ' · ' : '', h('a', { href: s.url, target: '_blank', rel: 'noopener noreferrer' }, s.site)])) : null,
         nameOpts.el, dateOpts.el,
@@ -139,7 +149,7 @@
 
     routes.lookup = function lookupView(_, query) {
       count('screen.lookup');
-      const $q = h('input', { type: 'text', placeholder: 'A person, a business or an event…', autocomplete: 'off', enterkeyhint: 'search', maxlength: 200, value: query && query.get('q') ? query.get('q') : '' });
+      const $q = h('input', { type: 'text', placeholder: 'A person, a business, an event or a country…', autocomplete: 'off', enterkeyhint: 'search', maxlength: 200, value: query && query.get('q') ? query.get('q') : '' });
       const $go = h('button', { type: 'button', class: 'btn-primary', onclick: () => send(false) }, 'Search');
       const $out = h('div', { class: 'stack' });
       // Rapid fire (owner 2026-12-10, "type in one person's name and then immediately ... another"): every search is
@@ -273,7 +283,7 @@
       $q.addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); send(false); } });
       render(h('div', { class: 'screen stack' }, pageTop('Look Up', '#/'),
         h('div', { class: 'row', style: 'flex-wrap:nowrap' }, $q, $go),
-        h('p', { class: 'muted small', style: 'margin:0' }, 'Your vault is checked first, for free. A web search finds a person\'s birth name and birth date, a business\'s registered name and founding date, or the day an event happened: about 3 to 10 cents (it digs further when the date is hard to find). Nothing is saved until you tap Save to Vault.'),
+        h('p', { class: 'muted small', style: 'margin:0' }, 'Your vault is checked first, for free. A web search finds a person\'s birth name and birth date, a business\'s registered name and founding date, the day an event happened, or a country\'s official name and every start date: about 3 to 10 cents (it digs further when the date is hard to find). Nothing is saved until you tap Save to Vault.'),
         $running, $out, $past));
       api('/api/ai/settings').then((s) => { if (!s.key_set) fill($out, h('div', { class: 'card stack' }, h('p', { class: 'muted', style: 'margin:0' }, 'Add the AI key first.'), h('a', { class: 'btn btn-block', href: '#/ai' }, 'AI Reading Settings'))); }).catch(() => {});
       if (query && query.get('past')) openPast(query.get('past'));

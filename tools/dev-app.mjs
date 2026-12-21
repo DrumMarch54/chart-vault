@@ -34,6 +34,20 @@ const db = openDb(paths.db);
 // A saved "My chart" so the tools that start from a person have one (a fake person, like the charts).
 const { setMyChart } = await import('../server/mychart.js');
 setMyChart({ name: 'Josh Provencio', day: 21, month: 10, year: 1985 });
+// A kept Look Up of a married woman (owner 2026-12-19), so Past Searches shows the names layout without a paid call.
+{
+  const { storeLookup } = await import('../server/lookup.js');
+  const w = { url: 'https://en.wikipedia.org/wiki/Michelle_Obama', site: 'en.wikipedia.org' };
+  storeLookup(db, { query: 'Michelle Obama', note: '', usd: 0, seconds: 0, calls: 0, searches: 0, people: [{
+    kind: 'person', match: 'fits', match_why: '', known_as: 'Michelle Obama', birth_name: 'Michelle LaVaughn Robinson', birth_date: '1964-01-17',
+    who: 'Lawyer and former First Lady of the United States', sure: false, note: '', register: '', sources: [{ ...w, title: 'Michelle Obama' }],
+    name_story: 'Married Barack Obama in 1992. Kept Robinson as a middle name, took Obama as her last name.',
+    name_changes: [{ name: 'Michelle LaVaughn Robinson Obama', what: 'Married name (1992, to Barack Obama)', how: 'Kept Robinson as a middle name, took Obama as her last name', from: w }],
+    names: [{ name: 'Michelle LaVaughn Robinson', chart: 'Michelle LaVaughn Robinson', what: 'Birth name', ending: '', from: w },
+      { name: 'Michelle LaVaughn Robinson Obama', chart: 'Michelle LaVaughn Robinson Obama', what: 'Married name (1992, to Barack Obama): Kept Robinson as a middle name, took Obama as her last name', ending: '', from: w },
+      { name: 'Michelle Obama', chart: 'Michelle Obama', what: 'The name she goes by', ending: '' }],
+    dates: [{ date: '1964-01-17', what: 'Born', from: w }], vault: [] }] }, 'dev');
+}
 
 // Fake tag file: 40 charts, a mix of position, number and name tags; the first
 // newest 24 get a generated screenshot, the oldest 16 stay "missing".

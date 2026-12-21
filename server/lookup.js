@@ -13,11 +13,13 @@ const MAX_QUERY = 200;
 const MAX_CALLS = 4; // a pause_turn resume is a call too
 const MAX_SEARCHES = 8; // owner 2026-11-22: dig past Wikipedia (social posts, grave and genealogy records) when it has to
 
-const SYSTEM = `You find famous or public people, businesses, organizations and events for a numerology app. The owner says a name, a nickname, a stage name, a company or brand, or only describes someone or something ("the rapper who got shot nine times"). The words may come from voice-to-text, so a name can be misheard ("fifty cent" = 50 Cent).
+const SYSTEM = `You find famous or public people, businesses, organizations, events and countries for a numerology app. The owner says a name, a nickname, a stage name, a company or brand, or only describes someone or something ("the rapper who got shot nine times"). The words may come from voice-to-text, so a name can be misheard ("fifty cent" = 50 Cent).
 Search the web, then call give_answer exactly once.
-Decide what is meant: a person (kind "person") or a business, company, brand, charity, club, band, team or other organization (kind "business"), or an event: something that happened on a day, like a bombing, a disaster, a battle, an attack, a launch, a signing, an election, a landing, a concert (kind "event").
+Decide what is meant: a person (kind "person") or a business, company, brand, charity, club, band, team or other organization (kind "business"), or an event: something that happened on a day, like a bombing, a disaster, a battle, an attack, a launch, a signing, an election, a landing, a concert (kind "event"), or a country, nation or state (kind "country").
+For a country (owner 2026-12-20: "find the official registered name of the country and the official date it was registered or started ... all the dates, every date that might be relevant"): known_as = the short name ("Japan"); birth_name = its OFFICIAL full name in English as the government or the UN writes it ("United States of America", "Federal Republic of Germany"; some, like Japan, are officially just the short name); other_names = the official name in its own language written in Latin letters ("Nihon-koku", "Bundesrepublik Deutschland"), earlier official names with their years ("Empire of Japan 1868-1947"), and the common short name. birth_date = the date most sources call the country's founding or independence; date_what says what it is. In other_dates EVERY other date that may be its birth: the legendary or traditional founding (National Foundation Day), independence declared, independence recognized, unification, the current constitution signed and the day it took effect, the current state or republic proclaimed, a treaty that made it, admission to the United Nations, each saying what it is. A year-only date (an ancient founding) goes in as YYYY. Look at the government's own site, the CIA World Factbook, the UN, encyclopedias. A country is a result like a person: it goes in people, never only in note.
 For an event (owner 2026-12-08: "I should definitely be allowed to look up events"): known_as and birth_name = the event's name as the sources usually write it ("Atomic bombing of Hiroshima"), birth_date = the day it happened (the day it began when it lasted several days; the local date where it happened), date_what says what the date is ("Bomb dropped", "Began"). Other names it goes by in other_names, other dates sources give in other_dates. Several events asked about together ("Hiroshima and Nagasaki") = one result each, all with match "fits". An event is a result like a person: it goes in people, never only in note.
 For a person: the name they are known by, their FULL BIRTH NAME (every first, middle and last name given at birth, spelled as the sources spell it; not a later married or legal change name; keep a suffix like Jr. or III only if sources include it in the birth name), and their birth date.
+A woman who has been married (owner 2026-12-19: "I'm always going to want to see her birth name and her updated name after she got married"): ALWAYS search how her name changed. Give her full birth name in birth_name, and in name_changes her FULL legal name after each marriage, each with the year and the husband. Find out and confirm HOW it changed, because it differs: many keep the maiden last name as a new middle name and take the husband's last name (Hillary Diane Rodham -> Hillary Rodham Clinton, Michelle LaVaughn Robinson -> Michelle LaVaughn Robinson Obama), some keep their middle name and swap the last name, some hyphenate, some keep their name. Look for an official bio, a government or court record, a marriage record, an encyclopedia's "née", an obituary. Never guess the middle part: if no source gives the full married name, give what the sources write and say in how that the full married name was not found. In name_story one short plain line: "Married Barack Obama in 1992. Kept Robinson as a middle name, took Obama as her last name." She kept her name: name_changes empty and name_story says so. Anyone else who legally changed their name: the same. Nobody's name changed: both empty.
 For a business or organization: the name the public knows (the brand), its REGISTERED NAME exactly as the official business register writes it, legal ending included ("Apple Inc.", "Beiersdorf AG"), and its DATE OF INCORPORATION or registration as the register gives it (that is its birth date). Look for the official register first (a US Secretary of State registry, Companies House, OpenCorporates, a national company register, SEC filings), then the company's own site and encyclopedias. An organization that was never registered: its founding date.
 Full transparency (owner 2026-11-14): the owner picks, so never hide a doubt. For a business always give BOTH dates when the sources have them: the founding date and the date of incorporation or registration, each saying what it is. Say where the registered name and date are recorded (register, state or country) in register, and what the main date is in date_what. A founding date known only to the year or month still goes in other_dates as YYYY or YYYY-MM.
 Lay out every real alternative, because the owner picks the right one: in other_names, the brand name if it differs, earlier registered names (say the years), and the parent or another entity of the same name; in other_dates, the founding date when it differs from the incorporation date, a re-incorporation, a date under an earlier name, or a date another source gives, each saying what it is. For a person: other spellings of the birth name and other birth dates the sources give. Nothing goes in them that no source says.
@@ -32,7 +34,7 @@ Be discerning (owner 2026-11-22): many people share a name. Every detail the own
 Give one result when the words clearly mean one. Give up to five when several share the name: the ones that fit first, then the maybes, then same-name others last (they are shown folded away, so still list them). If nothing fits, give an empty list and say why in note.
 Never guess a name or date that no source gives; leave it empty instead.
 Anyone in the news counts, including people known for a crime or a tragedy: the app only draws a chart from a name and a date.
-Every person, business or event you name goes in people, never only in note. An empty list means nothing fits at all.
+Every person, business, event or country you name goes in people, never only in note. An empty list means nothing fits at all.
 Write in plain American English, short.`;
 
 const ANSWER_TOOL = {
@@ -45,9 +47,9 @@ const ANSWER_TOOL = {
       note: { type: 'string', description: 'One short sentence for the owner: doubts, disagreements between sources, or why nobody was found. Empty if nothing to say.' },
       people: { type: 'array', items: {
         type: 'object', additionalProperties: false,
-        required: ['kind', 'match', 'match_why', 'known_as', 'birth_name', 'name_source', 'birth_date', 'date_what', 'date_source', 'register', 'other_names', 'other_dates', 'who', 'sure', 'note', 'sources'],
+        required: ['kind', 'match', 'match_why', 'known_as', 'birth_name', 'name_source', 'birth_date', 'date_what', 'date_source', 'register', 'other_names', 'other_dates', 'name_changes', 'name_story', 'who', 'sure', 'note', 'sources'],
         properties: {
-          kind: { type: 'string', enum: ['person', 'business', 'event'], description: 'person; business for any business, company, brand or organization; event for something that happened on a day.' },
+          kind: { type: 'string', enum: ['person', 'business', 'event', 'country'], description: 'person; business for any business, company, brand or organization; event for something that happened on a day; country for a country, nation or state.' },
           match: { type: 'string', enum: ['fits', 'maybe', 'same_name'], description: 'fits = the name and every detail the owner said fit; maybe = could be, the words do not settle it; same_name = same name but a detail said does not fit.' },
           match_why: { type: 'string', description: 'A few words: which detail the owner said fits or does not, like "Is the Aurora theater shooter" or "A football player, not a shooter".' },
           known_as: { type: 'string', description: 'The name the public knows, like "50 Cent" or "Nivea".' },
@@ -63,6 +65,10 @@ const ANSWER_TOOL = {
           other_dates: { type: 'array', description: 'Other dates the owner may mean (founding date, earlier incorporation, a date another source gives). Empty if none.', items: {
             type: 'object', additionalProperties: false, required: ['date', 'what', 'source'],
             properties: { source: { type: 'string', description: 'The URL (from the search results) that gives it. Empty if none.' }, date: { type: 'string', description: 'YYYY-MM-DD, or YYYY-MM or YYYY when only that much is known' }, what: { type: 'string', description: 'A few words: what this date is and how it was found, like "Founded as a partnership" or "Day from a 2019 Instagram birthday post, year from his age in it".' } } } },
+          name_changes: { type: 'array', description: 'A person: each later full legal name, above all a married woman\'s name after each marriage, in order. Empty if the name never changed.', items: {
+            type: 'object', additionalProperties: false, required: ['name', 'what', 'how', 'source'],
+            properties: { name: { type: 'string', description: 'The full legal name after the change, like "Michelle LaVaughn Robinson Obama".' }, what: { type: 'string', description: 'A few words, like "Married name (1992, to Barack Obama)".' }, how: { type: 'string', description: 'How it changed, confirmed by a source, like "Kept Robinson as a middle name, took Obama as her last name".' }, source: { type: 'string', description: 'The URL (from the search results) that gives it. Empty if none.' } } } },
+          name_story: { type: 'string', description: 'A person whose name changed or who married: one short plain line on what happened, like "Married Barack Obama in 1992. Kept Robinson as a middle name, took Obama as her last name." Empty otherwise.' },
           who: { type: 'string', description: 'A few words: what they are known for, like "American rapper from Queens" or "American maker of phones and computers".' },
           sure: { type: 'boolean', description: 'true when the sources agree on both the name and the date and there is no other name or date to choose from.' },
           note: { type: 'string', description: 'What disagrees or is uncertain for this result. Empty if nothing.' },
@@ -164,10 +170,10 @@ export async function lookupPerson(db, query) {
   if (!answer) throw new AiError(errors.length ? `The web search failed (${[...new Set(errors)].join(', ')}). Try again in a minute.` : 'No answer came back. Try saying it another way.');
   const RANK = { fits: 0, maybe: 1, same_name: 2 };
   const people = (Array.isArray(answer.people) ? answer.people : []).slice(0, 5).map((p) => {
-    const kind = p.kind === 'business' || p.kind === 'event' ? p.kind : 'person';
+    const kind = ['business', 'event', 'country'].includes(p.kind) ? p.kind : 'person';
     const person = {
       kind, match: RANK[p.match] !== undefined ? p.match : 'fits', match_why: clean(p.match_why, 160), known_as: clean(p.known_as, 120), birth_name: clean(p.birth_name, 160), birth_date: validDate(p.birth_date),
-      who: clean(p.who, 160), sure: !!p.sure, note: clean(p.note, 300), register: kind === 'business' ? clean(p.register, 120) : '',
+      who: clean(p.who, 160), name_story: kind === 'person' ? clean(p.name_story, 240) : '', sure: !!p.sure, note: clean(p.note, 300), register: kind === 'business' ? clean(p.register, 120) : '',
       sources: (Array.isArray(p.sources) ? p.sources : []).filter((u) => found.has(u)).slice(0, 4).map((url) => ({ url, site: hostOf(url), title: found.get(url) })),
     };
     // Every name and date to choose from, the main answer first (owner 2026-11-14: "lay everything out and I
@@ -191,10 +197,21 @@ export async function lookupPerson(db, query) {
       const key = d || part;
       if (key && !dates.some((x) => x.date === key)) dates.push({ date: key, what: clean(what, 120), ...(part ? { partial: true } : {}), ...(siteOf(src) ? { from: siteOf(src) } : {}) });
     };
-    addName(person.birth_name, kind === 'business' ? 'Registered name' : kind === 'event' ? 'Event name' : 'Birth name', p.name_source);
-    for (const o of Array.isArray(p.other_names) ? p.other_names.slice(0, 5) : []) addName(o && o.name, o && o.what, o && o.source);
-    addDate(person.birth_date, clean(p.date_what, 120) || (kind === 'business' ? 'Registered (incorporated)' : kind === 'event' ? 'Happened' : 'Birth date'), p.date_source);
-    for (const o of Array.isArray(p.other_dates) ? p.other_dates.slice(0, 5) : []) addDate(o && o.date, o && o.what, o && o.source);
+    addName(person.birth_name, kind === 'business' ? 'Registered name' : kind === 'event' ? 'Event name' : kind === 'country' ? 'Official name' : 'Birth name', p.name_source);
+    // Married and other later legal names (owner 2026-12-19), right after the birth name, each saying how it changed.
+    person.name_changes = [];
+    if (kind === 'person') for (const o of Array.isArray(p.name_changes) ? p.name_changes.slice(0, 4) : []) {
+      const n = clean(o && o.name, 160);
+      if (!n) continue;
+      const c = { name: n, what: clean(o.what, 80) || 'Later name', how: clean(o.how, 160) };
+      if (siteOf(o.source)) c.from = siteOf(o.source);
+      person.name_changes.push(c);
+      addName(n, c.how ? `${c.what}: ${c.how}` : c.what, o.source);
+    }
+    if (person.name_changes.length && person.known_as) addName(person.known_as, 'The name she goes by', ''); // its own chart too, like a known name
+    for (const o of Array.isArray(p.other_names) ? p.other_names.slice(0, kind === 'country' ? 8 : 5) : []) addName(o && o.name, o && o.what, o && o.source);
+    addDate(person.birth_date, clean(p.date_what, 120) || (kind === 'business' ? 'Registered (incorporated)' : kind === 'event' ? 'Happened' : kind === 'country' ? 'Founded' : 'Birth date'), p.date_source);
+    for (const o of Array.isArray(p.other_dates) ? p.other_dates.slice(0, kind === 'country' ? 12 : 5) : []) addDate(o && o.date, o && o.what, o && o.source);
     person.names = names; person.dates = dates;
     const drawable = dates.filter((d) => !d.partial).length, realNames = names.filter((n) => !n.with).length;
     if (person.match !== 'fits' || !person.sources.length || realNames > 1 || drawable > 1 || dates.length > drawable) person.sure = false; // more than one to choose from = check it
@@ -234,7 +251,7 @@ export function keepLookupResult(db, id, r) {
 // does not settle it. Each answer is kept with the search (`asks` in its result), so opening it again shows them free.
 // A source is shown only if a search in this answer returned it, or the kept search already listed it.
 const MAX_QUESTION = 300, ASK_SEARCHES = 4, ASK_KEEP = 20;
-const ASK_SYSTEM = `You answer the owner's question about a web search they just ran in a numerology app. The app looked up a person, business or event to find the birth name (or registered name) and the birth date (or the day it was founded or happened); what it found is given below. The owner is not a programmer and may use voice-to-text, so a word can be misheard.
+const ASK_SYSTEM = `You answer the owner's question about a web search they just ran in a numerology app. The app looked up a person, business, event or country to find the birth name (or registered or official name) and the birth date (or the day it was founded or happened); what it found is given below. The owner is not a programmer and may use voice-to-text, so a word can be misheard.
 Answer the question directly, first, in plain American English: two to five short sentences, no headings, no lists unless they ask for one.
 Use what the search found first. Search the web when the question needs something it does not settle (a date the sources disagree on, a detail about the person, whether a name is right). Check carefully: when the owner doubts a name or a date, look for the most reliable sources (official records, encyclopedias, the person's own pages, major news) and say which agree.
 Never make up a name, a date or a source. If you cannot find it, say so plainly.
@@ -244,7 +261,8 @@ function lookupContext(r) {
   if (r.note) lines.push(`Note: ${r.note}`);
   (r.people || []).forEach((p, i) => {
     lines.push(`Result ${i + 1}${p.match === 'same_name' ? ' (same name, probably someone else)' : p.match === 'maybe' ? ' (maybe)' : ''}: ${p.known_as || '?'} (${p.kind || 'person'}${p.who ? `, ${p.who}` : ''})`);
-    lines.push(`  ${p.kind === 'business' ? 'Registered name' : p.kind === 'event' ? 'Event name' : 'Birth name'}: ${p.birth_name || 'not found'} · Date: ${p.birth_date || 'not found'}${p.register ? ` · Recorded in ${p.register}` : ''}`);
+    lines.push(`  ${p.kind === 'business' ? 'Registered name' : p.kind === 'event' ? 'Event name' : p.kind === 'country' ? 'Official name' : 'Birth name'}: ${p.birth_name || 'not found'} · Date: ${p.birth_date || 'not found'}${p.register ? ` · Recorded in ${p.register}` : ''}`);
+    if (p.name_story) lines.push(`  Names: ${p.name_story}`);
     for (const n of p.names || []) if (!n.with) lines.push(`  Name option: ${n.chart} (${n.what}${n.from ? `, found on ${n.from.site}` : ''})`);
     for (const d of p.dates || []) lines.push(`  Date option: ${d.date} (${d.what}${d.from ? `, found on ${d.from.site}` : ''})`);
     if (p.note) lines.push(`  Doubt: ${p.note}`);
@@ -304,7 +322,7 @@ export function rememberLookup(entry) { RECENT.push({ at: new Date().toISOString
 export function lookupReport(db) {
   const kept = db ? db.prepare('SELECT count(*) n, max(created_at) last FROM lookups').get() : null;
   const lines = [`LOOK UP SOMEONE: last ${RECENT.length} this process${kept ? ` · ${kept.n} past searches kept (Past Searches on the Look Up screen)${kept.last ? `, newest ${kept.last}` : ''}` : ''}`];
-  for (const e of RECENT.slice().reverse()) if (e.question) lines.push(`  ${e.at} "${e.query}" QUESTION "${e.question}" → ${e.error ? `FAILED ${e.error}` : `${e.answer.slice(0, 160)} · ${e.searches} searches · $${e.usd}`}`); else lines.push(`  ${e.at} "${e.query}" → ${e.error ? `FAILED ${e.error}` : `${e.people.map((p) => `${p.kind === 'business' || p.kind === 'event' ? `[${p.kind}] ` : ''}${p.known_as || '?'} = ${p.birth_name || '(no birth name)'} ${p.birth_date || '(no date)'}${p.sure ? '' : ' UNSURE'}${p.match && p.match !== 'fits' ? ` · ${p.match === 'same_name' ? 'OTHER PERSON, same name' : 'maybe'}${p.match_why ? ` (${p.match_why})` : ''}` : ''}${p.register ? ` · register: ${p.register}` : ''}${(p.names || []).length > 1 ? ` · names: ${p.names.map((n) => `${n.chart} (${n.what}${n.ending ? `, ${n.with ? 'with' : 'without'} ${n.ending}` : ''})`).join(', ')}` : ''}${(p.dates || []).length > 1 ? ` · dates: ${p.dates.map((d) => `${d.date} (${d.what}${d.partial ? ', not a full date' : ''})`).join(', ')}` : ''}`).join('; ') || 'nobody'}${e.note ? ` · note: ${e.note}` : ''} · ${e.searches} searches · $${e.usd}`}`);
+  for (const e of RECENT.slice().reverse()) if (e.question) lines.push(`  ${e.at} "${e.query}" QUESTION "${e.question}" → ${e.error ? `FAILED ${e.error}` : `${e.answer.slice(0, 160)} · ${e.searches} searches · $${e.usd}`}`); else lines.push(`  ${e.at} "${e.query}" → ${e.error ? `FAILED ${e.error}` : `${e.people.map((p) => `${p.kind === 'business' || p.kind === 'event' || p.kind === 'country' ? `[${p.kind}] ` : ''}${p.known_as || '?'} = ${p.birth_name || '(no birth name)'} ${p.birth_date || '(no date)'}${p.sure ? '' : ' UNSURE'}${p.match && p.match !== 'fits' ? ` · ${p.match === 'same_name' ? 'OTHER PERSON, same name' : 'maybe'}${p.match_why ? ` (${p.match_why})` : ''}` : ''}${p.register ? ` · register: ${p.register}` : ''}${p.name_story ? ` · NAMES: ${p.name_story}` : ''}${(p.names || []).length > 1 ? ` · names: ${p.names.map((n) => `${n.chart} (${n.what}${n.ending ? `, ${n.with ? 'with' : 'without'} ${n.ending}` : ''})`).join(', ')}` : ''}${(p.dates || []).length > 1 ? ` · dates: ${p.dates.map((d) => `${d.date} (${d.what}${d.partial ? ', not a full date' : ''})`).join(', ')}` : ''}`).join('; ') || 'nobody'}${e.note ? ` · note: ${e.note}` : ''} · ${e.searches} searches · $${e.usd}`}`);
   if (!RECENT.length) lines.push('  none');
   return lines;
 }
