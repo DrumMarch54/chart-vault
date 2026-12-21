@@ -1,6 +1,6 @@
 /* Look Up (owner's ask 2026-11-01; businesses and organizations 2026-11-14): type a name ("Fifty Cent") or describe
    someone ("the rapper who got shot nine times"). The vault is checked first, for free; then the AI searches
-   the web for the birth name and birth date (about 3 to 10 cents) and each person found is drawn as a chart,
+   the web for the birth name and birth date (about 3 to 20 cents) and each person found is drawn as a chart,
    with the name and date in boxes to fix and a Save to Vault button. Nothing is saved until that tap.
    Also opened from the phone's app icon: press and hold it, "Look Up" (manifest shortcut). No microphone button
    (owner 2026-11-23: the keyboard's own speech-to-text does that); the box takes the cursor at once.
@@ -21,7 +21,7 @@
     const money = (usd) => { const c = Math.round(usd * 100); return usd < 0.005 ? 'under a cent' : c === 1 ? '1 cent' : usd < 1 ? `${c} cents` : `$${usd.toFixed(2)}`; };
     const postJson = (url, body) => api(url, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(body) });
     const MON = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
-    const partialDate = (s) => { const m = /^(\d{4})(?:-(\d{2}))?$/.exec(s || ''); return m ? (m[2] ? `${MON[+m[2] - 1]} ${m[1]}` : m[1]) : ''; };
+    const partialDate = (s) => { const md = /^(\d{2})-(\d{2})$/.exec(s || ''); if (md) return `${MON[+md[1] - 1]} ${+md[2]} (year not found)`; const m = /^(\d{4})(?:-(\d{2}))?$/.exec(s || ''); return m ? (m[2] ? `${MON[+m[2] - 1]} ${m[1]}` : m[1]) : ''; };
     const longDate = (iso) => { const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(iso || ''); return m ? `${MON[+m[2] - 1]} ${+m[3]}, ${m[1]}` : ''; };
     const cell = (img) => h('a', { class: 'cell', href: `#/chart/${img.id}` }, img.has_file ? h('img', { class: 'thumb', src: `/thumb/${img.id}`, loading: 'lazy', alt: img.title || '' }) : h('div', { class: 'nofile' }, 'no picture'), h('div', { class: 'label' }, img.title || img.filename));
 
@@ -29,11 +29,13 @@
     // redrawn on every change, the sources, Save to Vault.
     function personCard(p) {
       const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(p.birth_date || '');
+      // A birthday with no year (owner 2026-12-21: "you still need to show the information"): day and month filled in, the year left to type.
+      const bday = !m && (p.dates || []).every((d) => d.partial) ? /^(\d{2})-(\d{2})$/.exec(((p.dates || []).find((d) => d.no_year) || {}).date || '') : null;
       const box = (ph, value, attrs = {}) => h('input', { type: 'text', inputmode: 'numeric', placeholder: ph, autocomplete: 'off', value, ...attrs });
       const biz = p.kind === 'business', ev = p.kind === 'event', land = p.kind === 'country';
       const names = p.names || [], dates = p.dates || [];
       const $name = h('input', { type: 'text', placeholder: biz ? 'Registered name' : ev ? 'Event name' : land ? 'Official name' : 'Full birth name', autocomplete: 'off', autocapitalize: 'words', spellcheck: 'false', value: names[0] ? names[0].chart : (p.birth_name || p.known_as || '') });
-      const $day = box('day', m ? String(+m[3]) : '', { maxlength: 2 }), $month = box('month', m ? String(+m[2]) : '', { maxlength: 2 }), $year = box('year', m ? m[1] : '', { maxlength: 4 });
+      const $day = box('day', m ? String(+m[3]) : bday ? String(+bday[2]) : '', { maxlength: 2 }), $month = box('month', m ? String(+m[2]) : bday ? String(+bday[1]) : '', { maxlength: 2 }), $year = box('year', m ? m[1] : '', { maxlength: 4 });
       const $chart = h('div', { class: 'nscope-box' });
       let svg = null;
       const inp = () => ({ day: $day.value, month: $month.value, year: $year.value, name: $name.value });
@@ -44,8 +46,8 @@
       // A date known only to the year or month is listed but cannot be picked (it cannot be drawn).
       const optList = (title, items, label, sub, onPick) => {
         if (!items.length) return { el: null, clear() {} }; // always shown, with where each was found (owner 2026-11-22: "so I can confirm")
-        const first = items.findIndex((it) => !it.partial);
-        const btns = items.map((it, i) => it.partial
+        const full = items.findIndex((it) => !it.partial), first = full >= 0 ? full : items.findIndex((it) => it.no_year);
+        const btns = items.map((it, i) => it.partial && !it.no_year
           ? h('div', { class: 'lookup-opt off' }, h('b', {}, label(it)), h('span', { class: 'muted small' }, [sub(it), 'not a full date, so it cannot be drawn'].filter(Boolean).join(' · ')))
           : h('button', { type: 'button', class: 'lookup-opt' + (i === first ? ' on' : ''), onclick: () => { for (const b of btns) b.classList.toggle('on', b === btns[i]); onPick(it); draw(); } },
             h('b', {}, label(it)), sub(it) ? h('span', { class: 'muted small' }, sub(it)) : null));
@@ -57,7 +59,7 @@
       const changes = p.name_changes || [];
       const nameOpts = optList(biz || ev || land || changes.length ? 'Which name goes on the chart? Tap one.' : 'Which birth name? Tap the right one.', names, (n) => n.chart, nameSub, (n) => { count('lookup.pick_name'); $name.value = n.chart; fresh(); });
       const dateOpts = optList(biz || ev || land ? 'Which date goes on the chart? Tap one.' : 'Which birth date? Tap the right one.', dates, (d) => longDate(d.date) || partialDate(d.date), (d) => [d.what, where(d)].filter(Boolean).join(' · '), (d) => {
-        count('lookup.pick_date'); const [y, mo, dd] = d.date.split('-'); $day.value = String(+dd); $month.value = String(+mo); $year.value = y;
+        count('lookup.pick_date'); const [y, mo, dd] = d.no_year ? ['', ...d.date.split('-')] : d.date.split('-'); $day.value = String(+dd); $month.value = String(+mo); $year.value = y;
       });
       $name.addEventListener('input', () => { nameOpts.clear(); fresh(); });
       for (const el of [$day, $month, $year]) el.addEventListener('input', () => dateOpts.clear());
@@ -127,7 +129,8 @@
           ...changes.map((c) => h('div', {}, h('span', { class: 'muted small' }, `${c.what} `), h('b', {}, c.name))),
           changes.length && p.known_as ? h('div', {}, h('span', { class: 'muted small' }, 'Goes by '), h('b', {}, p.known_as)) : null,
           biz && p.register ? h('div', {}, h('span', { class: 'muted small' }, 'Recorded in '), h('b', {}, p.register)) : null,
-          h('div', {}, h('span', { class: 'muted small' }, biz || ev || land ? `${(dates[0] && dates[0].what) || (ev ? 'Happened' : land ? 'Founded' : 'Registered')} ` : 'Born '), h('b', {}, longDate(p.birth_date) || 'date not found'))),
+          h('div', {}, h('span', { class: 'muted small' }, biz || ev || land ? `${(dates[0] && dates[0].what) || (ev ? 'Happened' : land ? 'Founded' : 'Registered')} ` : 'Born '), h('b', {}, longDate(p.birth_date) || partialDate((dates.find((d) => d.no_year) || dates[0] || {}).date) || 'date not found'))),
+        bday ? h('p', { class: 'lookup-warn small' }, 'Only the day and month were found. Type the year below if you know it, or clear the three boxes to save the name only.') : null,
         p.name_story ? h('p', { class: 'lookup-warn small' }, p.name_story, changes.length ? ' Each name has its own chart: tap one below, Save to Vault, then tap the next and save again.' : '') : null,
         biz && names[0] && names[0].ending ? h('p', { class: 'lookup-warn small' }, `The registered name ends in “${names[0].ending}”. The course leaves that out of the chart. Both ways are below: tap the one you want.`) : null,
         biz && dates.length > 1 ? h('p', { class: 'lookup-warn small' }, 'More than one date came back (for example founded and registered). Each one is below with what it is: tap the one you want.') : null,
@@ -169,7 +172,7 @@
         };
         $more.addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); again(); } });
         return h('div', { class: 'card stack' }, h('b', {}, 'Not right? Tell it more'),
-          h('div', { class: 'muted small' }, 'Add a detail and it searches again: about 3 to 10 cents.'),
+          h('div', { class: 'muted small' }, 'Add a detail and it searches again: about 3 to 20 cents.'),
           $more, h('button', { type: 'button', class: 'btn btn-block', onclick: again }, 'Search Again'));
       };
       // Ask a Question (owner's design B, 2026-12-13): one box under the whole search, about anything it found ("is that

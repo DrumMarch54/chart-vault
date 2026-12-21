@@ -57,6 +57,7 @@
         h('div', { class: 'label' }, label));
     };
     const RSTATUS = { running: 'Searching the internet…', checking: 'Checking dates…', asking: 'It has a question for you', paused: 'Paused at the money limit', interrupted: 'Cut short by a restart', failed: 'The internet search failed', done: 'Done', gone: 'Removed' };
+    const bornOf = (p) => { const d = !p.birth_date && (p.dates || []).find((x) => x.no_year); return d ? `${+d.date.slice(3)}.${+d.date.slice(0, 2)}. (year not found)` : longDate(p.birth_date); };
     const longDate = (iso) => { const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(iso || ''); return m ? `${+m[3]}.${+m[2]}.${m[1]}` : 'date not found'; };
 
     // ---------- Both ----------
@@ -99,7 +100,7 @@
           web = h('div', {}, slabel('New From the Internet', `${fresh.length} ${fresh.length === 1 ? 'Person' : 'People'}`),
             h('p', { class: 'muted small', style: 'margin:0 0 8px' }, `${RSTATUS[r.status] || r.status}${r.stop ? `. ${r.stop}` : ''} · ${money(r.usd)}`),
             fresh.length ? h('div', { class: 'card bothlist' }, ...fresh.slice(0, 10).map((p) => h('a', { class: 'bothrow', href: `#/research?id=${r.id}&p=${p.ref}` },
-              h('b', {}, p.known_as), h('span', { class: 'muted small' }, `${longDate(p.birth_date)}${p.who ? ` · ${p.who}` : ''}`))),
+              h('b', {}, p.known_as), h('span', { class: 'muted small' }, `${bornOf(p)}${p.who ? ` · ${p.who}` : ''}`))),
               fresh.length > 10 ? h('div', { class: 'bothmore muted small' }, `${fresh.length - 10} more`) : null) : busy ? null : h('p', { class: 'muted' }, 'Nobody new found.'),
             r.status === 'paused' ? h('button', { type: 'button', class: 'btn-primary btn-block', style: 'margin-top:8px', onclick: async () => { count('both.more'); try { await postJson(`/api/research/${r.id}/more`, { keep: true }); show(a.id); } catch (err) { toast(err.message, true); } } }, 'Keep Going · Up to $2 More') : null,
             r.status === 'asking' ? h('a', { class: 'btn-primary btn-block', style: 'margin-top:8px', href: `#/research?id=${r.id}&view=who`, onclick: () => count('both.open') }, 'Answer Its Question') : null,

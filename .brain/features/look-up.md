@@ -19,6 +19,11 @@
 - Digging (owner 2026-11-22, "be clever"): up to 8 searches; past encyclopedias to social birthday posts ("bday",
   "happy birthday"), Find a Grave, obituaries, genealogy and court records. Every name and date lists where it was
   found (`from`, only a page the search returned); a person's lists always show, even with one choice.
+- Birth dates it missed (owner 2026-12-21, "if it doesn't have their year, then you still need to show the information"): a
+  birthday with no year (`MM-DD`, `no_year`) is a date like any other: shown under Born, fills the day and month boxes, the year
+  is typed. A person with no full date gets ONE more dig (`DIG_SEARCHES`), the better answer kept; no second dig after 45 s
+  (the phone's connection). The AI may open whole pages (`web_fetch`, free besides tokens). Haiku was not the problem:
+  it had found Sean Gatz's March 31 and the answer form had no way to say it. Never let the form drop what was found.
 - Past Searches (owner 2026-11-16): every web search's whole answer is kept in `lookups` (migration 9, `storeLookup`);
   the Look Up screen lists them under the box, a tap opens one free (`#/lookup?past=<id>`, vault matches redone), hold to remove.
 - Events too (owner 2026-12-08, "I should definitely be allowed to look up events"; it had answered "This is an event, not a

@@ -47,6 +47,11 @@ setMyChart({ name: 'Josh Provencio', day: 21, month: 10, year: 1985 });
       { name: 'Michelle LaVaughn Robinson Obama', chart: 'Michelle LaVaughn Robinson Obama', what: 'Married name (1992, to Barack Obama): Kept Robinson as a middle name, took Obama as her last name', ending: '', from: w },
       { name: 'Michelle Obama', chart: 'Michelle Obama', what: 'The name she goes by', ending: '' }],
     dates: [{ date: '1964-01-17', what: 'Born', from: w }], vault: [] }] }, 'dev');
+  // A birthday with no year (owner 2026-12-21).
+  const f = { url: 'https://www.famousbirthdays.com/people/small-creator.html', site: 'famousbirthdays.com' };
+  storeLookup(db, { query: 'Small Creator', note: '', usd: 0, seconds: 0, calls: 0, searches: 0, people: [{
+    kind: 'person', match: 'fits', match_why: '', known_as: 'Small Creator', birth_name: '', birth_date: '', who: 'TikTok creator', sure: false, note: 'Only the day and month are given.', register: '',
+    sources: [{ ...f, title: 'Small Creator' }], name_story: '', name_changes: [], names: [], dates: [{ date: '03-31', what: 'Birthday, year not given', partial: true, no_year: true, from: f }], vault: [] }] }, 'dev');
 }
 
 // Fake tag file: 40 charts, a mix of position, number and name tags; the first

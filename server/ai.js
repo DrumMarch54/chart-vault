@@ -13,13 +13,16 @@ import path from 'node:path';
 import { config } from './config.js';
 import { redactionWords } from './auth.js';
 
+// Haiku 5.5 costs five times as much for a prompt over 100,000 tokens. A web search's turns come back as one sum, so a sum
+// over the line is booked at the dearer price: the spend may read a little high, never low.
+const HAIKU_LONG = { over: 100_000, input: 0.5, output: 2.5, cacheRead: 0.05, cacheWrite: 0.625 };
 export const MODELS = {
   reading: { id: 'claude-opus-5-5', label: 'Claude Opus 5.5', input: 4, output: 20, cacheRead: 0.2, cacheWrite: 5 },
-  ask: { id: 'claude-haiku-5-5', label: 'Claude Haiku 5.5', input: 0.1, output: 0.5, cacheRead: 0.01, cacheWrite: 0.125 },
+  ask: { id: 'claude-haiku-5-5', label: 'Claude Haiku 5.5', input: 0.1, output: 0.5, cacheRead: 0.01, cacheWrite: 0.125, long: HAIKU_LONG },
   // Ask the Vault's bigger models, picked per question on its screen (owner 2026-12-07: "I may want to do something big").
   ask_deep: { id: 'claude-opus-5-5', label: 'Claude Opus 5.5', input: 4, output: 20, cacheRead: 0.2, cacheWrite: 5 },
   ask_deepest: { id: 'claude-fable-5-2', label: 'Claude Fable 5.2', input: 8, output: 40, cacheRead: 0.2, cacheWrite: 10 },
-  lookup: { id: 'claude-haiku-5-5', label: 'Claude Haiku 5.5', input: 0.1, output: 0.5, cacheRead: 0.01, cacheWrite: 0.125 },
+  lookup: { id: 'claude-haiku-5-5', label: 'Claude Haiku 5.5', input: 0.1, output: 0.5, cacheRead: 0.01, cacheWrite: 0.125, long: HAIKU_LONG },
   // Combination cards written in the app (owner 2026-11-27: "we'll want to use Fable on medium effort"; the Opus
   // test cards read weaker). Fable 5.2 list price: $8 in, $40 out, cache reads $0.20, 5-minute cache writes 1.25x.
   // Owner 2026-12-05 ("we definitely want to do Gemini ... high effort"), after a side-by-side test against Fable on the same
@@ -146,8 +149,9 @@ export function markWarningSeen(level) {
 const round = (n) => Math.round((n || 0) * 10000) / 10000;
 export function costOf(usage, model) {
   if (!usage) return 0;
-  const m = model || MODELS.reading;
+  let m = model || MODELS.reading;
   const inTok = usage.input_tokens || 0, out = usage.output_tokens || 0, cr = usage.cache_read_input_tokens || 0, cw = usage.cache_creation_input_tokens || 0;
+  if (m.long && inTok + cr + cw > m.long.over) m = m.long;
   const searches = (usage.server_tool_use && usage.server_tool_use.web_search_requests) || 0;
   return round((inTok * m.input + out * m.output + cr * m.cacheRead + cw * m.cacheWrite) / 1e6 + searches * WEB_SEARCH_USD);
 }

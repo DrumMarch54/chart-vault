@@ -87,10 +87,11 @@ test('the web answer: people, only real sources, priced, nothing saved', async (
 test('a paused search turn is resumed; no source makes it unsure; a bad date is dropped', async () => {
   script.push({ content: searched([URL1]), stop_reason: 'pause_turn', usage: { input_tokens: 100, output_tokens: 10, server_tool_use: { web_search_requests: 1 } } });
   script.push({ content: [answer([{ ...fifty, birth_date: '1975-02-30', sources: [] }])], stop_reason: 'tool_use', usage: { input_tokens: 100, output_tokens: 10 } });
+  // no script for the second dig: it fails, and the first answer still stands
   const r = await post('/api/lookup', { query: 'the rapper who got shot nine times', web: true });
   assert.equal(r.status, 200, JSON.stringify(r.body));
-  assert.equal(r.body.calls, 2);
-  assert.equal(requests.at(-1).messages.at(-1).role, 'assistant'); // resumed, no extra user words
+  assert.equal(r.body.calls, 3);
+  assert.equal(requests.at(-2).messages[1].role, 'assistant'); // resumed, no extra user words
   assert.equal(r.body.people[0].birth_date, '');
   assert.equal(r.body.people[0].sure, false);
 });
@@ -105,6 +106,38 @@ test('a person named only in the note is asked for once more and comes back as a
   assert.equal(r.body.people[0].birth_name, 'James Eagan Holmes');
   const last = requests.at(-1).messages.at(-1);
   assert.equal(last.content[0].type, 'tool_result');
+});
+
+test('a birthday with no year is shown, after one more dig for the year; the better answer is kept', async () => {
+  const FB = 'https://www.famousbirthdays.com/people/small-creator.html';
+  const none = { ...fifty, known_as: 'Small Creator', birth_name: '', birth_date: '', note: 'Lists March 31 with no year.', sources: [FB] };
+  const u = { input_tokens: 100, output_tokens: 10, server_tool_use: { web_search_requests: 1 } };
+  script.push({ content: [...searched([FB]), answer([none], 'placeholder')], stop_reason: 'tool_use', usage: u });
+  script.push({ content: [{ type: 'web_fetch_tool_result', tool_use_id: 'f1', content: { type: 'web_fetch_result', url: FB + '?full', content: { type: 'document', title: 'Bio' } } }, answer([{ ...none, birth_date: '03-31', date_what: 'Birthday, year not given', date_source: FB + '?full' }])], stop_reason: 'tool_use', usage: u });
+  const r = await post('/api/lookup', { query: 'small creator', web: true });
+  assert.equal(r.status, 200, JSON.stringify(r.body));
+  assert.equal(r.body.calls, 2); assert.equal(r.body.searches, 2); assert.equal(r.body.note, '');
+  const p = r.body.people[0];
+  assert.equal(p.birth_date, ''); assert.equal(p.sure, false);
+  assert.deepEqual(p.dates.map((d) => [d.date, d.partial, d.no_year, d.from.site]), [['03-31', true, true, 'famousbirthdays.com']]);
+  assert.match(requests.at(-1).messages.at(-1).content[0].content, /Small Creator has no full birth date yet/);
+  assert.ok(requests.at(-1).tools.some((t) => t.name === 'web_fetch'));
+  // the second dig comes back worse: the first answer stays
+  script.push({ content: [...searched([FB]), answer([{ ...none, birth_date: '03-31' }])], stop_reason: 'tool_use', usage: u });
+  script.push({ content: [answer([none])], stop_reason: 'tool_use', usage: u });
+  const r2 = await post('/api/lookup', { query: 'small creator again', web: true });
+  assert.equal(r2.body.people[0].dates[0].date, '03-31');
+});
+
+test('an empty answer with only "placeholder" as its note is asked for once more', async () => {
+  script.push({ content: [...searched([URL1]), answer([], 'placeholder')], stop_reason: 'tool_use', usage: { input_tokens: 100, output_tokens: 10 } });
+  script.push({ content: [answer([fifty])], stop_reason: 'tool_use', usage: { input_tokens: 100, output_tokens: 10 } });
+  const r = await post('/api/lookup', { query: 'placeholder person', web: true });
+  assert.equal(r.body.calls, 2); assert.equal(r.body.people.length, 1);
+});
+
+test('Haiku costs more past 100,000 tokens', () => {
+  assert.equal(costOf({ input_tokens: 200000, output_tokens: 1000 }, MODELS.lookup), 0.1025);
 });
 
 test('same name, other person: what the owner said decides; a same-name other goes last and is never sure', async () => {

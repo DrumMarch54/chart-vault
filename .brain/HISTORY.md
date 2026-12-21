@@ -1303,3 +1303,9 @@ and skip hidden numbers. Every pick was screenshotted on the dev app.
 - Then: "sometimes I want to search ... on the internet ... sometimes in my chart vault ... other times both".
   Mockups one-place-to-ask.html (design 2 picked) and find-screen.html (layout A picked, Strength per tab, none on Look Up).
 - Built: Home "Find" tile, four tabs, Internet Strength, Both search (`.brain/features/find.md`).
+
+## 2026-12-21 Look Up said "date not found" for a birthday on the first link
+- Owner looked up Sean Gatz: the card said no date; Famous Birthdays had March 31. The AI's own note said so ("lists a birthday
+  of March 31 with no year"), but the form took only full dates or a year, so it landed in the small print.
+- It also stopped after 3 of its 8 searches, never opened a page, and "Pfizer" came back empty with the note "placeholder".
+- Fix: a birthday with no year is a real date on the card; one more dig when a date is missing; pages opened; note asked last.

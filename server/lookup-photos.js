@@ -26,7 +26,7 @@ const IMAGE_PROPS = { person: ['P18'], business: ['P154', 'P18'], event: ['P18']
 export function wanted(p) {
   const names = [...new Set([p.known_as, p.birth_name, ...(p.names || []).map((n) => n.chart)].map((n) => String(n || '').trim()).filter(Boolean))].slice(0, 3);
   const days = [...new Set([p.birth_date, ...(p.dates || []).filter((d) => !d.partial).map((d) => d.date)].filter((d) => /^\d{4}-\d{2}-\d{2}$/.test(d || '')))];
-  const years = [...new Set((p.dates || []).filter((d) => d.partial).map((d) => d.date.slice(0, 4)))];
+  const years = [...new Set((p.dates || []).filter((d) => d.partial && !d.no_year).map((d) => d.date.slice(0, 4)))];
   return { names, days, years };
 }
 
