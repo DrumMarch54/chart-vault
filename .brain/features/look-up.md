@@ -55,3 +55,9 @@
   Goes by / Born, then the story in a yellow box; the name list offers every one (birth, married, the name she goes by), each
   its own chart. After Save to Vault, tapping another name makes the button save a new chart (same name under the picture =
   the same person). A middle part is never guessed. Same for anyone who legally changed their name.
+- Countries (owner 2026-12-20, "I need to be able to search a country ... find the official registered name of the country and
+  the official date it was registered or started ... all the dates, every date that might be relevant"; it had answered
+  "Japan alone is a country, which is not a person, business ... so I left the list empty"): `kind: country` = the OFFICIAL
+  name (English, plus the name in its own language and earlier official names with years) and EVERY start date as tap-to-pick
+  buttons (founding / traditional founding, independence, unification, constitution signed and in force, republic proclaimed,
+  UN admission; up to 12), never decided for the owner. Card words: Official name / Founded; picture = its flag (Wikidata P41).
