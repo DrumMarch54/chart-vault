@@ -1289,3 +1289,10 @@ chart always keeps its shape; a name goes with its Line Value; an older saved ch
 Auras Only and Pillars Only added. With the name chart hidden the sub-charts (and, with the essence hidden too, the psyche
 charts) move together and what is left is drawn up to twice the size. Rings round a number sit in the number's own group
 and skip hidden numbers. Every pick was screenshotted on the dev app.
+
+## 2026-12-21 Married women: birth name AND married name (owner 2026-12-19)
+- Owner looked up Michelle Obama; the card gave the birth name but no clear married name or how it changed.
+- Look Up now asks for every married name + how it changed (`name_changes`, `name_story`), each its own chart (build f0c317a).
+- Vault pass over the public women (20 researched): added with owner's yes #1055 Onika Tanya Maraj, #1056 Shirley Lynn Phelps,
+  #1057 Gwendolyn Kay Henley, #1058 Gwendolyn Henley Shamblin Lara, #1059 Vangeliya Gushterova (married surname only).
+  Not confirmed, left alone: Lilly Gaddis "Coleman", Savannah Craven "Antao", JZ Knight, Lindsay Clancy married full names.
