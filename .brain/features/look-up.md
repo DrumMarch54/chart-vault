@@ -29,7 +29,7 @@
   month and year, day and month) is a BUTTON that fills its own boxes, so two parts combine; a note under three words is
   dropped (`noteOf`: "placeholder", "x", "no-op"), an empty answer with such a note is asked again; the second dig also runs
   for a person with no birth name or a business with no full date, on effort high; `known_as` is the bare name (no brackets);
-  no fan nicknames among the names; the AI is told today's date; pages opened are counted (`pages`, card + snapshot);
+  no fan nicknames among the names; the second dig is a FRESH conversation carrying only what was found (carrying the pages cost 12 cents: Haiku is 5x past 100,000 tokens); the AI is told today's date; pages opened are counted (`pages`, card + snapshot);
   Past Searches lists up to 1000 (100 hid the oldest); Ask a Question may open pages too. A dropped connection (phone
   locked, app in the background) no longer loses a paid search: the card fetches the kept answer (`recover` in public/lookup.js).
 - Past Searches (owner 2026-11-16): every web search's whole answer is kept in `lookups` (migration 9, `storeLookup`);

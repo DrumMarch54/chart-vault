@@ -11,11 +11,14 @@ import { listImages } from './queries.js';
 
 const MAX_QUERY = 200;
 const MAX_CALLS = 6; // a pause_turn resume is a call too, and so is the second dig
-const MAX_SEARCHES = 8; // owner 2026-11-22: dig past Wikipedia (social posts, grave and genealogy records) when it has to
+// Searches in the first pass (owner 2026-11-22: dig past Wikipedia when it has to). Each search hands back about 25,000
+// tokens and Haiku costs five times as much for a prompt over 100,000, so each pass stays near that line; the second
+// dig starts a fresh conversation for the same reason (Kurt Caz, 2026-12-22: 12 cents with the first pass carried along).
+const MAX_SEARCHES = 5;
 
-const DIG_SEARCHES = 6; // the second dig, only when the first answer lacks a full date or a person's birth name (owner 2026-12-21)
+const DIG_SEARCHES = 4; // the second dig, only when the first answer lacks a full date or a person's birth name (owner 2026-12-21)
 const DIG_BEFORE = 45; // seconds: past this no second dig starts, the phone's connection would be cut
-const PAGES = 5, PAGE_TOKENS = 8000; // whole pages opened per call: free besides their tokens
+const PAGES = 3, PAGE_TOKENS = 6000; // whole pages opened per call: free besides their tokens
 
 const SYSTEM = `You find famous or public people, businesses, organizations, events and countries for a numerology app. The owner says a name, a nickname, a stage name, a company or brand, or only describes someone or something ("the rapper who got shot nine times"). The words may come from voice-to-text, so a name can be misheard ("fifty cent" = 50 Cent).
 Search the web, then call give_answer exactly once.
@@ -159,7 +162,7 @@ export function vaultMatches(db, query) {
 export async function lookupPerson(db, query) {
   const q = clean(query, MAX_QUERY);
   if (!q) throw new AiError('Type a name first.');
-  const messages = [{ role: 'user', content: q }];
+  let messages = [{ role: 'user', content: q }];
   const found = new Map();
   let usd = 0, seconds = 0, calls = 0, searches = 0, pages = 0, answer = null, nudged = false, first = null;
   const errors = [];
@@ -201,8 +204,8 @@ export async function lookupPerson(db, query) {
       const who = mainPerson(answer), lacks = missing(answer);
       if (!first && lacks && seconds < DIG_BEFORE && calls < MAX_CALLS) {
         first = answer; answer = null; nudged = false;
-        messages.push({ role: 'assistant', content: msg.content });
-        messages.push({ role: 'user', content: [{ type: 'tool_result', tool_use_id: use.id, content: `Not finished: ${clean(who.known_as || who.birth_name, 120)} has no ${lacks} yet. Search again in ways you have not tried, and open the pages that look right with web_fetch. Then call give_answer once more with everything, what you already had included. A day and month without a year goes in birth_date as MM-DD.` }] });
+        // A fresh conversation: what was found, not the pages it was found on (they would be paid for twice).
+        messages = [{ role: 'user', content: `${q}\n\nA first search already found this:\n${JSON.stringify(first)}\n\nNot finished: ${clean(who.known_as || who.birth_name, 120)} has no ${lacks} yet. Search again in ways not tried above, and open the pages that look right with web_fetch. Then call give_answer once with everything, what is above included. A day and month without a year goes in birth_date as MM-DD.` }];
         continue;
       }
       break;

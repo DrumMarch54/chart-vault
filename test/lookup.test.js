@@ -91,7 +91,7 @@ test('a paused search turn is resumed; no source makes it unsure; a bad date is 
   const r = await post('/api/lookup', { query: 'the rapper who got shot nine times', web: true });
   assert.equal(r.status, 200, JSON.stringify(r.body));
   assert.equal(r.body.calls, 3);
-  assert.equal(requests.at(-2).messages[1].role, 'assistant'); // resumed, no extra user words
+  assert.equal(requests.at(-2).messages.at(-1).role, 'assistant'); // resumed, no extra user words
   assert.equal(r.body.people[0].birth_date, '');
   assert.equal(r.body.people[0].sure, false);
 });
@@ -120,7 +120,8 @@ test('a birthday with no year is shown, after one more dig for the year; the bet
   const p = r.body.people[0];
   assert.equal(p.birth_date, ''); assert.equal(p.sure, false);
   assert.deepEqual(p.dates.map((d) => [d.date, d.partial, d.no_year, d.from.site]), [['03-31', true, true, 'famousbirthdays.com']]);
-  assert.match(requests.at(-1).messages.at(-1).content[0].content, /Small Creator has no full birth date and full birth name yet/);
+  assert.match(requests.at(-1).messages[0].content, /^small creator\n\nA first search already found this:\n\{.*famousbirthdays.*Small Creator has no full birth date and full birth name yet/s);
+  assert.equal(requests.at(-1).messages.length, 1); // a fresh conversation: the first pass's pages are not paid for twice
   assert.ok(requests.at(-1).tools.some((t) => t.name === 'web_fetch'));
   // the second dig comes back worse: the first answer stays
   script.push({ content: [...searched([FB]), answer([{ ...none, birth_date: '03-31' }])], stop_reason: 'tool_use', usage: u });
@@ -152,7 +153,7 @@ test('audit: a person with a date but no birth name gets one more dig, on high; 
   assert.equal(r.body.people[0].birth_name, 'Kurt Example Caz');
   assert.equal(r.body.calls, 2); assert.equal(r.body.searches, 3); assert.equal(r.body.pages, 2);
   assert.equal(requests.at(-1).output_config.effort, 'high');
-  assert.match(requests.at(-1).messages.at(-1).content[0].content, /Kurt Caz has no full birth name yet/);
+  assert.match(requests.at(-1).messages[0].content, /Kurt Caz has no full birth name yet/);
   const snap = await (await fetch(base + '/api/debug/snapshot', { headers: { cookie } })).text();
   assert.match(snap, /3 searches, 2 pages opened/);
 });
