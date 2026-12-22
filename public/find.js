@@ -1,8 +1,8 @@
 /* Find (owner 2026-12-21, layout A of .brain/mockups/find-screen.html): ONE Home tile for every AI search for people and
    charts. Four tabs under the title, each its own screen with its own past:
-     One Person  #/lookup    Look Up (lookup.js): always Haiku, no Strength (owner: "we'll always want to use Haiku for that")
+     Look Up     #/lookup    Look Up (lookup.js): always Haiku, no Strength (owner: "we'll always want to use Haiku for that")
      My Vault    #/ask       Ask the Vault (reading.js), with its Strength
-     Internet    #/research  Research a Group (research.js), with a Strength of its own
+     Groups      #/research  Research a Group (research.js), with a Strength of its own
      Both        #/both      here: the vault question and the internet research started together on the same words
    A tab tap REPLACES the screen (no new Back step): Back from any tab goes home in one step.
    app.js hands over its plumbing through Find.install, like lookup.js. */
@@ -13,7 +13,7 @@
     'both.past': 'Find → Both: open a past search', 'both.more': 'Find → Both: keep going past $2', 'both.open': 'Find → Both: see all and save',
     'both.level': 'Find → Both: Strength', 'both.remove': 'Find → Both: remove a past search', 'research.level': 'Research: Strength',
   };
-  const TABS = [['person', 'One Person', '#/lookup'], ['vault', 'My Vault', '#/ask'], ['internet', 'Internet', '#/research'], ['both', 'Both', '#/both']];
+  const TABS = [['person', 'Look Up', '#/lookup'], ['vault', 'My Vault', '#/ask'], ['internet', 'Groups', '#/research'], ['both', 'Both', '#/both']];
 
   function install(A) {
     const { routes, h, fill, api, toast, count, go, swap, render, drawnChart, holdButton } = A;

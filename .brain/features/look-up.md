@@ -74,3 +74,16 @@
   name (English, plus the name in its own language and earlier official names with years) and EVERY start date as tap-to-pick
   buttons (founding / traditional founding, independence, unification, constitution signed and in force, republic proclaimed,
   UN admission; up to 12), never decided for the owner. Card words: Official name / Founded; picture = its flag (Wikidata P41).
+- Result screen, layout A (owner 2026-12-22: "massive blobs of text ... less cluttered, but you also need to be showing all of the
+  relevant information"; mockup `.brain/mockups/lookup-result.html`): ONE card (the best match): who, chart, then one row each for
+  the name, the date, Sources and Notes, Already in Your Vault; a tap opens the choices in a sheet. No yellow boxes and no
+  explaining paragraphs on the card or under the search bar: doubts, notes and pages live behind Sources and Notes, whose row
+  says it in 3 words ("Check before saving"); Maybe / Same name is a pill. Typing boxes sit behind Fix by Hand (open by
+  themselves when only the year is missing). A married woman's names stay open on the card. Every other result is one row under
+  it ("Goes With It" / "Also Found"); a tap brings it up. One box under all: Ask, or Search Again with a detail.
+- One-word names (owner 2026-12-22, any kind): "Ozempic 0" and "Ozempic 14" (the day's octave), two buttons above the chart.
+- Products (owner 2026-12-22, Ozempic had come back as its maker): `kind: product`, the product FIRST, its maker after it as a
+  business with `related: "Its maker"`. Main date = first sold / released (the course's product numeroscopes use the release
+  date, knowledge/raw/biz-product-numeroscopes-int.md "Release Date"); approved / announced days are choices.
+- Same words again = the kept answer, free, with Search Again (`savedLookup`; only answers with `v` >= ANSWER_V that found
+  somebody; bump ANSWER_V when the search itself gets better). `fresh: true` always pays.

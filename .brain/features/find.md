@@ -5,11 +5,11 @@ layout of A"), picked after `one-place-to-ask.html` design 2 ("definitely like t
 
 - ONE Home tile "Find" (where Look Up was, beside Quick Chart) for every AI search for people and charts. Ask the Vault
   and Research a Group are no longer Home tiles. `public/find.js`.
-- Four tabs under the title, one row, same size: One Person (`#/lookup`), My Vault (`#/ask`), Internet (`#/research`),
-  Both (`#/both`). Find opens on One Person (Look Up is used "all the time"). A tab tap REPLACES the screen (`swap`): Back
+- Four tabs under the title, one row, same size: Look Up (`#/lookup`), My Vault (`#/ask`), Groups (`#/research`),
+  Both (`#/both`). (Until 2026-12-22 the first was "One Person" and the third "Internet"; owner: "Sometimes it's a company or whatever".) Find opens on Look Up (used "all the time"). A tab tap REPLACES the screen (`swap`): Back
   from any tab goes home in one step. Each tab keeps its own past.
-- Strength: One Person has NONE, always Haiku (owner: "we'll always want to use Haiku for that"). My Vault keeps Quick /
-  Deep / Deepest (`askLevel`). Internet has its own (`researchLevel`, `RESEARCH_LEVELS` in server/research.js: the model
+- Strength: Look Up has NONE, always Haiku (owner: "we'll always want to use Haiku for that"). My Vault keeps Quick /
+  Deep / Deepest (`askLevel`). Groups has its own (`researchLevel`, `RESEARCH_LEVELS` in server/research.js: the model
   of the plan, every round and the date check; kept in the research as `level`; Who Fits stays as it was). Both has its
   own (`bothLevel`), used for both halves. Only Quick's internet price is measured ("N Cents a Round"); Deep and Deepest
   say "Costs More" / "Costs the Most" until measured. The $2 stop holds for every Strength.

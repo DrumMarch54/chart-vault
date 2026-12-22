@@ -1,4 +1,4 @@
-/* Look Up (owner's ask 2026-11-01; businesses and organizations 2026-11-14): type a name ("Fifty Cent") or describe
+/* Look Up (owner's ask 2026-11-01; businesses and organizations 2026-11-14; products 2026-12-22): type a name ("Fifty Cent") or describe
    someone ("the rapper who got shot nine times"). The vault is checked first, for free; then the AI searches
    the web for the birth name and birth date (about 3 to 20 cents) and each person found is drawn as a chart,
    with the name and date in boxes to fix and a Save to Vault button. Nothing is saved until that tap.
@@ -13,10 +13,12 @@
     'lookup.quick': 'Look Up: open in Quick Chart', 'lookup.pick_name': 'Look Up: pick a name', 'lookup.pick_date': 'Look Up: pick a date',
     'lookup.clarify': 'Look Up: add a detail and search again', 'lookup.others': 'Look Up: open Others With This Name', 'lookup.past_open': 'Look Up: open a past search',
     'lookup.past_remove': 'Look Up: remove a past search', 'lookup.photo': 'Look Up: the picture opened or closed', 'lookup.ask': 'Look Up: Ask a Question',
+    'lookup.one_word': 'Look Up: with 0 or with the day', 'lookup.sources': 'Look Up: Sources and Notes', 'lookup.vault': 'Look Up: Already in Your Vault',
+    'lookup.also': 'Look Up: open another result', 'lookup.fresh': 'Look Up: Search Again on a saved answer',
   };
 
   function install(A) {
-    const { routes, h, fill, api, toast, count, go, render, pageTop, drawnChart, chartPng, holdButton, findTop } = A;
+    const { routes, h, fill, api, toast, count, go, render, pageTop, drawnChart, chartPng, holdButton, findTop, overlay, overlayGone } = A;
     const whenOf = (iso) => { const d = new Date(iso); return isNaN(d) ? '' : d.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' }) + ', ' + d.toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit' }); };
     const money = (usd) => { const c = Math.round(usd * 100); return usd < 0.005 ? 'under a cent' : c === 1 ? '1 cent' : usd < 1 ? `${c} cents` : `$${usd.toFixed(2)}`; };
     const postJson = (url, body) => api(url, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(body) });
@@ -27,51 +29,94 @@
 
     // One person found: who, the boxes (name, day, month, year) prefilled, the chart drawn from them and
     // redrawn on every change, the sources, Save to Vault.
-    function personCard(p) {
-      // an older kept search can have its date only in the list: the boxes follow the date the list marks
-      const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(p.birth_date || ((p.dates || []).find((d) => !d.partial) || {}).date || '');
-      // A birthday with no year (owner 2026-12-21: "you still need to show the information"): day and month filled in, the year left to type.
-      const bday = !m && (p.dates || []).every((d) => d.partial) ? /^(\d{2})-(\d{2})$/.exec(((p.dates || []).find((d) => d.no_year) || {}).date || '') : null;
-      const box = (ph, value, attrs = {}) => h('input', { type: 'text', inputmode: 'numeric', placeholder: ph, autocomplete: 'off', value, ...attrs });
-      const biz = p.kind === 'business', ev = p.kind === 'event', land = p.kind === 'country';
-      const names = p.names || [], dates = p.dates || [];
-      const $name = h('input', { type: 'text', placeholder: biz ? 'Registered name' : ev ? 'Event name' : land ? 'Official name' : 'Full birth name', autocomplete: 'off', autocapitalize: 'words', spellcheck: 'false', value: names[0] ? names[0].chart : (p.birth_name || p.known_as || '') });
-      const $day = box('day', m ? String(+m[3]) : bday ? String(+bday[2]) : '', { maxlength: 2 }), $month = box('month', m ? String(+m[2]) : bday ? String(+bday[1]) : '', { maxlength: 2 }), $year = box('year', m ? m[1] : '', { maxlength: 4 });
-      const $chart = h('div', { class: 'nscope-box' });
-      let svg = null;
+    // The octave of a day: its digits summed to one, plus 9 (the 5th -> 14). The owner's way of charting ONE word
+    // (CLAUDE.md, "Birth name vs known name"): "Ozempic 0" and "Ozempic 14". Same sum as dayOctave in app.js.
+    const octave = (day) => { let d = Number(day); if (!(d >= 1 && d <= 31)) return null; while (d > 9) d = String(d).split('').reduce((a, c) => a + Number(c), 0); return d + 9; };
+    const oneWord = (n) => /^\p{L}[^\s]*$/u.test(n);
+    const KIND = {
+      person: { name: 'Birth name', date: 'Born' }, business: { name: 'Registered name', date: 'Registered' }, product: { name: 'Product name', date: 'Released' },
+      event: { name: 'Event name', date: 'Happened' }, country: { name: 'Official name', date: 'Founded' },
+    };
+    // A sheet from the bottom: the choices behind a row (layout A, owner 2026-12-22).
+    function openSheet(title, build) {
+      const bg = h('div', { class: 'sheet-bg', onclick: (e) => { if (e.target === bg) close(); } });
+      const close = () => { bg.remove(); overlayGone(bg); };
+      bg.append(h('div', { class: 'sheet lk-sheet' }, h('h3', {}, title), ...build(close), h('button', { type: 'button', class: 'lk-close', onclick: close }, 'Close')));
+      document.body.append(bg); overlay(bg, close);
+    }
+    const factRow = (onclick) => {
+      const $l = h('span', { class: 'lk-l' }), $v = h('b', {}), $n = h('span', { class: 'lk-n' });
+      return { el: h('button', { type: 'button', class: 'lk-fact', onclick }, h('span', { class: 'lk-t' }, $l, $v), $n, h('span', { class: 'lk-go', 'aria-hidden': 'true' }, '›')),
+        set: (l, v, n) => { $l.textContent = l; $v.textContent = v; $n.textContent = n || ''; } };
+    };
+    const optRow = (on, title, sub, onclick) => h('button', { type: 'button', class: `lk-opt${on ? ' on' : ''}`, 'aria-pressed': String(!!on), onclick },
+      h('span', { class: 'lk-dot', 'aria-hidden': 'true' }), h('span', { class: 'lk-t' }, h('b', {}, title), sub ? h('span', { class: 'lk-l' }, sub) : null));
+
+    // One result (layout A of .brain/mockups/lookup-result.html, owner 2026-12-22: "massive blobs of text ... less cluttered,
+    // but you also need to be showing all of the relevant information"): who, the chart, then ONE row each for the name,
+    // the date and the sources and notes; a tap opens the choices. The typing boxes sit behind Fix by Hand.
+    function personCard(p, r) {
+      const words = KIND[p.kind] || KIND.person, person = !KIND[p.kind] || p.kind === 'person', biz = p.kind === 'business';
+      const dates = p.dates || [], changes = p.name_changes || [];
+      const plain = (x) => String(x).toLowerCase().replace(/[^\p{L}\p{N}]/gu, '');
+      // Every name to chart, the main answer first; the name they go by is one of them (it has its own chart).
+      const names = (p.names || []).slice();
+      if (p.known_as && !names.some((n) => plain(n.chart) === plain(p.known_as))) names.push({ chart: p.known_as, what: person ? (p.birth_name ? 'Known as' : 'Known as (birth name not found)') : 'Goes by' });
+      // An older kept search can have its date only in the list: the boxes follow the first full date, else the parts.
+      const full = p.birth_date || (dates.find((d) => !d.partial) || {}).date || '';
+      const bday = full ? '' : (dates.find((d) => d.no_year) || {}).date || '';
+      const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(full), md = /^(\d{2})-(\d{2})$/.exec(bday);
+      const box = (ph, value) => h('input', { type: 'text', inputmode: 'numeric', placeholder: ph, 'aria-label': ph, autocomplete: 'off', value, maxlength: ph === 'year' ? 4 : 2 });
+      const $day = box('day', m ? String(+m[3]) : md ? String(+md[2]) : ''), $month = box('month', m ? String(+m[2]) : md ? String(+md[1]) : ''), $year = box('year', m ? m[1] : '');
+      const $name = h('input', { type: 'text', placeholder: words.name, 'aria-label': words.name, autocomplete: 'off', autocapitalize: 'words', spellcheck: 'false' });
+      const $chart = h('div', { class: 'nscope-box' }), $chips = h('div', { class: 'lk-chips' }), $names = h('div', { class: 'stack lk-names' });
+      let svg = null, pick = names[0] || null, withDay = false; // pick = the name chosen (null = typed by hand)
       const inp = () => ({ day: $day.value, month: $month.value, year: $year.value, name: $name.value });
-      const draw = () => { svg = drawnChart(inp()); fill($chart, svg); };
-      // Every name and date the sources gave, the main answer first; a tap fills the boxes and redraws
-      // (owner 2026-11-14: "lay everything out and I will click what's correct"). Typing in a box unmarks them.
-      // A business always shows its lists, even with one answer (owner 2026-11-14: "full transparency").
-      // A date known only to the year or month is listed but cannot be picked (it cannot be drawn).
-      const optList = (title, items, label, sub, onPick) => {
-        if (!items.length) return { el: null, clear() {} }; // always shown, with where each was found (owner 2026-11-22: "so I can confirm")
-        const full = items.findIndex((it) => !it.partial), first = full >= 0 ? full : items.findIndex((it) => it.no_year);
-        // A part of a date (a year, a month and year, a day and month) is a button too: it fills its own boxes and
-        // leaves the others, so a birthday from one page and a year from another go together (owner 2026-12-21).
-        const part = (it) => (it.no_year ? 'tap to fill in the day and month' : /^\d{4}$/.test(it.date) ? 'year only: tap to fill in the year' : 'month and year: tap to fill them in');
-        const btns = items.map((it, i) => h('button', { type: 'button', class: 'lookup-opt' + (i === first ? ' on' : ''), onclick: () => {
-          items.forEach((o, j) => { if (j === i) btns[j].classList.add('on'); else if (!it.partial || !o.partial || !!o.no_year === !!it.no_year) btns[j].classList.remove('on'); });
-          onPick(it); draw();
-        } }, h('b', {}, label(it)), h('span', { class: 'muted small' }, [sub(it), it.partial ? part(it) : ''].filter(Boolean).join(' · '))));
-        return { el: h('div', { class: 'stack lookup-opts' }, h('div', { class: 'small' }, h('b', {}, title)), ...btns), clear() { for (const b of btns) b.classList.remove('on'); } };
+      const put = () => { if (!pick) return; const w = pick.chart; $name.value = oneWord(w) ? `${w} ${withDay && octave($day.value) ? octave($day.value) : 0}` : w; };
+      const boxesAre = (d) => { const [y, mo, dd] = d.no_year ? [null, ...d.date.split('-')] : d.date.split('-'); return (!y || y === $year.value.trim()) && (!mo || +mo === +$month.value) && (!dd || +dd === +$day.value); };
+      const chosen = () => { const f = dates.filter((d) => !d.partial && boxesAre(d)); return f.length ? f : dates.filter((d) => d.partial && boxesAre(d)); };
+      const dateText = () => {
+        const d = +$day.value, mo = MON[+$month.value - 1], y = $year.value.trim();
+        return d && mo && y ? `${mo} ${d}, ${y}` : d && mo ? `${mo} ${d} (year not found)` : mo && y ? `${mo} ${y} (day not found)` : y ? `${y} (day not found)` : 'Not found';
       };
-      const where = (it) => (it.from ? `found on ${it.from.site}` : 'no page given for it');
-      const nameSub = (n) => [n.what, where(n), n.ending ? (n.with ? `with “${n.ending}”, as registered` : `without “${n.ending}”, the course leaves it out`) : '',
-        n.long ? 'over 34 letters: the course uses the shorter name it goes by' : ''].filter(Boolean).join(' · ');
-      const changes = p.name_changes || [];
-      const nameOpts = optList(biz || ev || land || changes.length ? 'Which name goes on the chart? Tap one.' : 'Which birth name? Tap the right one.', names, (n) => n.chart, nameSub, (n) => { count('lookup.pick_name'); $name.value = n.chart; fresh(); });
-      const dateOpts = optList(biz || ev || land ? 'Which date goes on the chart? Tap one.' : 'Which birth date? Tap the right one.', dates, (d) => longDate(d.date) || partialDate(d.date), (d) => [d.what, where(d)].filter(Boolean).join(' · '), (d) => {
+      const site = (it) => (it.from ? it.from.site : '');
+      const nameSub = (n) => [n.what, n.ending ? (n.with ? `with “${n.ending}”, as registered` : `without “${n.ending}”, the course leaves it out`) : '',
+        n.long ? 'over 34 letters: the course uses the shorter name' : '', oneWord(n.chart) ? 'one word: with 0 and with the day' : '', site(n)].filter(Boolean).join(' · ');
+      const setName = (n) => { count('lookup.pick_name'); pick = n; withDay = false; put(); fresh(); draw(); };
+      const setDate = (d) => {
         count('lookup.pick_date'); const [y, mo, dd] = d.no_year ? ['', ...d.date.split('-')] : d.date.split('-');
+        // A part of a date fills its own boxes only, so a birthday from one page and a year from another go together.
         if (dd) $day.value = String(+dd); if (mo) $month.value = String(+mo); if (y) $year.value = y;
-      });
-      $name.addEventListener('input', () => { nameOpts.clear(); fresh(); });
-      for (const el of [$day, $month, $year]) el.addEventListener('input', () => dateOpts.clear());
-      for (const el of [$name, $day, $month, $year]) el.addEventListener('input', draw);
+        put(); fresh(); draw();
+      };
+      const nameRow = factRow(() => openSheet('Which Name?', (close) => names.map((n) => optRow(n === pick, n.chart, nameSub(n), () => { close(); setName(n); }))));
+      const dateRow = factRow(() => { if (!dates.length) return fix(true); openSheet('Which Date?', (close) => { const on = chosen(); return dates.map((d) => optRow(on.includes(d), longDate(d.date) || partialDate(d.date),
+        [d.what, d.partial ? (d.no_year ? 'fills in the day and month' : 'fills in only this part') : '', site(d)].filter(Boolean).join(' · '), () => { close(); setDate(d); })); }); });
+      const draw = () => {
+        svg = drawnChart(inp()); fill($chart, svg);
+        const day = octave($day.value);
+        const chip = (label, on, run) => h('button', { type: 'button', class: `chip${on ? ' active' : ''}`, 'aria-pressed': String(on), onclick: run }, label);
+        const one = pick && oneWord(pick.chart);
+        $chips.classList.toggle('hidden', !one);
+        fill($chips, ...(one ? [chip(`${pick.chart} 0`, !withDay || !day, () => { count('lookup.one_word'); withDay = false; put(); fresh(); draw(); }),
+          day ? chip(`${pick.chart} ${day}`, withDay, () => { count('lookup.one_word'); withDay = true; put(); fresh(); draw(); }) : null] : []));
+        const charts = names.reduce((a, n) => a + (oneWord(n.chart) && day ? 2 : 1), 0);
+        nameRow.set(pick ? pick.what || words.name : 'Typed by hand', $name.value || 'Not found', charts > 1 ? `${charts} charts` : '');
+        const on = chosen();
+        dateRow.set(person ? 'Born' : on.length ? on[0].what || words.date : dates.length ? 'Typed by hand' : words.date, dateText(), dates.length > 1 ? `${dates.length} dates` : '');
+        // Her names stay in sight (owner 2026-12-19): birth name, married names, the name she goes by, one line each.
+        if (changes.length) fill($names, ...names.map((n) => { const c = changes.find((x) => plain(x.name) === plain(n.chart));
+          return optRow(n === pick, n.chart, c ? c.what : n.what, () => setName(n)); }), p.name_story ? h('div', { class: 'muted small' }, p.name_story) : null);
+      };
+      const $fields = h('div', { class: 'stack hidden' }, h('div', { class: 'row lookup-fields' }, $day, $month, $year), h('div', { class: 'row lookup-fields' }, $name));
+      const $fix = h('button', { type: 'button', class: 'btn', onclick: () => fix($fields.classList.contains('hidden')) }, 'Fix by Hand');
+      const fix = (open) => { $fields.classList.toggle('hidden', !open); $fix.textContent = open ? 'Hide the Boxes' : 'Fix by Hand'; if (open) (!$day.value ? $day : !$year.value ? $year : $name).focus({ preventScroll: true }); };
+      $name.addEventListener('input', () => { pick = null; fresh(); draw(); });
+      $day.addEventListener('input', put);
+      for (const el of [$day, $month, $year]) el.addEventListener('input', () => { fresh(); draw(); });
       const $save = h('button', { type: 'button', class: 'btn-primary btn-block' }, 'Save to Vault');
-      // A married woman has a chart per name (owner 2026-12-19): once one is saved, another name picked or typed
-      // makes the button save a new chart again (same name under the picture = the same person).
+      // Each name and date is its own chart: once one is saved, another one picked or typed makes the button save
+      // again (same name under the picture = the same person).
       const fresh = () => { if ($save.onclick !== saveIt) { $save.onclick = saveIt; $save.textContent = 'Save to Vault'; } };
       const saveIt = async () => {
         const name = $name.value.trim();
@@ -97,12 +142,11 @@
         } catch (err) { toast(err.message, true); $save.disabled = false; $save.textContent = 'Save to Vault'; }
       };
       $save.onclick = saveIt;
-      const $quick = h('button', { type: 'button', class: 'btn btn-block', onclick: () => {
+      const $quick = h('button', { type: 'button', class: 'btn', onclick: () => {
         count('lookup.quick');
         try { localStorage.setItem('quickDraft', JSON.stringify(inp())); } catch {}
         go('#/quick');
-      } }, 'Open in Quick Chart');
-      draw();
+      } }, 'Quick Chart');
       // Their picture (owner 2026-12-10, server/lookup-photos.js): a square beside the name, a tap shows it whole with
       // who took it, a tap closes it. A business shows its logo whole on white. No picture found: no square at all.
       const ph = p.photo;
@@ -123,73 +167,46 @@
           $thumb.classList.toggle('on', open); $thumb.setAttribute('aria-label', open ? 'Hide the picture' : 'Show the picture');
         };
       }
-      // Who it is first (owner 2026-12-10: the picture where it is seen at once), then the chart.
-      return h('div', { class: 'card stack lookup-card' },
-        h('div', { class: 'lookup-head' }, $thumb, h('div', { class: 'lookup-headtext' }, h('h2', { class: 'lookup-who' }, p.known_as || p.birth_name), p.who ? h('div', { class: 'muted small' }, p.who) : null)),
-        $big,
-        $chart,
-        h('div', { class: 'lookup-facts' },
-          h('div', {}, h('span', { class: 'muted small' }, biz ? 'Registered name ' : ev ? 'Event name ' : land ? 'Official name ' : 'Birth name '), h('b', {}, p.birth_name || 'not found')),
-          // Her names (owner 2026-12-19): birth name, then each married name with how it changed, then the name she goes by.
-          ...changes.map((c) => h('div', {}, h('span', { class: 'muted small' }, `${c.what} `), h('b', {}, c.name))),
-          changes.length && p.known_as ? h('div', {}, h('span', { class: 'muted small' }, 'Goes by '), h('b', {}, p.known_as)) : null,
-          biz && p.register ? h('div', {}, h('span', { class: 'muted small' }, 'Recorded in '), h('b', {}, p.register)) : null,
-          h('div', {}, h('span', { class: 'muted small' }, biz || ev || land ? `${(dates[0] && dates[0].what) || (ev ? 'Happened' : land ? 'Founded' : 'Registered')} ` : 'Born '), h('b', {}, longDate(m ? m[0] : '') || partialDate((dates.find((d) => d.no_year) || dates[0] || {}).date) || 'date not found'))),
-        bday ? h('p', { class: 'lookup-warn small' }, (p.dates || []).some((d) => /^\d{4}/.test(d.date)) ? 'Only the day and month were found for sure. A possible year is below: tap it, or type the year yourself.' : 'Only the day and month were found. Type the year below if you know it, or clear the three boxes to save the name only.') : null,
-        p.name_story ? h('p', { class: 'lookup-warn small' }, p.name_story, changes.length ? ' Each name has its own chart: tap one below, Save to Vault, then tap the next and save again.' : '') : null,
-        biz && names[0] && names[0].ending ? h('p', { class: 'lookup-warn small' }, `The registered name ends in “${names[0].ending}”. The course leaves that out of the chart. Both ways are below: tap the one you want.`) : null,
-        biz && dates.length > 1 ? h('p', { class: 'lookup-warn small' }, 'More than one date came back (for example founded and registered). Each one is below with what it is: tap the one you want.') : null,
-        land && dates.length > 1 ? h('p', { class: 'lookup-warn small' }, 'A country has more than one start date (founded, independence, constitution, and so on). Each one is below with what it is: tap the one you want.') : null,
-        biz && names[0] && names[0].long ? h('p', { class: 'lookup-warn small' }, 'This name is over 34 letters. The course uses the shorter name the business goes by: fix it in the box.') : null,
-        p.match === 'maybe' ? h('p', { class: 'lookup-warn small' }, `Could be the one you mean${p.match_why ? `: ${p.match_why}` : ''}. Check it is the right ${ev ? 'event' : land ? 'country' : biz ? 'one' : 'person'} before saving.`) : null,
-        p.match === 'same_name' ? h('p', { class: 'lookup-warn small' }, `Same name, probably someone else${p.match_why ? `: ${p.match_why}` : ''}.`) : null,
-        p.match === 'fits' && p.match_why ? h('div', { class: 'muted small' }, `Matches what you said: ${p.match_why}`) : null,
-        p.sure || (changes.length && !p.note) || (p.match !== 'fits' && !p.note && names.length < 2 && dates.length < 2) ? null : h('p', { class: 'lookup-warn small' }, p.note || (names.length > 1 || dates.length > 1 ? 'More than one answer came back. Tap the right name and date below.' : 'The sources do not agree, or none were found. Check before saving.')),
-        p.sure && p.note ? h('p', { class: 'muted small', style: 'margin:0' }, p.note) : null,
-        p.sources && p.sources.length ? h('div', { class: 'muted small' }, 'Found on ', ...p.sources.flatMap((s, i) => [i ? ' · ' : '', h('a', { href: s.url, target: '_blank', rel: 'noopener noreferrer' }, s.site)])) : null,
-        nameOpts.el, dateOpts.el,
-        h('div', { class: 'muted small' }, 'Wrong? Fix the name or date here; the chart redraws.'),
-        h('div', { class: 'row lookup-fields' }, $day, $month, $year),
-        h('div', { class: 'row lookup-fields' }, $name),
-        $save, $quick,
-        p.vault && p.vault.length ? h('div', { class: 'stack' }, h('div', { class: 'muted small' }, biz || ev ? 'Already in your vault, the same date or name:' : 'Already in your vault, born that day or with that name:'), h('div', { class: 'grid' }, ...p.vault.map(cell))) : null);
+      // Everything that is reading, not choosing, sits behind one row: how it matched, doubts, the register, the pages.
+      const srcs = p.sources || [], maybe = p.match === 'maybe', other = p.match === 'same_name';
+      const infoRow = factRow(() => { count('lookup.sources'); openSheet('Sources and Notes', () => [
+        ...[[maybe ? 'Why it might be the one' : other ? 'Why it is probably not' : 'Why this one', p.match_why], ['Names', p.name_story], ['Good to know', p.note], ['Recorded in', biz ? p.register : ''],
+          ['About the search', r && r.note !== p.note ? r.note : '']].filter(([, t]) => t).map(([l, t]) => h('div', { class: 'lk-note' }, h('span', { class: 'lk-l' }, l), h('div', {}, t))),
+        ...srcs.map((x) => h('a', { class: 'lk-src', href: x.url, target: '_blank', rel: 'noopener noreferrer' }, h('b', {}, x.site), x.title ? h('span', { class: 'lk-l' }, x.title) : null)),
+        srcs.length ? null : h('p', { class: 'muted' }, 'No page was given for this one. Check it before saving.')].filter(Boolean)); });
+      infoRow.set('Sources and notes', other ? 'Probably someone else' : maybe ? 'Might not be the right one' : p.sure ? 'The sources agree' : !srcs.length ? 'No source given' : 'Check before saving', srcs.length ? `${srcs.length} page${srcs.length === 1 ? '' : 's'}` : '');
+      const have = p.vault || [];
+      const vaultRow = have.length ? factRow(() => { count('lookup.vault'); openSheet('Already in Your Vault', (close) => [h('div', { class: 'grid' }, ...have.map((i) => { const c = cell(i); c.addEventListener('click', (e) => { e.preventDefault(); close(); go(c.getAttribute('href')); }); return c; }))]); }) : null;
+      if (vaultRow) vaultRow.set('Same date or name', 'Already in Your Vault', `${have.length} chart${have.length === 1 ? '' : 's'}`);
+      put(); draw();
+      if ($day.value && !$year.value) { $fields.classList.remove('hidden'); $fix.textContent = 'Hide the Boxes'; } // only the year is missing: its box is ready
+      return h('div', { class: 'card lookup-card' },
+        h('div', { class: 'lookup-head' }, $thumb, h('div', { class: 'lookup-headtext' }, h('h2', { class: 'lookup-who' }, p.known_as || p.birth_name), p.who ? h('div', { class: 'lk-who' }, p.who) : null),
+          maybe || other ? h('span', { class: 'lk-pill' }, maybe ? 'Maybe' : 'Same name') : null),
+        $big, $chips, $chart, changes.length ? $names : nameRow.el, dateRow.el, infoRow.el, vaultRow ? vaultRow.el : null, $fields, $save, h('div', { class: 'lk-two' }, $quick, $fix));
     }
 
     routes.lookup = function lookupView(_, query) {
       count('screen.lookup');
-      const $q = h('input', { type: 'text', placeholder: 'A person, a business, an event or a country…', autocomplete: 'off', enterkeyhint: 'search', maxlength: 200, value: query && query.get('q') ? query.get('q') : '' });
+      const $q = h('input', { type: 'text', placeholder: 'Person, company, product…', autocomplete: 'off', enterkeyhint: 'search', maxlength: 200, value: query && query.get('q') ? query.get('q') : '' });
       const $go = h('button', { type: 'button', class: 'btn-primary', onclick: () => send(false) }, 'Search');
       const $out = h('div', { class: 'stack' });
       // Rapid fire (owner 2026-12-10, "type in one person's name and then immediately ... another"): every search is
       // its own card, newest on top; the box empties at once for the next name while the earlier ones still search.
       const $running = h('p', { class: 'muted small hidden', style: 'margin:4px 0 0' });
       let searched = false, running = 0;
-      const tally = (d) => { running += d; $running.textContent = running > 1 ? `${running} searches running. Type the next name any time.` : 'Searching. Type the next name any time.'; $running.classList.toggle('hidden', !running); };
-      // "Not right?" (owner 2026-11-14: "I will click what's correct or clarify"): a detail added to the
-      // same words, searched again (paid, like any web search).
-      const clarifyBox = (q) => {
-        const $more = h('input', { type: 'text', placeholder: 'For example: the one in Texas', autocomplete: 'off', enterkeyhint: 'search', maxlength: 120 });
-        const again = () => {
-          const d = $more.value.trim();
-          if (!d) { toast('Type the detail first.', true); $more.focus(); return; }
-          count('lookup.clarify');
-          send(true, true, `${q}. ${d}`.slice(0, 200));
-        };
-        $more.addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); again(); } });
-        return h('div', { class: 'card stack' }, h('b', {}, 'Not right? Tell it more'),
-          h('div', { class: 'muted small' }, 'Add a detail and it searches again: about 3 to 20 cents.'),
-          $more, h('button', { type: 'button', class: 'btn btn-block', onclick: again }, 'Search Again'));
-      };
-      // Ask a Question (owner's design B, 2026-12-13): one box under the whole search, about anything it found ("is that
-      // year right?"). The AI knows what the search found and searches the web when it needs to; every answer is kept
-      // with the search, so a past search opened again shows them free.
-      const askBox = (r) => {
+      const tally = (d) => { running += d; $running.textContent = `${running} searches running`; $running.classList.toggle('hidden', running < 2); };
+      // One box under the results, two buttons (owner's layout A, 2026-12-22). Ask a Question (owner 2026-12-13): about what
+      // was found, the answer kept with the search. Search Again ("I will click what's correct or clarify", 2026-11-14): the
+      // same words plus the detail typed, or just the same words again; always a new, paid search.
+      const moreBox = (r) => {
+        const canAsk = r.id && r.people.length;
         const bubble = (a) => [h('div', { class: 'lookup-q' }, a.q),
           h('div', { class: 'lookup-a' }, h('div', { class: 'lookup-atext' }, a.a),
             h('div', { class: 'muted small' }, ...(a.sources || []).flatMap((s, i) => [i ? ' · ' : 'Found on ', h('a', { href: s.url, target: '_blank', rel: 'noopener noreferrer' }, s.site)]),
               (a.sources || []).length ? ' · ' : '', money(a.usd || 0)))];
         const $list = h('div', { class: 'stack' }, ...(r.asks || []).flatMap(bubble));
-        const $in = h('input', { type: 'text', placeholder: 'Ask about this search…', autocomplete: 'off', enterkeyhint: 'send', maxlength: 300 });
+        const $in = h('input', { type: 'text', placeholder: canAsk ? 'Ask, or add a detail…' : 'Add a detail…', autocomplete: 'off', enterkeyhint: 'done', maxlength: 300 });
         const ask = async () => {
           const q = $in.value.trim();
           if (!q) { toast('Type a question first.', true); $in.focus(); return; }
@@ -204,33 +221,40 @@
             if (a.warning) toast(a.warning.text);
           } catch (err) { $wait.className = 'lookup-a err'; $wait.textContent = `Did not work: ${err.message}`; }
         };
-        $in.addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); ask(); } });
-        return h('div', { class: 'card stack lookup-ask' },
-          h('div', { class: 'slabel', style: 'margin:0' }, h('b', {}, 'Ask a Question'), h('span', {}, 'About this search')),
-          $list,
-          h('div', { class: 'row', style: 'flex-wrap:nowrap' }, $in, h('button', { type: 'button', class: 'btn-primary', onclick: ask }, 'Ask')),
-          h('div', { class: 'muted small' }, 'It searches the web if it needs to: about 1 to 5 cents. Kept with the search.'));
+        const again = () => { const d = $in.value.trim(); count('lookup.clarify'); send(true, true, (d ? `${r.query}. ${d}` : r.query).slice(0, 200), null, r.id || true); window.scrollTo({ top: 0, behavior: 'smooth' }); };
+        return h('div', { class: 'card stack lookup-ask' }, $list, $in,
+          h('div', { class: canAsk ? 'lk-two' : 'stack' }, canAsk ? h('button', { type: 'button', class: 'btn-primary', onclick: ask }, 'Ask') : null, h('button', { type: 'button', class: 'btn', onclick: again }, 'Search Again')),
+          h('div', { class: 'lk-l' }, canAsk ? 'Ask: 1 to 5 cents. Search Again: 3 to 20 cents.' : '3 to 20 cents'));
       };
-      // The people found, laid out the same way for a new search and for a past one opened again.
+      const bornText = (p) => { const d = (p.dates || []); return longDate(p.birth_date) || partialDate((d.find((x) => x.no_year) || d[0] || {}).date) || (d[0] ? longDate(d[0].date) : '') || 'no date'; };
+      // What came back, laid out the same way for a new search and a kept one: the best match as a card, everything else
+      // one row each under it (its maker, other people it could be). A tap brings that one up into the card.
       const showResult = (r, $box) => {
-        // Same name, other person (owner 2026-11-22: "show it on the bottom part"): folded under the ones that fit.
         const main = r.people.filter((p) => p.match !== 'same_name'), others = r.people.filter((p) => p.match === 'same_name');
-        const head = main.length ? null : h('div', { class: 'card' }, h('p', { style: 'margin:0' }, others.length ? 'Nobody matched everything you said. Others with that name are below; tap to see them.' : r.note || 'Nobody found. Try saying it another way.'));
-        const $others = others.length ? h('details', { class: 'card lookup-others', ontoggle: (e) => { if (e.target.open) count('lookup.others'); } },
-          h('summary', {}, h('b', {}, `Others With This Name (${others.length})`), h('div', { class: 'muted small' }, 'Probably not who you mean. Tap to see them.')),
-          h('div', { class: 'stack' }, ...others.map(personCard))) : null;
-        const past = r.past ? h('p', { class: 'lookup-past-head small' }, `Past search from ${whenOf(r.past.at)}. Opening it again is free; tap Search to look it up fresh.`) : null;
-        fill($box, past, head, ...main.map(personCard),
-          main.length > 1 ? h('p', { class: 'muted small' }, 'More than one could be them. The best match is first.') : null,
-          $others,
-          r.people.length && r.note ? h('p', { class: 'muted small' }, r.note) : null,
-          h('div', { class: 'muted small' }, `${r.past ? 'It cost ' : ''}${money(r.usd)} · ${r.searches} web search${r.searches === 1 ? '' : 'es'}${r.pages ? ` · ${r.pages} page${r.pages === 1 ? '' : 's'} opened` : ''} · ${Math.round(r.seconds)} s${r.spend ? ` · $${r.spend.spent.toFixed(2)} of $${r.spend.cap.toFixed(2)} this month` : ''}`),
+        const cards = new Map(), $slot = h('div', { class: 'lk-slot' }), $also = h('div', { class: 'stack' });
+        let cur = main[0] || null, openOthers = false;
+        const row = (p) => h('button', { type: 'button', class: 'lk-row', onclick: () => { count('lookup.also'); cur = p; show(); $slot.scrollIntoView({ block: 'start', behavior: 'smooth' }); } },
+          p.photo ? h('span', { class: 'pthumb lk-mini' + (p.kind === 'business' ? ' logo' : '') }, h('img', { src: p.photo.url, alt: '', loading: 'lazy', onerror: (e) => e.target.parentNode.remove() })) : null,
+          h('span', { class: 'lk-t' }, h('b', {}, p.known_as || p.birth_name), h('span', { class: 'lk-l' }, [p.related || p.who, bornText(p)].filter(Boolean).join(' · '))), h('span', { class: 'lk-go', 'aria-hidden': 'true' }, '›'));
+        const show = () => {
+          if (cur && !cards.has(cur)) cards.set(cur, personCard(cur, r));
+          fill($slot, cur ? cards.get(cur) : h('div', { class: 'card' }, h('p', { style: 'margin:0' }, others.length ? 'Nobody matched everything you said.' : r.note || 'Nothing found. Try saying it another way.')));
+          const rest = main.filter((p) => p !== cur), same = others.filter((p) => p !== cur);
+          // Same name, other person (owner 2026-11-22: "show it on the bottom part"): folded, never mixed in.
+          fill($also, rest.length ? h('div', { class: 'slabel' }, h('b', {}, rest.some((p) => !p.related) ? 'Also Found' : 'Goes With It'), h('span', {}, 'Tap to see its chart')) : null, ...rest.map(row),
+            same.length ? h('details', { class: 'lookup-others', open: openOthers || !main.length ? '' : null, ontoggle: (e) => { openOthers = e.target.open; if (openOthers) count('lookup.others'); } },
+              h('summary', { class: 'slabel' }, h('b', {}, 'Others With This Name'), h('span', {}, `${same.length} · Show or Hide`)), h('div', { class: 'stack' }, ...same.map(row))) : null);
+        };
+        show();
+        fill($box,
+          r.past ? h('div', { class: 'lk-saved' }, h('span', {}, `Saved ${whenOf(r.past.at)}. Free.`), h('button', { type: 'button', class: 'linkbtn', onclick: () => { count('lookup.fresh'); send(true, true, r.query, null, r.id || true); } }, 'Search Again')) : null,
+          $slot, $also,
+          h('div', { class: 'lk-l' }, [`${r.past ? 'Cost ' : ''}${money(r.usd)}`, `${r.searches} search${r.searches === 1 ? '' : 'es'}`, r.pages ? `${r.pages} page${r.pages === 1 ? '' : 's'} opened` : '', r.spend && !r.past ? `$${r.spend.spent.toFixed(2)} of $${r.spend.cap.toFixed(2)} this month` : ''].filter(Boolean).join(' · ')),
           r.warning ? h('p', { class: 'lookup-warn small' }, r.warning.text) : null,
-          r.id && r.people.length ? askBox(r) : null,
-          clarifyBox(r.query),
-          r.past ? holdButton('Hold to Remove From Past Searches', async () => {
+          moreBox(r),
+          r.past && !r.saved ? holdButton('Hold to Remove From Past Searches', async () => {
             try { await api(`/api/lookups/${r.id}`, { method: 'DELETE' }); count('lookup.past_remove'); toast('Removed from Past Searches'); location.replace('#/lookup'); } catch (err) { toast(err.message, true); }
-          }) : null);
+          }, { cls: 'btn-danger btn-block' }) : null);
       };
       // One search's card: the words searched as its title (tap to fold it away), then what came back.
       const runCard = (q) => {
@@ -243,22 +267,22 @@
           $body.classList.toggle('hidden', fold); $arrow.textContent = fold ? '⌄' : '⌃'; $head.setAttribute('aria-expanded', String(!fold));
         } }, h('span', { class: 'lookup-run-q' }, h('b', {}, `“${q}”`), $status), $arrow);
         const el = h('div', { class: 'lookup-run stack' }, $head, $body);
-        return { el, $body, done: (text) => { $status.textContent = text; $arrow.classList.remove('hidden'); }, busy: (text) => { $status.textContent = text; $arrow.classList.add('hidden'); $body.classList.remove('hidden'); } };
+        return { el, $body, done: (text) => { $status.textContent = text; $head.classList.add('done'); $arrow.classList.remove('hidden'); }, busy: (text) => { $status.textContent = text; $head.classList.remove('done'); $arrow.classList.add('hidden'); $body.classList.remove('hidden'); } };
       };
       const same = (a, b) => String(a).replace(/\s+/g, ' ').trim().toLowerCase() === String(b).replace(/\s+/g, ' ').trim().toLowerCase();
-      const recover = async (q, t0, card) => {
+      const recover = async (q, t0, card, old) => { // old = the kept answer being searched again, never the new one
         card.busy('Lost the connection. Getting the answer…');
         for (let i = 0; i < 30 && card.el.isConnected; i++) {
           try {
             const { items } = await api('/api/lookups');
-            const hit = items.find((it) => same(it.query, q) && new Date(it.created_at).getTime() > t0 - 120000);
+            const hit = items.find((it) => same(it.query, q) && new Date(it.created_at).getTime() > t0 - 120000 && it.id !== old);
             if (hit) return await api(`/api/lookups/${hit.id}`);
           } catch { /* still no signal: ask again */ }
           await new Promise((res) => setTimeout(res, 4000));
         }
         return null;
       };
-      const send = async (web, quiet, text, card) => {
+      const send = async (web, quiet, text, card, again) => {
         const q = (text ?? $q.value).trim();
         if (!q) { toast('Type a name first.', true); $q.focus(); return; }
         if (!quiet) count(web ? 'lookup.web_anyway' : 'lookup.search');
@@ -274,21 +298,21 @@
         fill(card.$body);
         tally(1);
         try {
-          const r = await postJson('/api/lookup', { query: q, web });
+          const r = await postJson('/api/lookup', { query: q, web, fresh: !!again });
           if (r.vault) {
             card.done(`Already in your vault: ${r.vault.length}`);
             fill(card.$body, h('div', { class: 'card stack' }, h('div', { class: 'grid' }, ...r.vault.map(cell)),
               h('button', { type: 'button', class: 'btn btn-block', onclick: () => send(true, false, q, card) }, 'Search the Web Anyway (about 3 to 20 cents)')));
           } else {
-            const found = r.people.filter((p) => p.match !== 'same_name').map((p) => p.known_as || p.birth_name).filter(Boolean);
+            const found = r.people.filter((p) => p.match !== 'same_name' && !p.related).map((p) => p.known_as || p.birth_name).filter(Boolean);
             card.done(found.length ? `Found: ${found.join(', ')}` : 'Nobody found');
             showResult(r, card.$body);
           }
         } catch (err) {
           // The phone dropped the connection (locked, in the background, a long search): the server finished anyway and
           // kept the answer in Past Searches. Fetch it from there, never make the owner pay for the same search again.
-          const kept = err.network ? await recover(q, t0, card) : null;
-          if (kept) { const found = kept.people.filter((p) => p.match !== 'same_name').map((p) => p.known_as || p.birth_name).filter(Boolean); card.done(found.length ? `Found: ${found.join(', ')}` : 'Nobody found'); showResult(kept, card.$body); }
+          const kept = err.network ? await recover(q, t0, card, again) : null;
+          if (kept) { const found = kept.people.filter((p) => p.match !== 'same_name' && !p.related).map((p) => p.known_as || p.birth_name).filter(Boolean); card.done(found.length ? `Found: ${found.join(', ')}` : 'Nobody found'); showResult(kept, card.$body); }
           else { card.done('Did not work'); fill(card.$body, h('p', { class: 'err' }, err.network ? `${err.message} If the search finished, it is under Past Searches.` : err.message)); }
         }
         tally(-1);
@@ -311,7 +335,6 @@
       $q.addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); send(false); } });
       render(h('div', { class: 'screen stack' }, findTop ? findTop('person') : pageTop('Look Up', '#/'),
         h('div', { class: 'row', style: 'flex-wrap:nowrap' }, $q, $go),
-        h('p', { class: 'muted small', style: 'margin:0' }, 'Your vault is checked first, for free. A web search finds a person\'s birth name and birth date, a business\'s registered name and founding date, the day an event happened, or a country\'s official name and every start date: about 3 to 20 cents (it digs further when the date is hard to find). Nothing is saved until you tap Save to Vault.'),
         $running, $out, $past));
       api('/api/ai/settings').then((s) => { if (!s.key_set) fill($out, h('div', { class: 'card stack' }, h('p', { class: 'muted', style: 'margin:0' }, 'Add the AI key first.'), h('a', { class: 'btn btn-block', href: '#/ai' }, 'AI Reading Settings'))); }).catch(() => {});
       if (query && query.get('past')) openPast(query.get('past'));

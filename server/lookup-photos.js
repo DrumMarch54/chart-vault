@@ -19,8 +19,8 @@ export const norm = (s) => String(s || '').normalize('NFKD').replace(/[̀-ͯ]/g,
 const stripHtml = (s) => String(s || '').replace(/<[^>]*>/g, ' ').replace(/&amp;/g, '&').replace(/&quot;/g, '"').replace(/&#039;/g, "'").replace(/&nbsp;/g, ' ').replace(/\s+/g, ' ').trim();
 const vals = (e, p) => ((e.claims && e.claims[p]) || []).filter((c) => c.rank !== 'deprecated' && c.mainsnak && c.mainsnak.datavalue)
   .sort((a, b) => (b.rank === 'preferred') - (a.rank === 'preferred')).map((c) => c.mainsnak.datavalue.value);
-const DATE_PROPS = { person: ['P569'], business: ['P571', 'P1619', 'P580'], event: ['P585', 'P580', 'P571'], country: ['P571'] };
-const IMAGE_PROPS = { person: ['P18'], business: ['P154', 'P18'], event: ['P18'], country: ['P41', 'P18'] };
+const DATE_PROPS = { person: ['P569'], business: ['P571', 'P1619', 'P580'], event: ['P585', 'P580', 'P571'], country: ['P571'], product: ['P577', 'P5204', 'P729', 'P571', 'P580'] };
+const IMAGE_PROPS = { person: ['P18'], business: ['P154', 'P18'], event: ['P18'], country: ['P41', 'P18'], product: ['P18', 'P154'] };
 
 // The names to search and the dates to match, from one Look Up result.
 export function wanted(p) {

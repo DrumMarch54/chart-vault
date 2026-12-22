@@ -1320,3 +1320,10 @@ search read from the live app (`GET /api/lookups`, then each `/api/lookups/:id`)
   card was the word "placeholder"; Taylor Swift's fan nicknames offered as birth names; names saved with "(OBJ)" after them;
   Past Searches stopped at 100 of 105.
 - Not changed, the owner's call: the model stays Haiku (find.md); a product as its own kind (Ozempic came back as its maker).
+
+## 2026-12-22 Look Up result laid out again, products, saved answers
+Owner: "there's so much information, but it's all just chaotic on the screen ... massive blobs of text"; "Your vault is checked
+first for free ... I don't care"; "Ozempic ... you put zero as the other word for one chart, and then ... the [octave] day vibration
+... the options to look at its maker"; "regarding the five searches, just do whatever you think's best". Two mockups; the owner
+picked A (choices behind a tap). Rules: `.brain/features/look-up.md`. The clutter came mostly from one flag: `sure` was true on 5 of 83
+people, so nearly every card carried a yellow box; it is now three words on the Sources row.

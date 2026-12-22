@@ -1242,18 +1242,52 @@ html[data-style="glass"] .nc-card { --nc-num: #d4c4ff; }
 .arch-words { background: var(--panel); border-radius: 12px; padding: 10px 12px; line-height: 1.35; }
 
 /* Look Up Someone (lookup.js): the found person's card. */
-.lookup-who { margin: 0; font-size: 22px; }
 .lookup-head { display: flex; align-items: center; gap: 12px; }
 .lookup-headtext { flex: 1; min-width: 0; }
 .lookup-photo { flex: 0 0 72px; width: 72px; height: 72px; border-radius: 16px; }
 .lookup-photo.logo, .pbig.logo img { background: #fff; }
 .lookup-photo.logo img { object-fit: contain; padding: 8px; }
 .pbig.logo img { max-height: 220px; padding: 20px; }
-.lookup-facts { display: flex; flex-direction: column; gap: 2px; }
+.lookup-facts { display: flex; flex-direction: column; gap: 2px; } /* research.js */
 .lookup-warn { margin: 0; padding: 8px 10px; border-radius: 10px; background: var(--warn-bg); color: var(--text); }
 .lookup-card .nscope-box { margin-top: 0; }
+/* Layout A (owner 2026-12-22): the chart, then one row each for the name, the date, the sources; choices in a sheet. */
+.lookup-card { display: flex; flex-direction: column; gap: 10px; }
+.lookup-ask .stack:empty { display: none; }
+.lookup-ask .stack:empty + input { margin-top: 0; }
+.lookup-card .lookup-who { margin: 0; font-size: 22px; line-height: 1.2; }
+.lk-slot { scroll-margin-top: 12px; }
+.lk-who, .lk-l { font-size: 13.5px; line-height: 1.35; color: var(--muted); font-weight: 400; }
+.lk-pill { flex: none; align-self: flex-start; padding: 5px 11px; border-radius: 14px; background: var(--warn-bg); font-size: 13px; font-weight: 700; white-space: nowrap; }
+.lk-chips { display: flex; gap: 8px; }
+.lk-chips .chip { flex: 1; min-width: 0; justify-content: center; min-height: 44px; font-weight: 700; overflow: hidden; }
+.lk-t { flex: 1; min-width: 0; display: flex; flex-direction: column; align-items: flex-start; text-align: left; }
+.lk-t b { max-width: 100%; font-size: 16.5px; line-height: 1.25; overflow-wrap: anywhere; }
+.lk-fact, .lk-opt, .lk-row { display: flex; align-items: center; justify-content: flex-start; gap: 10px; width: 100%; min-height: 54px; padding: 8px 12px; border: 2px solid transparent; border-radius: 12px; background: var(--panel2); color: var(--text); font: inherit; text-align: left; cursor: pointer; }
+.lk-row { background: var(--panel); }
+.lk-fact .lk-l { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.lk-row .lk-l { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; }
+.lk-n { flex: none; font-size: 13.5px; color: var(--muted); white-space: nowrap; }
+.lk-go { flex: none; font-size: 20px; color: var(--muted); }
+.lk-opt.on { border-color: var(--accent); }
+.lk-dot { flex: none; width: 18px; height: 18px; border-radius: 50%; border: 2px solid var(--muted); }
+.lk-opt.on .lk-dot { border-color: var(--accent); background: radial-gradient(circle, var(--accent) 0 45%, transparent 50%); }
+.lk-names { gap: 8px; }
+.lk-two { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.lk-two > * { min-width: 0; width: 100%; justify-content: center; }
+.lk-mini { flex: 0 0 40px; width: 40px; height: 40px; border-radius: 10px; }
+.lk-mini.logo { background: #fff; }
+.lk-mini.logo img { object-fit: contain; padding: 4px; }
+.lk-saved { display: flex; justify-content: space-between; align-items: center; gap: 10px; font-size: 13.5px; color: var(--muted); }
+.lk-saved .linkbtn { flex: none; width: auto; min-height: 40px; padding: 0; background: none; border: 0; color: var(--text); font-weight: 700; text-decoration: underline; }
+.lookup-run-head.done[aria-expanded="true"] { background: none; min-height: 40px; padding: 0 4px; }
+.lookup-run-head.done[aria-expanded="true"] .lookup-run-status { display: none; }
+.sheet.lk-sheet { max-height: 85vh; overflow: auto; }
+.sheet.lk-sheet h3 { word-break: normal; }
+.sheet.lk-sheet .lk-close { justify-content: center; }
+.lk-note { padding: 8px 0; font-size: 15px; line-height: 1.4; overflow-wrap: anywhere; }
+.lk-src { display: flex; flex-direction: column; padding: 10px 12px; margin-top: 8px; border-radius: 12px; background: var(--panel2); color: var(--text); text-decoration: none; overflow-wrap: anywhere; }
 /* Ask a Question under a Look Up search (owner's design B, 2026-12-13): the owner's words on the right, the answer on the left. */
-.lookup-ask { box-shadow: inset 0 0 0 2px var(--accent); }
 .lookup-q { align-self: flex-end; max-width: 85%; background: var(--accent); color: var(--accent-text); border-radius: 14px 14px 4px 14px; padding: 8px 12px; font-size: 15px; overflow-wrap: anywhere; }
 .lookup-a { background: var(--panel2); border-radius: 14px 14px 14px 4px; padding: 10px 12px; font-size: 15px; overflow-wrap: anywhere; }
 .lookup-atext { white-space: pre-wrap; }
@@ -1262,16 +1296,9 @@ html[data-style="glass"] .nc-card { --nc-num: #d4c4ff; }
 .lookup-past { padding: 0; }
 .lookup-past-row { display: flex; flex-direction: column; gap: 2px; padding: 12px 14px; color: var(--text); text-decoration: none; border-top: 2px solid var(--bg); min-width: 0; overflow-wrap: anywhere; }
 .lookup-past-row:first-child { border-top: 0; }
-.lookup-past-head { margin: 0; padding: 8px 10px; border-radius: 10px; background: var(--panel); }
-.lookup-others summary { cursor: pointer; list-style: none; }
+.lookup-others summary { cursor: pointer; list-style: none; min-height: 44px; align-items: center; margin: 6px 0; }
 .lookup-others summary::-webkit-details-marker { display: none; }
-.lookup-others[open] summary { margin-bottom: 10px; }
 .lookup-fields { flex-wrap: nowrap; gap: 6px; }
-.lookup-opts { gap: 6px; }
-.lookup-opt { display: flex; flex-direction: column; align-items: flex-start; gap: 2px; width: 100%; min-height: 48px; padding: 8px 12px; border-radius: 12px; border: 2px solid transparent; background: var(--panel2); color: var(--text); font: inherit; text-align: left; cursor: pointer; overflow-wrap: anywhere; }
-.lookup-opt.on { border-color: var(--accent); background: var(--panel); }
-.lookup-opt.off { cursor: default; opacity: .75; }
-.lookup-opt.on b::before { content: "✓ "; color: var(--accent); }
 .lookup-fields input { min-height: 42px; height: 42px; padding: 0 10px; font-size: 16px; border-radius: 10px; }
 
 /* Who each person is (public/people.js): the chart sheet's About card and the Kinds of People screen. */

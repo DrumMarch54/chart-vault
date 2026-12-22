@@ -20,9 +20,11 @@ const DIG_SEARCHES = 4; // the second dig, only when the first answer lacks a fu
 const DIG_BEFORE = 45; // seconds: past this no second dig starts, the phone's connection would be cut
 const PAGES = 3, PAGE_TOKENS = 6000; // whole pages opened per call: free besides their tokens
 
-const SYSTEM = `You find famous or public people, businesses, organizations, events and countries for a numerology app. The owner says a name, a nickname, a stage name, a company or brand, or only describes someone or something ("the rapper who got shot nine times"). The words may come from voice-to-text, so a name can be misheard ("fifty cent" = 50 Cent).
+const SYSTEM = `You find famous or public people, businesses, organizations, products, events and countries for a numerology app. The owner says a name, a nickname, a stage name, a company or brand, or only describes someone or something ("the rapper who got shot nine times"). The words may come from voice-to-text, so a name can be misheard ("fifty cent" = 50 Cent).
 Search the web, then call give_answer exactly once.
-Decide what is meant: a person (kind "person") or a business, company, brand, charity, club, band, team or other organization (kind "business"), or an event: something that happened on a day, like a bombing, a disaster, a battle, an attack, a launch, a signing, an election, a landing, a concert (kind "event"), or a country, nation or state (kind "country").
+Decide what is meant: a person (kind "person") or a business, company, brand, charity, club, band, team or other organization (kind "business"), or an event: something that happened on a day, like a bombing, a disaster, a battle, an attack, a launch, a signing, an election, a landing, a concert (kind "event"), or a country, nation or state (kind "country"), or a product: a thing somebody makes, sells or releases, like a drug, a phone, a car, a drink, a game, a film, an album, a book, an app (kind "product").
+For a product (owner 2026-12-22: "the first thing you should do is probably related directly to Ozempic"): the product itself is ALWAYS the first result, never its maker in its place. known_as and birth_name = the product's name as sold, without the maker's name ("Ozempic", "Grand Theft Auto IV"); birth_date = the day it was released or first sold to the public; date_what says what the date is ("First sold in the U.S."). In other_dates the other days that count: approved (FDA, EU), announced, released elsewhere, each saying what it is; with no release day found, the first approval or the announcement is birth_date. Other names it is sold under go in other_names. Then its MAKER as a result of its own right after it: kind "business", match "fits", related "Its maker", with the registered name and date of incorporation like any business. One more thing the owner may well want (the drug inside it, the series a game belongs to) may follow, with related saying what it is.
+related is empty for what the owner asked for, and a few words for a result that only comes along with it ("Its maker", "Its parent company"). A company with a parent company: the parent may come along the same way, only from what the searches already showed.
 For a country (owner 2026-12-20: "find the official registered name of the country and the official date it was registered or started ... all the dates, every date that might be relevant"): known_as = the short name ("Japan"); birth_name = its OFFICIAL full name in English as the government or the UN writes it ("United States of America", "Federal Republic of Germany"; some, like Japan, are officially just the short name); other_names = the official name in its own language written in Latin letters ("Nihon-koku", "Bundesrepublik Deutschland"), earlier official names with their years ("Empire of Japan 1868-1947"), and the common short name. birth_date = the date most sources call the country's founding or independence; date_what says what it is. In other_dates EVERY other date that may be its birth: the legendary or traditional founding (National Foundation Day), independence declared, independence recognized, unification, the current constitution signed and the day it took effect, the current state or republic proclaimed, a treaty that made it, admission to the United Nations, each saying what it is. A year-only date (an ancient founding) goes in as YYYY. Look at the government's own site, the CIA World Factbook, the UN, encyclopedias. A country is a result like a person: it goes in people, never only in note.
 For an event (owner 2026-12-08: "I should definitely be allowed to look up events"): known_as and birth_name = the event's name as the sources usually write it ("Atomic bombing of Hiroshima"), birth_date = the day it happened (the day it began when it lasted several days; the local date where it happened), date_what says what the date is ("Bomb dropped", "Began"). Other names it goes by in other_names, other dates sources give in other_dates. Several events asked about together ("Hiroshima and Nagasaki") = one result each, all with match "fits". An event is a result like a person: it goes in people, never only in note.
 known_as is the bare name only ("Odell Beckham Jr."), never with a nickname, a job or a note in brackets after it: that goes in who.
@@ -51,16 +53,17 @@ Write in plain American English, short.`;
 
 const ANSWER_TOOL = {
   name: 'give_answer',
-  description: 'The people or businesses found, best match first (at most five, each with at most four sources). Call exactly once, after searching.',
+  description: 'The people, businesses, products, events or countries found, best match first (at most six, each with at most four sources). Call exactly once, after searching.',
   strict: true,
   input_schema: {
     type: 'object', additionalProperties: false, required: ['people', 'note'], // people first: with note first the model wrote "placeholder" in it (2026-12-21)
     properties: {
       people: { type: 'array', items: {
         type: 'object', additionalProperties: false,
-        required: ['kind', 'match', 'match_why', 'known_as', 'birth_name', 'name_source', 'birth_date', 'date_what', 'date_source', 'register', 'other_names', 'other_dates', 'name_changes', 'name_story', 'who', 'sure', 'note', 'sources'],
+        required: ['kind', 'related', 'match', 'match_why', 'known_as', 'birth_name', 'name_source', 'birth_date', 'date_what', 'date_source', 'register', 'other_names', 'other_dates', 'name_changes', 'name_story', 'who', 'sure', 'note', 'sources'],
         properties: {
-          kind: { type: 'string', enum: ['person', 'business', 'event', 'country'], description: 'person; business for any business, company, brand or organization; event for something that happened on a day; country for a country, nation or state.' },
+          kind: { type: 'string', enum: ['person', 'business', 'product', 'event', 'country'], description: 'person; product for a thing made, sold or released; business for any business, company, brand or organization; event for something that happened on a day; country for a country, nation or state.' },
+          related: { type: 'string', description: 'Empty for what the owner asked for. A few words for a result that only comes along with it, like "Its maker".' },
           match: { type: 'string', enum: ['fits', 'maybe', 'same_name'], description: 'fits = the name and every detail the owner said fit; maybe = could be, the words do not settle it; same_name = same name but a detail said does not fit.' },
           match_why: { type: 'string', description: 'A few words: which detail the owner said fits or does not, like "Is the Aurora theater shooter" or "A football player, not a shooter".' },
           known_as: { type: 'string', description: 'The name the public knows, like "50 Cent" or "Nivea".' },
@@ -104,7 +107,8 @@ const dayOnly = (s) => (/^\d{2}-\d{2}$/.test(String(s || '')) && validDate(`2000
 // A note that says nothing ("placeholder", "x", "Hmm", "no-op", a scrap of the form itself: 15 of the first 100 searches).
 const noteOf = (s) => { const n = clean(s, 300); return n.split(' ').length < 3 || /<\/?parameter|^[\[{"]/.test(n) ? '' : n; };
 // The person the owner most likely means, and how much of their birth date an answer has: 2 full, 1 part, 0 none.
-const mainPerson = (a) => { const l = (Array.isArray(a && a.people) ? a.people : []).filter(Boolean); return l.find((p) => p.match === 'fits') || l.find((p) => p.match !== 'same_name'); };
+const KINDS = ['business', 'product', 'event', 'country']; // anything else is a person
+const mainPerson = (a) => { const l = (Array.isArray(a && a.people) ? a.people : []).filter((p) => p && !clean(p.related)); return l.find((p) => p.match === 'fits') || l.find((p) => p.match !== 'same_name'); };
 function dateScore(a) {
   const p = mainPerson(a);
   if (!p) return -1;
@@ -115,7 +119,7 @@ function dateScore(a) {
 function missing(a) {
   const p = mainPerson(a);
   if (!p) return '';
-  const person = !['business', 'event', 'country'].includes(p.kind);
+  const person = !KINDS.includes(p.kind);
   return [dateScore(a) < 2 ? (person ? 'full birth date' : 'full date') : '', person && !clean(p.birth_name) ? 'full birth name' : ''].filter(Boolean).join(' and ');
 }
 const answerScore = (a) => { const p = mainPerson(a); return p ? dateScore(a) * 2 + (clean(p.birth_name) ? 1 : 0) : -1; };
@@ -219,11 +223,11 @@ export async function lookupPerson(db, query) {
   }
   if (first && (!answer || answerScore(answer) < answerScore(first))) answer = first;
   if (!answer) throw new AiError(errors.length ? `The web search failed (${[...new Set(errors)].join(', ')}). Try again in a minute.` : 'No answer came back. Try saying it another way.');
-  const RANK = { fits: 0, maybe: 1, same_name: 2 };
-  const people = (Array.isArray(answer.people) ? answer.people : []).slice(0, 5).map((p) => {
-    const kind = ['business', 'event', 'country'].includes(p.kind) ? p.kind : 'person';
+  const RANK = { fits: 0, maybe: 1, same_name: 3 }, rank = (p) => (p.related && p.match !== 'same_name' ? 2 : RANK[p.match]); // the maker comes after what was asked
+  const people = (Array.isArray(answer.people) ? answer.people : []).slice(0, 6).map((p) => {
+    const kind = KINDS.includes(p.kind) ? p.kind : 'person';
     const person = {
-      kind, match: RANK[p.match] !== undefined ? p.match : 'fits', match_why: clean(p.match_why, 160), known_as: (kind === 'person' && clean(p.known_as, 120).replace(/\s*\([^()]*\)$/, '')) || clean(p.known_as, 120), birth_name: clean(p.birth_name, 160), birth_date: validDate(p.birth_date),
+      kind, related: clean(p.related, 60), match: RANK[p.match] !== undefined ? p.match : 'fits', match_why: clean(p.match_why, 160), known_as: (kind === 'person' && clean(p.known_as, 120).replace(/\s*\([^()]*\)$/, '')) || clean(p.known_as, 120), birth_name: clean(p.birth_name, 160), birth_date: validDate(p.birth_date),
       who: clean(p.who, 160), name_story: kind === 'person' ? clean(p.name_story, 240) : '', sure: !!p.sure, note: noteOf(p.note), register: kind === 'business' ? clean(p.register, 120) : '',
       sources: (Array.isArray(p.sources) ? p.sources : []).filter((u) => found.has(u)).slice(0, 4).map((url) => ({ url, site: hostOf(url), title: found.get(url) })),
     };
@@ -248,7 +252,7 @@ export async function lookupPerson(db, query) {
       const key = d || part;
       if (key && !dates.some((x) => x.date === key)) dates.push({ date: key, what: clean(what, 120), ...(part ? { partial: true } : {}), ...(dayOnly(part) ? { no_year: true } : {}), ...(siteOf(src) ? { from: siteOf(src) } : {}) });
     };
-    addName(person.birth_name, kind === 'business' ? 'Registered name' : kind === 'event' ? 'Event name' : kind === 'country' ? 'Official name' : 'Birth name', p.name_source);
+    addName(person.birth_name, kind === 'business' ? 'Registered name' : kind === 'product' ? 'Product name' : kind === 'event' ? 'Event name' : kind === 'country' ? 'Official name' : 'Birth name', p.name_source);
     // Married and other later legal names (owner 2026-12-19), right after the birth name, each saying how it changed.
     person.name_changes = [];
     if (kind === 'person') for (const o of Array.isArray(p.name_changes) ? p.name_changes.slice(0, 4) : []) {
@@ -261,7 +265,7 @@ export async function lookupPerson(db, query) {
     }
     if (person.name_changes.length && person.known_as) addName(person.known_as, 'The name she goes by', ''); // its own chart too, like a known name
     for (const o of Array.isArray(p.other_names) ? p.other_names.slice(0, kind === 'country' ? 8 : 5) : []) addName(o && o.name, o && o.what, o && o.source);
-    addDate(p.birth_date, clean(p.date_what, 120) || (kind === 'business' ? 'Registered (incorporated)' : kind === 'event' ? 'Happened' : kind === 'country' ? 'Founded' : 'Birth date'), p.date_source);
+    addDate(p.birth_date, clean(p.date_what, 120) || (kind === 'business' ? 'Registered (incorporated)' : kind === 'product' ? 'Released' : kind === 'event' ? 'Happened' : kind === 'country' ? 'Founded' : 'Birth date'), p.date_source);
     for (const o of Array.isArray(p.other_dates) ? p.other_dates.slice(0, kind === 'country' ? 12 : 5) : []) addDate(o && o.date, o && o.what, o && o.source);
     person.names = names; person.dates = dates;
     // The date left out of birth_date but given in the list ("Odell Beckham": the card said "date not found" above the date).
@@ -272,8 +276,8 @@ export async function lookupPerson(db, query) {
     person.vault = inVault(db, person).map((i) => ({ id: i.id, title: i.title || i.filename, has_file: !!i.has_file }));
     return person;
   }).filter((p) => p.known_as || p.birth_name)
-    .map((p, i) => [p, i]).sort((a, b) => RANK[a[0].match] - RANK[b[0].match] || a[1] - b[1]).map(([p]) => p); // fits first, same-name others last
-  return { query: q, people, note: noteOf(answer.note), usd: Math.round(usd * 10000) / 10000, seconds, calls, searches, pages };
+    .map((p, i) => [p, i]).sort((a, b) => rank(a[0]) - rank(b[0]) || a[1] - b[1]).map(([p]) => p); // fits first, same-name others last
+  return { v: ANSWER_V, query: q, people, note: noteOf(answer.note), usd: Math.round(usd * 10000) / 10000, seconds, calls, searches, pages };
 }
 
 // Past searches (owner 2026-11-16): every web answer is kept, so it can be opened again without paying.
@@ -285,6 +289,15 @@ export function storeLookup(db, r, build) {
 }
 export function pastLookups(db, limit = 1000) { // 100 hid the oldest once there were 105 (2026-12-22)
   return db.prepare('SELECT id, query, names, usd, created_at FROM lookups ORDER BY id DESC LIMIT ?').all(limit);
+}
+// The same words searched before (owner 2026-12-22: 5 of the first 100 searches were paid twice): the newest kept answer,
+// free. Only answers made since the audit (`v`), and only when somebody was found; "Search Again" always pays for a new one.
+const ANSWER_V = 2;
+export function savedLookup(db, query) {
+  const row = db.prepare('SELECT id, result FROM lookups WHERE lower(query) = lower(?) ORDER BY id DESC LIMIT 1').get(clean(query, MAX_QUERY));
+  if (!row) return null;
+  const r = JSON.parse(row.result);
+  return r.v >= ANSWER_V && (r.people || []).length ? pastLookup(db, row.id) : null;
 }
 export function pastLookup(db, id) {
   const row = db.prepare('SELECT * FROM lookups WHERE id = ?').get(id);
@@ -315,8 +328,8 @@ function lookupContext(r) {
   const lines = [`What the owner searched: "${r.query}"`];
   if (r.note) lines.push(`Note: ${r.note}`);
   (r.people || []).forEach((p, i) => {
-    lines.push(`Result ${i + 1}${p.match === 'same_name' ? ' (same name, probably someone else)' : p.match === 'maybe' ? ' (maybe)' : ''}: ${p.known_as || '?'} (${p.kind || 'person'}${p.who ? `, ${p.who}` : ''})`);
-    lines.push(`  ${p.kind === 'business' ? 'Registered name' : p.kind === 'event' ? 'Event name' : p.kind === 'country' ? 'Official name' : 'Birth name'}: ${p.birth_name || 'not found'} · Date: ${p.birth_date || 'not found'}${p.register ? ` · Recorded in ${p.register}` : ''}`);
+    lines.push(`Result ${i + 1}${p.match === 'same_name' ? ' (same name, probably someone else)' : p.match === 'maybe' ? ' (maybe)' : ''}: ${p.known_as || '?'} (${p.related ? `${p.related}, ` : ''}${p.kind || 'person'}${p.who ? `, ${p.who}` : ''})`);
+    lines.push(`  ${p.kind === 'business' ? 'Registered name' : p.kind === 'product' ? 'Product name' : p.kind === 'event' ? 'Event name' : p.kind === 'country' ? 'Official name' : 'Birth name'}: ${p.birth_name || 'not found'} · Date: ${p.birth_date || 'not found'}${p.register ? ` · Recorded in ${p.register}` : ''}`);
     if (p.name_story) lines.push(`  Names: ${p.name_story}`);
     for (const n of p.names || []) if (!n.with) lines.push(`  Name option: ${n.chart} (${n.what}${n.from ? `, found on ${n.from.site}` : ''})`);
     for (const d of p.dates || []) lines.push(`  Date option: ${d.date}${d.no_year ? ' (month-day, no year)' : ''} (${d.what}${d.from ? `, found on ${d.from.site}` : ''})`);
@@ -377,7 +390,7 @@ export function rememberLookup(entry) { RECENT.push({ at: new Date().toISOString
 export function lookupReport(db) {
   const kept = db ? db.prepare('SELECT count(*) n, max(created_at) last FROM lookups').get() : null;
   const lines = [`LOOK UP SOMEONE: last ${RECENT.length} this process${kept ? ` · ${kept.n} past searches kept (Past Searches on the Look Up screen)${kept.last ? `, newest ${kept.last}` : ''}` : ''}`];
-  for (const e of RECENT.slice().reverse()) if (e.question) lines.push(`  ${e.at} "${e.query}" QUESTION "${e.question}" → ${e.error ? `FAILED ${e.error}` : `${e.answer.slice(0, 160)} · ${e.searches} searches · $${e.usd}`}`); else lines.push(`  ${e.at} "${e.query}" → ${e.error ? `FAILED ${e.error}` : `${e.people.map((p) => `${p.kind === 'business' || p.kind === 'event' || p.kind === 'country' ? `[${p.kind}] ` : ''}${p.known_as || '?'} = ${p.birth_name || '(no birth name)'} ${p.birth_date || '(no date)'}${p.sure ? '' : ' UNSURE'}${p.match && p.match !== 'fits' ? ` · ${p.match === 'same_name' ? 'OTHER PERSON, same name' : 'maybe'}${p.match_why ? ` (${p.match_why})` : ''}` : ''}${p.register ? ` · register: ${p.register}` : ''}${p.name_story ? ` · NAMES: ${p.name_story}` : ''}${(p.names || []).length > 1 ? ` · names: ${p.names.map((n) => `${n.chart} (${n.what}${n.ending ? `, ${n.with ? 'with' : 'without'} ${n.ending}` : ''})`).join(', ')}` : ''}${(p.dates || []).length > 1 ? ` · dates: ${p.dates.map((d) => `${d.date} (${d.what}${d.no_year ? ', no year' : d.partial ? ', not a full date' : ''})`).join(', ')}` : ''}`).join('; ') || 'nobody'}${e.note ? ` · note: ${e.note}` : ''} · ${e.searches} searches${e.pages ? `, ${e.pages} pages opened` : ''} · $${e.usd}`}`);
+  for (const e of RECENT.slice().reverse()) if (e.question) lines.push(`  ${e.at} "${e.query}" QUESTION "${e.question}" → ${e.error ? `FAILED ${e.error}` : `${e.answer.slice(0, 160)} · ${e.searches} searches · $${e.usd}`}`); else lines.push(`  ${e.at} "${e.query}" → ${e.error ? `FAILED ${e.error}` : `${e.people.map((p) => `${KINDS.includes(p.kind) ? `[${p.kind}] ` : ''}${p.related ? `(${p.related}) ` : ''}${p.known_as || '?'} = ${p.birth_name || '(no birth name)'} ${p.birth_date || '(no date)'}${p.sure ? '' : ' UNSURE'}${p.match && p.match !== 'fits' ? ` · ${p.match === 'same_name' ? 'OTHER PERSON, same name' : 'maybe'}${p.match_why ? ` (${p.match_why})` : ''}` : ''}${p.register ? ` · register: ${p.register}` : ''}${p.name_story ? ` · NAMES: ${p.name_story}` : ''}${(p.names || []).length > 1 ? ` · names: ${p.names.map((n) => `${n.chart} (${n.what}${n.ending ? `, ${n.with ? 'with' : 'without'} ${n.ending}` : ''})`).join(', ')}` : ''}${(p.dates || []).length > 1 ? ` · dates: ${p.dates.map((d) => `${d.date} (${d.what}${d.no_year ? ', no year' : d.partial ? ', not a full date' : ''})`).join(', ')}` : ''}`).join('; ') || 'nobody'}${e.note ? ` · note: ${e.note}` : ''} · ${e.searches} searches${e.pages ? `, ${e.pages} pages opened` : ''} · $${e.usd}`}`);
   if (!RECENT.length) lines.push('  none');
   return lines;
 }

@@ -52,6 +52,16 @@ setMyChart({ name: 'Josh Provencio', day: 21, month: 10, year: 1985 });
   storeLookup(db, { query: 'Small Creator', note: '', usd: 0, seconds: 0, calls: 0, searches: 0, people: [{
     kind: 'person', match: 'fits', match_why: '', known_as: 'Small Creator', birth_name: '', birth_date: '', who: 'TikTok creator', sure: false, note: 'Only the day and month are given.', register: '',
     sources: [{ ...f, title: 'Small Creator' }], name_story: '', name_changes: [], names: [], dates: [{ date: '03-31', what: 'Birthday, year not given', partial: true, no_year: true, from: f }, { date: '1992', what: 'Year worked out from his age in a fan video', partial: true }], vault: [] }] }, 'dev');
+  // A product and its maker (owner 2026-12-22). Example dates, not looked up.
+  const o = (site) => ({ url: `https://www.${site}/`, site });
+  storeLookup(db, { v: 2, query: 'Ozempic', note: '', usd: 0.08, seconds: 20, calls: 1, searches: 5, pages: 1, people: [
+    { kind: 'product', related: '', match: 'fits', match_why: 'You named the product.', known_as: 'Ozempic', birth_name: 'Ozempic', birth_date: '2018-02-05', who: 'Diabetes and weight-loss drug', sure: false, note: 'Sources give an approval day and a first sale day.', register: '',
+      sources: [{ ...o('fda.gov'), title: 'Drug approvals' }, { ...o('novonordisk.com'), title: 'Company news' }], name_story: '', name_changes: [], names: [{ name: 'Ozempic', chart: 'Ozempic', what: 'Product name', ending: '', from: o('fda.gov') }],
+      dates: [{ date: '2018-02-05', what: 'First sold in the U.S.', from: o('novonordisk.com') }, { date: '2017-12-05', what: 'Approved in the U.S.', from: o('fda.gov') }], vault: [] },
+    { kind: 'business', related: 'Its maker', match: 'fits', match_why: '', known_as: 'Novo Nordisk', birth_name: 'Novo Nordisk A/S', birth_date: '1931-11-28', who: 'Danish drug company', sure: true, note: '', register: 'Danish business register',
+      sources: [{ ...o('novonordisk.com'), title: 'Company' }], name_story: '', name_changes: [], names: [{ name: 'Novo Nordisk A/S', chart: 'Novo Nordisk', what: 'Registered name', ending: 'A/S', from: o('novonordisk.com') }, { name: 'Novo Nordisk A/S', chart: 'Novo Nordisk A/S', what: 'Registered name', ending: 'A/S', with: true, from: o('novonordisk.com') }],
+      dates: [{ date: '1931-11-28', what: 'Registered', from: o('novonordisk.com') }], vault: [] },
+    { kind: 'person', related: '', match: 'same_name', match_why: 'A person using the name online', known_as: 'DJ Ozempic', birth_name: '', birth_date: '', who: 'Online DJ', sure: false, note: '', register: '', sources: [], name_story: '', name_changes: [], names: [], dates: [], vault: [] }] }, 'dev');
 }
 
 // Fake tag file: 40 charts, a mix of position, number and name tags; the first

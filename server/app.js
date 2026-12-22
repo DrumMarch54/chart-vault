@@ -23,7 +23,7 @@ import { aiSettings, setAiSettings, spendState, pendingWarning, markWarningSeen,
 import { pushState, addSub, removeSub, notify } from './push.js';
 import { readingFor, writeReading, answerQuestion, deleteReadings, readingEstimate, readingChoices } from './reading.js';
 import { startAsk, getAsk, listAsks, deleteAsk, recoverAsks, asksRunning, askLevels, listBoth } from './ask.js';
-import { lookupPerson, vaultMatches, rememberLookup, storeLookup, pastLookups, pastLookup, deleteLookup, keepLookupResult, askLookup } from './lookup.js';
+import { lookupPerson, vaultMatches, rememberLookup, storeLookup, pastLookups, pastLookup, savedLookup, deleteLookup, keepLookupResult, askLookup } from './lookup.js';
 import { startResearch, moreResearch, checkDates, closeResearch, reopenResearch, findResearch, answerResearch, addFromDatabase, checkFits, CHECK_USD_EACH, recoverResearch, pastResearch, getResearch, deleteResearch, setOff, fixPerson, researchShares, writeSummary, researchCost, summaryEstimate, researchRunning, RESEARCH_LEVELS } from './research.js';
 import { factsFor } from './facts.js';
 import { meaningFor, countWith, numberLookup } from './meaning.js';
@@ -684,6 +684,9 @@ export function createApp(db, { log = console.log } = {}) {
         const vault = vaultMatches(db, body.query);
         if (vault.length) return res.json({ query: String(body.query || '').trim(), vault, people: null, spend: spendState() });
       }
+      // The same words searched before: the kept answer, free, unless a new search was asked for (Search Again).
+      const saved = body.fresh ? null : savedLookup(db, body.query);
+      if (saved) return res.json({ ...saved, saved: true, spend: spendState() });
       const r = await lookupPerson(db, body.query);
       // A picture of each one found (server/lookup-photos.js, free); kept with the search so a past one shows it too.
       await addLookupPhotos(paths.photos, r.people); r.photos_checked = true;

@@ -2869,7 +2869,7 @@
   if (archUi) Object.assign(USAGE_LABELS, archUi.USAGE_LABELS);
   // What a number means where it sits (public/meaning.js): a tap on a number of a drawn chart.
   // Look Up Someone (say a name, the web finds the birth name and date, the chart is drawn): lookup.js.
-  lookupUi = window.Lookup ? window.Lookup.install({ routes, h, fill, api, toast, count, go, render, pageTop, drawnChart, chartPng, holdButton, findTop }) : null;
+  lookupUi = window.Lookup ? window.Lookup.install({ routes, h, fill, api, toast, count, go, render, pageTop, drawnChart, chartPng, holdButton, findTop, overlay: trackOverlay, overlayGone: untrackOverlay }) : null;
   if (lookupUi) Object.assign(USAGE_LABELS, lookupUi.USAGE_LABELS);
   // Research a Group (a category searched on the web, the charts drawn, what the group shares): research.js.
   const researchUi = window.Research ? window.Research.install({ routes, h, fill, api, toast, count, go, swap, render, pageTop, drawnChart, chartPng, holdButton, sizeControl, groupFinds, fmtN, findTop, levelPicker: findUi && findUi.levelPicker, internetAbout: findUi && findUi.internetAbout }) : null;

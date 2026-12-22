@@ -184,7 +184,7 @@ test('same name, other person: what the owner said decides; a same-name other go
   const shooter = { ...fifty, match: 'fits', match_why: 'Aurora theater shooter', known_as: 'James Holmes', birth_name: 'James Eagan Holmes', birth_date: '1987-12-13', sources: [URL1] };
   const maybe = { ...fifty, match: 'maybe', match_why: 'Not confirmed', known_as: 'James Holmes', birth_name: 'James Q Holmes', birth_date: '1990-01-01', sources: [URL1] };
   script.push({ content: [...searched([URL1, U2]), answer([football, maybe, shooter])], stop_reason: 'tool_use', usage: { input_tokens: 100, output_tokens: 10 } });
-  const r = await post('/api/lookup', { query: 'james holmes shooter', web: true });
+  const r = await post('/api/lookup', { query: 'james holmes shooter', web: true, fresh: true });
   assert.equal(r.status, 200, JSON.stringify(r.body));
   assert.deepEqual(r.body.people.map((p) => [p.birth_name, p.match, p.sure]), [['James Eagan Holmes', 'fits', true], ['James Q Holmes', 'maybe', false], ['James Holmes', 'same_name', false]]);
   assert.match(requests.at(-1).system, /Be discerning/);
@@ -240,6 +240,23 @@ test('an event: its name and the day it happened, two events asked together = tw
   assert.match(requests.at(-1).system, /kind "event"/);
   const snap = await (await fetch(base + '/api/debug/snapshot', { headers: { cookie } })).text();
   assert.match(snap, /\[event\] Atomic bombing of Hiroshima = Atomic bombing of Hiroshima 1945-08-06/);
+});
+
+test('a product comes first, its maker after it; the same words again are free, Search Again pays', async () => {
+  const maker = { ...fifty, kind: 'business', related: 'Its maker', match: 'fits', known_as: 'Novo Nordisk', birth_name: 'Novo Nordisk A/S', birth_date: '1931-11-28' };
+  const drug = { ...fifty, kind: 'product', related: '', match: 'maybe', known_as: 'Ozempic', birth_name: 'Ozempic', birth_date: '2018-02-05', date_what: '' };
+  const turn = () => ({ content: [...searched([URL1]), answer([maker, drug])], stop_reason: 'tool_use', usage: { input_tokens: 100, output_tokens: 10 } });
+  script.push(turn());
+  const r = await post('/api/lookup', { query: 'ozempic', web: true });
+  assert.equal(r.status, 200, JSON.stringify(r.body));
+  assert.deepEqual(r.body.people.map((p) => [p.known_as, p.kind, p.related]), [['Ozempic', 'product', ''], ['Novo Nordisk', 'business', 'Its maker']]);
+  assert.equal(r.body.people[0].names[0].what, 'Product name'); assert.equal(r.body.people[0].dates[0].what, 'Released');
+  const n = requests.length;
+  const again = await post('/api/lookup', { query: ' Ozempic ', web: true });
+  assert.equal(again.body.saved, true); assert.equal(again.body.id, r.body.id); assert.equal(requests.length, n);
+  script.push(turn());
+  const fresh = await post('/api/lookup', { query: 'ozempic', web: true, fresh: true });
+  assert.ok(!fresh.body.saved); assert.notEqual(fresh.body.id, r.body.id); assert.equal(requests.length, n + 1);
 });
 
 test('a country: its official name and every start date to pick from', async () => {
