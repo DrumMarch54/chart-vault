@@ -28,7 +28,8 @@
     // One person found: who, the boxes (name, day, month, year) prefilled, the chart drawn from them and
     // redrawn on every change, the sources, Save to Vault.
     function personCard(p) {
-      const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(p.birth_date || '');
+      // an older kept search can have its date only in the list: the boxes follow the date the list marks
+      const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(p.birth_date || ((p.dates || []).find((d) => !d.partial) || {}).date || '');
       // A birthday with no year (owner 2026-12-21: "you still need to show the information"): day and month filled in, the year left to type.
       const bday = !m && (p.dates || []).every((d) => d.partial) ? /^(\d{2})-(\d{2})$/.exec(((p.dates || []).find((d) => d.no_year) || {}).date || '') : null;
       const box = (ph, value, attrs = {}) => h('input', { type: 'text', inputmode: 'numeric', placeholder: ph, autocomplete: 'off', value, ...attrs });
@@ -47,10 +48,13 @@
       const optList = (title, items, label, sub, onPick) => {
         if (!items.length) return { el: null, clear() {} }; // always shown, with where each was found (owner 2026-11-22: "so I can confirm")
         const full = items.findIndex((it) => !it.partial), first = full >= 0 ? full : items.findIndex((it) => it.no_year);
-        const btns = items.map((it, i) => it.partial && !it.no_year
-          ? h('div', { class: 'lookup-opt off' }, h('b', {}, label(it)), h('span', { class: 'muted small' }, [sub(it), 'not a full date, so it cannot be drawn'].filter(Boolean).join(' · ')))
-          : h('button', { type: 'button', class: 'lookup-opt' + (i === first ? ' on' : ''), onclick: () => { for (const b of btns) b.classList.toggle('on', b === btns[i]); onPick(it); draw(); } },
-            h('b', {}, label(it)), sub(it) ? h('span', { class: 'muted small' }, sub(it)) : null));
+        // A part of a date (a year, a month and year, a day and month) is a button too: it fills its own boxes and
+        // leaves the others, so a birthday from one page and a year from another go together (owner 2026-12-21).
+        const part = (it) => (it.no_year ? 'tap to fill in the day and month' : /^\d{4}$/.test(it.date) ? 'year only: tap to fill in the year' : 'month and year: tap to fill them in');
+        const btns = items.map((it, i) => h('button', { type: 'button', class: 'lookup-opt' + (i === first ? ' on' : ''), onclick: () => {
+          items.forEach((o, j) => { if (j === i) btns[j].classList.add('on'); else if (!it.partial || !o.partial || !!o.no_year === !!it.no_year) btns[j].classList.remove('on'); });
+          onPick(it); draw();
+        } }, h('b', {}, label(it)), h('span', { class: 'muted small' }, [sub(it), it.partial ? part(it) : ''].filter(Boolean).join(' · '))));
         return { el: h('div', { class: 'stack lookup-opts' }, h('div', { class: 'small' }, h('b', {}, title)), ...btns), clear() { for (const b of btns) b.classList.remove('on'); } };
       };
       const where = (it) => (it.from ? `found on ${it.from.site}` : 'no page given for it');
@@ -59,7 +63,8 @@
       const changes = p.name_changes || [];
       const nameOpts = optList(biz || ev || land || changes.length ? 'Which name goes on the chart? Tap one.' : 'Which birth name? Tap the right one.', names, (n) => n.chart, nameSub, (n) => { count('lookup.pick_name'); $name.value = n.chart; fresh(); });
       const dateOpts = optList(biz || ev || land ? 'Which date goes on the chart? Tap one.' : 'Which birth date? Tap the right one.', dates, (d) => longDate(d.date) || partialDate(d.date), (d) => [d.what, where(d)].filter(Boolean).join(' · '), (d) => {
-        count('lookup.pick_date'); const [y, mo, dd] = d.no_year ? ['', ...d.date.split('-')] : d.date.split('-'); $day.value = String(+dd); $month.value = String(+mo); $year.value = y;
+        count('lookup.pick_date'); const [y, mo, dd] = d.no_year ? ['', ...d.date.split('-')] : d.date.split('-');
+        if (dd) $day.value = String(+dd); if (mo) $month.value = String(+mo); if (y) $year.value = y;
       });
       $name.addEventListener('input', () => { nameOpts.clear(); fresh(); });
       for (const el of [$day, $month, $year]) el.addEventListener('input', () => dateOpts.clear());
@@ -129,8 +134,8 @@
           ...changes.map((c) => h('div', {}, h('span', { class: 'muted small' }, `${c.what} `), h('b', {}, c.name))),
           changes.length && p.known_as ? h('div', {}, h('span', { class: 'muted small' }, 'Goes by '), h('b', {}, p.known_as)) : null,
           biz && p.register ? h('div', {}, h('span', { class: 'muted small' }, 'Recorded in '), h('b', {}, p.register)) : null,
-          h('div', {}, h('span', { class: 'muted small' }, biz || ev || land ? `${(dates[0] && dates[0].what) || (ev ? 'Happened' : land ? 'Founded' : 'Registered')} ` : 'Born '), h('b', {}, longDate(p.birth_date) || partialDate((dates.find((d) => d.no_year) || dates[0] || {}).date) || 'date not found'))),
-        bday ? h('p', { class: 'lookup-warn small' }, 'Only the day and month were found. Type the year below if you know it, or clear the three boxes to save the name only.') : null,
+          h('div', {}, h('span', { class: 'muted small' }, biz || ev || land ? `${(dates[0] && dates[0].what) || (ev ? 'Happened' : land ? 'Founded' : 'Registered')} ` : 'Born '), h('b', {}, longDate(m ? m[0] : '') || partialDate((dates.find((d) => d.no_year) || dates[0] || {}).date) || 'date not found'))),
+        bday ? h('p', { class: 'lookup-warn small' }, (p.dates || []).some((d) => /^\d{4}/.test(d.date)) ? 'Only the day and month were found for sure. A possible year is below: tap it, or type the year yourself.' : 'Only the day and month were found. Type the year below if you know it, or clear the three boxes to save the name only.') : null,
         p.name_story ? h('p', { class: 'lookup-warn small' }, p.name_story, changes.length ? ' Each name has its own chart: tap one below, Save to Vault, then tap the next and save again.' : '') : null,
         biz && names[0] && names[0].ending ? h('p', { class: 'lookup-warn small' }, `The registered name ends in “${names[0].ending}”. The course leaves that out of the chart. Both ways are below: tap the one you want.`) : null,
         biz && dates.length > 1 ? h('p', { class: 'lookup-warn small' }, 'More than one date came back (for example founded and registered). Each one is below with what it is: tap the one you want.') : null,
@@ -219,7 +224,7 @@
           main.length > 1 ? h('p', { class: 'muted small' }, 'More than one could be them. The best match is first.') : null,
           $others,
           r.people.length && r.note ? h('p', { class: 'muted small' }, r.note) : null,
-          h('div', { class: 'muted small' }, `${r.past ? 'It cost ' : ''}${money(r.usd)} · ${r.searches} web search${r.searches === 1 ? '' : 'es'} · ${Math.round(r.seconds)} s${r.spend ? ` · $${r.spend.spent.toFixed(2)} of $${r.spend.cap.toFixed(2)} this month` : ''}`),
+          h('div', { class: 'muted small' }, `${r.past ? 'It cost ' : ''}${money(r.usd)} · ${r.searches} web search${r.searches === 1 ? '' : 'es'}${r.pages ? ` · ${r.pages} page${r.pages === 1 ? '' : 's'} opened` : ''} · ${Math.round(r.seconds)} s${r.spend ? ` · $${r.spend.spent.toFixed(2)} of $${r.spend.cap.toFixed(2)} this month` : ''}`),
           r.warning ? h('p', { class: 'lookup-warn small' }, r.warning.text) : null,
           r.id && r.people.length ? askBox(r) : null,
           clarifyBox(r.query),
@@ -240,6 +245,19 @@
         const el = h('div', { class: 'lookup-run stack' }, $head, $body);
         return { el, $body, done: (text) => { $status.textContent = text; $arrow.classList.remove('hidden'); }, busy: (text) => { $status.textContent = text; $arrow.classList.add('hidden'); $body.classList.remove('hidden'); } };
       };
+      const same = (a, b) => String(a).replace(/\s+/g, ' ').trim().toLowerCase() === String(b).replace(/\s+/g, ' ').trim().toLowerCase();
+      const recover = async (q, t0, card) => {
+        card.busy('Lost the connection. Getting the answer…');
+        for (let i = 0; i < 30 && card.el.isConnected; i++) {
+          try {
+            const { items } = await api('/api/lookups');
+            const hit = items.find((it) => same(it.query, q) && new Date(it.created_at).getTime() > t0 - 120000);
+            if (hit) return await api(`/api/lookups/${hit.id}`);
+          } catch { /* still no signal: ask again */ }
+          await new Promise((res) => setTimeout(res, 4000));
+        }
+        return null;
+      };
       const send = async (web, quiet, text, card) => {
         const q = (text ?? $q.value).trim();
         if (!q) { toast('Type a name first.', true); $q.focus(); return; }
@@ -251,7 +269,8 @@
           $out.prepend(card.el);
           if (text == null) { $q.value = ''; $q.focus(); }
         }
-        card.busy(web ? 'Searching the web… 10 to 30 s' : 'Vault, then the web… 10 to 30 s');
+        card.busy(web ? 'Searching the web… 10 to 60 s' : 'Vault, then the web… 10 to 60 s');
+        const t0 = Date.now();
         fill(card.$body);
         tally(1);
         try {
@@ -265,7 +284,13 @@
             card.done(found.length ? `Found: ${found.join(', ')}` : 'Nobody found');
             showResult(r, card.$body);
           }
-        } catch (err) { card.done('Did not work'); fill(card.$body, h('p', { class: 'err' }, err.message)); }
+        } catch (err) {
+          // The phone dropped the connection (locked, in the background, a long search): the server finished anyway and
+          // kept the answer in Past Searches. Fetch it from there, never make the owner pay for the same search again.
+          const kept = err.network ? await recover(q, t0, card) : null;
+          if (kept) { const found = kept.people.filter((p) => p.match !== 'same_name').map((p) => p.known_as || p.birth_name).filter(Boolean); card.done(found.length ? `Found: ${found.join(', ')}` : 'Nobody found'); showResult(kept, card.$body); }
+          else { card.done('Did not work'); fill(card.$body, h('p', { class: 'err' }, err.network ? `${err.message} If the search finished, it is under Past Searches.` : err.message)); }
+        }
         tally(-1);
       };
       // Past Searches (owner 2026-11-16): every web search is kept; a tap opens it again, free. Newest first.

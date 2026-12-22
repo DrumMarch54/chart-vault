@@ -24,6 +24,14 @@
   is typed. A person with no full date gets ONE more dig (`DIG_SEARCHES`), the better answer kept; no second dig after 45 s
   (the phone's connection). The AI may open whole pages (`web_fetch`, free besides tokens). Haiku was not the problem:
   it had found Sean Gatz's March 31 and the answer form had no way to say it. Never let the form drop what was found.
+- Audit of the first 100 real searches (2026-12-22; how to redo it: HISTORY that day). What it fixed, keep all of it:
+  a date given only in the list is the card's date (`given`, never "date not found" above a date); a part of a date (year,
+  month and year, day and month) is a BUTTON that fills its own boxes, so two parts combine; a note under three words is
+  dropped (`noteOf`: "placeholder", "x", "no-op"), an empty answer with such a note is asked again; the second dig also runs
+  for a person with no birth name or a business with no full date, on effort high; `known_as` is the bare name (no brackets);
+  no fan nicknames among the names; the AI is told today's date; pages opened are counted (`pages`, card + snapshot);
+  Past Searches lists up to 1000 (100 hid the oldest); Ask a Question may open pages too. A dropped connection (phone
+  locked, app in the background) no longer loses a paid search: the card fetches the kept answer (`recover` in public/lookup.js).
 - Past Searches (owner 2026-11-16): every web search's whole answer is kept in `lookups` (migration 9, `storeLookup`);
   the Look Up screen lists them under the box, a tap opens one free (`#/lookup?past=<id>`, vault matches redone), hold to remove.
 - Events too (owner 2026-12-08, "I should definitely be allowed to look up events"; it had answered "This is an event, not a

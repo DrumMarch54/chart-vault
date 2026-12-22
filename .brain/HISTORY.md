@@ -1309,3 +1309,14 @@ and skip hidden numbers. Every pick was screenshotted on the dev app.
   of March 31 with no year"), but the form took only full dates or a year, so it landed in the small print.
 - It also stopped after 3 of its 8 searches, never opened a page, and "Pfizer" came back empty with the note "placeholder".
 - Fix: a birthday with no year is a real date on the card; one more dig when a date is missing; pages opened; note asked last.
+
+## 2026-12-22 Look Up audited against its first 100 real searches
+Owner: "audit everything with the whole lookup features ... working the best it could possibly work". Method: every kept
+search read from the live app (`GET /api/lookups`, then each `/api/lookups/:id`), counted, the odd ones opened as screenshots.
+- Numbers: 83 people; 23 with no birth date, 14 with no birth name; 15 notes that said nothing ("placeholder", "x", "Hmm",
+  "no-op", a scrap of the answer form); 6 empty answers, 3 of them for no reason (Pfizer, Nestlé, Frank Scales); average
+  2.8 cents, 10 s, 2.3 of 8 searches used; 5 searches paid twice for the same words.
+- Faults on screen: Odell Beckham "date not found" above "November 5, 1992" (the date sat only in the list); Pfizer's whole
+  card was the word "placeholder"; Taylor Swift's fan nicknames offered as birth names; names saved with "(OBJ)" after them;
+  Past Searches stopped at 100 of 105.
+- Not changed, the owner's call: the model stays Haiku (find.md); a product as its own kind (Ozempic came back as its maker).

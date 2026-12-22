@@ -687,9 +687,9 @@ export function createApp(db, { log = console.log } = {}) {
       const r = await lookupPerson(db, body.query);
       // A picture of each one found (server/lookup-photos.js, free); kept with the search so a past one shows it too.
       await addLookupPhotos(paths.photos, r.people); r.photos_checked = true;
-      rememberLookup({ query: r.query, people: r.people, note: r.note, searches: r.searches, usd: r.usd });
+      rememberLookup({ query: r.query, people: r.people, note: r.note, searches: r.searches, pages: r.pages, usd: r.usd });
       const id = storeLookup(db, r, COMMIT);
-      log(`lookup #${id}: ${r.people.length} people, ${r.searches} searches, $${r.usd}`);
+      log(`lookup #${id}: ${r.people.length} people, ${r.searches} searches, ${r.pages || 0} pages, ${r.calls} calls, $${r.usd}`);
       res.json({ ...r, id, spend: spendState(), warning: pendingWarning() });
     } catch (err) {
       if (err instanceof AiError) { rememberLookup({ query: String(body.query || '').slice(0, 200), error: err.message }); return res.status(400).json({ error: err.message }); }

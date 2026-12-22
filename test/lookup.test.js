@@ -120,13 +120,50 @@ test('a birthday with no year is shown, after one more dig for the year; the bet
   const p = r.body.people[0];
   assert.equal(p.birth_date, ''); assert.equal(p.sure, false);
   assert.deepEqual(p.dates.map((d) => [d.date, d.partial, d.no_year, d.from.site]), [['03-31', true, true, 'famousbirthdays.com']]);
-  assert.match(requests.at(-1).messages.at(-1).content[0].content, /Small Creator has no full birth date yet/);
+  assert.match(requests.at(-1).messages.at(-1).content[0].content, /Small Creator has no full birth date and full birth name yet/);
   assert.ok(requests.at(-1).tools.some((t) => t.name === 'web_fetch'));
   // the second dig comes back worse: the first answer stays
   script.push({ content: [...searched([FB]), answer([{ ...none, birth_date: '03-31' }])], stop_reason: 'tool_use', usage: u });
   script.push({ content: [answer([none])], stop_reason: 'tool_use', usage: u });
   const r2 = await post('/api/lookup', { query: 'small creator again', web: true });
   assert.equal(r2.body.people[0].dates[0].date, '03-31');
+});
+
+// The audit of the first 100 real searches (2026-12-22): each fault below was on the owner's screen.
+test('audit: a date given only in the list fills the card; a bare known name; a note that says nothing is dropped', async () => {
+  const obj = { ...fifty, known_as: 'Odell Beckham Jr. (OBJ)', birth_name: 'Odell Cornelious Beckham Jr.', birth_date: '', note: 'Hmm', other_dates: [{ date: '1992-11-05', what: 'Same date in Britannica and IMDb', source: URL1 }] };
+  script.push({ content: [...searched([URL1]), answer([obj], 'no-op')], stop_reason: 'tool_use', usage: { input_tokens: 100, output_tokens: 10 } });
+  const r = await post('/api/lookup', { query: 'odell beckham', web: true });
+  assert.equal(r.status, 200, JSON.stringify(r.body));
+  const p = r.body.people[0];
+  assert.equal(r.body.calls, 1); // a name and a full date: no second dig
+  assert.equal(p.birth_date, '1992-11-05'); assert.equal(p.sure, false);
+  assert.equal(p.known_as, 'Odell Beckham Jr.');
+  assert.equal(p.note, ''); assert.equal(r.body.note, '');
+  assert.match(requests.at(-1).system, /Today is \d{4}-\d{2}-\d{2}\.$/);
+  assert.equal(requests.at(-1).output_config.effort, 'medium');
+});
+
+test('audit: a person with a date but no birth name gets one more dig, on high; pages opened are counted', async () => {
+  const caz = { ...fifty, known_as: 'Kurt Caz', birth_name: '', birth_date: '1998-04-30' };
+  script.push({ content: [...searched([URL1]), answer([caz])], stop_reason: 'tool_use', usage: { input_tokens: 100, output_tokens: 10, server_tool_use: { web_search_requests: 2 } } });
+  script.push({ content: [answer([{ ...caz, birth_name: 'Kurt Example Caz' }])], stop_reason: 'tool_use', usage: { input_tokens: 100, output_tokens: 10, server_tool_use: { web_search_requests: 1, web_fetch_requests: 2 } } });
+  const r = await post('/api/lookup', { query: 'kurt caz youtuber', web: true });
+  assert.equal(r.body.people[0].birth_name, 'Kurt Example Caz');
+  assert.equal(r.body.calls, 2); assert.equal(r.body.searches, 3); assert.equal(r.body.pages, 2);
+  assert.equal(requests.at(-1).output_config.effort, 'high');
+  assert.match(requests.at(-1).messages.at(-1).content[0].content, /Kurt Caz has no full birth name yet/);
+  const snap = await (await fetch(base + '/api/debug/snapshot', { headers: { cookie } })).text();
+  assert.match(snap, /3 searches, 2 pages opened/);
+});
+
+test('audit: an older kept search with "placeholder" as its note opens without it; the list is not cut at 100', async () => {
+  const { storeLookup, pastLookup, pastLookups } = await import('../server/lookup.js');
+  const id = storeLookup(db, { query: 'old one', people: [], note: 'placeholder', usd: 0 }, 'old');
+  assert.equal(pastLookup(db, id).note, '');
+  for (let i = 0; i < 101; i++) storeLookup(db, { query: `bulk ${i}`, people: [], note: '', usd: 0 }, 'old');
+  assert.ok(pastLookups(db).length > 101);
+  db.prepare("DELETE FROM lookups WHERE build = 'old'").run();
 });
 
 test('an empty answer with only "placeholder" as its note is asked for once more', async () => {
