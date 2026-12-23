@@ -1,5 +1,9 @@
 # Research a Group (built 2026-11-23)
 
+SINCE 2026-12-23 this is the internet half of Find -> Ask (`find.md`, read it first; where the two differ, find.md wins): no
+screen of its own to ask on, the answer is `#/answer`, the patterns are What These Charts Share and are never explained (paid)
+by themselves, Save to Vault is a list to tick, and a number in the question goes through `runFit`.
+
 (Moved verbatim from CLAUDE.md on 2026-12-05 to save tokens. Same force as CLAUDE.md: these are the owner's rules.)
 
 - Home Tools "Research a Group" (`#/research`): the owner says a category ("computer coders", "trans people", "coffee chains").

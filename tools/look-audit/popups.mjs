@@ -19,7 +19,7 @@ const SEQS = [
   ['p_spot', '#/position', 'FORCE:rect.pm-pad[data-pos="name.heart"]', 'FORCE:rect.pm-pad[data-pos="name.heart"]'], ['p_list', '#/position', 'text=Pick From a List'], ['p_results', '#/?pos=essence.day&num=8'],
   ['h_search', '#/', 'fill:.searchbar input=alex'], ['h_search_num', '#/', 'fill:.searchbar input=12'], ['h_more', '#/', 'text=More Tools'],
   ['c_compare', '#/compare/38,39'], ['g_people_kind', '#/?who=field:music'], ['nf_levels', '#/numberfun', 'text=Levels'], ['nf_meaning', '#/numberfun', 'text=Meaning'], ['nf_found', '#/numberfun', 'text=Found In'], ['nf_pick', '#/numberfun', 'text=Pick'], ['nf_dia', '#/numberfun', 'FORCE:.bigd svg g.tri >> nth=5'],
-  ['t_today_read', '#/today', '.reading >> nth=1'], ['t_coming_day', '#/coming', '.minis > * >> nth=1'], ['lk_search', '#/lookup', 'fill:.screen input=Elvis Presley', 'text=Search'], ['rs_search', '#/research', 'fill:.screen input=coffee chains', '.btn-primary'], ['ask_q', '#/ask', 'fill:.screen input=who has the most 9', '.btn-primary'],
+  ['t_today_read', '#/today', '.reading >> nth=1'], ['t_coming_day', '#/coming', '.minis > * >> nth=1'], ['lk_search', '#/lookup', 'fill:.screen input=Elvis Presley', 'text=Search'], ['ask_q', '#/ask', 'fill:.screen textarea=who has the most 9', '.btn-primary'], ['ask_strength', '#/ask', '.askstrength .isx-row'],
   ['tag_grid', '#/?tag=work'], ['tag_group', '#/group?tag=work'], ['sim', '#/similar/39'], ['dup', '#/duplicates'],
 ];
 const only = process.argv[3] ? new RegExp(process.argv[3]) : null;

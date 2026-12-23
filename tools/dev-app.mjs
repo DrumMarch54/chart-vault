@@ -136,14 +136,22 @@ useClientFactory(() => ({ messages: { create: async (params) => {
   // Write It on a combination card: a fake card in the schema (the real one is Claude Fable 5.2, paid).
   if (params.output_config && params.output_config.format) return { content: [{ type: 'text', text: JSON.stringify({ phrases: ['Fake Card One', 'Fake Card Two', 'Fake Card Three'], reading: ['A fake reading, first paragraph (a).', 'Second paragraph (b).', 'Both together (a, b).'], share: { title: 'What They Share', text: 'Nothing real (a, b).' }, course: { about: '', text: '' }, best: 'Best line (a) and (b).', worst: 'Worst line (a) and (b).', made: '', primary: 'a' }) }], stop_reason: 'end_turn', usage: { input_tokens: 4000, output_tokens: 3000, cache_read_input_tokens: 15000 } };
   // The plan before a research: the dev app never reaches the free database (no network), and asks nothing.
-  if (params.tools && params.tools.some((t) => t.name === 'give_plan')) return { content: [{ type: 'tool_use', id: 'p1', name: 'give_plan', input: { category: 'Computer Coders', what_counts: 'People known for writing software.', question: '', personal: false, wikidata: [] } }], stop_reason: 'tool_use', usage: { input_tokens: 600, output_tokens: 90 } };
+  if (params.tools && params.tools.some((t) => t.name === 'give_plan')) {
+    const q = String(params.messages[0].content), base = { kind: 'list', members: 'person', category: 'Computer Coders', what_counts: 'People known for writing software.', found_line: '{n} well-known people write code.', rules: [], slices: [], question: '', personal: false, wikidata: [] };
+    const plan = /\b25\b|twenty.?five/i.test(q) ? { ...base, members: 'business', category: 'Successful Businesses', what_counts: 'Well-known, successful businesses and brands.', found_line: '{n} well-known businesses have a name that adds up to 25/7.', rules: [{ key: 'name.total', number: 25, ds: false }], slices: ['Tech', 'Food and drink', 'Cars'] }
+      : /when did/i.test(q) ? { ...base, kind: 'answer' } : /which one/i.test(q) && !/answer to your question/.test(q) ? { ...base, question: 'Do you mean the band or the company?' } : base;
+    return { content: [{ type: 'tool_use', id: 'p1', name: 'give_plan', input: plan }], stop_reason: 'tool_use', usage: { input_tokens: 600, output_tokens: 90 } };
+  }
+  // Names for a question with a number: the app adds them up itself.
+  if (params.tools && params.tools.some((t) => t.name === 'give_names')) return { content: [{ type: 'tool_use', id: 'n1', name: 'give_names', input: { more: ['Banks'], names: /Tech/.test(params.messages[0].content) ? ['SpaceX', 'Palantir', 'Amazon', 'Apple', 'Zoom', 'Samsung', 'Microsoft', 'Google', 'Sony'] : /Food/.test(params.messages[0].content) ? ['Red Bull', 'Pepsi', "Nando's", 'Nestlé', 'Coca-Cola'] : ['Toyota', 'Ferrari', 'Tesla'] } }], stop_reason: 'tool_use', usage: { input_tokens: 900, output_tokens: 400 } };
+  if (params.tools && params.tools.some((t) => t.name === 'give_answer' && t.input_schema.properties.answer)) { const url = 'https://en.wikipedia.org/wiki/Apple_Inc.'; return { content: [{ type: 'web_search_tool_result', tool_use_id: 'c1', content: [{ type: 'web_search_result', url, title: 'Apple' }] }, { type: 'tool_use', id: 'x1', name: 'give_answer', input: { answer: 'Apple went public on December 12, 1980.', more: ['The first shares cost $22.', 'About 300 employees became millionaires that day.'], sources: [url] } }], stop_reason: 'tool_use', usage: { input_tokens: 4000, output_tokens: 120, server_tool_use: { web_search_requests: 1 } } }; }
   // Check the Dates: every date confirmed on a page, Carmack's corrected by a day.
   if (params.tools && params.tools.some((t) => t.name === 'give_checks')) {
-    const refs = [...String(params.messages[0].content).matchAll(/^ref (\d+): ([^,(\n]+).*?date given as (\d{4}-\d{2}-\d{2})/gm)];
+    const refs = [...String(params.messages[0].content).matchAll(/^ref (\d+): ([^,(\n[]+)(?:.*?date given as (\d{4}-\d{2}-\d{2}))?/gm)];
     const url = 'https://en.wikipedia.org/wiki/Check';
     return { content: [
       { type: 'web_search_tool_result', tool_use_id: 'c1', content: [{ type: 'web_search_result', url, title: 'Check' }] },
-      { type: 'tool_use', id: 'c2', name: 'give_checks', input: { people: refs.map((m) => ({ ref: +m[1], date: /Carmack/.test(m[2]) ? '1970-08-21' : m[3], date_source: url, birth_name: '', name_source: '' })) } },
+      { type: 'tool_use', id: 'c2', name: 'give_checks', input: { people: refs.map((m) => ({ ref: +m[1], who: '', date: /Carmack/.test(m[2]) ? '1970-08-21' : m[3] || ({ SpaceX: '2002-03-14', Palantir: '2003-05-06', Amazon: '1994-07-05', Apple: '1976-04-01', Zoom: '2011-04-21', Samsung: '1969-01-13' })[m[2].trim()] || '', date_source: url, birth_name: '', name_source: '' })) } },
     ], stop_reason: 'tool_use', usage: { input_tokens: 5000, output_tokens: 300, server_tool_use: { web_search_requests: refs.length } } };
   }
   // Research a Group: a fake group of coders (one with a changed name, one without a date, some not checked online).

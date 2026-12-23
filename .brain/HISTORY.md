@@ -1334,3 +1334,11 @@ from the registered name. Two layouts for "ask anything" were drawn (`.brain/moc
 separate phone screenshots. Owner: "put them all in one image ... it's just hard for me to tell what's going on with them
 being individual images". Rule (public/CLAUDE.md "Designing"): one comparison picture, options side by side with a big
 letter each and what differs under it; `.brain/mockups/ask-anything-sheet.html` is the pattern.
+
+## 2026-12-23 One Ask box, and the app does the sums
+The same question, "successful businesses that have a name of twenty five" (Both, Deep), had cost $1.43. Measured on the live app:
+the vault half had no way to add up a name and wrote at length about 11 unrelated people; the internet half never searched, let the
+model add letters by hand (each round hit its length limit, the third failed), drew registered names, then paid 17 cents to explain
+patterns nobody asked for. Reopening never paid again, but an app update made it recount (3.9 s). The app's own math on 925 names
+found 41. Built: layout A (Look Up | Ask, one Answer screen), `server/rules.js`, `server/questions.js`. Owner: "it was an important
+question for me". Rules: `.brain/features/find.md`.

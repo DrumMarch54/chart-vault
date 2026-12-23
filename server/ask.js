@@ -7,7 +7,7 @@ import { CHARTS, POSITIONS, positionCounts, getInputs, valuesFor } from './posit
 import { listImages } from './queries.js';
 import { rankCharts } from './facts.js';
 import { sharesOf } from './group.js';
-import { markLabel } from './people.js';
+import { markLabel, parseWho, FIELDS, FLAGS } from './people.js';
 
 const MAX_QUESTION = 400;
 
@@ -22,12 +22,14 @@ export const ASK_LEVELS = {
   deepest: { kind: 'ask_deepest', label: 'Deepest', effort: 'high', turns: 16, max_tokens: 8000, about: '25 to 75 Cents', full: true },
 };
 export const askLevels = () => Object.entries(ASK_LEVELS).map(([key, l]) => ({ key, label: l.label, model: MODELS[l.kind].label.replace(/^Claude /, ''), about: l.about }));
-const FULL = `\nThis is a DEEP question: the owner chose a stronger model and pays more for it. Search as widely as the question needs (several positions, several groups, compare them), check your counts with the tools, and answer in full: short paragraphs or a short list, with the counts. Still only what the tools returned; say plainly what the tools cannot tell.`;
+const FULL = `\nThis is a DEEP question: the owner chose a stronger model. Search as widely as the question needs (several positions, several groups, compare them) and check your counts with the tools. The ANSWER keeps the same short shape.`;
 const SYSTEM = `You answer questions about a private collection of numerology charts (Chaldean five-chart numeroscopes). You have tools that search the collection; use them, never guess numbers or names. A compound number like 15/6 has sum 15 and digit sum 6; a one-digit number means a digit sum. "Center" means the mind center (heart) or the emotion center (solar); "LP" is the life path; "LE" the life expression; "worst" or "most unbalanced" means rank_charts by imbalance (the rule-based score: unbalanced numbers 11, 12, 16, 18 and the compromises of each position, weighted by how much the position counts); "most influenced by N" means rank_charts by influence with that number.
 Charts and positions (chart key, then position keys):
 ${CATALOG}
 Use the chart and position KEYS exactly as listed; a tool tells you when a key is wrong. "52 over 7" or "52/7" is the compound 52: number 52, ds false. A question about what a group of charts has in common, shares, or its theme: call what_they_share for that group and answer only from what it returns (the numbers the group shares more than the other charts do, and the kinds of people in it); never add a meaning of a number from your own knowledge. A question about a birth date ("born on the 17th", "born in May", "born in 1971", "born 17 September"): call find_by_birth once with the parts named; it filters the whole collection.
-Work in as few tool calls as you can. When you have the charts to show, call show_charts with their ids (at most 30) and then answer in 1 to 4 short sentences, in plain American English, naming people by the name the tools returned and numbers like 15/6. If nothing matches, say so and show nothing. Never make up a chart.`;
+A kind of person ("musicians", "criminals", "businesses"): call find_by_kind, with the number when the question names one too. "A name of 25" is the WHOLE name added up: position big of the name chart (two or more words) or first (a one-word name); look at both. The collection holds mostly people; judge from the names which charts are a company or a brand.
+Show ONLY charts that fit EVERYTHING the question asks. When none does, show nothing and say so in the one sentence: never offer other charts, another group or another question instead.
+Work in as few tool calls as you can. When you have the charts to show, call show_charts with their ids (at most 30), then answer. THE ANSWER'S SHAPE (the owner reads it in two seconds): line 1 = ONE sentence, at most 25 words, that answers the question. After it, only when they add something the question asked for, at most three lines, each starting with "- " and under 15 words. Never a paragraph, never a heading, never what you cannot do, never how you searched. Plain American English, people by the name the tools returned, numbers like 15/6. Never make up a chart.`;
 
 const TOOLS = [
   { name: 'find_charts', description: 'Charts holding a number in a position. chart "*" = any chart; position "*" = any position of that chart. ds true matches the digit sum instead of the exact compound number. Returns ids, names and how many matched.',
@@ -44,6 +46,8 @@ const TOOLS = [
     input_schema: { type: 'object', properties: { chart: { type: 'string' }, position: { type: 'string' }, number: { type: 'integer' }, ds: { type: 'boolean' }, ids: { type: 'array', items: { type: 'integer' } } }, required: [], additionalProperties: false } },
   { name: 'find_by_birth', description: 'Charts whose typed birth date has the given day, month and/or year (give any of them; month 1-12). Filters the whole collection. Returns how many matched and the charts with name and born (day.month.year).',
     input_schema: { type: 'object', properties: { day: { type: 'integer' }, month: { type: 'integer' }, year: { type: 'integer' }, limit: { type: 'integer' } }, required: [], additionalProperties: false } },
+  { name: 'find_by_kind', description: `Charts of one kind of person, and with number (chart, position, ds as in find_charts) only those that also hold it. kind is one of: ${[...Object.entries(FIELDS).map(([k, v]) => `field:${k} (${v})`), ...Object.entries(FLAGS).map(([k, v]) => `flag:${k} (${v})`)].join(', ')}.`,
+    input_schema: { type: 'object', properties: { kind: { type: 'string' }, chart: { type: 'string' }, position: { type: 'string' }, number: { type: 'integer' }, ds: { type: 'boolean' }, limit: { type: 'integer' } }, required: ['kind'], additionalProperties: false } },
   { name: 'show_charts', description: 'The charts to show the owner as the answer, in order. Call once, right before the final answer.',
     input_schema: { type: 'object', properties: { ids: { type: 'array', items: { type: 'integer' } } }, required: ['ids'], additionalProperties: false }, strict: true },
 ];
@@ -153,6 +157,14 @@ function runTool(db, name, input, shown) {
       return { name: img ? img.title || img.filename : `#${input.id}`, typed: inp, charts: valuesFor(db, input.id).map((c) => ({ chart: c.label, values: c.values.map((v) => `${v.label}${v.n ? ' ' + (v.n + 1) : ''} ${v.sum < 10 ? v.sum : v.text}`) })) };
     }
     case 'find_by_birth': return findByBirth(db, input);
+    case 'find_by_kind': {
+      const who = parseWho([input.kind]);
+      if (!who.length) return { error: 'no such kind: use one from the list, like field:music' };
+      const cond = input.number ? conditionOf(input) : null;
+      if (cond && cond.error) return cond;
+      const r = listImages(db, { who, positions: cond ? [cond] : [], limit: Math.min(input.limit || 30, 50) });
+      return { matched: r.total, kind: who[0].label, charts: brief(db, r.items) };
+    }
     case 'find_people': {
       const r = listImages(db, { name: String(input.name || '').slice(0, 80), limit: Math.min(input.limit || 20, 50) });
       return { matched: r.total, charts: brief(db, r.items) };
@@ -238,16 +250,10 @@ export function getAsk(db, id) {
   items.sort((a, b) => order.get(a.id) - order.get(b.id));
   return { id: row.id, question: row.question, status: row.status, level: ASK_LEVELS[row.level] ? row.level : 'quick', level_label: (ASK_LEVELS[row.level] || ASK_LEVELS.quick).label, answer: row.answer || '', error: row.error || '', research_id: row.research_id || null, ids, items, usd: row.usd || 0, seconds: row.seconds || 0, turns: row.turns || 0, created_at: row.created_at };
 }
-// My Vault's own questions; a "Both" search (research_id set) is listed on the Both tab (`listBoth`), never twice.
+// The questions asked of the vault alone. The Ask screen lists every question, wherever it looked: server/questions.js.
 export function listAsks(db, limit = 60) {
   return db.prepare('SELECT id, question, status, answer, error, ids, created_at FROM asks WHERE research_id IS NULL ORDER BY id DESC LIMIT ?').all(limit)
     .map((r) => ({ id: r.id, question: r.question, status: r.status, charts: idsOf(r).length, created_at: r.created_at }));
-}
-// The Both tab (owner 2026-12-21): each row = a vault question + the internet research that answered it together.
-export function listBoth(db, limit = 60) {
-  return db.prepare(`SELECT a.id, a.question, a.status, a.ids, a.created_at, a.research_id, json_array_length(json_extract(r.result, '$.people')) found, json_extract(r.result, '$.status') rstatus
-    FROM asks a LEFT JOIN research r ON r.id = a.research_id WHERE a.research_id IS NOT NULL ORDER BY a.id DESC LIMIT ?`).all(limit)
-    .map((r) => ({ id: r.id, question: r.question, status: r.status, charts: idsOf(r).length, research_id: r.research_id, found: r.found || 0, research_status: r.rstatus || (r.found == null ? 'gone' : 'done'), created_at: r.created_at }));
 }
 export const deleteAsk = (db, id) => db.prepare('DELETE FROM asks WHERE id = ?').run(Number(id)).changes > 0;
 // At startup: a question that was being answered when the app restarted can never finish; say so on its row.

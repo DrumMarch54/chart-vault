@@ -1,13 +1,11 @@
 /* Chart Vault – reading a chart: the rule-based facts, the AI reading and questions about one chart
-   (in the viewer's sheet), "Ask the Vault" (a question answered with charts), and the AI Reading settings
+   (in the viewer's sheet), and the AI Reading settings
    (key, monthly cap, spend). app.js hands over its plumbing through Reading.install, like tools.js. */
 (function (root) {
   'use strict';
   const USAGE_LABELS = {
     'reading.write': 'Write an AI reading', 'reading.again': 'Write a reading again', 'reading.ask': 'Ask about a chart',
-    'screen.ask': 'Ask the Vault', 'ask.send': 'Ask the Vault a question', 'ask.example': 'Tap an example question',
-    'ask.past': 'Ask the Vault: open a past question', 'ask.again': 'Ask the Vault: Ask Again', 'ask.edit': 'Ask the Vault: Edit the Question', 'ask.remove': 'Ask the Vault: remove a question', 'ask.size': 'Ask the Vault: chart size', 'ask.level': 'Ask the Vault: pick a strength (Quick, Deep, Deepest)',
-    'screen.ai': 'AI Reading settings', 'ai.save': 'Save the AI settings', 'home.ask': 'Ask the Vault (home)',
+    'screen.ai': 'AI Reading settings', 'ai.save': 'Save the AI settings',
     'insights.combo': 'Chart sheet Insights: open a combination', 'insights.watch': 'Chart sheet Insights: open a Watch Out spot',
     'insights.pair': 'Chart sheet Insights: open a hard pair or good sign', 'insights.pair_places': 'Chart sheet Insights: show where a pair sits',
     'insights.rare_open': 'Chart sheet Insights: How Rare', 'insights.rare': 'Chart sheet Insights: open a rare number',
@@ -271,125 +269,6 @@
       return $root;
     }
 
-    // ---------- Ask the Vault ----------
-    // Owner 2026-12-07: the question box is a tall box that grows with the words (a one-line box showed only the
-    // last few); every question is kept by the server from the moment it is sent, so a failed answer, or leaving
-    // the screen while it thinks, loses nothing: it is under Past Questions, and the screen opens the newest again.
-    const EXAMPLES = ['The five most unbalanced charts', 'Five people most influenced by the number 8', 'Who has 16 in a center and a 1 life path?', 'Charts with 28/1 as life expression', 'What do people with a 19/1 day vibration share?'];
-    const ASK_MAX = 400;
-    const slabel = (text, hint) => h('div', { class: 'slabel' }, h('b', {}, text), hint ? h('span', {}, hint) : null);
-    const askWhen = (iso) => { const d = new Date(iso); if (isNaN(d)) return ''; const mins = (Date.now() - d) / 60000; return mins < 2 ? 'Just Now' : mins < 60 ? `${Math.round(mins)} Min Ago` : d.toLocaleDateString('en-US', { month: 'short', day: 'numeric' }) + ', ' + d.toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit' }); };
-    routes.ask = function askView(_, query) {
-      count('screen.ask');
-      const draft = () => { try { return sessionStorage.getItem('askDraft') || ''; } catch { return ''; } };
-      const keepDraft = (v) => { try { sessionStorage.setItem('askDraft', v); } catch {} };
-      const $q = h('textarea', { class: 'askq', rows: 3, placeholder: 'Ask in plain words…', autocomplete: 'off', enterkeyhint: 'send', maxlength: ASK_MAX, 'aria-label': 'Your question' });
-      $q.value = query && query.get('q') ? query.get('q') : draft();
-      const $left = h('div', { class: 'askleft' });
-      const grow = () => { $q.style.height = 'auto'; $q.style.height = `${Math.max($q.scrollHeight + 4, 96)}px`; const n = $q.value.length; fill($left, n >= ASK_MAX - 80 ? `${n} of ${ASK_MAX} letters` : null); };
-      $q.addEventListener('input', () => { keepDraft($q.value); grow(); });
-      $q.addEventListener('keydown', (e) => { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); send(); } });
-      const $send = h('button', { type: 'button', class: 'btn-primary btn-block', onclick: () => send() }, 'Ask');
-      // How hard to work on it (owner 2026-12-07): three strengths, each with its model and price, remembered here.
-      let levels = [{ key: 'quick', label: 'Quick', model: '', about: 'About 1 Cent' }], level = 'quick';
-      try { level = JSON.parse(localStorage.getItem('askLevel')) || 'quick'; } catch {}
-      const $levels = h('div', { class: 'asklevels', role: 'group', 'aria-label': 'Strength' });
-      const drawLevels = () => {
-        if (!levels.some((l) => l.key === level)) level = 'quick';
-        const on = levels.find((l) => l.key === level);
-        fill($levels, ...levels.map((l) => h('button', { type: 'button', class: `asklevel${l.key === level ? ' on' : ''}`, 'aria-pressed': String(l.key === level), onclick: () => { level = l.key; try { localStorage.setItem('askLevel', JSON.stringify(level)); } catch {} count('ask.level'); drawLevels(); } }, h('b', {}, l.label), h('span', {}, l.model), h('span', {}, l.about))));
-        if (!$send.disabled) $send.textContent = `Ask · ${on.about}`;
-      };
-      const $warn = h('div', {}), $now = h('div', {}), $past = h('div', {}), $spend = h('div', {});
-      const $grid = h('div', { class: 'grid askgrid' });
-      const size = A.sizeControl ? A.sizeControl('askCols', { min: 2, max: window.innerWidth >= 700 ? 6 : 4, def: 3, countName: 'ask.size', apply: (c) => $grid.style.setProperty('--grid-cols', c) }) : null;
-      if (size) size.node.hidden = true;
-      const $root = h('div', { class: 'screen stack askscreen' }, A.findTop ? A.findTop('vault', size ? size.node : null) : h('div', { class: 'pagetop' }, h('a', { class: 'btn iconbtn', href: '#/', 'aria-label': 'Back' }, '‹'), h('h1', {}, 'Ask the Vault'), size ? size.node : null),
-        $warn,
-        h('div', { class: 'askbox' }, $q, $left, slabel('Strength', 'Stronger Costs More'), $levels, $send, h('p', { class: 'muted small askhint' }, 'Every question and its answer is kept below.')),
-        $now, $past,
-        h('div', {}, slabel('Try One'), h('div', { class: 'asktry' }, ...EXAMPLES.map((ex) => h('button', { type: 'button', class: 'askex', onclick: () => { count('ask.example'); $q.value = ex; send(); } }, h('span', {}, ex), h('span', { class: 'isx-go', 'aria-hidden': 'true' }, '›'))))),
-        $spend);
-      const cell = (img) => {
-        const label = img.title || (img.tags && img.tags.length ? img.tags[0].display || img.tags[0].name : '') || img.filename;
-        return h('a', { class: 'cell', href: `#/chart/${img.id}` },
-          img.inputs && img.inputs.name && A.drawnChart ? h('div', { class: 'thumb drawn', role: 'img', 'aria-label': label }, A.drawnChart(img.inputs)) : img.has_file ? h('img', { class: 'thumb', src: `/thumb/${img.id}`, loading: 'lazy', alt: label }) : h('div', { class: 'nofile' }, 'no file yet'),
-          h('div', { class: 'label' }, label));
-      };
-      let open = 0, items = [];
-      const editBtn = (r) => h('button', { type: 'button', class: 'btn', onclick: () => { count('ask.edit'); $q.value = r.question; keepDraft(r.question); grow(); $q.focus(); $root.scrollIntoView({ block: 'start' }); } }, 'Edit the Question');
-      const removeBtn = (r) => (A.holdButton ? A.holdButton('Hold to Remove', async () => { count('ask.remove'); try { await api(`/api/asks/${r.id}`, { method: 'DELETE' }); open = 0; fill($now); if (size) size.node.hidden = true; await list(); } catch (err) { toast(err.message, true); } }) : null);
-      // The question that is open: thinking, answered (with its charts) or failed (why, and Ask Again).
-      function draw(r) {
-        const head = [slabel(r.status === 'failed' ? 'No Answer' : r.status === 'running' ? 'Thinking' : 'Answer', askWhen(r.created_at)), h('p', { class: 'askquestion' }, r.question)];
-        if (size) size.node.hidden = !(r.status === 'done' && r.items.length);
-        if (r.status === 'running') return fill($now, h('div', { class: 'card askcard' }, ...head, h('div', { class: 'askbusy' }, h('span', { class: 'askspin', 'aria-hidden': 'true' }), h('span', {}, 'Searching the vault. About 10 to 20 seconds.')), h('p', { class: 'muted small', style: 'margin:10px 0 0' }, 'You can leave this screen. The answer is kept here.')));
-        if (r.status === 'failed') return fill($now, h('div', { class: 'card askcard' }, ...head, h('p', { class: 'askerr' }, r.error || 'No answer came back.'),
-          h('button', { type: 'button', class: 'btn-primary btn-block', onclick: () => { count('ask.again'); send(r.question); } }, 'Ask Again'),
-          h('div', { class: 'askacts' }, editBtn(r), removeBtn(r))));
-        const n = r.items.length;
-        fill($grid, ...r.items.map(cell));
-        fill($now, h('div', { class: 'card askcard' }, ...head, h('div', { class: 'askanswer' }, ...richText(r.answer)),
-          h('div', { class: 'askmeta' }, h('span', {}, r.level_label || 'Quick'), h('span', {}, `${n} Chart${n === 1 ? '' : 's'}`), h('span', {}, money(r.usd)), h('span', {}, `${Math.round(r.seconds)} s`)),
-          h('div', { class: 'askacts' }, editBtn(r), removeBtn(r))),
-          n ? slabel('Charts in the Answer', 'Tap One to Open') : null, n ? $grid : null);
-      }
-      const row = (r) => h('button', { type: 'button', class: `isx-row askrow${r.id === open ? ' on' : ''}`, onclick: () => { count('ask.past'); show(r.id, true); } },
-        h('span', { class: 'isx-t' }, h('b', {}, r.question), h('span', { class: r.status === 'failed' ? 'askbad' : '' }, r.status === 'running' ? 'Thinking…' : r.status === 'failed' ? `No answer · ${askWhen(r.created_at)}` : `${r.charts} chart${r.charts === 1 ? '' : 's'} · ${askWhen(r.created_at)}`)),
-        h('span', { class: 'isx-go', 'aria-hidden': 'true' }, '›'));
-      let allPast = false; // six rows, then Show All: a long history never pushes the examples off the screen
-      const drawPast = () => { const shown = allPast ? items : items.slice(0, 6); fill($past, items.length ? slabel('Past Questions', `${items.length} Kept`) : null, items.length ? h('div', { class: 'stack' }, ...shown.map(row), items.length > shown.length ? h('button', { type: 'button', class: 'btn btn-block', onclick: () => { allPast = true; drawPast(); } }, `Show All ${items.length}`) : null) : null); };
-      let again = 0;
-      async function list() {
-        try {
-          const r = await api('/api/asks'); items = r.items; if (r.levels) { levels = r.levels; drawLevels(); } drawPast(); fill($spend, spendLine(r.spend)); fill($warn, warningNode(r.warning));
-          // A question still thinking that is not the open one: read the list again until it has its answer.
-          clearTimeout(again); if (items.some((x) => x.status === 'running' && x.id !== open)) again = setTimeout(() => { if ($root.isConnected) list(); }, 3000);
-          return r;
-        } catch { return null; }
-      }
-      // Open one question and, while it is being answered, read it again every second and a half until it is not.
-      async function show(id, scroll) {
-        open = id; drawPast();
-        try { sessionStorage.setItem('askOpen', String(id)); } catch {}
-        let r;
-        try { r = await api(`/api/asks/${id}`); } catch (err) { if (open === id) { open = 0; fill($now); toast(err.message, true); } return; }
-        if (open !== id) return;
-        draw(r);
-        if (scroll) $now.scrollIntoView({ block: 'start', behavior: 'smooth' });
-        while (r.status === 'running' && open === id && $root.isConnected) {
-          await new Promise((res) => setTimeout(res, 1500));
-          if (open !== id || !$root.isConnected) return;
-          try { r = await api(`/api/asks/${id}`); } catch { continue; }
-          if (open !== id) return;
-          if (r.status !== 'running') { draw(r); list(); }
-        }
-      }
-      async function send(again) {
-        const q = (again || $q.value).trim(); if (!q) { toast('Type a question first', true); $q.focus(); return; }
-        count('ask.send'); $send.disabled = true; $send.textContent = 'Sending…';
-        try {
-          const r = await postJson('/api/ask', { question: q, level });
-          if (!again || again === $q.value.trim()) { $q.value = ''; keepDraft(''); grow(); }
-          $q.blur();
-          items = [{ id: r.id, question: r.question, status: r.status, charts: 0, created_at: r.created_at }, ...items.filter((x) => x.id !== r.id)];
-          show(r.id, true);
-        } catch (err) { toast(err.message, true); }
-        $send.disabled = false; drawLevels();
-      }
-      render($root);
-      grow(); drawLevels();
-      api('/api/ai/settings').then((s) => { if (!s.key_set) fill($warn, h('div', { class: 'card stack' }, h('p', { class: 'muted', style: 'margin:0' }, 'Add the AI key first.'), h('a', { class: 'btn btn-block', href: '#/ai' }, 'AI Reading Settings'))); }).catch(() => {});
-      // Coming back: a question still being answered opens by itself, and so does the one that was open last.
-      list().then((r) => {
-        if (query && query.get('q')) { send(); return; }
-        if (!r || !r.items.length) return;
-        let last = 0; try { last = Number(sessionStorage.getItem('askOpen')) || 0; } catch {}
-        const pick = r.items.find((x) => x.status === 'running') || r.items.find((x) => x.id === last);
-        if (pick) show(pick.id, false);
-      });
-    };
-
     // ---------- Settings → AI Reading ----------
     routes.ai = function aiView() {
       count('screen.ai');
@@ -415,7 +294,7 @@
           h('div', { class: 'stat' }, h('span', {}, 'Calls this month'), h('b', {}, String(s.calls))),
           h('div', { class: 'stat' }, h('span', {}, 'Readings written by'), h('b', { style: 'font-size:16px' }, s.model)),
           h('div', { class: 'stat' }, h('span', {}, 'Gemini thinking level'), h('b', { style: 'font-size:16px' }, (EFFORTS.find((x) => x[0] === s.gemini_effort) || ['', s.gemini_effort])[1])),
-          h('div', { class: 'stat' }, h('span', {}, 'Ask the Vault answered by'), h('b', { style: 'font-size:16px' }, 'Your Pick on Its Screen')),
+          h('div', { class: 'stat' }, h('span', {}, 'Ask answered by'), h('b', { style: 'font-size:16px' }, 'Your Pick on Its Screen')),
           s.card_model ? h('div', { class: 'stat' }, h('span', {}, 'Combination cards written by'), h('b', { style: 'font-size:16px' }, s.card_model)) : null);
         // Spent on what (owner 2026-11-27): this month by kind, then every paid call with its price, newest first.
         const by = s.by || [], log = s.log || [];
@@ -455,7 +334,7 @@
           h('p', { class: 'muted small' }, 'How hard Gemini thinks before it writes readings, answers and combination cards. Higher is deeper, slower and costs more: a card is about 10 cents on Medium, 20 on High, 35 on Extra High. Low is fastest and cheapest.'),
           $effort,
           h('h2', {}, 'Monthly cap, in dollars'),
-          h('p', { class: 'muted small' }, 'Readings and questions stop when the month\'s spend reaches this. You are warned here and in the app at 80% and at the cap. A reading costs about 15 to 30 cents; a question about a chart about 3 to 10 cents; an Ask the Vault question about a cent; a combination card about 10 to 25 cents. Every price shows on its button before you tap.'),
+          h('p', { class: 'muted small' }, 'Readings and questions stop when the month\'s spend reaches this. You are warned here and in the app at 80% and at the cap. A reading costs about 15 to 30 cents; a question about a chart about 3 to 10 cents; a question to My Vault about a cent; a combination card about 10 to 25 cents. Every price shows on its button before you tap.'),
           $cap, $msg,
           h('div', { class: 'row', style: 'flex-wrap:nowrap' }, h('button', { type: 'button', class: 'btn-primary', style: 'flex:1', onclick: () => save(false) }, 'Save'), h('button', { type: 'button', class: 'btn-danger', onclick: () => save(true) }, 'Remove key')))));
       api('/api/ai/settings').then((s) => { show(s); $msg.textContent = s.key_set ? 'Leave the key box empty to keep the current key.' : 'No key yet. Paste one and tap Save.'; }).catch((err) => { $msg.textContent = err.message; $msg.className = 'err small'; });
@@ -467,9 +346,8 @@
       api('/api/ai/spend').then((s) => fill($b, warningNode(s.warning))).catch(() => {});
       return $b;
     }
-    const homeButton = () => h('a', { class: 'act', href: '#/ask', onclick: () => count('home.ask') }, h('span', { class: 'qicon' }, '?'), h('span', { class: 'al' }, 'Ask the Vault'));
 
-    return { section, insights, homeBanner, homeButton, USAGE_LABELS };
+    return { section, insights, homeBanner, USAGE_LABELS };
   }
   root.Reading = { install };
 })(typeof globalThis !== 'undefined' ? globalThis : this);

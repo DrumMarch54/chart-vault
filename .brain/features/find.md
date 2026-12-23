@@ -1,20 +1,37 @@
-# Find (built 2026-12-21)
+# Find: Look Up and Ask (built 2026-12-21, one Ask box since 2026-12-23)
 
-Owner's rules, same force as CLAUDE.md. Design: layout A of `.brain/mockups/find-screen.html` ("I like the simplistic
-layout of A"), picked after `one-place-to-ask.html` design 2 ("definitely like two a lot more").
+Owner's rules, same force as CLAUDE.md. Design: layout A of `.brain/mockups/ask-anything-sheet.html` (owner: "A", "Go").
+It replaced the four tabs Look Up / My Vault / Groups / Both of 2026-12-21.
 
-- ONE Home tile "Find" (where Look Up was, beside Quick Chart) for every AI search for people and charts. Ask the Vault
-  and Research a Group are no longer Home tiles. `public/find.js`.
-- Four tabs under the title, one row, same size: Look Up (`#/lookup`), My Vault (`#/ask`), Groups (`#/research`),
-  Both (`#/both`). (Until 2026-12-22 the first was "One Person" and the third "Internet"; owner: "Sometimes it's a company or whatever".) Find opens on Look Up (used "all the time"). A tab tap REPLACES the screen (`swap`): Back
-  from any tab goes home in one step. Each tab keeps its own past.
-- Strength: Look Up has NONE, always Haiku (owner: "we'll always want to use Haiku for that"). My Vault keeps Quick /
-  Deep / Deepest (`askLevel`). Groups has its own (`researchLevel`, `RESEARCH_LEVELS` in server/research.js: the model
-  of the plan, every round and the date check; kept in the research as `level`; Who Fits stays as it was). Both has its
-  own (`bothLevel`), used for both halves. Only Quick's internet price is measured ("N Cents a Round"); Deep and Deepest
-  say "Costs More" / "Costs the Most" until measured. The $2 stop holds for every Strength.
-- Both (`POST /api/both`): the vault question (`asks` row) and the research start together on the same words, linked by
-  `asks.research_id` (migration 16). The same words already researched reuse that research (never a twin). The screen:
-  the answer card, In Your Vault (charts, − / + size), New From the Internet (people not in the vault, first ten, a tap
-  opens the person; Keep Going at the $2 stop; Answer Its Question when the plan asks; See All and Save to Vault opens
-  Who It Found). Past in Both lists them; a Both search is never listed under My Vault's Past Questions.
+Why (owner 2026-12-23, asking for "successful businesses that have a name of twenty five"): "I don't want to get back massive
+long blocks of text"; the pattern cards were "unnecessary, I don't need that information"; SpaceX has to be drawn as SpaceX;
+"it doesn't need to recount everything every time I reopen the screen unless I explicitly tell it to"; "I want to be able to
+look anything up or ask any sort of question ... laid out in a very intuitive way".
+
+- ONE Home tile "Find". Two tabs: Look Up (`#/lookup`, unchanged, always Haiku, no Strength) and Ask (`#/ask`). A tab tap
+  REPLACES the screen (`swap`): Back goes home in one step. `public/find.js`; the server side is `server/questions.js`.
+- Ask: one box; Where to Look = My Vault / Internet / Both (`askPlace`); Strength folded in one row (`askLevel`, one choice for
+  every place); the price or "Asks Before $2" on the button; Past Questions, one list for all three places.
+- Keys: `a<id>` = an `asks` row (vault, or Both when `research_id` is set), `r<id>` = a `research` row. A research inside a Both
+  question is never listed twice; removing the question removes its research.
+- The SAME words in the same place open the saved answer, free. Only Search Again (`fresh`) pays; the old answer stays.
+- Answer (`#/answer?q=KEY`): the question small; ONE big line; at most a few short lines; the charts that fit, each with its
+  name, what fits and the date; then "More, Only If You Want It": What These Charts Share, Find More, Check the Dates, Save to
+  Vault (none ticked), Change Who Is In. A long answer from before is its first sentence, the rest behind Read the Long Answer.
+- NOTHING unasked for: no pattern card, no explanation, no recount and no paid step without its own button.
+- A plain question ("when did Apple go public") is `mode: 'answer'`: one web-searched sentence with its page, no charts.
+
+## A number in the question (`server/rules.js`, `runFit` in server/research.js)
+- The AI NEVER adds up a letter. The plan says which spot and which number (`rules`: a position key, `name.total` or
+  `birth.day/month/year`); the AI then lists well-known names, part by part, and the app adds up every one with its own engine
+  and keeps the true matches. The first build let the AI do the sums: $1.43, a failed round, wrong charts.
+- The chart is drawn from the name that fits (`match_name`): a business by its brand first, then the registered name; a person
+  by the birth name first, then the known name. The registered name stays as a fact on the person's page.
+- Only matches are then looked up for their date, always on Haiku. A page that changes the date or name is tested again; whoever
+  stops fitting is unticked with the reason, never deleted. No page = No Date Found, never a guess.
+- A spot the app cannot place is said on the screen; it never searches without the number.
+- The $2 stop holds for every step (names and dates). A personal category keeps the careful way (a page for everyone).
+
+## Counts
+- What These Charts Share keeps its count (`research.counted`). After an app update the kept count opens at once and
+  `warmCounts` counts it anew in the background, one a minute.

@@ -22,6 +22,7 @@ import { findItem, membersOf, fillFromWikipedia, LINK_KINDS } from './wikidata.j
 import { FIELDS, FLAGS, parseWho, whoSql } from './people.js';
 import { meaningFor } from './meaning.js';
 import { chunksFor, coreText } from './knowledge.js';
+import { RULE_CATALOG, cleanRules, needsDate, needsName, firstFit } from './rules.js';
 
 // The search runs in ROUNDS (owner 2026-11-23: "shoot for as many as we can find ... the more data, the better"):
 // each round asks for up to 30 more, naming everyone already found, until a round brings fewer than DRY new ones.
@@ -39,7 +40,7 @@ export const RESEARCH_LEVELS = { quick: { kind: 'lookup', label: 'Quick' }, deep
 const kindOf = (r) => (RESEARCH_LEVELS[r && r.level] || RESEARCH_LEVELS.quick).kind;
 export const LIMIT_USD = 2; // owner 2026-11-25: up to $2 before it asks (was $1)
 const SUMMARY_GUESS_USD = 0.12;
-const MAX_QUERY = 200;
+const MAX_QUERY = 400;
 const MAX_CALLS = 6; // a pause_turn resume is a call too
 const MAX_CONTEXT = 30_000;
 
@@ -123,7 +124,7 @@ export const researchRunning = () => running;
 
 // What one round costs: the average of the real ones once there are any, a guess before that.
 export function researchCost(db) {
-  const r = db.prepare("SELECT coalesce(sum(usd), 0) usd, coalesce(sum(coalesce(json_extract(result, '$.rounds'), 1)), 0) rounds FROM research WHERE usd > 0").get();
+  const r = db.prepare("SELECT coalesce(sum(usd), 0) usd, coalesce(sum(coalesce(json_extract(result, '$.rounds'), 1)), 0) rounds FROM research WHERE usd > 0 AND json_extract(result, '$.mode') IS NULL AND coalesce(json_extract(result, '$.level'), 'quick') = 'quick'").get(); // plain rounds on Quick: what the price line names
   return { round_usd: round(r.rounds ? r.usd / r.rounds : ROUND_GUESS_USD), measured: r.rounds > 0, rounds: r.rounds, limit_usd: LIMIT_USD };
 }
 
@@ -205,21 +206,33 @@ export function startResearch(db, query, { build = null, log = () => {}, level =
 const PLAN_SYSTEM = `You prepare a research for a numerology app. The owner names a category of people or businesses; the app will collect members with their full birth name and birth date, from the free database Wikidata first, then a web search. Call give_plan exactly once, straight away.
 - category: the category as a short title in Title Case.
 - what_counts: one or two plain sentences that decide who belongs and who does not, as the owner most likely means it ("Mass shooters: a person who opened fire on people in a public place, killing or trying to kill several at once. Not snipers over days, not police ambushes, not attacks with other weapons."). Use the owner's own words when given.
+- kind: "answer" when the owner asks for a fact or an explanation that is not a list of people or businesses ("when did Apple go public", "why did Lehman Brothers fail"); otherwise "list".
+- members: who the list holds: "person", "business" (companies, brands, products, bands, teams, organizations) or "mixed".
+- found_line: for a list, ONE short sentence that answers the owner, with {n} where the count goes ("{n} well-known businesses have a name that adds up to 25/7.", "{n} celebrities were born on the 17th."). Empty for an answer.
+- rules: ONLY when the owner names a number a member's name, birth date or chart must have. One entry per number: key from THE SPOTS below, exactly as listed; number; ds. ds true = the owner names ONE digit and means everything that comes down to it ("a 9 life path", "a 7 name"); false = that exact number ("25", "25/7", "19/1" → 25, 25, 19). "Life path" with no other word = essence.littleLp. A business or person "with a name of 25", "whose name equals 25" = name.total. An example in the question ("for example Palantir") is not a rule. Otherwise an empty list. The app does every sum: never add up a letter yourself.
+- slices: with rules only, eight different parts of the category that together cover it widely, a few words each ("Tech and software companies", "Food and drink brands", "Car makers", "Fashion and luxury", "Banks and insurance", "Asian companies" ...). The app tests hundreds of names from each. Empty without rules.
 - question: ONLY when the words could clearly mean two different groups and the difference would change who is collected, one short question to the owner with the choices ("Do you mean people who stream on YouTube as their main work, or anyone with a YouTube channel?"). Otherwise empty. Never ask when the owner already answered.
 - personal: true for gender identity, sexual orientation, health, disability, religion, immigration status or being a victim.
-- wikidata: up to two ways Wikidata ties people to this category, each { link, words }. link is one of: occupation (their job: "YouTuber", "rapper", "computer programmer"), position (an office held: "President of the United States"), perpetrator (they carried out an event of a type: "mass shooting"), member (member of an organization), award (an award received). words: the plain English name of that occupation, office, event type, organization or award as Wikidata would title it. Empty list when Wikidata has no clean way (personal categories, businesses, loose groups).`;
-const PLAN_TOOL = { name: 'give_plan', description: 'The research plan.', strict: true, input_schema: { type: 'object', additionalProperties: false, required: ['category', 'what_counts', 'question', 'personal', 'wikidata'], properties: {
+- wikidata: up to two ways Wikidata ties people to this category, each { link, words }. link is one of: occupation (their job: "YouTuber", "rapper", "computer programmer"), position (an office held: "President of the United States"), perpetrator (they carried out an event of a type: "mass shooting"), member (member of an organization), award (an award received). words: the plain English name of that occupation, office, event type, organization or award as Wikidata would title it. Empty list when Wikidata has no clean way (personal categories, businesses, loose groups).
+what_counts and category leave the number out when there are rules ("Well-known, successful businesses and brands."); the app tests the number.
+THE SPOTS
+${RULE_CATALOG}`;
+const PLAN_TOOL = { name: 'give_plan', description: 'The research plan.', strict: true, input_schema: { type: 'object', additionalProperties: false, required: ['kind', 'members', 'category', 'what_counts', 'found_line', 'rules', 'slices', 'question', 'personal', 'wikidata'], properties: {
+  kind: { type: 'string', enum: ['list', 'answer'] }, members: { type: 'string', enum: ['person', 'business', 'mixed'] }, found_line: { type: 'string' }, slices: { type: 'array', items: { type: 'string' } },
+  rules: { type: 'array', items: { type: 'object', additionalProperties: false, required: ['key', 'number', 'ds'], properties: { key: { type: 'string' }, number: { type: 'integer' }, ds: { type: 'boolean' } } } },
   category: { type: 'string' }, what_counts: { type: 'string' }, question: { type: 'string' }, personal: { type: 'boolean' },
   wikidata: { type: 'array', items: { type: 'object', additionalProperties: false, required: ['link', 'words'], properties: { link: { type: 'string', enum: LINK_KINDS }, words: { type: 'string' } } } },
 } } };
 
+const rulesOf = (list, usd) => { try { return cleanRules(list); } catch (err) { err.usd = usd; err.unclear = true; throw err; } };
 async function makePlan(r) {
   const said = [`The category: ${r.query}`, r.answer ? `The owner's answer to your question "${r.asked || ''}": ${r.answer}` : '', r.what_counts_owner ? `The owner's own definition: ${r.what_counts_owner}` : ''].filter(Boolean).join('\n');
-  const res = await callModel(kindOf(r), { max_tokens: 1500, system: PLAN_SYSTEM, tools: [PLAN_TOOL], messages: [{ role: 'user', content: said }] }, { estimateUsd: 0.01, what: `research plan "${r.query.slice(0, 40)}"` });
+  const res = await callModel(kindOf(r), { max_tokens: 3000, system: PLAN_SYSTEM, tools: [PLAN_TOOL], messages: [{ role: 'user', content: said }] }, { estimateUsd: 0.01, what: `research plan "${r.query.slice(0, 40)}"` });
   const use = (res.message.content || []).find((b) => b.type === 'tool_use' && b.name === 'give_plan');
   if (!use) throw Object.assign(new AiError('The plan came back empty. Try again.'), { usd: res.usd });
   const p = use.input || {};
   return { usd: res.usd, category: clean(p.category, 60) || r.query, what_counts: clean(p.what_counts, 500), question: r.answer || r.what_counts_owner ? '' : clean(p.question, 300), personal: !!p.personal || PERSONAL.test(r.query),
+    kind: p.kind === 'answer' ? 'answer' : 'list', business: p.members === 'business', found_line: /\{n\}/.test(p.found_line || '') ? clean(p.found_line, 200) : '', rules: rulesOf(p.rules, res.usd), slices: (Array.isArray(p.slices) ? p.slices : []).map((x) => clean(x, 60)).filter(Boolean).slice(0, 8),
     wikidata: (Array.isArray(p.wikidata) ? p.wikidata : []).filter((w) => w && LINK_KINDS.includes(w.link) && clean(w.words, 80)).slice(0, 2).map((w) => ({ link: w.link, words: clean(w.words, 80) })) };
 }
 
@@ -235,6 +248,12 @@ async function fromWikidata(db, id, log) {
     try { item = await findItem(w.words); if (item) got = await membersOf(w.link, item); }
     catch (err) { log(`research #${id} free database FAILED: ${err.message}`); used.push({ ...w, error: err.message }); continue; }
     if (!item || !got) { used.push({ ...w, error: 'not found in the free database' }); continue; }
+    // A number rule on the birth date alone is tested on everyone here, free, before anything else is read.
+    if ((r.rules || []).length && !needsName(r.rules)) {
+      const all = got.people.filter((m) => m.birth_date);
+      got.people = all.filter((m) => firstFit(r.rules, [m.birth_name || m.known_as], m.birth_date));
+      const t = loadResult(db, id); if (t && t.fit) { t.fit.tested += all.length; saveResult(db, id, t); }
+    }
     // The full legal birth name (owner 2026-11-24: "we absolutely need the middle name"): every member's Wikipedia
     // article's first line, free; a missing birth date comes from there too.
     // Only as many as can join (a big group reads 20 articles a second or two): people already found first, then dated.
@@ -257,6 +276,7 @@ async function fromWikidata(db, id, log) {
         date_source: m.date_from && wiki ? { url: wiki, site: 'en.wikipedia.org', title: 'Wikipedia' } : { url: `https://www.wikidata.org/wiki/${m.qid}`, site: 'wikidata.org', title: 'Wikidata' },
         checked: true, sure: fullName(m.name_from), name_from: m.name_from, from_db: true, ...(m.other_dates && m.other_dates.length ? { other_dates: m.other_dates } : {}) };
       const same = now.people.find((x) => isSame(x, p) || (x.birth_date === p.birth_date && sameName(String(x.known_as).split(' ').pop(), String(p.known_as).split(' ').pop())));
+      if ((now.rules || []).length) { if (needsName(now.rules) && now.fit) now.fit.tested++; if (!applyRules(p, now.rules)) continue; }
       if (same) {
         // Kept as found; a fuller name from the article replaces a shorter one (never a name the owner fixed).
         if (!same.fixed && fullName(p.name_from) && !fullName(same.name_from) && p.birth_name.split(' ').length >= String(same.birth_name || '').split(' ').length) {
@@ -301,20 +321,28 @@ async function runPlan(db, id, log) {
     const r = loadResult(db, id); if (!r) return;
     let plan;
     try { plan = await makePlan(r); }
-    catch (err) { const now = loadResult(db, id); if (now) { now.usd = round(now.usd + (err.usd || 0)); now.wikidata = []; now.planned = true; saveResult(db, id, now); } log(`research #${id} plan FAILED: ${err.message}`); next = 'rounds'; return; }
+    catch (err) {
+      // A number the app could not place is said on the screen: searching without it would show charts that do not fit.
+      if (err.unclear) { const u = loadResult(db, id); if (u) { u.usd = round(u.usd + (err.usd || 0)); u.status = 'failed'; u.stop = err.message; saveResult(db, id, u); } log(`research #${id} plan: ${err.message}`); return; }
+      const now = loadResult(db, id); if (now) { now.usd = round(now.usd + (err.usd || 0)); now.wikidata = []; now.planned = true; saveResult(db, id, now); } log(`research #${id} plan FAILED: ${err.message}`); next = 'rounds'; return; }
     const now = loadResult(db, id); if (!now) return;
     now.usd = round(now.usd + plan.usd); now.category = plan.category; now.what_counts = now.what_counts_owner || plan.what_counts; now.personal = now.personal || plan.personal;
-    now.wikidata = plan.personal ? [] : plan.wikidata; now.planned = true;
+    now.wikidata = now.personal ? [] : plan.wikidata; now.planned = true;
+    now.found_line = plan.found_line; now.rules = plan.rules; now.mode = plan.kind === 'answer' ? 'answer' : plan.rules.length && !now.personal ? 'fit' : undefined;
+    if (now.mode === 'fit') now.fit = { slices: plan.slices.length ? plan.slices : [now.category], next: 0, tested: 0, seen: [], dry: 0, business: plan.business };
     if (plan.question) { now.status = 'asking'; now.question = plan.question; saveResult(db, id, now); log(`research #${id} asks: ${plan.question}`); return; }
     saveResult(db, id, now);
+    if (now.mode === 'answer') { next = 'answer'; return; }
     const added = await fromWikidata(db, id, log);
+    if (now.mode === 'fit') { next = 'fit'; return; }
     const after = loadResult(db, id); if (!after) return;
-    if (after.people.length >= 40) { after.status = 'done'; after.stop = `Found ${fmtCount(added)} in the free database (Wikidata).`; saveResult(db, id, after); next = 'summary'; }
+    if (after.people.length >= 40) { after.status = 'done'; after.stop = `Found ${fmtCount(added)} in the free database (Wikidata).`; saveResult(db, id, after); }
     else next = 'rounds';
   } finally {
     running--;
     if (next === 'rounds') runRounds(db, id, log);
-    else if (next === 'summary') { const end = loadResult(db, id); if (end && end.people.length >= 3) writeSummary(db, id).catch((err) => log(`research #${id} summary FAILED: ${err.message}`)); }
+    else if (next === 'fit') runFit(db, id, log);
+    else if (next === 'answer') runAnswer(db, id, log);
   }
 }
 const fmtCount = (n) => n.toLocaleString('en-US');
@@ -405,6 +433,13 @@ export function moreResearch(db, id, { log = () => {}, angle = '', auto = false,
   r.closed = false;
   r.limit = round(Math.max(r.limit || LIMIT_USD, r.usd) + LIMIT_USD);
   r.status = 'running'; r.stop = '';
+  if (r.mode === 'answer') { saveResult(db, id, r); runAnswer(db, id, log); return; }
+  if (r.mode === 'fit') {
+    // More names: the parts the last search suggested (or the owner's own words); `keep` just carries on where it stopped.
+    if (!keep) { r.fit.slices.push(...(a ? [a] : (r.angles || []).length ? r.angles.splice(0) : ['Lesser known ones not on the list yet'])); r.fit.dry = 0; }
+    r.angle = ''; r.auto = false;
+    saveResult(db, id, r); runFit(db, id, log); return;
+  }
   saveResult(db, id, r);
   runRounds(db, id, log);
 }
@@ -419,6 +454,146 @@ export function findResearch(db, query) {
   }
   return null;
 }
+// ---------- a number in the question (owner 2026-12-23, server/rules.js) ----------
+// The AI lists names, hundreds at a time and cheaply (no web, no sums); the app adds up every one and keeps the ones that
+// make the number; only those are then looked up on the web for their date. Each chart is drawn from the name that fits.
+const NAMES_AT_ONCE = 200, PEOPLE_AT_ONCE = 80, FIT_AT_ONCE = 3, FIT_DRY = 4;
+const NAMES_SYSTEM = `You list well-known names for an app that tests each one itself. You get a category, WHAT COUNTS, and one PART of the category. List the members of that part that the public knows best, the best known first, then on to lesser known but still clearly public ones, as many as asked. Then call the tool once, straight away, with no text before it.
+- Never judge whether a name fits a number and never add up letters: the app does that. Leave nobody out because of a number.
+- Each name exactly as the public writes it: a brand as on its logo or in the news ("SpaceX", "Red Bull", "Nestlé"), without a legal ending; a person by the name they are known by.
+- Real ones only, each once. None from ALREADY LISTED. Only public figures and publicly known businesses, never a private person.
+- more: three other parts of the category that are not covered yet, a few words each.`;
+const NAMES_TOOL = { name: 'give_names', description: 'The names of this part of the category.', strict: true, input_schema: { type: 'object', additionalProperties: false, required: ['names', 'more'], properties: { names: { type: 'array', items: { type: 'string' } }, more: { type: 'array', items: { type: 'string' } } } } };
+const PEOPLE_TOOL = { name: 'give_names', description: 'The members of this part of the category, with what is needed to test them.', strict: true, input_schema: { type: 'object', additionalProperties: false, required: ['people', 'more'], properties: {
+  people: { type: 'array', items: { type: 'object', additionalProperties: false, required: ['kind', 'name', 'birth_name', 'birth_date'], properties: {
+    kind: { type: 'string', enum: ['person', 'business'] }, name: { type: 'string' },
+    birth_name: { type: 'string', description: 'A person: the full birth name, middle names too. A business: its registered name. Empty if you do not know it.' },
+    birth_date: { type: 'string', description: 'YYYY-MM-DD: the birth date, or the date a business was incorporated. Empty unless you know the whole date. Never guess.' } } } },
+  more: { type: 'array', items: { type: 'string' } } } } };
+
+// Puts the name that fits on a person (or business) and says whether one does. A business is tried by its brand first, a
+// person by the birth name first (the chart that counts), then the known name.
+function applyRules(p, rules) {
+  const names = p.kind === 'business' ? [p.known_as, p.chart_name] : [p.chart_name, p.known_as];
+  const f = firstFit(rules, p.fixed ? [p.chart_name] : names, p.birth_date);
+  if (!f) { delete p.fit; return false; }
+  p.chart_name = f.name; p.match_name = f.name; p.fit = f.label;
+  return true;
+}
+
+async function listNames(r, slice, biz) {
+  const n = biz ? NAMES_AT_ONCE : PEOPLE_AT_ONCE;
+  const res = await callModel(kindOf(r), { max_tokens: biz ? 6000 : 12000, output_config: { effort: 'low' }, system: NAMES_SYSTEM, tools: [biz ? NAMES_TOOL : PEOPLE_TOOL],
+    messages: [{ role: 'user', content: `The category: ${r.category}\nWHAT COUNTS: ${r.what_counts || r.query}\nTHE PART: ${slice}\nHow many: ${n}${r.fit.seen.length ? `\nALREADY LISTED: ${r.fit.seen.slice(-1500).join('; ')}` : ''}` }] },
+  { estimateUsd: estimate(kindOf(r), { inputChars: 3000 + r.fit.seen.length * 14, outputTokens: biz ? 1500 : 4000 }), what: `research "${r.query.slice(0, 40)}" names [${slice.slice(0, 30)}]` });
+  const use = (res.message.content || []).find((b) => b.type === 'tool_use' && b.name === 'give_names');
+  if (!use) { const err = new AiError('No names came back.'); err.usd = res.usd; throw err; } // a cut-off or a text answer: paid, and said
+  const input = use.input || {};
+  const people = biz ? (Array.isArray(input.names) ? input.names : []).map((name) => ({ kind: 'business', name })) : Array.isArray(input.people) ? input.people : [];
+  return { usd: res.usd, seconds: res.seconds || 0, people, more: (Array.isArray(input.more) ? input.more : []).map((x) => clean(x, 60)).filter(Boolean) };
+}
+
+async function runFit(db, id, log) {
+  running++;
+  try {
+    // 1. Names, part by part, a few parts at once.
+    for (;;) {
+      const r = loadResult(db, id);
+      if (!r || r.status !== 'running') return;
+      const parts = r.fit.slices.slice(r.fit.next, r.fit.next + FIT_AT_ONCE);
+      if (!parts.length || r.fit.dry >= FIT_DRY || r.people.length >= MAX_PEOPLE) break;
+      const each = estimate(kindOf(r), { inputChars: 3000 + r.fit.seen.length * 14, outputTokens: 4000 });
+      if (r.usd + each * parts.length > r.limit) { r.status = 'paused'; r.stop = `Testing more names would pass $${r.limit.toFixed(2)}.`; saveResult(db, id, r); return; }
+      // Names alone are enough for businesses tested on the name; anything else needs the birth name or the date too.
+      const biz = r.fit.business && !needsDate(r.rules);
+      const got = await Promise.allSettled(parts.map((s) => listNames(r, s, biz)));
+      const now = loadResult(db, id); if (!now) return;
+      const seen = new Set(now.fit.seen.map((x) => x.toLowerCase()));
+      for (const [i, g] of got.entries()) {
+        if (g.status === 'rejected') { now.usd = round(now.usd + ((g.reason && g.reason.usd) || 0)); log(`research #${id} names [${parts[i]}] FAILED: ${g.reason && g.reason.message}`); continue; }
+        now.usd = round(now.usd + g.value.usd); now.seconds = round(now.seconds + g.value.seconds); now.calls++;
+        let fresh = 0;
+        for (const x of g.value.people) {
+          const kind = x.kind === 'person' ? 'person' : 'business', known = clean(x.name, 120);
+          if (!known || seen.has(known.toLowerCase())) continue;
+          seen.add(known.toLowerCase()); now.fit.seen.push(known); fresh++;
+          const birth = clean(x.birth_name, 160), date = validDate(x.birth_date);
+          if (needsDate(now.rules) && !date) continue; // cannot be tested without the date
+          now.fit.tested++;
+          const p = { kind, known_as: known, birth_name: birth, chart_name: chartName(birth || known, kind), birth_date: date, name_now: '', who: '', why: '', member_source: null, name_source: null, date_source: null, checked: false, sure: false };
+          if (applyRules(p, now.rules) && !now.people.some((y) => isSame(y, p))) now.people.push(p);
+        }
+        now.fit.dry = fresh < 10 ? now.fit.dry + 1 : 0;
+        for (const m of g.value.more) if (![...now.fit.slices, ...(now.angles || [])].some((t) => sameName(t, m))) now.angles = [...(now.angles || []), m].slice(-8);
+      }
+      // Every part failed (the monthly cap, the AI down): stop there and say why; Find More starts again at these parts.
+      const down = got.every((g) => g.status === 'rejected') ? got[0].reason : null;
+      if (!down) now.fit.next += parts.length;
+      now.fit.error = down ? (down instanceof AiError ? down.message : 'The AI did not answer.') : '';
+      // Every part failed: say why, instead of "nobody fits".
+      if (down && !now.fit.tested) {
+        now.status = 'failed'; now.stop = now.fit.error;
+        saveResult(db, id, now); rememberResearch({ id, query: now.query, error: now.stop }); return;
+      }
+      saveResult(db, id, now);
+      if (down) break;
+      log(`research #${id} "${now.category}" names: ${now.fit.tested} tested, ${now.people.length} fit, $${now.usd}`);
+    }
+    // 2. The date of each one that fits, on a web page.
+    const r = loadResult(db, id); if (!r) return;
+    const list = toCheck(r);
+    if (list.length) {
+      r.status = 'checking'; r.checking = { total: list.length, done: 0, changed: 0, confirmed: 0, usd: 0, auto: true };
+      saveResult(db, id, r);
+      await runChecks(db, id, log);
+    } else { r.status = 'done'; r.stop = r.people.length ? '' : `None of the ${fmtCount(r.fit.tested)} names tested fits.`; saveResult(db, id, r); }
+    const end = loadResult(db, id);
+    if (end) rememberResearch({ id, query: end.query, round: 'names', category: end.category, fresh: end.people.length, found: end.people.length, unchecked: end.people.filter((p) => !p.checked).length, searches: end.searches, usd: end.usd, note: `${end.fit.tested} names tested by the app` });
+  } catch (err) {
+    log(`research #${id} FAILED: ${err && err.message}`);
+    const now = loadResult(db, id); if (now && now.status === 'running') { now.status = now.people.length ? 'done' : 'failed'; now.stop = err instanceof AiError ? err.message : 'Something went wrong in the search.'; saveResult(db, id, now); }
+  } finally { running--; }
+}
+
+// ---------- a plain question to the internet ----------
+const ANSWER_SYSTEM = `You answer one question for the owner of a numerology app, from the web. Search, then call give_answer exactly once.
+- answer: ONE sentence, at most 30 words, that answers the question directly.
+- more: at most four facts worth knowing, each under 15 words. Empty when the sentence says it all. Never a paragraph, never how you searched.
+- sources: the URLs (from the search results) the answer rests on, the best first, at most three.
+Only what a page says. When the pages do not settle it, say that in the one sentence. Plain American English. Never a numerology meaning: the app has its own course for that.`;
+const ANSWER_WEB_TOOL = { name: 'give_answer', description: 'The answer.', strict: true, input_schema: { type: 'object', additionalProperties: false, required: ['answer', 'more', 'sources'], properties: { answer: { type: 'string' }, more: { type: 'array', items: { type: 'string' } }, sources: { type: 'array', items: { type: 'string' } } } } };
+async function runAnswer(db, id, log) {
+  running++;
+  let usd = 0, seconds = 0, searches = 0;
+  try {
+    const r = loadResult(db, id); if (!r) return;
+    const found = new Map(), messages = [{ role: 'user', content: `${r.query}${r.answer ? `\n(${r.asked}: ${r.answer})` : ''}` }];
+    let out = null;
+    for (let calls = 1; calls <= 4 && !out; calls++) {
+      const res = await callModel(kindOf(r), { max_tokens: 5000, output_config: { effort: 'low' }, system: ANSWER_SYSTEM, tools: [{ type: 'web_search_20250305', name: 'web_search', max_uses: 6 }, ANSWER_WEB_TOOL], messages },
+        { estimateUsd: calls === 1 ? estimate(kindOf(r), { inputChars: 100000, outputTokens: 800 }) + 6 * WEB_SEARCH_USD : 0, what: `research "${r.query.slice(0, 40)}" answer call ${calls}` });
+      usd += res.usd; seconds += res.seconds || 0;
+      searches += (res.message.usage && res.message.usage.server_tool_use && res.message.usage.server_tool_use.web_search_requests) || 0;
+      searchResults(res.message.content, found);
+      if (res.message.stop_reason === 'refusal') throw new AiError('The AI declined to answer this question.');
+      const use = (res.message.content || []).find((b) => b.type === 'tool_use' && b.name === 'give_answer');
+      if (use) { out = use.input || {}; break; }
+      messages.push({ role: 'assistant', content: res.message.content });
+      if (res.message.stop_reason !== 'pause_turn') messages.push({ role: 'user', content: 'Now call give_answer.' });
+    }
+    if (!out || !clean(out.answer)) throw new AiError('No answer came back. Try asking another way.');
+    const now = loadResult(db, id); if (!now) return;
+    now.says = { line: clean(out.answer, 400), more: (Array.isArray(out.more) ? out.more : []).map((x) => clean(x, 200)).filter(Boolean).slice(0, 4), sources: [...new Set(Array.isArray(out.sources) ? out.sources : [])].filter((u) => found.has(u)).slice(0, 3).map((u) => ({ url: u, site: hostOf(u), title: found.get(u) })) };
+    now.status = 'done'; now.stop = ''; now.usd = round(now.usd + usd); now.seconds = round(now.seconds + seconds); now.searches += searches;
+    saveResult(db, id, now);
+    log(`research #${id} answered: ${searches} searches, $${now.usd}`);
+  } catch (err) {
+    const now = loadResult(db, id);
+    if (now) { now.usd = round(now.usd + usd); now.status = 'failed'; now.stop = err instanceof AiError ? err.message : 'Something went wrong in the search.'; saveResult(db, id, now); rememberResearch({ id, query: now.query, error: now.stop }); }
+    log(`research #${id} answer FAILED: ${err && err.message}`);
+  } finally { running--; }
+}
+
 async function runRounds(db, id, log) {
   running++;
   try {
@@ -431,7 +606,7 @@ async function runRounds(db, id, log) {
       const each = r.rounds ? r.usd / r.rounds : ROUND_GUESS_USD;
       if (r.rounds && r.usd + each > r.limit) { stopWith('paused', `Another round would pass $${r.limit.toFixed(2)}.`); break; }
       let got;
-      try { got = await findRound(r.query, { known: r.people.slice(-600).map((p) => p.known_as), personal: r.personal, roundNo: r.rounds + 1, angle: r.angle || '', tried: r.tried || [], counts: r.what_counts || '', kind: kindOf(r) }); }
+      try { got = await findRound(r.query, { known: [...r.people.map((p) => p.known_as), ...(r.passed || [])].slice(-600), personal: r.personal, roundNo: r.rounds + 1, angle: r.angle || '', tried: r.tried || [], counts: r.what_counts || '', kind: kindOf(r) }); }
       catch (err) {
         const now = loadResult(db, id); if (!now) return;
         now.usd = round(now.usd + (err.usd || 0));
@@ -445,8 +620,11 @@ async function runRounds(db, id, log) {
       const now = loadResult(db, id); if (!now) return; // removed while the round ran
       const fresh = got.people.filter((p) => !now.people.some((x) => isSame(x, p)) );
       const unique = []; for (const p of fresh) if (!unique.some((x) => isSame(x, p))) unique.push(p);
-      now.people.push(...unique.slice(0, MAX_PEOPLE - now.people.length));
-      if (!now.rounds) { now.category = got.category; now.vault_kinds = got.vault_kinds; now.note = got.note; }
+      // A personal category with a number rule is searched the careful way (a page for everyone), then tested by the app.
+      const keep = (now.rules || []).length ? unique.filter((p) => applyRules(p, now.rules)) : unique;
+      if ((now.rules || []).length) now.passed = [...(now.passed || []), ...unique.filter((p) => !keep.includes(p)).map((p) => p.known_as)];
+      now.people.push(...keep.slice(0, MAX_PEOPLE - now.people.length));
+      if (!now.rounds) { if (!(now.rules || []).length) now.category = got.category; now.vault_kinds = got.vault_kinds; now.note = got.note; }
       now.personal = now.personal || got.personal;
       if (now.personal) now.vault_kinds = [];
       for (const p of unique) if (now.angle) p.angle = now.angle;
@@ -468,9 +646,8 @@ async function runRounds(db, id, log) {
       rememberResearch({ id, query: now.query, round: now.rounds, category: now.category, personal: now.personal, fresh: unique.length, found: now.people.length, dropped: now.dropped, unchecked: now.people.filter((p) => !p.checked).length, kinds: now.vault_kinds.join(', '), searches: got.searches, usd: got.usd, note: got.note });
       if (dry && !moved) break;
     }
-    // The summary is written on the server straight away, so a phone that was away still finds it ready.
-    const end = loadResult(db, id);
-    if (end && end.people.length >= 3) await writeSummary(db, id).then((sm) => { if (sm.usd) log(`research #${id} summary: $${sm.usd}`); }).catch((err) => log(`research #${id} summary FAILED: ${err.message}`));
+    // The patterns are NOT explained by themselves any more (owner 2026-12-23: "That was unnecessary. I already asked the
+    // specific question I wanted"): that paid reading waits for its own button on What These Charts Share.
   } catch (err) { log(`research #${id} FAILED: ${err && err.message}`); }
   finally { running--; }
 }
@@ -478,13 +655,14 @@ async function runRounds(db, id, log) {
 // A person whose date came with no web page from the search ("Not Confirmed") is looked up again, in batches:
 // the AI must find a page for the name and the date. A date that disagrees is changed and the old one kept
 // (`was`); a person with no page found stays Not Confirmed. Through the one paid door, like every search.
-const CHECK_BATCH = 10;
+const CHECK_BATCH = 10, CHECK_AT_ONCE = 3;
 export const CHECK_USD_EACH = 0.012;
 const CHECK_SYSTEM = `You confirm birth names and birth dates for a numerology app. For EACH person listed, search the web for a reliable page (an encyclopedia, an official biography, major news; a business: its official register) that gives their full birth name and exact birth date (a business: registered name and date of incorporation). Then call give_checks once with one entry per person, in the same order.
 - date: YYYY-MM-DD as the page gives it; empty if no page gives the full date. date_source: the URL of that page, from the search results.
 - birth_name: the full birth name as the page gives it; empty if not given. name_source: its URL.
+- who: a few words on what they are known for ("Danish brewery").
 - Never fill a date or a name from memory: only from a page the search returned. A page about someone else with the same name does not count.`;
-const CHECK_TOOL = { name: 'give_checks', description: 'What the pages say, one entry per person, in order.', strict: true, input_schema: { type: 'object', additionalProperties: false, required: ['people'], properties: { people: { type: 'array', items: { type: 'object', additionalProperties: false, required: ['ref', 'date', 'date_source', 'birth_name', 'name_source'], properties: { ref: { type: 'integer' }, date: { type: 'string' }, date_source: { type: 'string' }, birth_name: { type: 'string' }, name_source: { type: 'string' } } } } } } };
+const CHECK_TOOL = { name: 'give_checks', description: 'What the pages say, one entry per person, in order.', strict: true, input_schema: { type: 'object', additionalProperties: false, required: ['people'], properties: { people: { type: 'array', items: { type: 'object', additionalProperties: false, required: ['ref', 'who', 'date', 'date_source', 'birth_name', 'name_source'], properties: { ref: { type: 'integer' }, who: { type: 'string' }, date: { type: 'string' }, date_source: { type: 'string' }, birth_name: { type: 'string' }, name_source: { type: 'string' } } } } } } };
 const toCheck = (r) => r.people.map((p, ref) => ({ p, ref })).filter(({ p }) => !p.checked && !p.fixed && !p.check_failed);
 
 export function checkDates(db, id, { log = () => {} } = {}) {
@@ -497,58 +675,81 @@ export function checkDates(db, id, { log = () => {} } = {}) {
   saveResult(db, id, r);
   runChecks(db, id, log);
 }
+// One batch looked up on the web: what the pages say, and what it cost even when it failed.
+async function checkBatch(id, r, batch) {
+  const found = new Map();
+  let answer = null, usd = 0, searches = 0;
+  const messages = [{ role: 'user', content: batch.map(({ p, ref }) => `ref ${ref}: ${p.known_as}${p.birth_name && p.birth_name !== p.known_as ? ` (birth name given as ${p.birth_name})` : ''}${p.birth_date ? `, date given as ${p.birth_date}` : ''}${p.who ? `, ${p.who}` : ''}${p.kind === 'business' ? ' [a business]' : ''}`).join('\n') }];
+  try {
+    for (let calls = 1; calls <= 4 && !answer; calls++) {
+      // A date looked up is a look-up: always Haiku for a question with a number (owner: "we'll always want to use Haiku for that").
+      const res = await callModel(r.mode === 'fit' ? 'lookup' : kindOf(r), { max_tokens: 5000, output_config: { effort: 'low' }, system: CHECK_SYSTEM, tools: [{ type: 'web_search_20250305', name: 'web_search', max_uses: batch.length + 4 }, CHECK_TOOL], messages },
+        { estimateUsd: calls === 1 ? batch.length * CHECK_USD_EACH : 0, what: `research #${id} check ${batch.length} dates call ${calls}` });
+      usd += res.usd;
+      searches += (res.message.usage && res.message.usage.server_tool_use && res.message.usage.server_tool_use.web_search_requests) || 0;
+      searchResults(res.message.content, found);
+      const use = (res.message.content || []).find((b) => b.type === 'tool_use' && b.name === 'give_checks');
+      if (use) { answer = use.input || {}; break; }
+      messages.push({ role: 'assistant', content: res.message.content });
+      if (res.message.stop_reason !== 'pause_turn') messages.push({ role: 'user', content: 'Now call give_checks.' });
+    }
+    return { batch, found, answer, usd, searches, err: answer ? null : new AiError('no answer came back') };
+  } catch (err) { return { batch, found, answer: null, usd: usd + ((err && err.usd) || 0), searches, err }; }
+}
 async function runChecks(db, id, log) {
   running++;
   try {
     for (;;) {
       const r = loadResult(db, id);
       if (!r || r.status !== 'checking') return;
-      const batch = toCheck(r).slice(0, CHECK_BATCH);
-      if (!batch.length) break;
-      const found = new Map();
-      let answer = null, usd = 0, err = null;
-      const messages = [{ role: 'user', content: batch.map(({ p, ref }) => `ref ${ref}: ${p.known_as}${p.birth_name && p.birth_name !== p.known_as ? ` (birth name given as ${p.birth_name})` : ''}${p.birth_date ? `, date given as ${p.birth_date}` : ''}${p.who ? `, ${p.who}` : ''}${p.kind === 'business' ? ' [a business]' : ''}`).join('\n') }];
-      try {
-        for (let calls = 1; calls <= 4 && !answer; calls++) {
-          const res = await callModel(kindOf(r), { max_tokens: 4000, output_config: { effort: 'low' }, system: CHECK_SYSTEM, tools: [{ type: 'web_search_20250305', name: 'web_search', max_uses: batch.length + 4 }, CHECK_TOOL], messages },
-            { estimateUsd: calls === 1 ? batch.length * CHECK_USD_EACH : 0, what: `research #${id} check ${batch.length} dates call ${calls}` });
-          usd += res.usd;
-          searchResults(res.message.content, found);
-          const use = (res.message.content || []).find((b) => b.type === 'tool_use' && b.name === 'give_checks');
-          if (use) { answer = use.input || {}; break; }
-          messages.push({ role: 'assistant', content: res.message.content });
-          if (res.message.stop_reason !== 'pause_turn') messages.push({ role: 'user', content: 'Now call give_checks.' });
-        }
-      } catch (e) { err = e; }
+      const next = toCheck(r).slice(0, CHECK_BATCH * (r.mode === 'fit' ? CHECK_AT_ONCE : 1));
+      if (!next.length) break;
+      // Dates looked up by the search itself stop at the money limit like every step of it (a tap on Check the Dates does not).
+      if (r.checking && r.checking.auto && r.usd + next.length * CHECK_USD_EACH > r.limit) { r.status = 'paused'; r.stop = `Looking up the other ${toCheck(r).length} dates would pass $${r.limit.toFixed(2)}.`; saveResult(db, id, r); return; }
+      const batches = []; for (let i = 0; i < next.length; i += CHECK_BATCH) batches.push(next.slice(i, i + CHECK_BATCH));
+      const done = await Promise.all(batches.map((b) => checkBatch(id, r, b)));
       const now = loadResult(db, id); if (!now) return;
-      const c = now.checking || { total: batch.length, done: 0, changed: 0, confirmed: 0, usd: 0 };
-      c.usd = round(c.usd + usd + ((err && err.usd) || 0)); now.usd = round(now.usd + usd);
-      if (err || !answer) {
-        now.status = 'done'; now.stop = `Checking the dates stopped: ${err instanceof AiError ? err.message : 'no answer came back'}. Tap Check the Dates to try the rest.`;
-        now.checking = c; saveResult(db, id, now);
-        log(`research #${id} date check FAILED: ${err ? err.message : 'no answer'}`);
-        if (err && !(err instanceof AiError)) throw err;
+      const c = now.checking || { total: next.length, done: 0, changed: 0, confirmed: 0, usd: 0 };
+      for (const { batch, found, answer, usd, searches } of done) {
+        c.usd = round(c.usd + usd); now.usd = round(now.usd + usd); if (now.mode === 'fit') now.searches += searches;
+        if (!answer) continue;
+        const src = (u) => (u && found.has(u) ? { url: u, site: hostOf(u), title: found.get(u) } : null);
+        const byRef = new Map((Array.isArray(answer.people) ? answer.people : []).map((x) => [Number(x.ref), x]));
+        for (const { ref } of batch) {
+          const p = now.people[ref]; const a = byRef.get(ref);
+          const date = a ? validDate(a.date) : '', ds = a && src(a.date_source), name = a ? clean(a.birth_name, 160) : '', ns = a && src(a.name_source);
+          c.done++;
+          if (a && !p.who && a.who) p.who = clean(a.who, 160);
+          if (!date || !ds) { p.check_failed = true; continue; } // no page for it: stays Not Confirmed, never asked twice
+          if (date !== p.birth_date) { if (p.birth_date) { p.was = { birth_date: p.birth_date }; c.changed++; } p.birth_date = date; }
+          if (name && ns && !sameName(name, p.birth_name)) { if (p.birth_name) p.was = { ...(p.was || {}), birth_name: p.birth_name }; p.birth_name = name; p.chart_name = chartName(name, p.kind); }
+          p.date_source = ds; if (ns) p.name_source = ns;
+          p.checked = true; p.confirmed_later = true; c.confirmed++;
+          // The page may change what is tested: the chart stays drawn from the name that fits; nobody left that does not.
+          if ((now.rules || []).length && !applyRules(p, now.rules)) p.unfit = 'The number no longer fits with the name and date the page gives';
+        }
+      }
+      const bad = done.find((d) => !d.answer);
+      if (bad) {
+        now.status = 'done'; now.stop = `Checking the dates stopped: ${bad.err instanceof AiError ? bad.err.message : 'something went wrong'}. Tap Check the Dates to try the rest.`;
+        now.checking = c; saveResult(db, id, now); untickUnfit(db, id);
+        log(`research #${id} date check FAILED: ${bad.err && bad.err.message}`);
         return;
       }
-      const src = (u) => (u && found.has(u) ? { url: u, site: hostOf(u), title: found.get(u) } : null);
-      const byRef = new Map((Array.isArray(answer.people) ? answer.people : []).map((x) => [Number(x.ref), x]));
-      for (const { ref } of batch) {
-        const p = now.people[ref]; const a = byRef.get(ref);
-        const date = a ? validDate(a.date) : '', ds = a && src(a.date_source), name = a ? clean(a.birth_name, 160) : '', ns = a && src(a.name_source);
-        c.done++;
-        if (!date || !ds) { p.check_failed = true; continue; } // no page for it: stays Not Confirmed, never asked twice
-        if (date !== p.birth_date) { p.was = { birth_date: p.birth_date }; p.birth_date = date; c.changed++; }
-        if (name && ns && !sameName(name, p.birth_name)) { p.was = { ...(p.was || {}), birth_name: p.birth_name }; p.birth_name = name; p.chart_name = chartName(name, p.kind); }
-        p.date_source = ds; if (ns) p.name_source = ns;
-        p.checked = true; p.confirmed_later = true; c.confirmed++;
-      }
-      now.checking = c; saveResult(db, id, now);
+      now.checking = c; saveResult(db, id, now); untickUnfit(db, id);
       log(`research #${id} checked ${c.done} of ${c.total} dates: ${c.confirmed} confirmed, ${c.changed} changed, $${c.usd}`);
     }
     const end = loadResult(db, id);
     if (end && end.status === 'checking') { const c = end.checking; end.status = 'done'; end.stop = `Checked ${c.total} dates: ${c.confirmed} confirmed on a web page${c.changed ? `, ${c.changed} of them corrected` : ''}${c.total - c.confirmed ? `, ${c.total - c.confirmed} with no page found` : ''}.`; saveResult(db, id, end); }
   } catch (e) { log(`research #${id} date check FAILED: ${e && e.message}`); }
   finally { running--; }
+}
+// Whoever stopped fitting is unticked, never deleted.
+function untickUnfit(db, id) {
+  const r = loadResult(db, id), row = db.prepare('SELECT off FROM research WHERE id = ?').get(id);
+  if (!r || !row || !(r.rules || []).length) return;
+  const off = parse(row.off, {}), p = new Set(off.p || []); r.people.forEach((x, i) => { if (x.unfit) p.add(i); });
+  db.prepare('UPDATE research SET off = ? WHERE id = ?').run(JSON.stringify({ p: [...p], v: off.v || [] }), id);
 }
 // "Done": the What Next? card folds away until the next search or check.
 export function closeResearch(db, id) {
@@ -624,7 +825,7 @@ export function getResearch(db, id) {
   const vault = vaultMembers(db, r.vault_kinds || []).filter((v) => !taken.has(v.id)).map((v) => ({ ...v, on: !offV.has(v.id) }));
   const stored = parse(row.summary, null);
   const summary = stored && stored.v === READING_V ? stored : null; // an older kind of summary is not shown: the reading is written anew
-  return { id: row.id, query: r.query, category: r.category, status: r.status || 'done', stop: r.stop || '', closed: !!r.closed, auto: !!r.auto, what_counts: r.what_counts || '', question: r.question || '', planned: !!r.planned, wikidata_used: r.wikidata_used || [], wikidata_done: !!r.wikidata_done, filling: r.filling || null, angles: r.angles || [], tried: r.tried || [], angle: r.angle || '', checking: r.checking || null, rounds: r.rounds ?? 1, limit: r.limit || LIMIT_USD, level: r.level || 'quick', personal: !!r.personal, dropped: r.dropped || 0, note: r.note || '',
+  return { id: row.id, mode: r.mode || '', found_line: r.found_line || '', says: r.says || null, rules: (r.rules || []).length, name_number: ((r.rules || []).find((x) => needsName([x])) || {}).number || null, more_usd: r.fit && r.fit.next ? round((r.usd / r.fit.next) * Math.max(1, Math.min(8, (r.fit.slices.length - r.fit.next) + (r.angles || []).length))) : null, tested: (r.fit && r.fit.tested) || 0, trouble: r.fit && r.fit.error ? `Some names were not tested: ${r.fit.error}` : r.status === 'done' && /stopped:|went wrong|did not answer|cap/i.test(r.stop || '') ? r.stop : '', parts: r.fit ? [r.fit.next, r.fit.slices.length] : null, query: r.query, category: r.category, status: r.status || 'done', stop: r.stop || '', closed: !!r.closed, auto: !!r.auto, what_counts: r.what_counts || '', question: r.question || '', planned: !!r.planned, wikidata_used: r.wikidata_used || [], wikidata_done: !!r.wikidata_done, filling: r.filling || null, angles: r.angles || [], tried: r.tried || [], angle: r.angle || '', checking: r.checking || null, rounds: r.rounds ?? 1, limit: r.limit || LIMIT_USD, level: r.level || 'quick', personal: !!r.personal, dropped: r.dropped || 0, note: r.note || '',
     vault_kinds: parseWho(r.vault_kinds || []).map((k) => k.label), people, vault, summary,
     usd: r.usd || 0, seconds: r.seconds || 0, searches: r.searches || 0, at: row.created_at, build: row.build };
 }
@@ -649,6 +850,8 @@ export function fixPerson(db, id, ref, body) {
   if (b.birth_date !== undefined) { const d = b.birth_date === '' ? '' : validDate(b.birth_date); if (b.birth_date !== '' && !d) throw new AiError('That is not a whole date. Fill in the day, the month and a four-digit year.'); p.birth_date = d; }
   if (b.name_now !== undefined) p.name_now = clean(b.name_now, 160);
   p.fixed = true; p.sure = true;
+  // The owner's own name and date win; the label under the chart says the number only while it is still true.
+  if ((r.rules || []).length) { const f = firstFit(r.rules, [p.chart_name], p.birth_date); if (f) p.fit = f.label; else delete p.fit; }
   db.prepare('UPDATE research SET result = ? WHERE id = ?').run(JSON.stringify(r), id);
   return getResearch(db, id);
 }
@@ -672,7 +875,15 @@ export function countMark(db, key, ids) {
   const inputs = ids.length ? db.prepare(`SELECT count(*) n, max(updated_at) t FROM chart_inputs WHERE image_id IN (${ids.map(() => '?').join(',')})`).get(...ids) : { n: 0, t: null };
   return JSON.stringify([key, inputs.n, inputs.t, COUNT_CODE]);
 }
-export function researchShares(db, id) {
+const sameButCode = (a, b) => { try { const x = JSON.parse(a), y = JSON.parse(b); return Array.isArray(x) && x.length === 4 && x.slice(0, 3).join('|') === y.slice(0, 3).join('|'); } catch { return false; } };
+// After an update: every kept count made by older counting code, counted again one at a time, a minute apart, so no tap waits.
+export function warmCounts(db, { log = () => {}, every = 60_000 } = {}) {
+  const old = db.prepare('SELECT id, counted FROM research WHERE counted IS NOT NULL ORDER BY id DESC').all().filter((r) => { try { return JSON.parse(JSON.parse(r.counted).mark)[3] !== COUNT_CODE; } catch { return false; } }).map((r) => r.id);
+  const step = () => { const id = old.shift(); if (!id) return; try { researchShares(db, id, { fresh: true }); log(`research #${id} counted again after the update`); } catch (err) { log(`research #${id} count FAILED: ${err.message}`); } if (old.length) setTimeout(step, every).unref(); };
+  if (old.length) setTimeout(step, every).unref();
+  return old.length;
+}
+export function researchShares(db, id, { fresh = false } = {}) {
   const g = getResearch(db, id);
   if (!g) return null;
   const on = g.people.filter((p) => p.on);
@@ -687,6 +898,9 @@ export function researchShares(db, id) {
   const row = db.prepare('SELECT counted FROM research WHERE id = ?').get(id);
   const saved = row && parse(row.counted, null);
   if (saved && saved.mark === mark && saved.result) { COUNTED.set(id, saved); return saved.result; }
+  // Only the counting code changed (an app update): the kept count opens at once, never a wait (owner 2026-12-23: "it doesn't
+  // need to like recount everything every time I reopen the screen"). `warmCounts` counts it anew in the background.
+  if (!fresh && saved && saved.result && sameButCode(saved.mark, mark)) return saved.result;
   // Measured against ordinary people (server/baseline.js), never the rest of the vault (owner 2026-11-24).
   const insights = groupInsights(db, { ids, extra });
   const result = { size: insights.size, rest: insights.rest, tagged: on.length + ids.length, insights, key, undated: on.filter((p) => !p.drawable).length, online: extra.length, from_vault: ids.length };

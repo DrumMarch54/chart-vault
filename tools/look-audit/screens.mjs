@@ -5,7 +5,7 @@ import { createRequire } from 'node:module'; const { chromium } = createRequire(
 import fs from 'node:fs';
 const BASE = 'http://127.0.0.1:3399';
 const LOOKS = (process.env.LOOKS || 'glass,blueprint,light,classic-dark,classic-light').split(',');
-const ROUTES = (process.env.ROUTES || '#/,#/?tag=work,#/settings,#/status,#/tags,#/upload,#/import,#/quick?me=1,#/today,#/coming,#/numberfun,#/numberfun/all,#/price,#/relation,#/karmic,#/mychart,#/finddate,#/planrows,#/famous,#/house,#/phone,#/words,#/position,#/lookup,#/research,#/ask,#/both,#/ai,#/archetype,#/people,#/peoplecheck,#/names,#/duplicates,#/deleted,#/similar/40,#/compare,#/group?tag=work,#/chart/40').split(',');
+const ROUTES = (process.env.ROUTES || '#/,#/?tag=work,#/settings,#/status,#/tags,#/upload,#/import,#/quick?me=1,#/today,#/coming,#/numberfun,#/numberfun/all,#/price,#/relation,#/karmic,#/mychart,#/finddate,#/planrows,#/famous,#/house,#/phone,#/words,#/position,#/lookup,#/ask,#/ai,#/archetype,#/people,#/peoplecheck,#/names,#/duplicates,#/deleted,#/similar/40,#/compare,#/group?tag=work,#/chart/40').split(',');
 const src = fs.readFileSync(new URL('./contrast.js', import.meta.url), 'utf8');
 const browser = await chromium.launch();
 const res = {};

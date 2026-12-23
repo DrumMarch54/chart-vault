@@ -1,25 +1,25 @@
-/* Research a Group (owner's ask 2026-11-23): type a category ("computer coders", "trans people", "coffee chains"),
-   and the AI searches the web in rounds for as many well-known examples as it can find with the name and date a chart needs.
-   Four screens on one route:
-     #/research                 ask (the box, the size, Past Research)
-     #/research?id=N&view=who   who it found, each with a tick (and the vault's own people of that kind)
-     #/research?id=N            the results: the summary, every chart drawn, what the group shares
+/* A search of the internet for the Ask screen (owner's ask 2026-11-23; behind Find → Ask since 2026-12-23): the AI finds
+   well-known people or businesses with the name and date a chart needs. The answer itself is on #/answer (find.js); these
+   are the screens behind its "More, Only If You Want It":
+     #/research?id=N            What These Charts Share: the patterns, nothing else
+     #/research?id=N&view=who   who it found, each with a tick, and the ways to find more
+     #/research?id=N&view=save  Save to Vault: tick which ones
      #/research?id=N&p=3        one person: the chart, the sources, Birth Name / Name Now, a fix, Save to Vault
-   Nothing is saved to the vault until Save to Vault. The counting is the same as What This Group Shares
-   (app.js groupFinds). app.js hands over its plumbing through Research.install, like lookup.js. */
+   Nothing is saved to the vault, explained or paid for until its own button is tapped. The counting is the same as What
+   This Group Shares (app.js groupFinds). app.js hands over its plumbing through Research.install, like lookup.js. */
 (function (root) {
   'use strict';
   const USAGE_LABELS = {
-    'screen.research': 'Research a Group', 'home.research': 'Research a Group (home)', 
-    'research.search': 'Research: search the web', 'research.more': 'Research: keep going or search for more', 'research.angle': 'Research: search from a suggested angle', 'research.angle_own': 'Research: search from my own angle', 'research.check': 'Research: Check the Dates', 'research.done': 'Research: What Next? Done', 'research.auto': 'Research: Search Everything', 'research.answer': 'Research: answer the question', 'research.what_counts': 'Research: keep What Counts', 'research.fits': 'Research: Check Who Fits', 'research.database': 'Research: Add From the Free Database', 'research.past_open': 'Research: open a past research',
-    'research.past_remove': 'Research: remove a past research', 'research.tick': 'Research: tick or untick someone', 'research.show': 'Research: Show Charts and Patterns',
-    'research.change_who': 'Research: Change Who Is In', 'research.open_person': 'Research: open a person', 'research.name_now': 'Research: Birth Name or Name Now',
-    'research.fix': 'Research: keep a fixed name or date', 'research.save': 'Research: Save to Vault', 'research.save_all': 'Research: Save All to Vault',
-    'research.summary_again': 'Research: write the reading again', 'research.insight_who': 'Research: open Who on an insight', 'research.every_position': 'Research: open Every Position Counted', 'research.quick': 'Research: open in Quick Chart', 'research.grid_size': 'Research: chart size',
+    'screen.research': 'Answer: patterns, who is in, save, or one person',
+    'research.more': 'Research: keep going or search for more', 'research.angle': 'Research: search from a suggested angle', 'research.angle_own': 'Research: search from my own angle', 'research.check': 'Research: Check the Dates', 'research.done': 'Research: What Next? Done', 'research.auto': 'Research: Search Everything', 'research.answer': 'Research: answer the question', 'research.what_counts': 'Research: keep What Counts', 'research.fits': 'Research: Check Who Fits', 'research.database': 'Research: Add From the Free Database',
+    'research.tick': 'Research: tick or untick someone', 'research.show': 'Research: Show the Answer',
+    'research.open_person': 'Research: open a person', 'research.name_now': 'Research: Birth Name or Name Now',
+    'research.fix': 'Research: keep a fixed name or date', 'research.save': 'Research: Save to Vault', 'research.save_all': 'Research: save the ticked ones',
+    'research.summary_again': 'Research: write the reading again', 'research.insight_who': 'Research: open Who on an insight', 'research.quick': 'Research: open in Quick Chart',
   };
 
   function install(A) {
-    const { routes, h, fill, api, toast, count, go, swap, render, pageTop, drawnChart, chartPng, holdButton, sizeControl, groupFinds, fmtN, findTop, levelPicker, internetAbout } = A;
+    const { routes, h, fill, api, toast, count, go, swap, render, pageTop, drawnChart, chartPng, holdButton, sizeControl, groupFinds, fmtN } = A;
     const MON = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
     const money = (usd) => { const c = Math.round(usd * 100); return usd < 0.005 ? 'under a cent' : c === 1 ? '1 cent' : usd < 1 ? `${c} cents` : `$${usd.toFixed(2)}`; };
     const longDate = (iso) => { const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(iso || ''); return m ? `${MON[+m[2] - 1]} ${+m[3]}, ${m[1]}` : ''; };
@@ -34,47 +34,19 @@
     };
     const fail = ($el, err) => fill($el, h('p', { class: 'err' }, err.message));
 
-    // ---------- screen 1: ask ----------
-    function askView(query) {
-      const $q = h('input', { type: 'text', placeholder: 'A kind of person or business…', autocomplete: 'off', enterkeyhint: 'search', maxlength: 200, value: query.get('q') || '' });
-      const $go = h('button', { type: 'button', class: 'btn-primary btn-block' }, 'Search');
-      const $out = h('div', { class: 'stack' }), $past = h('div', { class: 'stack' });
-      const $cost = h('p', { class: 'muted small', style: 'margin:0' }, 'It keeps searching until no new ones turn up, and asks you before spending more than $2.');
-      // Strength (owner 2026-12-21): the model of every paid step of a new search, remembered on this phone.
-      let cost = null;
-      const pick = levelPicker ? levelPicker('researchLevel', { countName: 'research.level', about: (k) => internetAbout(cost)(k) }) : null;
-      let busy = false;
-      // The search runs on the server; this only starts it and opens the screen that watches it.
-      const run = async () => {
-        const q = $q.value.trim();
-        if (!q) { toast('Type a category first.', true); $q.focus(); return; }
-        if (busy) return;
-        count('research.search');
-        busy = true; $go.disabled = true; $go.textContent = 'Starting…';
-        try { const r = await send('/api/research', 'POST', { query: q, level: pick ? pick.get() : 'quick' }); if (r.existing) toast('You already have this group. Opening it: What Next? finds more.'); go(`#/research?id=${r.id}&view=who`); }
-        catch (err) { fail($out, err instanceof TypeError ? new Error('The connection dropped. Look in Past Research below: if the search is there, it started; if not, tap Search again.') : err); pastList(); }
-        busy = false; $go.disabled = false; $go.textContent = 'Search';
-      };
-      $go.onclick = run;
-      $q.addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); $q.blur(); } });
-      const STATUS = { running: 'Searching now…', paused: 'Waiting for you: keep going?', interrupted: 'Cut short by a restart', failed: 'Failed' };
-      const pastList = () => api('/api/research').then((d) => {
-        if (d.cost) { cost = d.cost; if (pick) { if (d.levels) pick.setLevels(d.levels); else pick.redraw(); } }
-        if (d.cost) $cost.textContent = `It searches in rounds of 30 (about ${money(d.cost.round_usd)} each) until no new ones turn up, and asks you before spending more than $${d.cost.limit_usd.toFixed(0)}.`;
-        if (!d.items.length) return;
-        fill($past, h('h3', { class: 'lookup-past-title' }, 'Past Research'),
-          h('div', { class: 'card lookup-past' }, ...d.items.map((it) => h('a', { class: 'lookup-past-row', href: it.status === 'running' ? `#/research?id=${it.id}&view=who` : `#/research?id=${it.id}`, onclick: () => count('research.past_open') },
-            h('b', {}, it.category || it.query),
-            h('span', { class: 'muted small' }, `${it.found} found · “${it.query}”${STATUS[it.status] ? ` · ${STATUS[it.status]}` : ''}`),
-            h('span', { class: 'muted small' }, `${whenOf(it.created_at)} · ${money(it.usd || 0)}`)))));
-      }).catch((err) => fail($past, new Error(`Past Research could not load: ${err.message}`)));
-      render(h('div', { class: 'screen stack' }, findTop ? findTop('internet') : pageTop('Research a Group', '#/'),
-        $q, pick ? pick.node : null, $go, $cost,
-        h('p', { class: 'muted small', style: 'margin:0' }, 'It finds as many well-known examples as it can, with their birth name and birth date (a business: its registered name and start date), draws every chart and counts what the group shares against your whole vault. Only public figures; nothing is saved until you tap Save to Vault.'),
-        $out, $past));
-      api('/api/ai/settings').then((s) => { if (!s.key_set) fill($out, h('div', { class: 'card stack' }, h('p', { class: 'muted', style: 'margin:0' }, 'Add the AI key first.'), h('a', { class: 'btn btn-block', href: '#/ai' }, 'AI Reading Settings'))); }).catch(() => {});
-      pastList();
-      if (!$q.value) $q.focus(); // the keyboard comes up at once (owner 2026-11-23: its own microphone does the talking)
+    const answerOf = (g) => `#/answer?q=${(g && g.answer_key) || `r${g ? g.id : ''}`}`;
+    const each = (g) => (g.cost ? money(g.cost.round_usd) : 'a few cents');
+    // What a search at work is doing, in a title and a line: the Answer screen and Who It Found say the same.
+    function workingText(g) {
+      const leave = 'You can leave: it keeps going.', c = g.checking || { total: 0, done: 0 };
+      if (g.status === 'checking' && c.fits) return { title: `Checking Who Fits… ${c.done} of ${c.total}`, sub: `${c.unfit} do not fit so far. ${leave}` };
+      if (g.status === 'checking') return { title: `Checking the Dates… ${c.done} of ${c.total}`, sub: `Each one is looked up on a web page. ${leave}` };
+      if (!g.planned) return { title: 'Reading Your Question…', sub: leave };
+      if (g.mode === 'answer') return { title: 'Searching the Internet…', sub: 'About half a minute.' };
+      if (g.filling) return { title: 'Reading Full Birth Names…', sub: `${fmtN(g.filling.done)} of ${fmtN(g.filling.total)} read on Wikipedia, free. ${leave}` };
+      if (g.mode === 'fit') return { title: g.tested ? `Adding Up Names… ${fmtN(g.tested)} Tested` : 'Adding Up Names…', sub: `${fmtN(g.people.length)} fit so far. ${leave}` };
+      if (!g.wikidata_done && !g.rounds) return { title: 'Looking in the Free Database…', sub: leave };
+      return { title: `Searching the Internet… Round ${g.rounds + 1}`, sub: `${fmtN(g.people.length)} found so far · ${money(g.usd)} spent. ${leave}` };
     }
 
     // How the search is going (it runs on the server): shown on top of Who It Found and of the results. While it
@@ -82,26 +54,23 @@
     // pass the money limit: the owner taps Keep Going or leaves it there.
     let watch = 0;
     function statusCard(g, id, redraw, compact) {
-      const each = g.cost ? money(g.cost.round_usd) : 'a few cents';
+      const cost = each(g);
       const more = async () => {
         count('research.more');
         try { await send(`/api/research/${id}/more`, 'POST', { keep: g.status !== 'failed' }); redraw(); } catch (err) { toast(err.message, true); }
       };
       const moreBtn = (label) => h('button', { type: 'button', class: 'btn btn-block', onclick: more }, label);
-      if (g.status === 'running') {
-        const mine = ++watch;
+      if (g.status === 'running' || g.status === 'checking') {
+        const mine = ++watch, w = workingText(g);
         setTimeout(() => { if (mine === watch && location.hash.includes(`id=${id}`)) redraw(); }, 4000);
-        if (!g.planned || (g.planned && !g.wikidata_done && !g.rounds)) return h('div', { class: 'card stack rs-status' }, h('b', {}, !g.planned ? 'Working out what counts…' : g.filling ? 'Reading Full Birth Names From Wikipedia…' : 'Looking in the free database (Wikidata)…'), h('div', { class: 'muted' }, g.filling ? `${g.filling.done.toLocaleString('en-US')} of ${g.filling.total.toLocaleString('en-US')} people read. Free; a few minutes for a big group.` : `${g.people.length} found so far. This takes a few seconds to a minute.`));
-        return h('div', { class: 'card stack rs-status' }, h('b', {}, `Searching the web… round ${g.rounds + 1}`),
-          g.angle || g.auto ? h('div', { class: 'small' }, `${g.auto ? 'Searching everything' : 'One angle'}${g.angle ? `: now “${g.angle}”` : ': the plain search first'}`) : null,
-          h('div', { class: 'muted' }, `${g.people.length} found so far · ${money(g.usd)} spent. A round takes a minute or two. You can leave: it keeps going, and it is kept in Past Research.`));
+        return h('div', { class: 'card stack rs-status' }, h('b', {}, w.title), h('div', { class: 'muted' }, w.sub));
       }
       watch++;
       if (g.status === 'paused') return h('div', { class: 'card stack rs-status' }, h('b', {}, `Stopped to ask: ${g.people.length} found for ${money(g.usd)}`),
-        h('div', { class: 'muted' }, `Another round would pass your $${g.limit.toFixed(0)} limit. Each round is about ${each} and brings up to 30 more.`),
+        h('div', { class: 'muted' }, g.mode === 'fit' ? `${g.stop} Nothing more is spent unless you say so.` : `Another round would pass your $${g.limit.toFixed(0)} limit. Each round is about ${cost} and brings up to 30 more.`),
         moreBtn('Keep Going (up to $2 More)'));
-      if (g.status === 'interrupted') return h('div', { class: 'card stack rs-status' }, h('b', {}, 'The search was cut short'), h('div', { class: 'muted' }, `${g.stop} ${g.people.length} found for ${money(g.usd)}.`), moreBtn(`Keep Searching (about ${each} a round)`));
-      if (g.status === 'failed') return h('div', { class: 'card stack rs-status' }, h('b', {}, 'The search failed'), h('p', { class: 'err', style: 'margin:0' }, g.stop || 'Nothing came back.'), moreBtn(`Try Again (about ${each})`));
+      if (g.status === 'interrupted') return h('div', { class: 'card stack rs-status' }, h('b', {}, 'The search was cut short'), h('div', { class: 'muted' }, `${g.stop} ${g.people.length} found for ${money(g.usd)}.`), moreBtn(g.mode ? 'Keep Going' : `Keep Searching (about ${cost} a round)`));
+      if (g.status === 'failed') return h('div', { class: 'card stack rs-status' }, h('b', {}, 'The search failed'), h('p', { class: 'err', style: 'margin:0' }, g.stop || 'Nothing came back.'), moreBtn(g.mode ? 'Try Again' : `Try Again (about ${cost})`));
       if (g.status === 'asking') {
         // The plan's question (owner 2026-11-24: "cases where you need to ask for the clarification").
         watch++;
@@ -113,19 +82,7 @@
           h('p', { style: 'margin:0' }, g.question), h('div', { class: 'row', style: 'flex-wrap:nowrap' }, $a, h('button', { type: 'button', class: 'btn-primary', onclick: go2 }, 'Send')),
           h('button', { type: 'button', class: 'btn btn-block', onclick: () => send2('Search it the way you think best.') }, 'Search It Your Way'));
       }
-      if (g.status === 'checking' && g.checking && g.checking.fits) {
-        const mine = ++watch, c = g.checking;
-        setTimeout(() => { if (mine === watch && location.hash.includes(`id=${id}`)) redraw(); }, 4000);
-        return h('div', { class: 'card stack rs-status' }, h('b', {}, `Checking who fits… ${c.done} of ${c.total}`), h('div', { class: 'muted' }, `${c.unfit} do not fit so far · ${money(c.usd || 0)} spent. You can leave: it keeps going.`));
-      }
-      if (g.status === 'checking') {
-        const mine = ++watch, c = g.checking || { total: 0, done: 0 };
-        setTimeout(() => { if (mine === watch && location.hash.includes(`id=${id}`)) redraw(); }, 4000);
-        return h('div', { class: 'card stack rs-status' }, h('b', {}, `Checking the dates… ${c.done} of ${c.total}`),
-          h('div', { class: 'muted' }, `Each one is looked up on a web page. ${c.confirmed || 0} confirmed${c.changed ? `, ${c.changed} corrected` : ''} so far · ${money(c.usd || 0)} spent. You can leave: it keeps going.`));
-      }
-      // On the results the choices are one tap away, never a tall card above the reading.
-      if (g.status === 'done' && !g.closed && compact) return h('a', { class: 'btn btn-block', href: `#/research?id=${id}&view=who`, onclick: () => count('research.more') }, 'Find More or Check the Dates');
+      if (compact) return null; // the Answer screen has its own rows for the rest
       if (g.status === 'done' && !g.closed) return whatNext(g, id, redraw);
       return null;
     }
@@ -133,16 +90,22 @@
     // What Next? (owner 2026-11-23: "give me a pop-up stating what you want to do or what we could do, and just give me
     // the options"): when a search stops, what happened and every choice with its cost; it stays until Done.
     function whatNext(g, id, redraw) {
-      const each = g.cost ? money(g.cost.round_usd) : 'a few cents';
+      const each1 = each(g);
       const open = g.people.filter((p) => !p.checked && !p.fixed && !p.check_failed).length;
       const post = async (path, body, name) => { count(name); try { await send(`/api/research/${id}/${path}`, 'POST', body); redraw(); } catch (err) { toast(err.message, true); } };
-      const angle = (a) => h('button', { type: 'button', class: 'rs-angle', onclick: () => post('more', { angle: a }, 'research.angle') }, h('b', {}, a), h('span', { class: 'muted small' }, `about ${each} a round`));
-      const $own = h('input', { type: 'text', placeholder: 'Or type your own angle…', autocomplete: 'off', enterkeyhint: 'search', maxlength: 60 });
+      const angle = (a) => h('button', { type: 'button', class: 'rs-angle', onclick: () => post('more', { angle: a }, 'research.angle') }, h('b', {}, a), h('span', { class: 'muted small' }, `about ${each1} a round`));
+      const $own = h('input', { type: 'text', placeholder: g.mode === 'fit' ? 'Or one kind, like hotels…' : 'Or type your own angle…', autocomplete: 'off', enterkeyhint: 'search', maxlength: 60 });
       const ownGo = () => { const a = $own.value.trim(); if (!a) { toast('Type an angle first.', true); $own.focus(); return; } post('more', { angle: a }, 'research.angle_own'); };
       $own.addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); ownGo(); } });
       const $counts = h('textarea', { rows: 3, placeholder: 'Who belongs, in your words…', maxlength: 500, class: 'rs-counts' });
       $counts.value = g.what_counts || '';
       const saveCounts = () => { const w = $counts.value.trim(); if (!w) { toast('Type who belongs first.', true); return; } post('answer', { what_counts: w }, 'research.what_counts'); };
+      // A question with a number: the app tests more names, or looks up the dates still open. Nothing else fits it.
+      if (g.mode === 'fit') return h('div', { class: 'card stack rs-status rs-next' }, h('div', { class: 'rs-next-head' }, 'Find More'),
+        h('div', { class: 'muted' }, `${fmtN(g.tested)} names tested, ${fmtN(g.people.length)} fit.`),
+        h('button', { type: 'button', class: 'btn-primary btn-block', onclick: () => post('more', {}, 'research.more') }, `Test More Names (about ${money(g.more_usd || 0.2)})`),
+        h('div', { class: 'row', style: 'flex-wrap:nowrap' }, $own, h('button', { type: 'button', class: 'btn', onclick: ownGo }, 'Go')),
+        open ? h('button', { type: 'button', class: 'btn btn-block', onclick: () => post('check', {}, 'research.check') }, `Check ${open} Date${open === 1 ? '' : 's'} (about ${money(open * (g.check_each || 0.012))})`) : null);
       let n = 0;
       const title = (t) => h('div', { class: 'rs-next-title' }, `${++n}. ${t}`);
       return h('div', { class: 'card stack rs-status rs-next' },
@@ -158,7 +121,7 @@
         !g.personal && !g.wikidata_done ? h('div', { class: 'muted small' }, 'Wikidata, the database behind Wikipedia: often hundreds or thousands more, with birth dates, at no cost.') : null,
         (g.wikidata_used || []).length ? h('div', { class: 'muted small' }, `Free database used: ${g.wikidata_used.map((w) => (w.error ? `${w.words} (${w.error})` : `${w.label}: ${fmtN(w.dated)} with a birth date, ${fmtN(w.added)} new`)).join(' · ')}.`) : null,
         h('button', { type: 'button', class: 'btn-primary btn-block', onclick: () => post('more', { auto: true }, 'research.auto') }, 'Search the Web for Everything'),
-        h('div', { class: 'muted small' }, `Keeps going by itself: the plain search, then one angle after another, until three ways in a row find nobody new. About ${each} a round. It stops and asks you at every $2.`),
+        h('div', { class: 'muted small' }, `Keeps going by itself: the plain search, then one angle after another, until three ways in a row find nobody new. About ${each1} a round. It stops and asks you at every $2.`),
         h('button', { type: 'button', class: 'btn btn-block', onclick: () => post('more', {}, 'research.more') }, 'One More Plain Search'),
         (g.angles || []).length ? h('div', { class: 'muted small' }, 'Or one angle only:') : null,
         ...(g.angles || []).map(angle),
@@ -175,14 +138,14 @@
     // `$old` = the screen is already up and only refreshes itself (while the search runs): no blank flash.
     async function whoView(id, $old) {
       const $body = $old || h('div', { class: 'stack' }, h('p', { class: 'muted' }, 'Opening…'));
-      if (!$old) render(h('div', { class: 'screen stack qscreen rs-screen' }, pageTop('Who It Found', '#/research'), $body));
-      let g;
+      let g = null;
+      if (!$old) render(h('div', { class: 'screen stack qscreen rs-screen' }, pageTop('Who It Found', () => go(g ? answerOf(g) : '#/ask')), $body));
       try { g = await api(`/api/research/${id}`); } catch (err) { fail($body, err); return; }
       const again = () => { if (location.hash === `#/research?id=${id}&view=who` && $body.isConnected) whoView(id, $body); };
       const [one, many] = noun(g);
       const $show = h('button', { type: 'button', class: 'btn-primary btn-block' });
       const onCount = () => g.people.filter((p) => p.on).length + g.vault.filter((v) => v.on).length;
-      const label = () => { $show.textContent = `Show Charts and Patterns (${onCount()})`; };
+      const label = () => { $show.textContent = `Show the Answer (${onCount()})`; };
       let saving = Promise.resolve();
       const store = () => { saving = saving.then(() => send(`/api/research/${id}/off`, 'PUT', { p: g.people.filter((p) => !p.on).map((p) => p.ref), v: g.vault.filter((v) => !v.on).map((v) => v.id) })).catch((err) => toast(`The tick was not kept: ${err.message}`, true)); return saving; };
       const row = (item, title, lines, marks) => {
@@ -196,7 +159,7 @@
       };
       const mark = (text, cls = '') => h('span', { class: `rs-mark ${cls}` }, text);
       const personRow = (p) => row(p, p.known_as, [
-        [p.birth_name && p.birth_name !== p.known_as ? p.birth_name : '', longDate(p.birth_date) || 'date not found'].filter(Boolean).join(' · '),
+        [p.fit, p.birth_name && p.birth_name !== p.known_as ? p.birth_name : '', longDate(p.birth_date) || 'date not found'].filter(Boolean).join(' · '),
         p.name_now ? `Name now: ${p.name_now}` : '', p.why || p.who,
         p.member_source ? `Found on ${p.member_source.site}` : p.date_source ? `Found on ${p.date_source.site}` : '',
       ], [
@@ -205,11 +168,11 @@
         p.fixed ? mark('Fixed by You') : null,
         p.from_db ? mark('From Wikidata') : null,
         /Wikipedia/.test(p.name_from || '') ? mark('Full Name From Wikipedia', 'ok') : null,
-        p.middle_unsure ? mark('Middle Names Not Confirmed', 'warn') : null,
+        p.middle_unsure && p.kind !== 'business' ? mark('Middle Names Not Confirmed', 'warn') : null,
         p.unfit ? mark(`Does Not Fit: ${p.unfit}`, 'warn') : null,
       ].filter(Boolean));
       label();
-      $show.onclick = async () => { count('research.show'); $show.disabled = true; await store(); swap(`#/research?id=${id}`); };
+      $show.onclick = async () => { count('research.show'); $show.disabled = true; await store(); swap(answerOf(g)); };
       const unchecked = g.people.filter((p) => p.drawable && !p.checked && !p.fixed).length;
       // A big group is shown 150 at a time: thousands of rows at once freeze a phone.
       const $plist = h('div', { class: 'card rs-list' });
@@ -219,7 +182,7 @@
       const top = window.scrollY;
       fill($body, statusCard(g, id, again),
         g.status === 'running' && !g.people.length ? null : h('div', { class: 'card stack' }, h('div', { class: 'simname' }, g.category),
-          h('p', { class: 'muted', style: 'margin:0' }, `${plural(g.people.length, one, many)} found online${g.vault.length ? `, ${fmtN(g.vault.length)} more from your vault` : ''}. Untick anyone who does not belong, then show the charts.`),
+          h('p', { class: 'muted', style: 'margin:0' }, `${plural(g.people.length, one, many)} found online${g.vault.length ? `, ${fmtN(g.vault.length)} more from your vault` : ''}. Untick anyone who does not belong, then show the answer.`),
           g.note ? h('p', { class: 'muted small', style: 'margin:0' }, g.note) : null,
           g.personal ? h('p', { class: 'lookup-warn small' }, `A personal category: only people who said it about themselves in public are listed, each with the page that says so.${g.dropped ? ` ${g.dropped} left out: no such page was found.` : ''}`) : null,
           unchecked ? h('p', { class: 'lookup-warn small' }, `${unchecked} marked Date Not Confirmed: the AI wrote the date from what it already knew, without opening a web page this time. Tap Check the Dates above, or tap a name on the next screen to fix it yourself.`) : null),
@@ -231,56 +194,18 @@
       if (top) window.scrollTo(0, top); // a refresh while it searches keeps the place
     }
 
-    // ---------- screen 3: the results ----------
-    async function resultsView(id, $old) {
+    // ---------- What These Charts Share: the patterns, only when asked for ----------
+    async function resultsView(id) {
       // A count already done opens at once; "Counting" shows only when it takes a while (owner 2026-12-01).
       const $wait = h('p', { class: 'muted' }, 'Opening…');
-      const $body = $old || h('div', { class: 'stack' }, $wait);
+      const $body = h('div', { class: 'stack' }, $wait);
       const slow = setTimeout(() => { $wait.textContent = 'Counting every position…'; }, 1200);
-      const $grid = h('div', { class: 'grid rs-grid' });
-      const size = sizeControl('researchCols', { min: 1, max: window.innerWidth >= 700 ? 6 : 4, def: window.innerWidth >= 700 ? 5 : 3, countName: 'research.grid_size', apply: (c) => $grid.style.setProperty('--grid-cols', c) });
-      if (!$old) render(h('div', { class: 'screen stack rs-screen' }, pageTop('Research a Group', '#/research'), $body));
-      let g, s;
+      let g = null, s;
+      render(h('div', { class: 'screen stack rs-screen' }, pageTop('What These Charts Share', () => go(g ? answerOf(g) : '#/ask')), $body));
       try { [g, s] = await Promise.all([api(`/api/research/${id}`), api(`/api/research/${id}/shares`)]); } catch (err) { clearTimeout(slow); fail($body, err); return; }
       clearTimeout(slow);
       const [one, many] = noun(g);
-      const on = g.people.filter((p) => p.on), vaultOn = g.vault.filter((v) => v.on);
       const hrefOf = (c) => (c.id ? `#/chart/${c.id}` : `#/research?id=${id}&p=${c.ref}`);
-
-      // The charts: everyone ticked, drawn. A person the vault already has opens that chart.
-      const cell = (label, href, inputs, badge, onclick) => h('a', { class: 'cell', href, onclick },
-        h('div', { class: 'thumbwrap' }, inputs ? h('div', { class: 'thumb drawn', role: 'img', 'aria-label': label }, drawnChart(inputs)) : h('div', { class: 'nofile' }, 'no date found'),
-          badge ? h('span', { class: `rs-badge ${badge[1]}` }, badge[0]) : null),
-        h('div', { class: 'label' }, label));
-      // The charts, 60 at a time: every drawn chart costs the phone work.
-      const cells = [
-        ...on.map((p) => () => cell(p.known_as, `#/research?id=${id}&p=${p.ref}`, p.chart_name ? inputsOf(p) : null, p.vault ? ['In Vault', 'ok'] : !p.drawable ? ['No Date', 'warn'] : !p.checked && !p.fixed ? ['Not Confirmed', 'warn'] : null, () => count('research.open_person'))),
-        ...vaultOn.map((v) => () => cell(v.title, `#/chart/${v.id}`, v.inputs, ['In Vault', 'ok'], () => count('group.open_chart')))];
-      let shownC = 0;
-      const $moreC = h('button', { type: 'button', class: 'btn btn-block' });
-      const moreC = () => { const next = cells.slice(shownC, shownC + 60); shownC += next.length; $grid.append(...next.map((f) => f())); $moreC.textContent = `Show ${Math.min(60, cells.length - shownC)} More Charts of ${fmtN(cells.length - shownC)}`; $moreC.hidden = shownC >= cells.length; };
-      $moreC.onclick = moreC;
-      moreC();
-
-      // Save All: every ticked person found online that the vault does not have yet, one after the other.
-      const unsaved = () => on.filter((p) => p.drawable && !p.vault);
-      const $saveAll = h('button', { type: 'button', class: 'btn btn-block' });
-      const saveLabel = () => { const n = unsaved().length; $saveAll.textContent = n ? `Save All ${n} to Vault` : 'Everyone Here Is in Your Vault'; $saveAll.disabled = !n; };
-      $saveAll.onclick = async () => {
-        const list = unsaved(); if (!list.length) return;
-        count('research.save_all'); $saveAll.disabled = true;
-        const $tmp = h('div', { class: 'rs-offscreen' }); document.body.append($tmp);
-        let done = 0; const failed = [];
-        for (const p of list) {
-          $saveAll.textContent = `Saving ${done + 1} of ${list.length}…`;
-          try { const svg = drawnChart(inputsOf(p)); fill($tmp, svg); const r = await saveChart(p.chart_name, p.birth_date, p.known_as, svg); p.vault = { id: r.id, title: p.known_as }; done++; }
-          catch (err) { failed.push(`${p.known_as}: ${err.message}`); }
-        }
-        $tmp.remove();
-        toast(failed.length ? `Saved ${done}. Not saved: ${failed.join('; ')}` : `Saved ${done} to the vault`, failed.length > 0);
-        resultsView(id);
-      };
-      saveLabel();
 
       // The findings (owner 2026-11-23): ONE list, the most solid first, then by how big; each card says in plain words
       // how many of the group have it and how common it is in everyone else, and explains itself FOR THIS GROUP (the
@@ -315,7 +240,7 @@
       const draw = (sm) => {
         const stale = sm && sm.key !== s.key;
         const notes = new Map(((sm && !stale && sm.notes) || []).map((x) => [x.key, x]));
-        fill($list, ...all.map((i) => card(i, notes.get(i.key))), all.length ? null : h('p', { class: 'muted', style: 'margin:0' }, 'Nothing stands out in this group yet. More charts will show more: Find More, at the bottom.'));
+        fill($list, ...all.map((i) => card(i, notes.get(i.key))), all.length ? null : h('p', { class: 'muted', style: 'margin:0' }, 'Nothing stands out in this group yet. More charts will show more.'));
         fill($explain, !pendingNote && all.length && (!sm || stale || !(sm.notes || []).length) ? h('button', { type: 'button', class: 'btn btn-block', onclick: explain(!!sm) }, `Explain What These Mean for ${groupWord} (${cost})`) : null,
           !pendingNote && sm && !stale && (sm.notes || []).length ? h('button', { type: 'button', class: 'btn btn-block rs-again', onclick: explain(true) }, `Write the Explanations Again (${cost})`) : null);
       };
@@ -332,37 +257,58 @@
         else { draw(g.summary); toast(err instanceof TypeError ? 'The connection dropped. Tap the button again: if it was already written, it is free.' : err.message, true); }
       };
       draw(g.summary);
-      // The first time a group is shown its explanations are written by themselves (free while the server is already at it).
-      if (!g.summary && s.size >= 3 && g.status !== 'running' && g.status !== 'checking' && all.length) explain(false)();
-
-      const left = [s.undated ? `${plural(s.undated, one, many)} without a full date cannot be counted` : '', s.tagged - s.size - s.undated > 0 ? `${s.tagged - s.size - s.undated} left out: no name and date read yet, or the same person twice` : ''].filter(Boolean).join('; ');
-      const live = g.status === 'running' || g.status === 'checking'; // a search at work shows on top; a stopped one (paused too) waits at the bottom
+      const left = [s.undated ? `${plural(s.undated, one, many)} without a full date cannot be counted everywhere` : '', s.tagged - s.size - s.undated > 0 ? `${s.tagged - s.size - s.undated} left out: no name and date read yet, or the same person twice` : ''].filter(Boolean).join('; ');
       fill($body,
-        live ? statusCard(g, id, () => { if (location.hash === `#/research?id=${id}` && $body.isConnected) resultsView(id, $body); }, true) : null,
-        h('div', { class: 'rs-title' }, h('div', { class: 'simname' }, g.category), h('div', { class: 'muted small' }, `${plural(s.size, one, many)} counted, against ${fmtN(s.rest)} charts of ordinary people (made-up birth dates and names, so numbers everyone has drop out).`)),
-        s.size >= 3 ? $list : h('p', { class: 'muted' }, 'A group needs at least three with a name and a full date before anything can be said about it.'),
+        h('div', { class: 'rs-title' }, h('div', { class: 'simname' }, g.category), h('div', { class: 'muted small' }, `${plural(s.size, one, many)} counted, against ${fmtN(s.rest)} ordinary people.${left ? ` ${left[0].toUpperCase()}${left.slice(1)}.` : ''}`)),
         s.size >= 3 ? $explain : null,
-        h('div', { class: 'gridbar' }, h('div', { class: 'summary rhead' }, 'The Charts'), size.node), // the size control sits with its grid: the title fills the top row
-        on.length + vaultOn.length ? $grid : h('p', { class: 'muted' }, 'Nobody is ticked. Tap Change Who Is In.'),
-        $moreC,
-        on.length ? $saveAll : null,
-        // The search's housekeeping, out of the way (owner 2026-11-23: "that stuff at the top seems out of place").
-        h('div', { class: 'summary rhead' }, 'This Search'),
-        !live ? statusCard(g, id, () => { if (location.hash === `#/research?id=${id}` && $body.isConnected) resultsView(id, $body); }, true) : null,
-        g.status === 'done' && g.closed ? h('button', { type: 'button', class: 'btn btn-block', onclick: async () => { count('research.more'); try { await send(`/api/research/${id}/more`, 'POST', { reopen: true }); go(`#/research?id=${id}&view=who`); } catch (err) { toast(err.message, true); } } }, 'Find More or Check the Dates') : null,
-        h('a', { class: 'btn btn-block', href: `#/research?id=${id}&view=who`, onclick: () => count('research.change_who') }, `Change Who Is In (${on.length + vaultOn.length} of ${g.people.length + g.vault.length})`),
-        h('div', { class: 'muted small' }, `${fmtN(s.online)} found online${s.from_vault ? `, ${fmtN(s.size - s.online)} from your vault` : ''}.${left ? ` ${left[0].toUpperCase()}${left.slice(1)}.` : ''}${g.personal ? ' A personal category: only people who said it about themselves in public.' : ''}`),
-        h('div', { class: 'muted small' }, `The search cost ${money(g.usd)} · ${g.rounds} round${g.rounds === 1 ? '' : 's'}, ${g.searches} web search${g.searches === 1 ? '' : 'es'} · ${whenOf(g.at)}${g.stop && g.status === 'done' ? ` · ${g.stop}` : ''}`),
-        holdButton('Hold to Remove From Past Research', async () => {
-          try { await api(`/api/research/${id}`, { method: 'DELETE' }); count('research.past_remove'); toast('Removed from Past Research'); swap('#/research'); } catch (err) { toast(err.message, true); }
-        }));
+        s.size >= 3 ? $list : h('p', { class: 'muted' }, 'A group needs at least three with a name and a full date before anything can be said about it.'));
+    }
+
+    // ---------- Save to Vault: none ticked, the owner picks ----------
+    async function saveView(id) {
+      const $body = h('div', { class: 'stack' }, h('p', { class: 'muted' }, 'Opening…'));
+      let g = null;
+      render(h('div', { class: 'screen stack qscreen rs-screen' }, pageTop('Save to Vault', () => go(g ? answerOf(g) : '#/ask')), $body));
+      try { g = await api(`/api/research/${id}`); } catch (err) { fail($body, err); return; }
+      const list = g.people.filter((p) => p.on && !p.vault && p.chart_name), had = g.people.filter((p) => p.on && p.vault).length;
+      const picked = new Set(), rows = [];
+      const $save = h('button', { type: 'button', class: 'btn-primary btn-block' }), $all = h('button', { type: 'button', class: 'btn btn-block' });
+      const label = () => { $save.textContent = picked.size ? `Save ${fmtN(picked.size)} to Vault` : 'Tick Who to Save'; $save.disabled = !picked.size; $all.textContent = picked.size === list.length ? 'Untick All' : `Tick All ${fmtN(list.length)}`; };
+      const row = (p) => {
+        const $box = h('input', { type: 'checkbox' }); $box.checked = picked.has(p.ref);
+        $box.onchange = () => { if ($box.checked) picked.add(p.ref); else picked.delete(p.ref); label(); };
+        rows.push([$box, p.ref]);
+        const mark = !p.birth_date ? 'No Date: Saves the Name Only' : !p.checked && !p.fixed ? 'Date Not Confirmed' : '';
+        return h('label', { class: 'rs-row' }, $box, h('span', { class: 'rs-rowtext' }, h('b', {}, p.chart_name === p.known_as ? p.known_as : `${p.known_as}: ${p.chart_name}`), h('span', { class: 'muted small' }, [p.fit, longDate(p.birth_date)].filter(Boolean).join(' · ')), mark ? h('span', { class: 'rs-marks' }, h('span', { class: 'rs-mark warn' }, mark)) : null));
+      };
+      $all.onclick = () => { if (picked.size === list.length) picked.clear(); else for (const p of list) picked.add(p.ref); for (const [$b, ref] of rows) $b.checked = picked.has(ref); label(); };
+      const $list = h('div', { class: 'card rs-list' }); let shown = 0;
+      const more = () => { const next = list.slice(shown, shown + 150); shown += next.length; const $m = $list.querySelector('.rs-morep'); if ($m) $m.remove(); $list.append(...next.map(row)); if (shown < list.length) $list.append(h('button', { type: 'button', class: 'btn btn-block rs-morep', onclick: more }, `Show ${Math.min(150, list.length - shown)} More of ${fmtN(list.length - shown)}`)); };
+      more();
+      $save.onclick = async () => {
+        const todo = list.filter((p) => picked.has(p.ref)); if (!todo.length) return;
+        count('research.save_all'); $save.disabled = true; $all.disabled = true;
+        const $tmp = h('div', { class: 'rs-offscreen' }); document.body.append($tmp);
+        let done = 0; const failed = [];
+        for (const p of todo) {
+          $save.textContent = `Saving ${done + failed.length + 1} of ${todo.length}…`;
+          try { const svg = drawnChart(inputsOf(p)); fill($tmp, svg); await saveChart(p.chart_name, p.birth_date, p.known_as, svg); done++; }
+          catch (err) { failed.push(`${p.known_as}: ${err.message}`); }
+        }
+        $tmp.remove();
+        toast(failed.length ? `Saved ${done}. Not saved: ${failed.join('; ')}` : `Saved ${done} to the vault`, failed.length > 0);
+        if (failed.length) saveView(id); else swap(answerOf(g));
+      };
+      label();
+      fill($body, had ? h('p', { class: 'muted small', style: 'margin:0' }, `${plural(had, 'is', 'are')} already in your vault and not listed.`) : null,
+        list.length ? $all : h('p', { class: 'muted' }, 'Everyone here is already in your vault.'), list.length ? $list : null, list.length ? h('div', { class: 'rs-foot' }, $save) : null);
     }
 
     // ---------- one person ----------
     async function personView(id, ref) {
       const $body = h('div', { class: 'stack' }, h('p', { class: 'muted' }, 'Opening…'));
-      render(h('div', { class: 'screen stack qscreen rs-screen' }, pageTop('Research a Group', `#/research?id=${id}`), $body));
-      let g;
+      let g = null;
+      render(h('div', { class: 'screen stack qscreen rs-screen' }, pageTop('From the Answer', () => go(g ? answerOf(g) : '#/ask')), $body));
       try { g = await api(`/api/research/${id}`); } catch (err) { fail($body, err); return; }
       const draw = () => {
         const p = g.people[ref];
@@ -424,6 +370,7 @@
             p.name_now ? h('div', {}, h('span', { class: 'muted small' }, 'Name now '), h('b', {}, p.name_now)) : null,
             h('div', {}, h('span', { class: 'muted small' }, biz ? 'Started ' : 'Born '), h('b', {}, longDate(p.birth_date) || 'date not found')),
             p.why ? h('div', {}, h('span', { class: 'muted small' }, `In ${g.category} because `), h('b', {}, p.why)) : null),
+          p.fit ? h('p', { class: 'muted small', style: 'margin:0' }, `Fits the question: ${p.fit}.`) : null,
           p.name_now ? h('p', { class: 'muted small', style: 'margin:0' }, 'The patterns count the birth name. Name Now shows the chart of the name used today.') : null,
           !p.on ? h('p', { class: 'lookup-warn small' }, 'Taken out of this group: not counted in the patterns.') : null,
           !p.drawable ? h('p', { class: 'lookup-warn small' }, 'No full date was found, so this chart cannot be counted in the patterns. Type the date below if you know it.') : !p.checked && !p.fixed ? h('p', { class: 'lookup-warn small' }, p.check_failed ? 'No web page was found that gives this date. It is what the AI already knew. Check it before you rely on it, or fix it below.' : 'Date not confirmed: the AI wrote it from what it already knew, without opening a web page this time. Check the Dates (on the list screen) looks it up.') : null,
@@ -442,12 +389,13 @@
       count('screen.research');
       const q = query || new URLSearchParams();
       const id = Number(q.get('id'));
-      if (!id) return askView(q);
+      if (!id) return swap('#/ask'); // the old Groups tab: one Ask box since 2026-12-23
       if (q.get('p') !== null && q.get('p') !== '') return personView(id, Number(q.get('p')));
       if (q.get('view') === 'who') return whoView(id);
+      if (q.get('view') === 'save') return saveView(id);
       return resultsView(id);
     };
-    return { USAGE_LABELS };
+    return { USAGE_LABELS, statusCard, workingText };
   }
   root.Research = { install };
 })(typeof globalThis !== 'undefined' ? globalThis : this);

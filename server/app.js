@@ -22,7 +22,8 @@ import { paths } from './config.js';
 import { aiSettings, setAiSettings, spendState, pendingWarning, markWarningSeen, AiError, spendLog, EFFORTS, onPaidDone } from './ai.js';
 import { pushState, addSub, removeSub, notify } from './push.js';
 import { readingFor, writeReading, answerQuestion, deleteReadings, readingEstimate, readingChoices } from './reading.js';
-import { startAsk, getAsk, listAsks, deleteAsk, recoverAsks, asksRunning, askLevels, listBoth } from './ask.js';
+import { startAsk, getAsk, listAsks, deleteAsk, recoverAsks, asksRunning, askLevels } from './ask.js';
+import { startQuestion, listQuestions, getQuestion, deleteQuestion, keyOfResearch } from './questions.js';
 import { lookupPerson, vaultMatches, rememberLookup, storeLookup, pastLookups, pastLookup, savedLookup, deleteLookup, keepLookupResult, askLookup } from './lookup.js';
 import { startResearch, moreResearch, checkDates, closeResearch, reopenResearch, findResearch, answerResearch, addFromDatabase, checkFits, CHECK_USD_EACH, recoverResearch, pastResearch, getResearch, deleteResearch, setOff, fixPerson, researchShares, writeSummary, researchCost, summaryEstimate, researchRunning, RESEARCH_LEVELS } from './research.js';
 import { factsFor } from './facts.js';
@@ -660,20 +661,19 @@ export function createApp(db, { log = console.log } = {}) {
     res.json({ ...r, spend: spendState(), warning: r.status === 'running' ? null : pendingWarning() });
   });
   app.delete('/api/asks/:id', (req, res) => res.json({ ok: deleteAsk(db, req.params.id) }));
-  // Find → Both (owner 2026-12-21): one question answered from the vault AND the internet. The vault question and the
-  // research start together; the same category already researched is reused (never a twin), so only new rounds cost.
-  app.get('/api/both', (req, res) => res.json({ items: listBoth(db), levels: askLevels(), spend: spendState(), cost: researchCost(db) }));
-  app.post('/api/both', express.json({ limit: '4kb' }), (req, res, next) => {
-    const b = req.body || {}, level = RESEARCH_LEVELS[b.level] ? b.level : 'quick';
-    try {
-      const q = String(b.question || '').trim();
-      if (!q) throw new AiError('Type a question first.');
-      if (q.length > 400) throw new AiError('Keep the question under 400 characters.');
-      const have = findResearch(db, q);
-      const rid = have || startResearch(db, q, { build: COMMIT, log, level });
-      res.json({ ...startAsk(db, q, { build: COMMIT, log, level, researchId: rid }), existing: !!have, spend: spendState() });
-    } catch (err) { if (err instanceof AiError) return res.status(400).json({ error: err.message }); next(err); }
+  // Ask (owner 2026-12-23): one box for every question, answered from My Vault, the Internet or Both (server/questions.js).
+  app.get('/api/questions', (req, res) => res.json({ items: listQuestions(db), levels: askLevels(), cost: researchCost(db), spend: spendState(), warning: pendingWarning() }));
+  app.post('/api/questions', express.json({ limit: '4kb' }), (req, res, next) => {
+    try { res.json({ ...startQuestion(db, req.body || {}, { build: COMMIT, log }), spend: spendState() }); }
+    catch (err) { if (err instanceof AiError) return res.status(400).json({ error: err.message }); next(err); }
   });
+  app.get('/api/questions/:key', (req, res) => {
+    const q = getQuestion(db, req.params.key);
+    if (!q) return res.status(404).json({ error: 'This question is no longer kept.' });
+    const cost = researchCost(db);
+    res.json({ ...q, online: q.online && { ...q.online, cost, check_each: CHECK_USD_EACH } });
+  });
+  app.delete('/api/questions/:key', (req, res) => res.json({ ok: deleteQuestion(db, req.params.key) }));
 
   // Look Up Someone: the vault first (free), then the web (paid, through ai.js). Nothing is saved here;
   // the screen draws the chart and the owner taps Save to Vault (PUT /api/quick/save).
@@ -758,7 +758,7 @@ export function createApp(db, { log = console.log } = {}) {
   });
   app.post('/api/research/:id/close', (req, res) => { const id = researchId(req, res); if (id === null) return; closeResearch(db, id); res.json({ ok: true }); });
   const researchId = (req, res) => { const id = Number(req.params.id); if (!Number.isInteger(id) || !getResearch(db, id)) { res.status(404).json({ error: 'That research is gone.' }); return null; } return id; };
-  app.get('/api/research/:id', (req, res) => { const id = researchId(req, res); if (id !== null) res.json({ ...getResearch(db, id), cost: researchCost(db), check_each: CHECK_USD_EACH, summary_cost: summaryEstimate(db), spend: spendState() }); });
+  app.get('/api/research/:id', (req, res) => { const id = researchId(req, res); if (id !== null) res.json({ ...getResearch(db, id), answer_key: keyOfResearch(db, id), cost: researchCost(db), check_each: CHECK_USD_EACH, summary_cost: summaryEstimate(db), spend: spendState() }); });
   app.get('/api/research/:id/shares', (req, res) => { const id = researchId(req, res); if (id !== null) res.json(researchShares(db, id)); });
   app.put('/api/research/:id/off', express.json({ limit: '20kb' }), (req, res) => { const id = researchId(req, res); if (id === null) return; setOff(db, id, req.body || {}); res.json({ ok: true }); });
   app.put('/api/research/:id/person/:ref', express.json({ limit: '4kb' }), (req, res, next) => {

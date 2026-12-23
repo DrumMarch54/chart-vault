@@ -651,7 +651,7 @@
     if (name) rememberSearch([], kind, { name });
     if (!namesLoaded) loadTagNames().then(() => { if (tag && document.activeElement !== $input) $input.value = pretty(tag); });
     // Under the search bar: the two buttons the owner uses most, Quick Chart and Find (owner 2026-11-20 Look Up; 2026-12-21
-    // Find = Look Up + Ask the Vault + Research a Group + Both, opening on One Person). By Position leads the Tools grid.
+    // Find = Look Up + Ask, opening on Look Up). By Position leads the Tools grid.
     const $acts = h('div', { class: 'acts' },
       h('a', { class: 'act primary', href: '#/quick', onclick: () => count('home.quick') }, h('span', { class: 'qicon' }, '◈'), h('span', { class: 'al' }, 'Quick Chart')),
       findUi ? findUi.homeButton() : lookupUi ? lookupUi.homeButton() : null);
@@ -2857,9 +2857,9 @@
   };
   const toolsUi = window.Tools ? window.Tools.install({ lookupNumber: (n) => meaningUi && meaningUi.lookup(n), extraTools: () => (peopleUi ? [peopleUi.homeButton()] : []), routes, h, sv, fill, render, count, toast, api, go, numeroscopeSvg, singleNameSvg, openWord, rowsTable, yearRowLabel, meaningSheet, sheet: wordsSheet, overlay: trackOverlay, overlayGone: untrackOverlay, setCleanup: (fn) => { viewerCleanup = fn; } }) : null;
   if (toolsUi) Object.assign(USAGE_LABELS, toolsUi.USAGE_LABELS);
-  // Reading a chart (facts, AI reading, questions), Ask the Vault and the AI settings live in reading.js.
-  // Find (public/find.js, owner 2026-12-21): the title and tabs over Look Up, Ask the Vault, Research a Group and Both.
-  const findUi = window.Find ? window.Find.install({ routes, h, fill, api, toast, count, go, swap, render, drawnChart, holdButton, sizeControl }) : null;
+  // Reading a chart (facts, AI reading, questions) and the AI settings live in reading.js.
+  // Find (public/find.js, owner 2026-12-21): the title and two tabs over Look Up and Ask, and the Answer screen.
+  const findUi = window.Find ? window.Find.install({ routes, h, fill, api, toast, count, go, swap, render, drawnChart, holdButton, sizeControl, research: () => researchUi }) : null;
   if (findUi) Object.assign(USAGE_LABELS, findUi.USAGE_LABELS);
   const findTop = findUi ? findUi.top : null;
   const readingUi = window.Reading ? window.Reading.install({ routes, h, fill, api, toast, count, go, render, pageTop, sizeControl, holdButton, drawnChart, findTop }) : null;
@@ -2872,7 +2872,7 @@
   lookupUi = window.Lookup ? window.Lookup.install({ routes, h, fill, api, toast, count, go, render, pageTop, drawnChart, chartPng, holdButton, findTop, overlay: trackOverlay, overlayGone: untrackOverlay }) : null;
   if (lookupUi) Object.assign(USAGE_LABELS, lookupUi.USAGE_LABELS);
   // Research a Group (a category searched on the web, the charts drawn, what the group shares): research.js.
-  const researchUi = window.Research ? window.Research.install({ routes, h, fill, api, toast, count, go, swap, render, pageTop, drawnChart, chartPng, holdButton, sizeControl, groupFinds, fmtN, findTop, levelPicker: findUi && findUi.levelPicker, internetAbout: findUi && findUi.internetAbout }) : null;
+  const researchUi = window.Research ? window.Research.install({ routes, h, fill, api, toast, count, go, swap, render, pageTop, drawnChart, chartPng, holdButton, sizeControl, groupFinds, fmtN, findTop }) : null;
   if (researchUi) Object.assign(USAGE_LABELS, researchUi.USAGE_LABELS);
   peopleUi = window.People ? window.People.install({ routes, h, fill, api, count, go, render, pageTop, fmtN, openEvent: (img, ev) => yearRowsFor(img, ev) }) : null;
   if (peopleUi) Object.assign(USAGE_LABELS, peopleUi.USAGE_LABELS);

@@ -50,8 +50,8 @@ export const GEMINI_ROUTES = [
 // "somewhere where I can go into the settings of the app and see how much I've spent on what").
 export const AREAS = [
   [/^combo card/, 'Combination Cards'], [/^reading /, 'Chart Readings'], [/^question /, 'Questions About a Chart'],
-  [/^ask turn/, 'Ask the Vault'], [/^spot question/, 'Ask About This (Number Screen)'], [/^combo question/, 'Ask About This Reading (Picked Numbers)'], [/^lookup /, 'Look Up Someone'],
-  [/^research /, 'Research a Group'],
+  [/^ask turn/, 'Ask: My Vault'], [/^spot question/, 'Ask About This (Number Screen)'], [/^combo question/, 'Ask About This Reading (Picked Numbers)'], [/^lookup /, 'Look Up Someone'],
+  [/^research /, 'Ask: Internet'],
 ];
 export const areaOf = (what) => (AREAS.find(([re]) => re.test(String(what || ''))) || [null, 'Other'])[1];
 const LOG_KEEP = 200; // the last paid calls kept in data/ai.json for the Settings screen

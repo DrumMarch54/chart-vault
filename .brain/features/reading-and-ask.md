@@ -30,6 +30,10 @@
   data/ai.json); the price before the tap adds its thinking tokens (`THINK_TOKENS`). Ask the Vault, Look Up and Research a
   Group stay on Claude (cost ~30x on Gemini high, and their web search is Claude's); the research summary and who-fits check too.
 
+- SINCE 2026-12-23 the Ask screen is `public/find.js` (`find.md`, which wins where they differ). A vault answer is ONE sentence of
+  at most 25 words, then at most three short lines; only charts that fit EVERYTHING asked; none fits = say so, show nothing.
+  `find_by_kind` = a kind of person, with a number when asked.
+
 - ASK THE VAULT, KEPT (owner 2026-12-07: could not read what was typed, an answer failed, and after backing out
   "there was no way to go back to that question"). Rules:
   - The question box is a tall box that grows with the words (`.askq`, 19 px), Ask is its own full-width button under it.

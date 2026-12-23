@@ -1554,33 +1554,43 @@ html[data-style="glass"] .nc-card { --nc-num: #d4c4ff; }
 .askleft { font-size: 13px; color: var(--muted); text-align: right; }
 .askleft:empty { display: none; }
 .askhint { margin: 0; text-align: center; }
-.askcard { margin: 0; padding: 16px; }
-.askcard .slabel { margin-top: 0; }
-.askquestion { margin: 0 0 12px; font-size: 18px; font-weight: 700; line-height: 1.3; overflow-wrap: anywhere; }
-.askanswer { font-size: 17px; line-height: 1.5; overflow-wrap: anywhere; }
-.askanswer p { margin: 0 0 10px; }
-.askanswer > :last-child { margin-bottom: 0; }
-.askmeta { display: flex; flex-wrap: wrap; gap: 8px; margin: 14px 0 4px; }
-.askmeta span { font-size: 13px; padding: 4px 10px; border-radius: 12px; background: var(--panel2); color: var(--muted); }
-.askacts { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 10px; }
-.askacts > * { padding: 0 8px; font-size: 15px; min-width: 0; }
 .askerr { margin: 0 0 14px; padding: 12px 14px; border-radius: 12px; background: var(--pain-bg); color: var(--text); font-size: 16px; line-height: 1.4; }
 .askbusy { display: flex; align-items: center; gap: 12px; font-size: 16px; }
 .askspin { width: 22px; height: 22px; border-radius: 50%; border: 3px solid var(--panel2); border-top-color: var(--accent); animation: askspin .9s linear infinite; flex: none; }
 @keyframes askspin { to { transform: rotate(360deg); } }
-.askrow.on { box-shadow: inset 0 0 0 2px var(--accent); }
 .askrow .isx-t b { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; font-weight: 600; }
 .askrow .isx-t > .askbad { color: var(--red); }
-/* Find (owner 2026-12-21, layout A of .brain/mockups/find-screen.html): four tabs under the title, one row, same size. */
+/* Find (owner 2026-12-23, layout A of .brain/mockups/ask-anything-sheet.html): two tabs, one Ask box, one Answer screen. */
 .findtop { display: flex; flex-direction: column; gap: 10px; }
-.findtabs { display: grid; grid-template-columns: 1.3fr 1.05fr 1fr .8fr; gap: 4px; padding: 4px; background: var(--panel); border-radius: 14px; }
-.findtab { min-height: 48px; min-width: 0; border: 0; border-radius: 10px; background: none; color: var(--muted); font-weight: 700; font-size: 14.5px; white-space: nowrap; padding: 0 2px; }
+.findtabs { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; padding: 4px; background: var(--panel); border-radius: 14px; }
+.findtab { min-height: 48px; min-width: 0; border: 0; border-radius: 10px; background: none; color: var(--muted); font-weight: 700; font-size: 15px; white-space: nowrap; padding: 0 2px; }
 .findtab.on { background: var(--panel2); color: var(--text); box-shadow: inset 0 0 0 2px var(--accent); }
-.bothlist { padding: 0; overflow: hidden; }
-.bothrow { display: flex; flex-direction: column; gap: 2px; padding: 11px 14px; border-top: 1px solid var(--line); color: var(--text); text-decoration: none; }
-.bothrow:first-child { border-top: 0; }
-.bothrow b { font-size: 16px; }
-.bothmore { padding: 11px 14px; border-top: 1px solid var(--line); }
+.askwhere .asklevel { min-height: 56px; }
+.askstrength { display: flex; flex-direction: column; gap: 8px; }
+.isx-go.down { transform: rotate(90deg); }
+.askpill { flex: none; min-width: 62px; text-align: center; font-size: 11.5px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; color: var(--muted); padding: 5px 6px; border-radius: 8px; background: var(--panel); }
+.answerscreen { max-width: 1100px; }
+.ansq { margin: 0 2px; font-size: 15px; line-height: 1.35; color: var(--muted); overflow-wrap: anywhere; }
+.anssaved { display: flex; justify-content: space-between; align-items: center; gap: 10px; min-height: 44px; margin: -6px 2px; font-size: 14px; color: var(--muted); }
+.anssaved .linkbtn { flex: none; min-height: 44px; padding: 0 0 0 12px; color: var(--text); font-weight: 700; }
+.anscard { display: flex; flex-direction: column; gap: 14px; background: var(--panel); border-radius: 18px; padding: 16px 14px; }
+.anspart { display: flex; flex-direction: column; gap: 8px; min-width: 0; overflow-wrap: anywhere; }
+.anspart + .anspart { border-top: 1px solid var(--line); padding-top: 14px; }
+.anshead { font-size: 12px; letter-spacing: .08em; text-transform: uppercase; font-weight: 700; color: var(--muted); }
+.ansbig { font-size: 21px; line-height: 1.25; font-weight: 700; }
+.ansmore p, .anslong p, .anssrc { margin: 0; font-size: 15px; line-height: 1.4; color: var(--muted); }
+.ansmore p + p, .anslong p { margin-top: 6px; }
+.anslong summary { min-height: 40px; display: flex; align-items: center; font-size: 15px; font-weight: 700; cursor: pointer; }
+.anssrc a { color: var(--text); }
+.anscard .askerr { margin: 0; }
+.answerscreen .slabel b { white-space: nowrap; }
+.ansgrid { gap: 12px 10px; }
+.anscell { display: flex; flex-direction: column; gap: 4px; min-width: 0; color: var(--text); text-decoration: none; }
+.cell.anscell .thumb.drawn, .cell.anscell .thumb, .cell.anscell .nofile { aspect-ratio: 850 / 1257; border-radius: 10px; }
+.cell.anscell, html[data-style] .cell.anscell { background: none; border: 0; border-radius: 0; overflow: visible; }
+.anscell b { font-size: 15.5px; line-height: 1.2; overflow-wrap: anywhere; }
+.anscell > span { font-size: 13px; line-height: 1.3; color: var(--muted); }
+.ansfoot { display: flex; flex-direction: column; gap: 10px; margin-top: 14px; }
 .asktry { display: flex; flex-direction: column; gap: 8px; }
 .askex { justify-content: space-between; width: 100%; text-align: left; min-height: 48px; padding: 10px 14px; font-size: 16px; line-height: 1.3; background: var(--panel); border-radius: 12px; }
 .isx-bd { flex: none; min-width: 58px; height: 38px; padding: 0 6px; border-radius: 10px; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 15px; background: var(--panel); }
@@ -1711,7 +1721,7 @@ html[data-style="light"] .rhead { color: #8a4dff; }
 html[data-style]:not([data-style="classic"]) .hometop h1 { font-size: 28px; letter-spacing: -.5px; }
 html[data-style="blueprint"] .hometop { position: relative; }
 html[data-style="blueprint"] .hometop::after { content: ""; position: absolute; left: 0; bottom: 4px; width: 54px; height: 2px; border-radius: 2px; background: linear-gradient(90deg, #ff6a3d, #ff3d9a, #8a4dff, #2fb8ff); }
-html[data-style]:not([data-style="classic"]) .cell { border: 1px solid var(--line); }
+html[data-style]:not([data-style="classic"]) .cell:not(.anscell) { border: 1px solid var(--line); }
 html[data-style]:not([data-style="classic"]) input::placeholder { color: var(--muted); opacity: 1; }
 .ins-big:has(+ .ins-headbox) { white-space: nowrap; }
 

@@ -34,7 +34,7 @@ const requests = [];
 useClientFactory(() => ({ messages: { create: async (params) => {
   requests.push(params);
   // The plan before every search: no free-database lookup in tests (never the network), a question only when set.
-  if (params.tools && params.tools.some((t) => t.name === 'give_plan')) return { content: [{ type: 'tool_use', id: 'p1', name: 'give_plan', input: { category: '', what_counts: PLAN.counts, question: String(params.messages[0].content).includes("answer to your question") ? '' : PLAN.question, personal: false, wikidata: [] } }], stop_reason: 'tool_use', usage: { input_tokens: 500, output_tokens: 80 } };
+  if (params.tools && params.tools.some((t) => t.name === 'give_plan')) return { content: [{ type: 'tool_use', id: 'p1', name: 'give_plan', input: { category: '', what_counts: PLAN.counts, question: String(params.messages[0].content).includes("answer to your question") ? '' : PLAN.question, personal: false, wikidata: [], kind: 'list', members: 'mixed', found_line: '', rules: [], slices: [], ...PLAN.extra } }], stop_reason: 'tool_use', usage: { input_tokens: 500, output_tokens: 80 } };
   if (params.tools && params.tools.some((t) => t.name === 'give_fit')) { const refs = [...String(params.messages[0].content).matchAll(/^(\d+): ([^(]+)/gm)]; return { content: [{ type: 'tool_use', id: 'f1', name: 'give_fit', input: { misfits: refs.filter((m) => /Nobody Knows/.test(m[2])).map((m) => ({ ref: +m[1], why: 'no shooting' })) } }], stop_reason: 'tool_use', usage: { input_tokens: 500, output_tokens: 40 } }; }
   const next = script.shift(); if (!next) throw new Error('no scripted answer');
   if (next.__reading === undefined) return next;
@@ -376,6 +376,8 @@ test('collapse and expand: a number that fills a group shows up, with a short re
   assert.ok(day, 'what all six share (the day 19/1 and what it makes) is a card');
   assert.equal(day.people.length, 6);
   assert.equal(typeof day.usual, 'number');
+  assert.equal((await call('GET', `/api/research/${r.body.id}`)).body.summary, null, 'nothing is explained, or paid for, by itself (owner 2026-12-23)');
+  assert.equal((await call('POST', `/api/research/${r.body.id}/summary`, {})).status, 200);
   const g = (await call('GET', `/api/research/${r.body.id}`)).body;
   assert.equal(g.summary.notes.length >= 1, true, 'every card is explained');
   assert.equal(g.summary.notes.some((x) => x.key === 'made-up'), false, 'a note for a key the app did not send is dropped');
@@ -435,14 +437,104 @@ test('find: a research keeps its Strength and asks that model; Both links a vaul
   assert.ok(made.length >= 2 && made.every((q) => q.model === MODELS.ask_deep.id), made.map((q) => q.model).join(','));
   assert.ok((await call('GET', '/api/research')).body.items.some((i) => i.id === r.body.id && i.level === 'deep'));
 
-  script.push(none());
-  const b = await call('POST', '/api/both', { question: 'Opera singers deep', level: 'quick' });
+  const b = await call('POST', '/api/questions', { question: 'Opera singers deep', place: 'both', level: 'quick' });
   assert.equal(b.status, 200, JSON.stringify(b.body));
-  assert.equal(b.body.existing, true); assert.equal(b.body.research_id, r.body.id); // the same words reuse the research
-  for (let i = 0; i < 200; i++) { const a = await call('GET', `/api/asks/${b.body.id}`); if (a.body.status !== 'running') break; await new Promise((ok) => setTimeout(ok, 20)); }
-  const both = await call('GET', '/api/both');
-  assert.equal(both.body.items[0].id, b.body.id); assert.equal(both.body.items[0].research_id, r.body.id);
-  assert.ok(!(await call('GET', '/api/asks')).body.items.some((i) => i.id === b.body.id), 'a Both search is not listed under My Vault');
-  assert.equal((await call('POST', '/api/both', { question: '  ' })).status, 400);
+  assert.equal(b.body.existing, false);
+  const both = await answered(b.body.key);
+  assert.equal(both.place, 'both'); assert.equal(both.online.id, r.body.id, 'the same words reuse the internet search');
+  const list = (await call('GET', '/api/questions')).body.items;
+  assert.equal(list[0].key, b.body.key);
+  assert.ok(!list.some((i) => i.key === `r${r.body.id}`), 'a search inside a Both question is not listed twice');
+  assert.equal((await call('POST', '/api/questions', { question: '  ' })).status, 400);
   script.length = 0;
+});
+
+// Ask (owner 2026-12-23): "successful businesses that have a name of twenty five". The AI lists names, the app does the sums.
+const answered = async (key) => { for (let i = 0; i < 300; i++) { const q = (await call('GET', `/api/questions/${key}`)).body; const busy = (q.vault && q.vault.status === 'running') || (q.online && ['running', 'checking'].includes(q.online.status)); if (!busy) return q; await new Promise((ok) => setTimeout(ok, 20)); } throw new Error('never answered'); };
+const names = (list, more = []) => ({ content: [{ type: 'tool_use', id: 'n1', name: 'give_names', input: { names: list, more } }], stop_reason: 'tool_use', usage: { input_tokens: 900, output_tokens: 300 } });
+const NAME25 = { category: 'Successful Businesses', members: 'business', found_line: '{n} well-known businesses have a name that adds up to 25/7.', rules: [{ key: 'name.total', number: 25, ds: false }], slices: ['Tech', 'Drinks'] };
+
+test('ask: a number in the question is added up by the app, and each chart is drawn from the name that makes it', async () => {
+  PLAN.extra = NAME25;
+  const from = requests.length;
+  script.push(names(['SpaceX', 'Palantir', 'Palantir Technologies', 'Microsoft'], ['Banks']), names(['Red Bull', 'SpaceX', 'Toyota']),
+    { content: [...searched([U('SpaceX'), U('Palantir')]), { type: 'tool_use', id: 'k', name: 'give_checks', input: { people: [
+      { ref: 0, who: 'Rocket company', date: '2002-03-14', date_source: U('SpaceX'), birth_name: 'Space Exploration Technologies Corp.', name_source: U('SpaceX') },
+      { ref: 1, who: 'Software company', date: '2003-05-06', date_source: U('Palantir'), birth_name: '', name_source: '' }] } }], stop_reason: 'tool_use', usage: { input_tokens: 3000, output_tokens: 200, server_tool_use: { web_search_requests: 3 } } });
+  const r = await call('POST', '/api/questions', { question: 'successful businesses that have a name of twenty five', place: 'internet', level: 'deep' });
+  assert.equal(r.status, 200, JSON.stringify(r.body));
+  const q = await answered(r.body.key), on = q.online.people.filter((p) => p.on);
+  assert.deepEqual(on.map((p) => p.chart_name), ['SpaceX', 'Palantir', 'Red Bull'], 'only true matches, each once, never the registered name');
+  assert.deepEqual(on.map((p) => p.fit), ['Name 25/7', 'Name 25/7', 'Name 25/7']);
+  assert.equal(on[0].birth_name, 'Space Exploration Technologies Corp.', 'the registered name is kept as a fact');
+  assert.equal(on[0].birth_date, '2002-03-14'); assert.equal(on[0].who, 'Rocket company');
+  assert.equal(on[2].birth_date, '', 'no page, no date: never made up');
+  assert.equal(q.online.line, '3 well-known businesses have a name that adds up to 25/7.');
+  assert.match(q.online.more[0], /None are in your vault yet\. The app added up 6 names itself\./);
+  assert.equal(q.online.summary, null, 'the patterns are not explained by themselves');
+  const made = requests.slice(from), { MODELS } = await import('../server/ai.js');
+  assert.equal(made.at(-1).model, MODELS.lookup.id, 'dates are looked up on the cheap model whatever the Strength');
+  assert.ok(made.slice(0, -1).every((x) => x.model === MODELS.ask_deep.id));
+  // Asked again: the saved answer, no call. Search Again: a new one.
+  const n = requests.length, same = await call('POST', '/api/questions', { question: 'Successful businesses that have a name of twenty five!', place: 'internet' });
+  assert.deepEqual([same.body.key, same.body.existing, requests.length], [r.body.key, true, n]);
+  script.push(names(['Toyota']), names(['Microsoft']));
+  const anew = await call('POST', '/api/questions', { question: 'successful businesses that have a name of twenty five', place: 'internet', fresh: true });
+  assert.notEqual(anew.body.key, r.body.key);
+  const none25 = await answered(anew.body.key);
+  assert.equal(none25.online.line, 'None of the 2 names the app added up fits.');
+  // Find More goes on with the parts that are left.
+  script.push(names(['Red Bull', 'Toyota']), { content: [{ type: 'tool_use', id: 'k', name: 'give_checks', input: { people: [] } }], stop_reason: 'tool_use', usage: { input_tokens: 100, output_tokens: 20 } });
+  const rid = none25.online.id;
+  assert.equal((await call('POST', `/api/research/${rid}/more`, {})).status, 200);
+  assert.deepEqual((await answered(anew.body.key)).online.people.map((p) => p.known_as), ['Red Bull']);
+  await call('DELETE', `/api/questions/${r.body.key}`); await call('DELETE', `/api/questions/${anew.body.key}`);
+  assert.equal((await call('GET', `/api/questions/${r.body.key}`)).status, 404);
+  PLAN.extra = {}; script.length = 0;
+});
+
+test('ask: a page that moves the date takes out whoever no longer fits; an unknown spot is said, never guessed', async () => {
+  PLAN.extra = { category: 'Celebrities', members: 'person', found_line: '{n} celebrities were born on the 17th.', rules: [{ key: 'birth.day', number: 17, ds: false }], slices: ['Actors'] };
+  const P = (name, birth_date) => ({ kind: 'person', name, birth_name: name, birth_date });
+  script.push({ content: [{ type: 'tool_use', id: 'n1', name: 'give_names', input: { people: [P('Al One', '1950-01-17'), P('Bo Two', '1951-02-02'), P('Cy Three', '1952-03-17')], more: [] } }], stop_reason: 'tool_use', usage: { input_tokens: 900, output_tokens: 300 } },
+    { content: [...searched([U('Al'), U('Cy')]), { type: 'tool_use', id: 'k', name: 'give_checks', input: { people: [
+      { ref: 0, who: '', date: '1950-01-17', date_source: U('Al'), birth_name: '', name_source: '' }, { ref: 1, who: '', date: '1952-03-18', date_source: U('Cy'), birth_name: '', name_source: '' }] } }], stop_reason: 'tool_use', usage: { input_tokens: 3000, output_tokens: 200 } });
+  const r = await call('POST', '/api/questions', { question: 'celebrities born on the 17th', place: 'internet' });
+  const q = await answered(r.body.key);
+  assert.deepEqual(q.online.people.map((p) => [p.known_as, p.on]), [['Al One', true], ['Cy Three', false]]);
+  assert.match(q.online.people[1].unfit, /no longer fits/);
+  await call('DELETE', `/api/questions/${r.body.key}`);
+  PLAN.extra = { rules: [{ key: 'name.nowhere', number: 17, ds: false }] };
+  const bad = await call('POST', '/api/questions', { question: 'people with a strange spot', place: 'internet' });
+  const b = await answered(bad.body.key);
+  assert.equal(b.online.status, 'failed'); assert.match(b.online.stop, /could not tell which part of the chart/);
+  await call('DELETE', `/api/questions/${bad.body.key}`);
+  PLAN.extra = {}; script.length = 0;
+});
+
+test('ask: a plain question gets one line with its page, no charts', async () => {
+  PLAN.extra = { kind: 'answer' };
+  script.push({ content: [...searched([U('Apple')]), { type: 'tool_use', id: 'x', name: 'give_answer', input: { answer: 'Apple went public on December 12, 1980.', more: ['At $22 a share.'], sources: [U('Apple'), 'https://made-up.example/a'] } }], stop_reason: 'tool_use', usage: { input_tokens: 3000, output_tokens: 90, server_tool_use: { web_search_requests: 1 } } });
+  const r = await call('POST', '/api/questions', { question: 'when did Apple go public', place: 'internet' });
+  const q = await answered(r.body.key);
+  assert.equal(q.online.line, 'Apple went public on December 12, 1980.');
+  assert.deepEqual(q.online.sources.map((s) => s.url), [U('Apple')], 'only a page the search returned');
+  assert.equal(q.online.people.length, 0);
+  assert.equal((await call('GET', '/api/questions')).body.items[0].charts, null);
+  await call('DELETE', `/api/questions/${r.body.key}`);
+  PLAN.extra = {}; script.length = 0;
+});
+
+test('ask: an app update opens the kept count at once and counts anew behind the scenes', async () => {
+  script.push(reply([...searched([U('Linus')]), group({ people: ['Ann Lee', 'Bob Ray', 'Cy Dunn'].map((n) => person(n, n, '1990-07-19', U('Linus'))) })]), none());
+  const r = await call('POST', '/api/research', { query: 'kept count group' });
+  await settle();
+  const rid = r.body.id; researchShares(db, rid);
+  const kept = JSON.parse(db.prepare('SELECT counted FROM research WHERE id = ?').get(rid).counted), mark = JSON.parse(kept.mark);
+  mark[3] = 'older code';
+  db.prepare('UPDATE research SET counted = ? WHERE id = ?').run(JSON.stringify({ mark: JSON.stringify(mark), result: { ...kept.result, kept: true } }), rid);
+  forgetCounts();
+  assert.equal(researchShares(db, rid).kept, true, 'no wait after an update');
+  assert.equal(researchShares(db, rid, { fresh: true }).kept, undefined);
+  await call('DELETE', `/api/research/${rid}`);
 });

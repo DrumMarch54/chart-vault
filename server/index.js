@@ -1,3 +1,4 @@
+import { warmCounts } from './research.js';
 import { config, paths, ensureDirs } from './config.js';
 import { openDb } from './db.js';
 import { createApp } from './app.js';
@@ -33,6 +34,7 @@ const app = createApp(db, { log });
 app.listen(config.port, config.host, () => {
   log(`Chart Vault build ${COMMIT} listening on http://${config.host}:${config.port} (data in ${config.dataDir})`);
   scheduleBackups(db, log);
+  warmCounts(db, { log });
   ensureThumbs(db, log).then((n) => n && log(`made ${n} missing thumbnail(s)`)).catch((e) => log(`thumbnail sweep failed: ${e.message}`));
 });
 
