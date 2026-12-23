@@ -50,9 +50,9 @@
   const PATTERN_NAMES = { hsd: 'Higher Self Diamond' };
   const USAGE_LABELS = {
     'screen.home': 'Home Screen', 'screen.chart': 'Chart Viewer', 'screen.settings': 'Settings', 'settings.search': 'Settings: search', 'settings.look': 'Settings: change the look', 'screen.quick': 'Quick Chart',
-    'screen.tags': 'All Tags', 'screen.upload': 'Upload Screenshots', 'screen.import': 'Import Tags', 'screen.status': 'Status and backup',
+    'screen.tags': 'All Tags', 'screen.upload': 'Upload Screenshots', 'screen.import': 'Import Tags', 'screen.status': 'Status and Backup',
     'viewer.add_tag': 'Add a tag to a chart', 'quick.save': 'Save a quick chart', 'quick.full_screen': 'Quick Chart full screen',
-    'quick.year_rows': 'Year Rows and Day Vibrations', 'rows.on_date': 'Year Rows: pick a date', 'rows.life_event': 'Year Rows: a life event tapped', 'rows.day_charts': 'Year Rows: charts of a date opened', 'rows.day_open': 'Year Rows: Day Vibrations opened', 'rows.meaning': 'Year Rows: tap a number for its meaning', 'quick.show_parts': 'Show and Hide Parts', 'quick.augment': 'Augmentation On or Off', 'quick.clear': 'Quick Chart: Clear', 'quick.clear_undo': 'Quick Chart: Undo a Clear', 'status.backup': 'Back up now', 'status.logout': 'Log out',
+    'quick.year_rows': 'Year Rows and Day Vibrations', 'rows.on_date': 'Year Rows: pick a date', 'rows.life_event': 'Year Rows: a life event tapped', 'rows.day_charts': 'Year Rows: charts of a date opened', 'rows.day_open': 'Year Rows: Day Vibrations opened', 'rows.meaning': 'Year Rows: tap a number for its meaning', 'quick.show_parts': 'Show and Hide Parts', 'quick.augment': 'Augmentation On or Off', 'quick.clear': 'Quick Chart: Clear', 'quick.clear_undo': 'Quick Chart: Undo a Clear', 'status.backup': 'Back Up Now', 'status.logout': 'Log Out',
     'screen.position': 'Search by Position', 'home.quick': 'Home → Quick Chart', 'home.recent_all': 'Home → Recently Opened: Show All', 'app.back_to_start': 'Back to the home screen after a while away', 'home.position': 'Home → Search by Position', 'viewer.fix_inputs': 'Fix a chart\'s name or date', 'status.recompute': 'Recompute chart numbers',
     'viewer.show_screenshot': 'See the original screenshot', 'viewer.show_drawn': 'Back to the drawn chart', 'viewer.name_tap': 'Tap a name on a chart', 'viewer.year_rows': 'Year Rows from a chart',
     'position.add_more': 'Tap + Another number', 'reading.show_number': 'Most Often → ring a number on the chart', 'viewer.whole_pyramid': 'Whole Name Pyramid from a chart', 'viewer.share': 'Share Picture from a chart', 'quick.share': 'Share Picture from the Quick Chart', 'quick.whole_pyramid': 'Whole Name Pyramid from the Quick Chart',
@@ -1437,17 +1437,17 @@
     // No accept filter on purpose: with one, Android opens the photo-gallery picker, which
     // cannot handle thousands of files and has no filename search. Without it, the Files picker opens.
     const $file = h('input', { type: 'file', id: 'imgfiles', multiple: true });
-    const $pick = h('button', { type: 'button', class: 'btn-primary btn-block', onclick: () => $file.click() }, 'Choose screenshots');
+    const $pick = h('button', { type: 'button', class: 'btn-primary btn-block', onclick: () => $file.click() }, 'Choose Screenshots');
     const $plan = h('div', {});
     const $missing = h('div', { class: 'card stack' }, h('p', { class: 'muted' }, 'Checking what is still missing…'));
     // Laptop only: pick a whole folder tree (e.g. DCIM). Gallery album folders
     // become tags with the album's exact name.
     const $dir = h('input', { type: 'file', id: 'dirfiles', multiple: true, webkitdirectory: true });
-    const $pickDir = h('button', { type: 'button', class: 'btn-block', onclick: () => $dir.click() }, 'Import album folders (laptop)');
+    const $pickDir = h('button', { type: 'button', class: 'btn-block', onclick: () => $dir.click() }, 'Import Album Folders (Laptop)');
     // Archetype Pics: albums like "15 pics" or "69 and 96 pics". Every picture
     // inside represents the number(s) in the folder name. Not charts.
     const $arch = h('input', { type: 'file', id: 'archfiles', multiple: true, webkitdirectory: true });
-    const $pickArch = h('button', { type: 'button', class: 'btn-block', onclick: () => $arch.click() }, 'Import archetype pics (laptop)');
+    const $pickArch = h('button', { type: 'button', class: 'btn-block', onclick: () => $arch.click() }, 'Import Archetype Pics (Laptop)');
     render(h('div', { class: 'screen stack' }, pageTop('Upload Screenshots'),
       h('div', { class: 'card stack' },
         h('p', {}, 'Only files named in the tag file are sent; everything else is skipped on the phone. Files already here are skipped too, so you can stop and come back any time.'),
@@ -1536,7 +1536,7 @@
         const label = (k) => `${MONTHS[Number(k.slice(15, 17)) - 1] || '?'} ${k.slice(11, 15)}`;
         fill($missing, 
           h('h2', { style: 'margin-top:0' }, `${fmtN(s.missing_count)} still missing`),
-          h('p', { class: 'muted small' }, 'One month at a time: tap Choose screenshots, tap the search in the picker, type one code below, select all results, tap Done, then tap Upload. Each code is a year and month.'),
+          h('p', { class: 'muted small' }, 'One month at a time: tap Choose Screenshots, tap the search in the picker, type one code below, select all results, tap Done, then tap Upload. Each code is a year and month.'),
           ...[...groups.entries()].sort().map(([k, n]) => h('div', { class: 'stat' },
             k === 'other' ? h('span', {}, 'Not screenshots (Charts, Camera, WhatsApp folders)') : h('span', {}, h('code', { style: 'font-size:17px' }, k), h('span', { class: 'muted small' }, ` ${label(k)}`)),
             h('b', {}, fmtN(n)))));
@@ -1628,7 +1628,7 @@
         h('p', { class: failed.length ? 'err' : 'ok' }, stopped ? `Stopped. ${fmtN(ok)} uploaded so far.` : failed.length ? `Finished with ${failed.length} failure${failed.length === 1 ? '' : 's'}. ${fmtN(ok)} uploaded.` : `All done: ${fmtN(ok)} uploaded.`),
         failed.length ? h('button', { type: 'button', class: 'btn-primary btn-block', onclick: () => run(failed, albumOf) }, `Retry ${failed.length} failed`) : null,
         h('a', { class: 'btn btn-block', href: '#/' }, 'Go to Browse'),
-        h('a', { class: 'btn btn-block', href: '#/status' }, 'See what is still missing')));
+        h('a', { class: 'btn btn-block', href: '#/status' }, 'See What Is Still Missing')));
       showMissing();
     }
   };
@@ -1648,10 +1648,10 @@
     ['Search by Position', '#/position', 'find charts by number in a position, combination, life path, center, diamond'],
     ['Upload Screenshots', '#/upload', 'add pictures, missing files, photos from the phone'],
     ['Import Tags', '#/import', 'UserTag.backup, Smart Switch, gallery tags, tag file'],
-    ['My Chart (your own name and birth date)', '#/mychart', 'me, my own chart, my name, my birthday, year rows'],
+    ['My Chart', '#/mychart', 'me, my own chart, my name, my birthday, year rows'],
     ['Notify Me When the AI Is Done', '#/notify', 'notification, notifications, alert, phone, push, ping, buzz, done, finished, paid call, switch apps'],
-    ['AI Reading (key and monthly cap)', '#/ai', 'AI key, spend, cost, money, cap, readings, ask the vault, model'],
-    ['Status and backup', '#/status', 'backup, back up now, updates, build, version, missing files, recompute, what you use most, usage, space, server'],
+    ['AI Reading', '#/ai', 'AI key, spend, cost, money, cap, readings, ask the vault, model'],
+    ['Status and Backup', '#/status', 'backup, back up now, updates, build, version, missing files, recompute, what you use most, usage, space, server'],
     ['Archetype Pics', '#/?kind=archetype', 'pictures for a number, archetype images'],
   ];
   routes.settings = function settingsView() {
@@ -2771,12 +2771,12 @@
         s.disk ? h('div', { class: 'stat' }, h('span', {}, 'Free space on server'), h('b', {}, fmtBytes(s.disk.free_bytes))) : null),
       s.lost_files.length ? h('div', { class: 'card' }, h('p', { class: 'err' }, `${s.lost_files.length} file(s) are recorded but missing on disk. Tell Claude about this.`), h('div', { class: 'filelist' }, ...s.lost_files.map((f) => h('div', {}, f)))) : null,
       s.missing_count ? h('div', { class: 'card stack' },
-        h('button', { type: 'button', class: 'btn-block', onclick: (e) => { $missing.classList.toggle('hidden'); e.target.textContent = $missing.classList.contains('hidden') ? `Show the ${fmtN(s.missing_count)} missing filenames` : 'Hide list'; } }, `Show the ${fmtN(s.missing_count)} missing filenames`),
+        h('button', { type: 'button', class: 'btn-block', onclick: (e) => { $missing.classList.toggle('hidden'); e.target.textContent = $missing.classList.contains('hidden') ? `Show the ${fmtN(s.missing_count)} Missing Filenames` : 'Hide the List'; } }, `Show the ${fmtN(s.missing_count)} Missing Filenames`),
         $missing, h('a', { class: 'btn btn-primary btn-block', href: '#/upload' }, 'Upload Screenshots')) : null,
       h('div', { class: 'card stack' }, h('h2', { style: 'margin-top:0' }, 'Backup'), $backupMsg,
-        h('button', { type: 'button', class: 'btn-block', onclick: async (e) => { count('status.backup'); e.target.disabled = true; e.target.textContent = 'Backing up…'; try { const r = await api('/api/backup/run', { method: 'POST' }); $backupMsg.textContent = `Last backup: ${fmtDate(r.at)} (${r.result})`; toast('Backup done'); } catch (err) { toast(err.message, true); } e.target.disabled = false; e.target.textContent = 'Back up now'; } }, 'Back up now'),
-        h('a', { class: 'btn btn-block', href: '/api/backup/download', download: '' }, `Download everything as one zip (${fmtBytes(s.bytes)})`),
-        h('a', { class: 'btn btn-block', href: '/api/export/tags.json', download: '' }, 'Download tags only (small JSON file)')),
+        h('button', { type: 'button', class: 'btn-block', onclick: async (e) => { count('status.backup'); e.target.disabled = true; e.target.textContent = 'Backing up…'; try { const r = await api('/api/backup/run', { method: 'POST' }); $backupMsg.textContent = `Last backup: ${fmtDate(r.at)} (${r.result})`; toast('Backup done'); } catch (err) { toast(err.message, true); } e.target.disabled = false; e.target.textContent = 'Back Up Now'; } }, 'Back Up Now'),
+        h('a', { class: 'btn btn-block', href: '/api/backup/download', download: '' }, `Download Everything (${fmtBytes(s.bytes)})`),
+        h('a', { class: 'btn btn-block', href: '/api/export/tags.json', download: '' }, 'Download Tags Only')),
       s.positions ? h('div', { class: 'card stack' }, h('h2', { style: 'margin-top:0' }, 'Search by Position'),
         stat('Charts with a name and date', s.positions.with_inputs), stat('Charts with a full birth date', s.positions.with_date),
         h('div', { class: 'stat' }, h('span', {}, 'Charts not read yet'), h('b', { class: s.positions.without_inputs ? 'err' : 'ok' }, fmtN(s.positions.without_inputs))),
@@ -2793,7 +2793,7 @@
         s.last_import ? h('p', { class: 'muted small' }, `Last tag import: ${fmtDate(s.last_import.imported_at)}, ${fmtN(s.last_import.images_in_file)} images in file`) : h('p', { class: 'muted small' }, 'No tag file imported yet.'),
         h('p', { class: 'muted small' }, `Chart Vault version ${s.version}, build ${s.commit}`),
         s.updates ? h('p', { class: `small ${s.updates.ok ? 'muted' : 'err'}` }, s.updates.note) : null,
-        h('button', { type: 'button', class: 'btn-block', onclick: async () => { count('status.logout'); await api('/api/logout', { method: 'POST' }).catch(() => {}); showLogin(); } }, 'Log out')));
+        h('button', { type: 'button', class: 'btn-block', onclick: async () => { count('status.logout'); await api('/api/logout', { method: 'POST' }).catch(() => {}); showLogin(); } }, 'Log Out')));
   };
 
   // ---------- new version notice ----------

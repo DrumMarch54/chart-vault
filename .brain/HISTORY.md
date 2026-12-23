@@ -1352,3 +1352,14 @@ session for the people researched then; a chart saved later was in no list, and 
 to Vault keeps the card's picture for the person's name; a chart with none is searched once when opened, free, by the same
 exactly-one-person-born-that-day rule. Still open: people Wikidata does not know (most YouTubers) get no picture anywhere;
 pictures from the web pages a search found would fix that but can show a wrong face and carry no licence: asked the owner.
+
+## 2026-12-23 Old screens sweep (owner: "halfway rigged up ... laid out in a completely ugly, unintuitive way")
+Every screen and every tool with sample input was screenshotted in Glass and Blueprint and read as pictures. Plain flaws
+fixed without a mockup: text touching the screen edge (What This Group Shares, Kinds of People, About Cards to Check, the
+Ask result screens, Today, Coming Days: `.screen.stack.qscreen` had the Quick Chart's edge-to-edge padding); the big typing
+box drew a second box inside itself in Glass and Blueprint; the day's name was cut off on Today; a number typed in the home
+search gave rows whose pill wrapped to three lines beside a squeezed count; "Hold to Delete" and "My Day" broke in two; the
+phone number's chart sat on a dark card (`pt-chartsvg` is now white and in the generator's KEEP list); button labels not
+in Title Case on Status, Upload, Settings and AI Reading. Left for the owner's pick (layout, needs a mockup): Karmic
+Connections' lopsided You / Others boxes, House Number's cramped top row, Names to Check's long list of same-looking cards.
+Famous People lists "Educators" twice (two groups of that name in the study's data) and "Playboybunnies": the study's words.

@@ -202,6 +202,8 @@
     }
     const tx = 178, ty = cy + 30;
     svg.append(t(tx, ty - 22, 'RULER OF THE DAY', 9.5, 'sc-label'), t(tx, ty, planet, 22, 'sc-day'), t(tx, ty + 22, `${e.dv.text} ${nameOf(e.dv)}`, 14, 'sc-num'));
+    // a long name is squeezed to the banner's width instead of running off its edge
+    { const line = svg.lastChild, room = W - tx - 14; if (`${e.dv.text} ${nameOf(e.dv)}`.length * 7.2 > room) { line.setAttribute('textLength', room); line.setAttribute('lengthAdjust', 'spacingAndGlyphs'); } }
     const word = T.RATING_WORDS[e.rating], pw = word.length * 6.6 + 16;
     svg.append(sv('rect', { x: tx, y: ty + 33, width: pw, height: 20, rx: 10, class: 'sc-pill ' + e.rating }), t(tx + pw / 2, ty + 47, word, 10.5, 'sc-pilltext ' + e.rating, 'middle'));
     return svg;
