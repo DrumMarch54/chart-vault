@@ -104,17 +104,16 @@ const R = `
   ${slabel('The Charts', '41 · Each Drawn From the Name That Makes 25')}
   <div class="m-grid">
     ${cell('Palantir', '6.5.2003')}${cell('SpaceX', '14.3.2002')}
-    ${cell('Amazon', '5.7.1994')}${cell('Apple', '1.4.1976')}
-    ${cell('Zoom', '21.4.2011')}${cell('Samsung', '13.1.1969')}
+    ${Q.get('short') ? '' : cell('Amazon', '5.7.1994') + cell('Apple', '1.4.1976') + cell('Zoom', '21.4.2011') + cell('Samsung', '13.1.1969')}
   </div>
-  <div class="m-more">35 More Below</div>
+  <div class="m-more">${Q.get('short') ? 39 : 35} More Below</div>
   ${slabel('More, Only If You Want It')}
   <div class="m-fold"><div class="t"><b>What These Charts Share</b><span>The patterns across all 41</span></div><div class="go">›</div></div>
   <div class="m-fold"><div class="t"><b>Find More</b><span>About 20 Cents</span></div><div class="go">›</div></div>
   <div class="m-fold"><div class="t"><b>Save to Vault</b><span>Pick which ones</span></div><div class="go">›</div></div>`;
 
 const titles = { a: ['A · Two Tabs: Look Up and Ask', 'Look Up stays as it is. Everything else is one Ask box.'], b: ['B · One Box, No Tabs', 'One box for names and questions. The app works out which.'], result: ['The Answer Screen (same for A and B)', 'One line, then only the charts that fit. Patterns behind a tap.'] };
-document.getElementById('root').innerHTML = `<div class="m-label">${titles[v][0]} · ${lookName}<span>${titles[v][1]}</span></div><div class="m-phone">${v === 'a' ? A : v === 'b' ? B : R}</div>`;
+document.getElementById('root').innerHTML = `${Q.get('bare') ? '' : `<div class="m-label">${titles[v][0]} · ${lookName}<span>${titles[v][1]}</span></div>`}<div class="m-phone">${v === 'a' ? A : v === 'b' ? B : R}</div>`;
 </script>
 </body>
 </html>

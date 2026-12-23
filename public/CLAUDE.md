@@ -35,6 +35,9 @@
    2026-12-07: a Light mockup was "a theme I no longer use"; 2026-12-10, after a second white mockup: "I'm never in the
    white app theme. Please remember this"). Link the app's own `public/app.css`, set `data-style` (glass / blueprint) +
    `data-theme="dark"` on <html> and use its variables only: `.brain/mockups/combo-family.html` is the pattern.
+   The options go to the owner as ONE picture (owner 2026-12-23: six separate screenshots were "hard for me to tell what's
+   going on"): side by side, a big letter each, what differs in a few words under it, a screen shared by every option under
+   its own heading. `.brain/mockups/ask-anything-sheet.html` is the pattern (screenshot it 840 px wide).
 2. After building: screenshot the real screen at 390x844 in EVERY look (Glass, Blueprint, Light, Classic Dark,
    Classic Light), read the PNGs, compare with the picked mockup, fix what differs, then say done.
 3. Checklist for every screen: nothing squeezed beside buttons (text gets its own line); buttons in one row are the

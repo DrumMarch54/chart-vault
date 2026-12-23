@@ -1327,3 +1327,10 @@ first for free ... I don't care"; "Ozempic ... you put zero as the other word fo
 ... the options to look at its maker"; "regarding the five searches, just do whatever you think's best". Two mockups; the owner
 picked A (choices behind a tap). Rules: `.brain/features/look-up.md`. The clutter came mostly from one flag: `sure` was true on 5 of 83
 people, so nearly every card carried a yellow box; it is now three words on the Sources row.
+
+## 2026-12-23 Mockups go in one picture
+Owner asked "successful businesses with a name of 25" in Find -> Both and got a wall of text, pattern cards and charts drawn
+from the registered name. Two layouts for "ask anything" were drawn (`.brain/mockups/ask-anything.html`) and sent as six
+separate phone screenshots. Owner: "put them all in one image ... it's just hard for me to tell what's going on with them
+being individual images". Rule (public/CLAUDE.md "Designing"): one comparison picture, options side by side with a big
+letter each and what differs under it; `.brain/mockups/ask-anything-sheet.html` is the pattern.

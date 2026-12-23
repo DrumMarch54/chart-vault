@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Ask Anything: every option in ONE picture</title>
+<!-- Owner 2026-12-23: "put them all in one image ... hard for me to tell what's going on with them being individual
+     images". The pattern for every mockup from now on: options side by side, a big letter each, what differs in a few
+     words under it, a shared screen under its own heading. Screenshot at 840 px wide. -->
+<style>
+body { margin: 0; width: 840px; background: #0b0b12; color: #fff; font: 600 24px/1.3 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+.band { background: #ffd24a; color: #111; font-weight: 900; font-size: 34px; padding: 16px 22px; }
+.band span { display: block; font-weight: 600; font-size: 22px; }
+.two { display: grid; grid-template-columns: 390px 390px; gap: 20px; padding: 20px; }
+.col { display: flex; flex-direction: column; gap: 12px; }
+.letter { display: flex; align-items: center; gap: 14px; }
+.letter i { flex: none; font-style: normal; font-weight: 900; font-size: 54px; width: 84px; height: 84px; border-radius: 20px; background: #fff; color: #111; display: flex; align-items: center; justify-content: center; }
+.letter b { font-size: 28px; line-height: 1.15; }
+iframe { border: 3px solid #fff; border-radius: 22px; width: 390px; display: block; box-sizing: border-box; background: #111; }
+ul { margin: 0; padding: 0 0 0 26px; font-weight: 500; font-size: 23px; }
+li { margin: 6px 0; }
+li.good::marker { content: "+  "; } li.bad::marker { content: "−  "; }
+.rec { display: inline-block; background: #37d67a; color: #06210f; font-weight: 900; font-size: 20px; padding: 4px 12px; border-radius: 10px; }
+.notes h3 { margin: 0 0 6px; font-size: 28px; }
+.notes ol { margin: 0; padding-left: 30px; font-weight: 500; font-size: 24px; } .notes li { margin: 14px 0; }
+</style>
+</head>
+<body>
+<div class="band">PICK ONE: A OR B<span>The first screen you see when you tap Find</span></div>
+<div class="two">
+  <div class="col">
+    <div class="letter"><i>A</i><b>Two Tabs<br><span class="rec">My Pick</span></b></div>
+    <iframe src="ask-anything.html?v=a&look=glass&bare=1" height="830" scrolling="no"></iframe>
+    <ul><li class="good">Look Up stays exactly as it is</li><li class="good">Ask is one box for every question</li><li class="bad">One extra tap to switch tabs</li></ul>
+  </div>
+  <div class="col">
+    <div class="letter"><i>B</i><b>One Box,<br>No Tabs</b></div>
+    <iframe src="ask-anything.html?v=b&look=glass&bare=1" height="830" scrolling="no"></iframe>
+    <ul><li class="good">Nothing to choose, just type</li><li class="good">Look ups and questions in one Past list</li><li class="bad">The app guesses: name or question. It can guess wrong</li></ul>
+  </div>
+</div>
+<div class="band">SAME FOR A AND B: THE ANSWER<span>What you see after you ask (shown in Blueprint Night)</span></div>
+<div class="two">
+  <div class="col"><iframe src="ask-anything.html?v=result&look=blueprint&bare=1&short=1" height="1010" scrolling="no"></iframe></div>
+  <div class="col notes">
+    <h3>What Is New Here</h3>
+    <ol>
+      <li>The answer is ONE line. No block of text.</li>
+      <li>Only the charts that fit your question.</li>
+      <li>Each chart is drawn from the name that makes 25 ("SpaceX", not the long legal name).</li>
+      <li>The patterns are behind a tap, only if you want them.</li>
+      <li>Opens at once from the saved answer. "Search Again" is the only way to pay again.</li>
+    </ol>
+  </div>
+</div>
+</body>
+</html>
