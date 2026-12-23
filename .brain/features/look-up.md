@@ -87,3 +87,6 @@
   date, knowledge/raw/biz-product-numeroscopes-int.md "Release Date"); approved / announced days are choices.
 - Same words again = the kept answer, free, with Search Again (`savedLookup`; only answers with `v` >= ANSWER_V that found
   somebody; bump ANSWER_V when the search itself gets better). `fresh: true` always pays.
+- Only real names are choices (owner 2026-12-23, "Henry Ford I": "You shouldn't show the name if it's not actually an alternative name
+  or a different spelling"): Wikipedia's box lists it under other names only to tell him from Henry Ford II. `realChoices` drops
+  such a label and any death date, for new and kept searches; the prompt says the same.

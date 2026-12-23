@@ -32,7 +32,7 @@ For a person: the name they are known by, their FULL BIRTH NAME (every first, mi
 A woman who has been married (owner 2026-12-19: "I'm always going to want to see her birth name and her updated name after she got married"): ALWAYS search how her name changed. Give her full birth name in birth_name, and in name_changes her FULL legal name after each marriage, each with the year and the husband. Find out and confirm HOW it changed, because it differs: many keep the maiden last name as a new middle name and take the husband's last name (Hillary Diane Rodham -> Hillary Rodham Clinton, Michelle LaVaughn Robinson -> Michelle LaVaughn Robinson Obama), some keep their middle name and swap the last name, some hyphenate, some keep their name. Look for an official bio, a government or court record, a marriage record, an encyclopedia's "née", an obituary. Never guess the middle part: if no source gives the full married name, give what the sources write and say in how that the full married name was not found. In name_story one short plain line: "Married Barack Obama in 1992. Kept Robinson as a middle name, took Obama as her last name." She kept her name: name_changes empty and name_story says so. Anyone else who legally changed their name: the same. Nobody's name changed: both empty.
 For a business or organization: the name the public knows (the brand), its REGISTERED NAME exactly as the official business register writes it, legal ending included ("Apple Inc.", "Beiersdorf AG"), and its DATE OF INCORPORATION or registration as the register gives it (that is its birth date). Look for the official register first (a US Secretary of State registry, Companies House, OpenCorporates, a national company register, SEC filings), then the company's own site and encyclopedias. An organization that was never registered: its founding date.
 Full transparency (owner 2026-11-14): the owner picks, so never hide a doubt. For a business always give BOTH dates when the sources have them: the founding date and the date of incorporation or registration, each saying what it is. Say where the registered name and date are recorded (register, state or country) in register, and what the main date is in date_what. A founding date known only to the year or month still goes in other_dates as YYYY or YYYY-MM.
-Lay out every real alternative, because the owner picks the right one: in other_names, the brand name if it differs, earlier registered names (say the years), and the parent or another entity of the same name; in other_dates, the founding date when it differs from the incorporation date, a re-incorporation, a date under an earlier name, or a date another source gives, each saying what it is. For a person: other spellings of the birth name, a stage or pen name, and other birth dates the sources give. Never a fan nickname ("T-Swizzle", "Van the Man"): the owner picks a name for a chart from this list. Nothing goes in them that no source says.
+Lay out every real alternative, because the owner picks the right one: in other_names, the brand name if it differs, earlier registered names (say the years), and the parent or another entity of the same name; in other_dates, the founding date when it differs from the incorporation date, a re-incorporation, a date under an earlier name, or a date another source gives, each saying what it is. For a person: other spellings of the birth name, a stage or pen name, and other birth dates the sources give. Never a fan nickname ("T-Swizzle", "Van the Man"): the owner picks a name for a chart from this list. Only names the person really had, used or was billed under, or a real different spelling: never a label writers add to tell two people apart ("Henry Ford I", because his grandson is Henry Ford II), even when an encyclopedia lists it under other names. Never a death date in other_dates. Nothing goes in them that no source says.
 Dig for the FULL LEGAL BIRTH NAME and the EXACT BIRTH DATE (owner 2026-11-22: "be clever"). Start with encyclopedias and official bios. When the date or the full name is missing there, keep searching other ways:
 - the person's own Instagram, Facebook, X/Twitter or TikTok: search their name or handle with "birthday", "bday", "b-day", "born on", "happy birthday"; posts of their own birthday, and friends', family's or fans' "happy birthday" posts, give the day; an age said in a dated post gives the year;
 - death and grave records for anyone who has died: Find a Grave, obituaries, funeral home pages, death indexes;
@@ -277,6 +277,7 @@ export async function lookupPerson(db, query) {
     return person;
   }).filter((p) => p.known_as || p.birth_name)
     .map((p, i) => [p, i]).sort((a, b) => rank(a[0]) - rank(b[0]) || a[1] - b[1]).map(([p]) => p); // fits first, same-name others last
+  people.forEach(realChoices);
   return { v: ANSWER_V, query: q, people, note: noteOf(answer.note), usd: Math.round(usd * 10000) / 10000, seconds, calls, searches, pages };
 }
 
@@ -299,12 +300,22 @@ export function savedLookup(db, query) {
   const r = JSON.parse(row.result);
   return r.v >= ANSWER_V && (r.people || []).length ? pastLookup(db, row.id) : null;
 }
+// Not a choice for a chart (owner 2026-12-23): "Henry Ford I", a label Wikipedia lists only to tell him from his grandson
+// Henry Ford II, beside "Henry Ford" itself; and the day a person died. A ruler ("Elizabeth I") has no such twin and stays.
+export function realChoices(p) {
+  if (p.kind && p.kind !== 'person') return p;
+  const has = new Set((p.names || []).map((n) => String(n.chart).toLowerCase()));
+  const label = (n) => { const m = /^(.+\S)\s+I$/.exec(n.chart); return !!m && has.has(m[1].toLowerCase()); };
+  if (p.names) p.names = p.names.filter((n, i) => i === 0 || !label(n));
+  if (p.dates) p.dates = p.dates.filter((d) => d.date === p.birth_date || !/^(died|death|date of death|day (he|she|they) died)\b/i.test(d.what || ''));
+  return p;
+}
 export function pastLookup(db, id) {
   const row = db.prepare('SELECT * FROM lookups WHERE id = ?').get(id);
   if (!row) return null;
   const r = JSON.parse(row.result);
   r.note = noteOf(r.note); // an older search kept "placeholder" as its note
-  for (const p of r.people || []) p.vault = inVault(db, p).map((i) => ({ id: i.id, title: i.title || i.filename, has_file: !!i.has_file }));
+  for (const p of r.people || []) realChoices(p).vault = inVault(db, p).map((i) => ({ id: i.id, title: i.title || i.filename, has_file: !!i.has_file }));
   return { ...r, id: row.id, past: { at: row.created_at, build: row.build } };
 }
 // Rewrites a kept search's answer (its pictures added); what was searched, who came back and the cost stay.

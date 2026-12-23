@@ -259,6 +259,14 @@ test('a product comes first, its maker after it; the same words again are free, 
   assert.ok(!fresh.body.saved); assert.notEqual(fresh.body.id, r.body.id); assert.equal(requests.length, n + 1);
 });
 
+test('a label like "Henry Ford I" and a death date are never choices; a ruler keeps the number', async () => {
+  const { realChoices } = await import('../server/lookup.js');
+  const p = { kind: 'person', birth_date: '1863-07-30', names: [{ chart: 'Henry Ford' }, { chart: 'Henry Ford I' }, { chart: 'Henry Ford II' }], dates: [{ date: '1863-07-30', what: 'Born' }, { date: '1947-04-07', what: 'Died (listed for reference)' }] };
+  realChoices(p);
+  assert.deepEqual(p.names.map((n) => n.chart), ['Henry Ford', 'Henry Ford II']); assert.deepEqual(p.dates.map((d) => d.date), ['1863-07-30']);
+  assert.equal(realChoices({ kind: 'person', names: [{ chart: 'Elizabeth Tudor' }, { chart: 'Elizabeth I' }], dates: [] }).names.length, 2);
+});
+
 test('a country: its official name and every start date to pick from', async () => {
   const W = 'https://en.wikipedia.org/wiki/Japan';
   const jp = { ...fifty, kind: 'country', known_as: 'Japan', birth_name: 'Japan', name_source: W, birth_date: '1947-05-03', date_what: 'Current constitution took effect', date_source: W, register: 'x', who: 'Island country in East Asia', sources: [W],
