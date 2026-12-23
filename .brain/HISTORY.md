@@ -1353,6 +1353,15 @@ to Vault keeps the card's picture for the person's name; a chart with none is se
 exactly-one-person-born-that-day rule. Still open: people Wikidata does not know (most YouTubers) get no picture anywhere;
 pictures from the web pages a search found would fix that but can show a wrong face and carry no licence: asked the owner.
 
+## 2026-12-23 Web pictures for people Wikidata does not know
+The open question above, answered by the owner the same day: "Add web pictures", taking the risk "sometimes the wrong face". Built in
+8e62091 (`server/web-photos.js`): a Look Up result with no Wikidata picture takes the share picture of a page its search returned,
+if the page's title carries the name; a vault chart can borrow it through the kept Look Up of the same name and date. The card says
+"may not be them" and links the page, because the exactly-one-person-born-that-day check does not cover these pictures.
+febd4c3, minutes later: a page over the 1.5 MB cap was refused, and a YouTube channel is bigger than that; it is now read up to the
+cap, since the picture is named near the top. Real-site test that day: YouTube, Wikipedia and Instagram gave pictures; TikTok, IMDb
+and Britannica did not. Rules: `.brain/features/look-up.md` "Web pictures".
+
 ## 2026-12-23 Old screens sweep (owner: "halfway rigged up ... laid out in a completely ugly, unintuitive way")
 Every screen and every tool with sample input was screenshotted in Glass and Blueprint and read as pictures. Plain flaws
 fixed without a mockup: text touching the screen edge (What This Group Shares, Kinds of People, About Cards to Check, the
