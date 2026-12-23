@@ -48,7 +48,7 @@
   search, kept with the search (`photos_checked`); an older past search gets its pictures the first time it is opened.
   Card: name + who at the top with the picture beside them (72 px square), tap = the whole picture with who made it and its
   licence, tap again closes; then the chart. No match: no square. Files kept in data/photos/ (found.json lists them).
-  Snapshot: LOOK UP PHOTOS. Only Wikidata and Commons are asked (no Wikipedia), so less-known people often have none.
+  Snapshot: LOOK UP PHOTOS. This step asks only Wikidata and Commons; whoever still has none goes on to Web pictures (end of this file).
 - Rapid fire (owner 2026-12-10, "type in one person's name and then immediately go and type another person's name"): every
   search is its own card in `$out`, newest on top, its words as the title ("“Theo Von”" + status: searching / Found: X /
   Already in your vault / Nobody found); a tap on the title folds it. The box empties at once and keeps the cursor; Search is
@@ -95,4 +95,17 @@
   `person_photos` (migration 17, `server/chart-photo.js`). The chart sheet asks `GET /api/images/:id/photo`: the seed's
   picture, else the kept one, else ONE free search the first time the chart is opened (same Wikidata + Commons rule; "none"
   remembered 30 days, a failed search not at all). Never searched: no full date, a name to check, a chart tagged friend /
-  family / me (a private person's name is sent nowhere). Snapshot: CHART PHOTOS. Web pictures for less-known people: not built, owner's choice pending.
+  family / me (a private person's name is sent nowhere). Snapshot: CHART PHOTOS. Still none: the web pictures below.
+- Web pictures (owner 2026-12-23, "Add web pictures"; the owner took the risk "sometimes the wrong face"): `server/web-photos.js`,
+  free, only for a result Wikidata + Commons gave no picture. It takes the share picture (`og:image`) of a page the search itself
+  returned: no new search, up to 4 pages per result, profile and encyclopedia sites first (`HOSTS`).
+  Keep these guards: the page's title must carry the result's name (whole, or first and last word); for a person a logo /
+  placeholder / svg is skipped; nothing under 120 px; re-made as a JPEG, 480 px wide at most. The addresses come from the internet:
+  https only, never a private or local address (checked again on every redirect), size and time caps (9 s for the whole step).
+  A page over 1.5 MB is read up to there, not refused (YouTube channels).
+  The credit always says "Picture from the web: <site> · may not be them", linked to the page; never drop that line.
+  Looked for once per search (`web_photos_checked`); an older kept search gets its turn the next time it is opened.
+  A vault chart (`chart-photo.js`): when its own Wikidata search finds none, the kept Look Up of the same name AND date lends its
+  picture, or its pages are asked. No such Look Up = no web picture; the friend / family / me rule above still holds. "None" from
+  before this (`source` 'search') is asked again; 'search2' waits the 30 days.
+  Real sites tried 2026-12-23: YouTube, Wikipedia and Instagram gave pictures; TikTok, IMDb and Britannica did not. Snapshot: WEB PHOTOS.
