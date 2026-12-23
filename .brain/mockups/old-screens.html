@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en" data-style="glass" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=390">
+<title>Old screens: Karmic Connections, House Number, Names to Check</title>
+<!-- Mockups for the three layouts left open by the 2026-12-23 old screens sweep. ?v=karmic-a|karmic-b|house-a|house-b|
+     names-a|names-b &look=glass|blueprint. The sheet with every option in one picture: old-screens-sheet.html -->
+<link rel="stylesheet" href="../../public/app.css">
+<style>
+body { margin: 0; min-height: 100vh; color: var(--text); }
+.m { padding: 12px 12px 24px; }
+.top { display: flex; align-items: center; gap: 10px; padding: 4px 0 10px; }
+.top h1 { flex: 1; margin: 0; font-size: 19px; text-align: center; }
+.top .sp { width: 44px; }
+.lab { font-size: 12px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); margin: 16px 2px 8px; display: flex; justify-content: space-between; align-items: baseline; }
+.lab span { font-weight: 400; letter-spacing: 0; text-transform: none; font-size: 13px; }
+.box { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 12px; }
+.f { height: 44px; border-radius: 10px; border: 1px solid var(--line); background: var(--panel); color: var(--text); font-size: 16px; padding: 0 12px; display: flex; align-items: center; box-sizing: border-box; }
+.f.ph { color: var(--muted); }
+.f.big { height: 52px; font-size: 24px; font-weight: 700; justify-content: center; }
+.g2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.g3 { display: grid; grid-template-columns: .8fr 1.1fr 1.1fr; gap: 8px; }
+.rowx { display: flex; gap: 8px; align-items: center; }
+.pill { display: inline-flex; align-items: center; height: 36px; padding: 0 14px; border-radius: 18px; background: var(--panel2); color: var(--text); font-size: 14px; white-space: nowrap; }
+.res { background: var(--panel); border-radius: 12px; padding: 12px; margin: 8px 0; }
+.res .h { display: flex; align-items: baseline; gap: 8px; }
+.res .h b { font-size: 22px; }
+.res .h span { color: var(--muted); font-weight: 600; }
+.res p { margin: 6px 0 0; font-size: 14px; line-height: 1.4; }
+.tag { display: inline-block; font-size: 12px; font-weight: 700; padding: 3px 10px; border-radius: 10px; margin-top: 8px; }
+.tag.yes { background: #d9f3e1; color: #1f6b3a; } .tag.no { background: var(--panel2); color: var(--muted); }
+.seg { display: flex; background: var(--panel); border-radius: 22px; padding: 4px; margin-bottom: 10px; }
+.seg b { flex: 1; text-align: center; height: 40px; line-height: 40px; border-radius: 18px; font-size: 16px; font-weight: 600; color: var(--muted); }
+.seg b.on { background: var(--accent); color: var(--accent-text); }
+.bigin { display: flex; align-items: center; gap: 10px; height: 60px; padding: 0 14px; border-radius: 14px; border: 1px solid var(--line); background: var(--panel); font-size: 30px; font-weight: 700; }
+.bigin i { font-style: normal; font-size: 24px; opacity: .8; }
+.num { font-size: 34px; font-weight: 800; }
+.nm { color: #f0c75e; font-weight: 700; font-size: 17px; }
+.nrow { display: flex; gap: 10px; align-items: center; background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 8px; margin: 8px 0; }
+.nrow img { width: 54px; height: 96px; object-fit: cover; border-radius: 6px; background: #fff; flex: none; }
+.nrow .mid { flex: 1; min-width: 0; }
+.nrow .hint { font-size: 13px; color: var(--muted); margin-top: 6px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.ok { flex: none; width: 44px; height: 44px; border-radius: 12px; background: linear-gradient(90deg, #ee6344, #e02f7c); color: #fff; font-size: 22px; font-weight: 800; display: flex; align-items: center; justify-content: center; }
+.sug { display: inline-flex; height: 32px; align-items: center; padding: 0 12px; border-radius: 16px; border: 1.5px dashed var(--line); color: var(--text); font-size: 14px; margin-top: 6px; }
+.one img { display: block; width: 100%; border-radius: 12px; background: #fff; }
+.cta { height: 48px; border-radius: 14px; background: linear-gradient(90deg, #ee6344, #e02f7c); color: #fff; font-weight: 700; font-size: 16px; display: flex; align-items: center; justify-content: center; flex: 1; }
+.ghost { height: 48px; border-radius: 14px; background: var(--panel2); color: var(--text); font-size: 16px; display: flex; align-items: center; justify-content: center; padding: 0 20px; }
+.small { font-size: 14px; color: var(--muted); line-height: 1.4; }
+</style>
+</head>
+<body>
+<div class="m" id="m"></div>
+<script>
+const q = new URLSearchParams(location.search), v = q.get('v') || 'karmic-a';
+document.documentElement.dataset.style = q.get('look') || 'glass';
+const head = (t) => `<div class="top"><span class="btn iconbtn">‹</span><h1>${t}</h1><span class="sp"></span></div>`;
+const kres = (who) => `
+  <div class="res"><div class="h"><b>1985</b><span>Year Number 5</span></div><p>Your rhythm: 5-1-2-4-8-7</p></div>
+  <div class="lab">Connected <span>1 of 3</span></div>
+  <div class="res"><div class="h"><b>${who ? 'Erica' : '1994'}</b><span>${who ? '1994 · ' : ''}Year Number 5</span></div><span class="tag yes">Karmically Connected</span><p>Shares your destiny rhythm: the same planets and lessons at the same points of life.</p></div>
+  <div class="lab">Not Connected</div>
+  <div class="res"><div class="h"><b>${who ? 'Kanye' : '1977'}</b><span>${who ? '1977 · ' : ''}Year Number 6</span></div><p>A different rhythm.</p></div>
+  <div class="res"><div class="h"><b>${who ? 'Jimmy' : '1999'}</b><span>${who ? '1999 · ' : ''}Year Number 1</span></div><p>A different rhythm.</p></div>`;
+const V = {
+  'karmic-a': () => head('Karmic Connections') + `
+    <div class="lab">Your Birth Year</div>
+    <div class="rowx"><div class="f big" style="flex:1">1985</div><span class="pill">Use My Chart</span></div>
+    <div class="lab">Other People's Birth Years <span>up to four</span></div>
+    <div class="g2"><div class="f big">1994</div><div class="f big">1977</div><div class="f big">1999</div><div class="f big ph" style="font-weight:400;font-size:16px">birth year</div></div>` + kres(false),
+  'karmic-b': () => head('Karmic Connections') + `
+    <div class="lab">You</div>
+    <div class="rowx"><div class="f" style="flex:1.4">Me</div><div class="f" style="flex:1;font-weight:700">1985</div><span class="pill">My Chart</span></div>
+    <div class="lab">Other People <span>name is optional</span></div>
+    <div class="rowx" style="margin-bottom:8px"><div class="f" style="flex:1.4">Erica</div><div class="f" style="flex:1;font-weight:700">1994</div></div>
+    <div class="rowx" style="margin-bottom:8px"><div class="f" style="flex:1.4">Kanye</div><div class="f" style="flex:1;font-weight:700">1977</div></div>
+    <div class="rowx" style="margin-bottom:8px"><div class="f" style="flex:1.4">Jimmy</div><div class="f" style="flex:1;font-weight:700">1999</div></div>
+    <span class="sug">+ Add a Person</span>` + kres(true),
+  'house-a': () => head('House Number') + `
+    <div class="seg"><b class="on">A Home</b><b>A Business</b></div>
+    <div class="bigin"><i>⌂</i>1428</div>
+    <div class="lab">Your Birth Date <span>optional</span></div>
+    <div class="rowx"><div class="g3" style="flex:1"><div class="f">21</div><div class="f">10</div><div class="f">1985</div></div><span class="pill">Use My Chart</span></div>
+    <div class="box" style="margin-top:14px"><div class="lab" style="margin:0 0 4px">The House's Number <span class="tag yes" style="margin:0">A 6 House</span></div><div><span class="num">15/6</span> <span class="nm">The Enchanter</span></div><div class="small">1+4+2+8 = 15 → 6</div></div>
+    <div class="box" style="margin-top:10px"><div class="lab" style="margin:0 0 4px">Who Thrives in a 6 House</div>"All numbers can thrive in number six."</div>`,
+  'house-b': () => head('House Number') + `
+    <div class="box">
+      <div class="lab" style="margin-top:0">Number on the Street</div><div class="f" style="font-weight:700">1428</div>
+      <div class="lab">This Is</div><div class="rowx"><span class="chip active">A Home</span><span class="chip off">A Business</span></div>
+      <div class="lab">Your Birth Date <span>optional</span></div><div class="g3"><div class="f">21</div><div class="f">10</div><div class="f">1985</div></div>
+      <div style="margin-top:10px"><span class="pill">Use My Chart</span></div>
+    </div>
+    <div class="box" style="margin-top:14px"><div class="lab" style="margin:0 0 4px">The House's Number <span class="tag yes" style="margin:0">A 6 House</span></div><div><span class="num">15/6</span> <span class="nm">The Enchanter</span></div><div class="small">1+4+2+8 = 15 → 6</div></div>`,
+  'names-a': () => head('Names to Check') + `<div class="small">16 charts. Type the name, tap ✓. A dashed name is the app's guess: tap it to use it.</div>` +
+    [['Kanye West', 'Kanye Omari West', 'Kanye West, Work'], ['', 'Jimmy Rowe', 'Jimmy Rowe, Work'], ['', 'Alex Emric Jones', 'Alex Jones, Family'], ['', '', 'Erica, Family'], ['', '', 'School Shooter, Work']].map(([val, typed, tags]) => `
+    <div class="nrow"><img src="old-screens-chart.png" alt=""><div class="mid"><div class="rowx"><div class="f ${val ? '' : 'ph'}" style="flex:1">${val || 'First and last name'}</div><span class="ok">✓</span></div>
+      ${typed && !val ? `<span class="sug">${typed.split(' ')[0]} ${typed.split(' ').pop()}</span>` : ''}<div class="hint">Tags: ${tags}</div></div></div>`).join(''),
+  'names-b': () => head('Names to Check') + `<div class="lab" style="margin-top:0">Chart 3 of 16 <span>13 left</span></div>
+    <div class="one"><img src="old-screens-chart.png" alt="" style="height:430px;object-fit:cover;object-position:top"></div>
+    <div class="small" style="margin:8px 2px 0">Typed into the chart: Alex Emric Jones · Tags: Alex Jones, Family</div>
+    <span class="sug">Alex Jones</span>
+    <div class="f ph" style="margin-top:8px">First and last name</div>
+    <div class="rowx" style="margin-top:10px"><span class="ghost">Skip</span><span class="cta">Save and Next</span></div>`,
+};
+document.getElementById('m').innerHTML = (V[v] || V['karmic-a'])();
+</script>
+</body>
+</html>
