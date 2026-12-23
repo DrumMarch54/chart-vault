@@ -848,24 +848,30 @@
   function karmicView() {
     light();
     const saved = recall('karmic', { me: '', others: ['', '', '', ''] });
-    const yearField = (v, ph) => A.h('input', { type: 'text', inputmode: 'numeric', maxlength: 4, placeholder: ph, value: v || '', autocomplete: 'off' });
-    const $me = yearField(saved.me, 'your birth year'), $others = saved.others.map((v, i) => yearField(v, `birth year ${i + 1}`));
+    const yearField = (v, ph, aria) => A.h('input', { type: 'text', inputmode: 'numeric', maxlength: 4, placeholder: ph, 'aria-label': aria, value: v || '', autocomplete: 'off' });
+    const $me = yearField(saved.me, 'birth year', 'Your birth year'), $others = saved.others.map((v, i) => yearField(v, 'birth year', `Birth year of person ${i + 1}`));
+    const label = (text, side) => A.h('div', { class: 'slabel' }, A.h('b', {}, text), side ? A.h('span', {}, side) : null);
     const $body = A.h('div', {});
     const draw = () => {
       remember('karmic', { me: $me.value, others: $others.map((f) => f.value) });
       const k = T.karmic($me.value, $others.map((f) => f.value));
       if (!k) { A.fill($body, A.h('p', { class: 'muted small', style: 'margin:8px 2px' }, 'Type your birth year, then up to four other people\'s. People who share destiny rhythms (the same year number) are karmically connected: the same planets, the same life lessons, year by year.')); return; }
+      const yes = k.others.filter((o) => o.shared), no = k.others.filter((o) => !o.shared);
+      const card = (o, ...rest) => A.h('div', { class: 'reading ' + (o.shared ? 'yes' : 'no') }, A.h('div', { class: 'head' }, A.h('b', {}, String(o.year)), A.h('span', { class: 'nm' }, `Year Number ${o.ds}`)), ...rest);
       A.fill($body,
-        A.h('div', { class: 'reading' }, A.h('div', { class: 'head' }, A.h('b', {}, `${k.year}`), A.h('span', { class: 'nm' }, `year number ${k.ds} · rhythm ${k.rhythm.join('-')}`)), A.h('p', {}, `Your destiny rhythm: ${k.periods.slice(0, 6).map((p) => `${p.number} (${p.start}–${p.end})`).join(', ')} …`)),
-        ...k.others.map((o) => A.h('div', { class: 'reading ' + (o.shared ? 'yes' : 'no') }, A.h('div', { class: 'head' }, A.h('b', {}, String(o.year)), A.h('span', { class: 'nm' }, `year number ${o.ds}`), A.h('span', { class: 'rate ' + (o.shared ? 'super' : 'quiet') }, o.shared ? (o.sameYear ? 'Same year: connected' : 'Karmically connected') : 'Not connected')),
-          A.h('p', {}, o.shared ? 'Shares your destiny rhythm: the same planets and lessons at the same points of life. With a close relationship this is a karmic connection.' : 'A different rhythm. A close relationship is still possible, without a karmic contract.'))),
+        A.h('div', { class: 'reading' }, A.h('div', { class: 'head' }, A.h('b', {}, `${k.year}`), A.h('span', { class: 'nm' }, `Year Number ${k.ds}`)), A.h('p', {}, `Your rhythm: ${k.rhythm.join('-')}`), A.h('p', { class: 'muted small' }, k.periods.slice(0, 6).map((p) => `${p.number} (${p.start}–${p.end})`).join(', '))),
+        yes.length ? label('Connected', `${yes.length} of ${k.others.length}`) : null,
+        ...yes.map((o) => card(o, A.h('span', { class: 'rate super' }, o.sameYear ? 'Same Year: Connected' : 'Karmically Connected'), A.h('p', {}, 'Shares your destiny rhythm: the same planets and lessons at the same points of life. With a close relationship this is a karmic connection.'))),
+        no.length ? label('Not Connected', yes.length ? '' : `${no.length} of ${k.others.length}`) : null,
+        ...no.map((o) => card(o, A.h('p', {}, 'A different rhythm.'))),
+        no.length ? A.h('p', { class: 'muted small', style: 'margin:8px 2px' }, 'With a different rhythm a close relationship is still possible, without a karmic contract.') : null,
         A.h('p', { class: 'muted small', style: 'margin:8px 2px' }, 'From Forecasting Numerology pp. 63-77: shared destiny rhythms come from the same birth-year number. Your own year rows and periods are under Quick Chart ⋮ "Year Rows and Day Vibrations".'));
     };
     [$me, ...$others].forEach(($f) => $f.addEventListener('input', draw));
     const useMe = async () => { try { const me = await A.api('/api/mychart'); if (!me.year) { A.toast('Set up My Chart first (Settings).', true); return; } $me.value = String(me.year); draw(); } catch (err) { A.toast(err.message, true); } };
     A.render(A.h('div', { class: 'screen qscreen tscreen sidepad' }, top('Karmic Connections'),
-      A.h('div', { class: 'two-people' }, A.h('div', {}, A.h('div', { class: 'muted small', style: 'padding:0 2px 4px' }, 'You'), $me), A.h('div', {}, A.h('div', { class: 'muted small', style: 'padding:0 2px 4px' }, 'Others'), ...$others)),
-      A.h('div', { class: 'togglerow' }, chip('Use My Chart', false, useMe)),
+      label('Your Birth Year'), A.h('div', { class: 'yearsin mine' }, $me, chip('Use My Chart', false, useMe)),
+      label('Other People\'s Birth Years', 'up to four'), A.h('div', { class: 'yearsin' }, ...$others),
       $body));
     draw();
     if (!$me.value) useMe().catch(() => {});
@@ -930,9 +936,9 @@
     light();
     const state = recall('houseTool', { number: '', date: ['', '', ''], kind: 'home' });
     state.kind = state.kind === 'business' ? 'business' : 'home';
-    const $num = A.h('input', { type: 'text', placeholder: 'house number', value: state.number || '', autocomplete: 'off', autocapitalize: 'characters', 'aria-label': 'House number' });
+    const $num = A.h('input', { type: 'text', placeholder: 'number on the street', value: state.number || '', autocomplete: 'off', autocapitalize: 'characters', 'aria-label': 'House number' });
     const date = dateFields(state.date || []);
-    const $body = A.h('div', {}), $kinds = A.h('div', { class: 'togglerow' }), $dateLabel = A.h('div', { class: 'muted small', style: 'padding:0 2px 4px' }, 'Birth date');
+    const $body = A.h('div', {}), $kinds = A.h('div', { class: 'pt-switch' }), $dateLabel = A.h('b', {}, 'Your Birth Date');
     let P = root.PlaceWords || null, B = root.BizWords || null;
     const parse = (raw) => {
       const s = String(raw || '').toUpperCase();
@@ -946,8 +952,9 @@
     const setKind = (k) => { state.kind = k; remember('houseTool', state); draw(); };
     const draw = () => {
       state.number = $num.value; state.date = date.values(); remember('houseTool', state);
-      $dateLabel.textContent = state.kind === 'home' ? 'Birth date' : 'Start date';
-      A.fill($kinds, chip('A Home', state.kind === 'home', () => setKind('home')), chip('A Business', state.kind === 'business', () => setKind('business')), A.h('button', { type: 'button', class: 'linkbtn right', onclick: useMine(date, draw) }, 'Use My Chart'));
+      $dateLabel.textContent = state.kind === 'home' ? 'Your Birth Date' : 'The Business\'s Start Date';
+      const tab = (text, k) => A.h('button', { type: 'button', class: 'pt-tab' + (state.kind === k ? ' on' : ''), 'aria-pressed': state.kind === k ? 'true' : 'false', onclick: () => setKind(k) }, text);
+      A.fill($kinds, tab('A Home', 'home'), tab('A Business', 'business'));
       const h = parse($num.value);
       if (!h) { A.fill($body, A.h('p', { class: 'pt-hint' }, state.kind === 'home' ? 'Type the number on the street (a letter too, if there is one) and your birth date. The tool reads the house\'s own number, who thrives in it, and how you feel in it.' : 'Type the number on the street (a letter too, if there is one) and the day the business was registered. The tool reads the house\'s own number and how the business does in it.')); return; }
       const v = h.value, ds = v.ds, dayV = date.day();
@@ -980,8 +987,10 @@
     };
     $num.addEventListener('input', draw); for (const $f of date.all) $f.addEventListener('input', draw);
     A.render(A.h('div', { class: 'screen qscreen tscreen pt' }, top('House Number', '#/', A.h('span', { class: 'pt-spacer', 'aria-hidden': 'true' })),
-      A.h('div', { class: 'two-people house-in' }, A.h('div', {}, A.h('div', { class: 'muted small', style: 'padding:0 2px 4px' }, 'Number on the street'), $num), A.h('div', {}, $dateLabel, A.h('div', { class: 'dmy' }, date.$d, date.$m, date.$y))),
-      $kinds, $body));
+      $kinds, A.h('label', { class: 'pricebox pt-pricebox pt-telbox' }, A.h('span', { class: 'cur qicon' }, '⌂'), $num),
+      A.h('div', { class: 'slabel' }, $dateLabel, A.h('span', {}, 'optional')),
+      A.h('div', { class: 'house-in datein' }, A.h('div', { class: 'dmy' }, date.$d, date.$m, date.$y), chip('Use My Chart', false, useMine(date, draw))),
+      $body));
     draw();
     Promise.all([P ? P : placewords(), B ? B : bizwords()]).then(([p, b]) => { P = p; B = b; if ($body.isConnected) draw(); });
   }

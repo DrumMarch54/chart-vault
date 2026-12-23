@@ -57,9 +57,9 @@ export function acceptTitle(db, imageId) {
 }
 
 // Charts whose name still needs the owner's eye: flagged by the seed (a guess, a first name with no
-// last name), or empty. Owner-decided names are never listed; "Looks right" clears the flag.
+// last name), or empty. Owner-decided names are never listed; keeping the name as it is clears the flag.
 export function titlesToCheck(db, limit = 500) {
-  const rows = db.prepare(`SELECT i.id, i.filename, i.title, i.title_source, i.title_check, (i.stored_path IS NOT NULL) AS has_file, c.name AS typed
+  const rows = db.prepare(`SELECT i.id, i.filename, i.title, i.title_source, i.title_check, (i.stored_path IS NOT NULL) AS has_file, c.name AS typed, c.day, c.month, c.year
     FROM images i LEFT JOIN chart_inputs c ON c.image_id = i.id
     WHERE i.kind = 'chart' AND COALESCE(i.title_source, '') != 'owner'
       AND (i.title_check = 1 OR i.title IS NULL OR i.title = '')

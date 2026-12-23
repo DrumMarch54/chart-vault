@@ -44,3 +44,7 @@
   and birth date; the home "My chart" button opens the quick chart with them (`#/quick?me=1`).
 - Look Up a Number (owner 2026-12-10): home tile, `#/lookupnumber`, 1-99 pad; a tap opens the number screen's "N in General" alone
   (`lookup` in meaning.js, `GET /api/number-guide`). No chart, no spot.
+- Layouts the owner picked 2026-12-23 (mockup `.brain/mockups/old-screens-sheet.html`: 1A, 2A, 3A). Karmic Connections: big year
+  boxes, yours alone on its line, results under Connected first, then Not Connected. House Number: the Price Tool's shape (switch
+  A Home / A Business, one big box, the date row marked optional). Names to Check (app.js `routes.names`): short rows, one ✓
+  (an unchanged name is kept, a changed one saved), the app's guess (first + last of the typed name) as a dashed chip.

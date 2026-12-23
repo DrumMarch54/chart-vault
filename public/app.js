@@ -1880,32 +1880,43 @@
 
   // ---------- names to check ----------
   // Every chart whose name is still a guess or missing: the picture, the name in a box to tweak, the
-  // tags and the typed name as hints. "Looks right" keeps it; "Save" keeps what was typed. Either removes the card.
+  // tags and the typed name as hints. ✓ keeps the name in the box and removes the card (owner's pick 3A, 2026-12-23).
+  // First + last of the name typed into the chart, without the number of a one-name chart ("MrBeast 16"); Jr/III stays.
+  const guessName = (typed) => {
+    const w = String(typed || '').split(/\s+/).filter((x) => x && !/^\d+$/.test(x));
+    const tail = w.length > 2 && /^(jr|sr|ii|iii|iv)\.?$/i.test(w[w.length - 1]) ? [w.pop()] : [];
+    return (w.length > 2 ? [w[0], w[w.length - 1]] : w).concat(tail).join(' ');
+  };
   routes.names = async function namesView() {
     const $list = h('div', { class: 'stack' });
-    const $head = h('p', { class: 'muted' }, 'Loading…');
+    const $head = h('p', { class: 'muted small' }, 'Loading…');
     render(h('div', { class: 'screen stack' }, pageTop('Names to Check'), $head, $list));
     count('screen.names');
     let r;
     try { r = await api('/api/titles/check'); } catch (err) { $head.textContent = err.message; return; }
-    const left = () => { const n = $list.querySelectorAll('.who-card').length; $head.textContent = n ? `${fmtN(n)} chart${n === 1 ? '' : 's'} to look at. The name is what shows under the thumbnail: first and last name, a stage name, or “Name · Group”.` : 'Every chart has a name you have confirmed. Fix any name from the chart itself (open it, swipe up, tap Fix).'; };
+    const left = () => { const n = $list.querySelectorAll('.who-card').length; $head.textContent = n ? `${fmtN(n)} chart${n === 1 ? '' : 's'} to look at. Type the name to show under the picture, then tap ✓. A dashed name is the app's guess: tap it to use it.` : 'Every chart has a name you have confirmed. Fix any name from the chart itself (open it, swipe up, tap Fix).'; };
     for (const it of r.items) {
       const $in = h('input', { type: 'text', placeholder: 'First and last name', autocomplete: 'off', autocapitalize: 'words', spellcheck: 'false', value: it.title || '', maxlength: 80 });
       const $card = h('div', { class: 'card who-card' });
       const done = (msg) => { $card.remove(); toast(msg); left(); };
-      const save = async () => { const v = $in.value.trim(); if (!v) { toast('Type a name first', true); return; } try { count('names.save'); await api(`/api/images/${it.id}/title`, { method: 'PUT', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ title: v }) }); done(`Named ${v}`); } catch (err) { toast(err.message, true); } };
-      const ok = async () => { try { count('names.ok'); await postJson(`/api/images/${it.id}/title/ok`, {}); done(`Kept ${it.title}`); } catch (err) { toast(err.message, true); } };
-      $in.addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); save(); } });
-      const hints = [];
-      if (it.typed) hints.push(`Typed into the chart: ${it.typed}`);
-      if (it.tags.length) hints.push(`Tags: ${it.tags.map(pretty).join(', ')}`);
+      // One ✓: the name left as it was is kept ("names.ok"), a changed one is saved.
+      const accept = async () => {
+        const v = $in.value.trim();
+        if (!v) { toast('Type a name first', true); return; }
+        try {
+          if (v === (it.title || '')) { count('names.ok'); await postJson(`/api/images/${it.id}/title/ok`, {}); done(`Kept ${v}`); return; }
+          count('names.save'); await api(`/api/images/${it.id}/title`, { method: 'PUT', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ title: v }) }); done(`Named ${v}`);
+        } catch (err) { toast(err.message, true); }
+      };
+      $in.addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); accept(); } });
+      const guess = it.title ? '' : guessName(it.typed);
+      const hint = [it.typed && it.typed !== guess && it.typed !== it.title ? `Typed: ${it.typed}` : '', it.tags.length ? `Tags: ${it.tags.map(pretty).join(', ')}` : ''].filter(Boolean).join(' · ');
       fill($card,
-        h('div', { class: 'row', style: 'flex-wrap:nowrap;align-items:flex-start' },
-          h('a', { href: `#/chart/${it.id}`, class: 'who-thumb' }, it.has_file ? h('img', { src: `/thumb/${it.id}`, loading: 'lazy', alt: '' }) : h('div', { class: 'nofile' }, 'no file')),
-          h('div', { class: 'stack', style: 'flex:1;min-width:0;gap:8px' },
-            $in,
-            ...hints.map((t) => h('div', { class: 'muted small' }, t)),
-            h('div', { class: 'row', style: 'flex-wrap:nowrap' }, it.title ? h('button', { type: 'button', style: 'flex:1', onclick: ok }, 'Looks right') : null, h('button', { type: 'button', class: 'btn-primary', style: 'flex:1', onclick: save }, 'Save')))));
+        h('a', { href: `#/chart/${it.id}`, class: 'who-thumb', 'aria-label': 'Open the chart' }, it.typed && it.day ? h('div', { class: 'drawn' }, drawnChart({ name: it.typed, day: it.day, month: it.month, year: it.year })) : it.has_file ? h('img', { src: `/thumb/${it.id}`, loading: 'lazy', alt: '' }) : h('div', { class: 'nofile' }, 'no file')),
+        h('div', { class: 'who-mid' },
+          h('div', { class: 'who-line' }, $in, h('button', { type: 'button', class: 'btn-primary who-ok', 'aria-label': 'Save this name', onclick: accept }, '✓')),
+          guess ? h('button', { type: 'button', class: 'chip who-guess', onclick: () => { $in.value = guess; count('names.guess'); } }, guess) : null,
+          hint ? h('div', { class: 'muted small who-hint' }, hint) : null));
       $list.append($card);
     }
     left();

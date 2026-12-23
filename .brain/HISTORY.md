@@ -1372,3 +1372,7 @@ phone number's chart sat on a dark card (`pt-chartsvg` is now white and in the g
 in Title Case on Status, Upload, Settings and AI Reading. Left for the owner's pick (layout, needs a mockup): Karmic
 Connections' lopsided You / Others boxes, House Number's cramped top row, Names to Check's long list of same-looking cards.
 Famous People lists "Educators" twice (two groups of that name in the study's data) and "Playboybunnies": the study's words.
+
+## 2026-12-23 Karmic Connections, House Number, Names to Check rebuilt (owner: "let's go with your pick")
+The three layouts the old-screens sweep left open, built as mockups 1A, 2A and 3A. Names to Check's "Looks right" and "Save"
+became one ✓: the server call depends on whether the name was changed. Rules: features/number-tools.md.
