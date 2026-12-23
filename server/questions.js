@@ -7,7 +7,10 @@
 // The same words asked again open the saved answer, free. Only Search Again (fresh) pays a second time.
 import { AiError } from './ai.js';
 import { startAsk, getAsk, deleteAsk, ASK_LEVELS } from './ask.js';
-import { startResearch, getResearch, findResearch, deleteResearch } from './research.js';
+import { startResearch, getResearch, findResearch, deleteResearch, researchRules } from './research.js';
+import { fitOf } from './rules.js';
+import { listImages } from './queries.js';
+import { parseWho } from './people.js';
 
 export const PLACES = { vault: 'My Vault', internet: 'Internet', both: 'Both' };
 const MAX = 400;
@@ -39,8 +42,8 @@ export function listQuestions(db, limit = 300) {
   const online = "json_array_length(json_extract(r.result, '$.people')) - coalesce(json_array_length(json_extract(r.off, '$.p')), 0)";
   const asks = db.prepare(`SELECT a.id, a.question, a.status, a.ids, a.created_at, a.research_id, json_extract(r.result, '$.status') rstatus, json_extract(r.result, '$.mode') mode, ${online} found
     FROM asks a LEFT JOIN research r ON r.id = a.research_id ORDER BY a.id DESC LIMIT ?`).all(limit).map((a) => {
-    let charts = 0; try { charts = JSON.parse(a.ids || '[]').length; } catch { /* none */ }
     const both = a.research_id !== null, r = both ? rstatus(a.rstatus) : '';
+    let charts = 0; try { const full = getAsk(db, a.id); charts = full ? vaultHalf(db, full, a.research_id).items.length : 0; } catch { /* none */ }
     return { key: `a${a.id}`, place: both ? 'both' : 'vault', question: a.question, charts: charts + (both ? a.found || 0 : 0),
       status: a.status === 'running' || r === 'running' ? 'running' : ['asking', 'paused', 'interrupted'].includes(r) ? r : a.status, created_at: a.created_at };
   });
@@ -74,6 +77,27 @@ export function onlineAnswer(g) {
   return { line, more: [`${saved ? `${n(saved)} ${saved === 1 ? 'is' : 'are'} already in your vault.` : 'None are in your vault yet.'}${g.tested ? ` The app added up ${n(g.tested)} names itself.` : ''}`, ...trouble] };
 }
 
+// Only what pertains to the question (owner 2026-12-23: a question about businesses named 25 showed eleven PEOPLE of the
+// vault with a 25 life expression: "make sure unnecessary shit doesn't come up that doesn't pertain to my question").
+// - A number in a Both question: the app tests the vault itself with the same rules as the internet half. A business
+//   question looks only at the charts the vault knows as a business. What the AI picked is never shown unchecked.
+// - An answer that says nothing was found shows no charts, wherever it looked.
+const NOTHING = /^(i (couldn'?t|could not|can'?t|cannot|didn'?t|did not) find|no |none |nothing |there (is|are) no)/i;
+const isoOf = (i) => (i && i.day && i.month && i.year ? `${i.year}-${String(i.month).padStart(2, '0')}-${String(i.day).padStart(2, '0')}` : '');
+function vaultHalf(db, ask, rid) {
+  const said = splitAnswer(ask.answer);
+  const plain = { status: ask.status, error: ask.error, ...said, items: NOTHING.test(said.line) ? [] : ask.items };
+  const rule = rid ? researchRules(db, rid) : null;
+  if (!rule) return plain;
+  if (!rule.planned) return { ...plain, status: 'running', items: [] }; // not known yet whether a number is asked for
+  if (!rule.rules.length) return plain;
+  if (!rule.business && ask.status !== 'done') return { ...plain, items: [] };
+  const pool = rule.business ? listImages(db, { who: parseWho(['field:business']), limit: 500 }).items : ask.items;
+  const items = pool.filter((i) => i.inputs && i.inputs.name && fitOf(rule.rules, i.inputs.name, isoOf(i.inputs))).slice(0, 50);
+  const what = rule.business ? 'business' : 'chart';
+  return { status: 'done', error: '', line: items.length ? `${items.length} ${items.length === 1 ? what : `${what}${rule.business ? 'es' : 's'}`} in your vault ${items.length === 1 ? 'fits' : 'fit'}.` : `No ${what} in your vault fits.`, more: [], items };
+}
+
 export function getQuestion(db, key) {
   const m = /^([ar])(\d+)$/.exec(String(key || ''));
   if (!m) return null;
@@ -85,7 +109,7 @@ export function getQuestion(db, key) {
   const place = !ask ? 'internet' : rid ? 'both' : 'vault';
   return { key: m[0], place, place_label: PLACES[place], question: ask ? ask.question : g.query, at: ask ? ask.created_at : g.at,
     level_label: (ASK_LEVELS[ask ? ask.level : g.level] || ASK_LEVELS.quick).label, usd: (ask ? ask.usd : 0) + (g ? g.usd : 0),
-    vault: ask ? { status: ask.status, error: ask.error, ...splitAnswer(ask.answer), items: ask.items } : null,
+    vault: ask ? vaultHalf(db, ask, rid) : null,
     online: g ? { ...g, ...onlineAnswer(g) } : null, online_gone: !!rid && !g };
 }
 // Where a search lives on the Ask screen: under its Both question when it has one.

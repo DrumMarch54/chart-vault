@@ -35,3 +35,8 @@ look anything up or ask any sort of question ... laid out in a very intuitive wa
 ## Counts
 - What These Charts Share keeps its count (`research.counted`). After an app update the kept count opens at once and
   `warmCounts` counts it anew in the background, one a minute.
+
+## Only what pertains (owner 2026-12-23: eleven PEOPLE with a 25 life expression under a question about businesses named 25)
+- `vaultHalf` (server/questions.js): in a Both question with a number the app tests the vault itself with the internet half's
+  rules; a business question looks only at charts the vault knows as a business (`field:business`). What the AI picked is never
+  shown unchecked. An answer that says nothing was found shows no charts, wherever it looked.

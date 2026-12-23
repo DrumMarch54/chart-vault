@@ -538,3 +538,19 @@ test('ask: an app update opens the kept count at once and counts anew behind the
   assert.equal(researchShares(db, rid, { fresh: true }).kept, undefined);
   await call('DELETE', `/api/research/${rid}`);
 });
+
+test('ask: a Both question with a number shows only vault charts that fit it, tested by the app (owner 2026-12-23)', async () => {
+  PLAN.extra = NAME25;
+  // The vault AI picks five people; none is a business named 25: nothing of the vault is shown.
+  script.push(names(['SpaceX']), names(['Toyota']),
+    { content: [{ type: 'tool_use', id: 's', name: 'show_charts', input: { ids: [1, 2, 3] } }], stop_reason: 'tool_use', usage: { input_tokens: 100, output_tokens: 20 } },
+    { content: [{ type: 'text', text: 'Three people have a 25 life expression.' }], stop_reason: 'end_turn', usage: { input_tokens: 100, output_tokens: 20 } },
+    { content: [{ type: 'tool_use', id: 'k', name: 'give_checks', input: { people: [] } }], stop_reason: 'tool_use', usage: { input_tokens: 100, output_tokens: 20 } });
+  const r = await call('POST', '/api/questions', { question: 'businesses named 25 in both places', place: 'both' });
+  const q = await answered(r.body.key);
+  assert.deepEqual(q.vault.items, []);
+  assert.equal(q.vault.line, 'No business in your vault fits.');
+  assert.equal((await call('GET', '/api/questions')).body.items.find((i) => i.key === r.body.key).charts, q.online.people.filter((p) => p.on).length);
+  await call('DELETE', `/api/questions/${r.body.key}`);
+  PLAN.extra = {}; script.length = 0;
+});

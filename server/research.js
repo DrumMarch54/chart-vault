@@ -328,7 +328,7 @@ async function runPlan(db, id, log) {
     const now = loadResult(db, id); if (!now) return;
     now.usd = round(now.usd + plan.usd); now.category = plan.category; now.what_counts = now.what_counts_owner || plan.what_counts; now.personal = now.personal || plan.personal;
     now.wikidata = now.personal ? [] : plan.wikidata; now.planned = true;
-    now.found_line = plan.found_line; now.rules = plan.rules; now.mode = plan.kind === 'answer' ? 'answer' : plan.rules.length && !now.personal ? 'fit' : undefined;
+    now.found_line = plan.found_line; now.rules = plan.rules; now.business = plan.business; now.mode = plan.kind === 'answer' ? 'answer' : plan.rules.length && !now.personal ? 'fit' : undefined;
     if (now.mode === 'fit') now.fit = { slices: plan.slices.length ? plan.slices : [now.category], next: 0, tested: 0, seen: [], dry: 0, business: plan.business };
     if (plan.question) { now.status = 'asking'; now.question = plan.question; saveResult(db, id, now); log(`research #${id} asks: ${plan.question}`); return; }
     saveResult(db, id, now);
@@ -811,6 +811,8 @@ function vaultMembers(db, kinds) {
 
 // One research as the screens need it: the people found (each with whether it is ticked and whether the vault
 // has it), the vault's own people of that kind, and the stored summary.
+// The number rules of a search and whether it is about businesses: the vault half of a Both question is tested with them.
+export function researchRules(db, id) { const r = loadResult(db, id); return r ? { planned: !!r.planned || r.status !== 'running', rules: r.rules || [], business: !!r.business } : null; }
 export function getResearch(db, id) {
   const row = rowOf(db, id);
   if (!row) return null;
