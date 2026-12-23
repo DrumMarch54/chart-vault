@@ -56,8 +56,10 @@
     function photo(img) {
       const $thumb = h('button', { type: 'button', class: 'pthumb hidden', 'aria-label': 'Show the photo' });
       const $big = h('div', { class: 'pbig hidden' });
-      personOf(img).then((p) => {
-        const ph = p && p.photo;
+      // Its own request (owner 2026-12-23): a chart with no researched person has a picture too, the one Look Up found
+      // or one searched for the first time the chart is opened (server/chart-photo.js).
+      api(`/api/images/${img.id}/photo`).then((r) => {
+        const ph = r && r.photo, p = { title: img.title };
         if (!ph) return;
         const gone = () => { $thumb.remove(); $big.remove(); };
         const $img = h('img', { src: ph.url, alt: p.title || 'Photo', decoding: 'async' }); // never lazy: it loads while hidden

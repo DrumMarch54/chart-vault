@@ -40,6 +40,7 @@ import { wordsFor, wordInfo } from './words.js';
 import { personFor, peopleKinds, parseWho, peopleToCheck, suggestKinds } from './people.js';
 import { photoFor, photoFile } from './photos.js';
 import { addLookupPhotos } from './lookup-photos.js';
+import { linkPhoto, linkedPhoto, chartPhoto } from './chart-photo.js';
 import { noteFor, setNote, carryNote } from './notes.js';
 
 const MAX_IMPORT = 50 * 1024 * 1024;
@@ -208,7 +209,15 @@ export function createApp(db, { log = console.log } = {}) {
     const img = getImage(db, Number(req.params.id));
     if (!img) return res.status(404).json({ error: 'No such chart.' });
     const p = personFor(db, img.id);
-    res.json({ person: p && p.kind === 'person' ? { ...p, photo: photoFor(p.title) } : p });
+    res.json({ person: p && p.kind === 'person' ? { ...p, photo: photoFor(p.title) || linkedPhoto(db, paths.photos, p.title) } : p });
+  });
+  // The picture on a chart (server/chart-photo.js): the seed's, else the one Look Up found and Save to Vault kept, else
+  // searched for once, free. Always 200: no picture is an answer, never an error on the chart sheet.
+  app.get('/api/images/:id/photo', async (req, res) => {
+    const img = getImage(db, Number(req.params.id));
+    if (!img) return res.status(404).json({ error: 'No such chart.' });
+    try { res.json({ photo: await chartPhoto(db, paths.photos, img, { person: personFor(db, img.id) }) }); }
+    catch (err) { log(`chart photo #${img.id}: ${err && err.message}`); res.json({ photo: null }); }
   });
   // The person's photo (server/photos.js): fetched from Commons once, then served from this server's disk.
   app.get('/api/photos/:id.jpg', async (req, res) => {
@@ -554,6 +563,8 @@ export function createApp(db, { log = console.log } = {}) {
     try {
       made = createQuickChart(db, { name: req.query.name, date: req.query.date, title: req.query.title, forChart: req.query.person });
       const result = await receiveUpload(db, req, { filename: made.filename, sha256Header: req.get('x-sha256') });
+      // The picture Look Up showed stays with the person (owner 2026-12-23); only a photo this server found can be kept.
+      if (req.query.photo) { try { linkPhoto(db, paths.photos, made.id, String(req.query.photo)); } catch (err) { log(`quick chart photo: ${err && err.message}`); } }
       log(`quick chart saved #${result.id} ${made.filename} (${result.size} bytes)`);
       res.json(result);
     } catch (err) {

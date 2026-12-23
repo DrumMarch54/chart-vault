@@ -90,3 +90,9 @@
 - Only real names are choices (owner 2026-12-23, "Henry Ford I": "You shouldn't show the name if it's not actually an alternative name
   or a different spelling"): Wikipedia's box lists it under other names only to tell him from Henry Ford II. `realChoices` drops
   such a label and any death date, for new and kept searches; the prompt says the same.
+- The picture stays with the chart (owner 2026-12-23, "when I saved it into the vault, there is no more picture ... on some
+  charts there is no picture"): Save to Vault sends the card's picture (`&photo=<id>`), kept for the person's name in
+  `person_photos` (migration 17, `server/chart-photo.js`). The chart sheet asks `GET /api/images/:id/photo`: the seed's
+  picture, else the kept one, else ONE free search the first time the chart is opened (same Wikidata + Commons rule; "none"
+  remembered 30 days, a failed search not at all). Never searched: no full date, a name to check, a chart tagged friend /
+  family / me (a private person's name is sent nowhere). Snapshot: CHART PHOTOS. Web pictures for less-known people: not built, owner's choice pending.

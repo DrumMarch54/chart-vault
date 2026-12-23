@@ -56,7 +56,7 @@ async function getJson(url, fetchFn, signal) {
 }
 
 // Fills `photo` on every result that has one. Never throws: a failure only means no picture (and is in the snapshot).
-export async function addLookupPhotos(dir, people, { fetchFn = fetch, timeoutMs = 12_000 } = {}) {
+export async function addLookupPhotos(dir, people, { fetchFn = fetch, timeoutMs = 12_000, strict = false } = {}) {
   const t0 = Date.now(), signal = AbortSignal.timeout(timeoutMs);
   const want = people.map((p) => ({ p, w: wanted(p) })).filter(({ w }) => w.names.length && (w.days.length || w.years.length));
   let found = 0;
@@ -102,6 +102,7 @@ export async function addLookupPhotos(dir, people, { fetchFn = fetch, timeoutMs 
     note({ ok: true, what: people.map((p) => p.known_as).join(', '), found, seconds: (Date.now() - t0) / 1000 });
   } catch (err) {
     note({ ok: false, what: people.map((p) => p.known_as).join(', '), found, seconds: (Date.now() - t0) / 1000, error: String(err.message).slice(0, 160) });
+    if (strict) throw err; // the chart's own search must tell "none" from "could not ask" (server/chart-photo.js)
   }
   return found;
 }

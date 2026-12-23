@@ -236,6 +236,17 @@ export const MIGRATIONS = [
   // 16: a "Both" search on the Find screen (owner 2026-12-21): the vault question and the internet research that answer
   //     one question together. The ask row holds the research's id; a plain vault question has none.
   (db) => db.exec('ALTER TABLE asks ADD COLUMN research_id INTEGER'),
+  // 17: the picture on a vault chart's person (owner 2026-12-23: "when I saved it into the vault, there is no more picture").
+  //     `key` = the name under the picture, lower-cased; `photo_id` = a photo in data/photos/found.json, or NULL when the
+  //     free search found none (asked again after 30 days). server/chart-photo.js.
+  (db) => db.exec(`
+    CREATE TABLE IF NOT EXISTS person_photos (
+      key TEXT PRIMARY KEY,
+      photo_id TEXT,
+      source TEXT NOT NULL,
+      checked_at TEXT NOT NULL DEFAULT (strftime('%Y-%m-%dT%H:%M:%fZ','now'))
+    );
+  `),
 ];
 
 export function migrate(db) {

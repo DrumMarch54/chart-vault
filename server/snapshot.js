@@ -20,6 +20,7 @@ import { listDeleted, findDuplicates } from './trash.js';
 import { peopleReport, personFor } from './people.js';
 import { photosReport } from './photos.js';
 import { lookupPhotosReport } from './lookup-photos.js';
+import { chartPhotosReport } from './chart-photo.js';
 import { comboReport } from './combo-notes.js';
 import { noteCount } from './notes.js';
 
@@ -121,6 +122,7 @@ export function snapshot(db, { scope = 'full', id = null, commit = 'unknown', bu
   for (const l of peopleReport(db)) line(l);
   for (const l of photosReport(paths.photos)) line(l);
   for (const l of lookupPhotosReport()) line(l);
+  for (const l of chartPhotosReport(db)) line(l);
   for (const l of comboReport()) line(l);
   line('');
   for (const l of aiReport()) line(l);

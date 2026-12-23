@@ -64,6 +64,15 @@ export function registerPhoto(dir, e) {
     page: `https://commons.wikimedia.org/wiki/File:${encodeURIComponent(x.file.replace(/ /g, '_'))}` };
 }
 
+// A found photo by its id, in the shape the screen needs; null when this server never found it.
+export function foundPhoto(dir, id) {
+  loadFound(dir);
+  const x = FOUND.get(String(id || ''));
+  if (!x) return null;
+  return { url: `/api/photos/${x.id}.jpg`, credit: x.credit, license: x.license, license_url: x.license_url,
+    page: `https://commons.wikimedia.org/wiki/File:${encodeURIComponent(x.file.replace(/ /g, '_'))}` };
+}
+
 const inflight = new Map();
 // The file on disk for a photo id, fetching it the first time. null = not a known photo. Throws when Commons fails.
 export async function photoFile(dir, id, { fetchFn = fetch } = {}) {

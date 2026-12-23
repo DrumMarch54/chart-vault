@@ -132,7 +132,9 @@
           const date = noDate ? '' : `${y}-${String(mo).padStart(2, '0')}-${String(d).padStart(2, '0')}`;
           const png = await chartPng(svg);
           const title = p.known_as && p.known_as !== name ? p.known_as : '';
-          const r = await api(`/api/quick/save?name=${encodeURIComponent(name)}&date=${date}${title ? `&title=${encodeURIComponent(title)}` : ''}`, { method: 'PUT', headers: { 'content-type': 'image/png' }, body: png });
+          // The picture shown here goes with the chart (owner 2026-12-23: saved to the vault, "there is no more picture").
+          const photoId = ((p.photo && /\/api\/photos\/([\w-]+)\.jpg$/.exec(p.photo.url)) || [])[1] || '';
+          const r = await api(`/api/quick/save?name=${encodeURIComponent(name)}&date=${date}${title ? `&title=${encodeURIComponent(title)}` : ''}${photoId ? `&photo=${photoId}` : ''}`, { method: 'PUT', headers: { 'content-type': 'image/png' }, body: png });
           toast(`Saved “${title || name}” to the vault`);
           // The chart opens OVER this screen, which stays drawn underneath: the button must not stay
           // "Saving…" (owner 2026-11-07). It now opens the saved chart; a second tap never saves twice.

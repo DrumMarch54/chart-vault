@@ -1342,3 +1342,13 @@ model add letters by hand (each round hit its length limit, the third failed), d
 patterns nobody asked for. Reopening never paid again, but an app update made it recount (3.9 s). The app's own math on 925 names
 found 41. Built: layout A (Look Up | Ask, one Answer screen), `server/rules.js`, `server/questions.js`. Owner: "it was an important
 question for me". Rules: `.brain/features/find.md`.
+
+## 2026-12-23 The picture was lost on Save to Vault
+Owner looked up Tom Pearl, saw his picture on the Look Up card, saved the chart, and the chart had none ("on some charts
+there is no picture"). Two causes. (1) A chart's picture came ONLY from `server/chart-photos.json`, a list made by a Claude
+session for the people researched then; a chart saved later was in no list, and the picture Look Up had found
+(data/photos/found.json) was never tied to the saved chart. (2) Charts added after the last run of
+`tools/people/photos.mjs` were never searched at all. Fix: `server/chart-photo.js` + migration 17 (`person_photos`): Save
+to Vault keeps the card's picture for the person's name; a chart with none is searched once when opened, free, by the same
+exactly-one-person-born-that-day rule. Still open: people Wikidata does not know (most YouTubers) get no picture anywhere;
+pictures from the web pages a search found would fix that but can show a wrong face and carry no licence: asked the owner.
