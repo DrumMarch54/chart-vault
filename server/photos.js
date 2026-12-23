@@ -64,13 +64,27 @@ export function registerPhoto(dir, e) {
     page: `https://commons.wikimedia.org/wiki/File:${encodeURIComponent(x.file.replace(/ /g, '_'))}` };
 }
 
+// A picture from a web page (server/web-photos.js, owner 2026-12-23): already made into a JPEG, kept on disk at once
+// (the page may change), listed in found.json beside the Commons ones. `web` marks it: no licence, credit = the site.
+export function registerWebPhoto(dir, e, jpg) {
+  loadFound(dir);
+  const x = { web: true, id: `W-${crypto.createHash('sha1').update(e.src).digest('hex').slice(0, 12)}`, src: e.src, page: e.page, site: e.site, title: e.title };
+  fs.mkdirSync(dir, { recursive: true });
+  const file = path.join(dir, `${x.id}.jpg`), tmpJ = `${file}.${process.pid}.tmp`;
+  fs.writeFileSync(tmpJ, jpg); fs.renameSync(tmpJ, file);
+  FOUND.set(x.id, x);
+  const tmp = `${foundFile(dir)}.${process.pid}.tmp`;
+  fs.writeFileSync(tmp, JSON.stringify([...FOUND.values()])); fs.renameSync(tmp, foundFile(dir));
+  return shape(x);
+}
+const shape = (x) => (x.web ? { url: `/api/photos/${x.id}.jpg`, web: true, site: x.site, page: x.page }
+  : { url: `/api/photos/${x.id}.jpg`, credit: x.credit, license: x.license, license_url: x.license_url,
+    page: `https://commons.wikimedia.org/wiki/File:${encodeURIComponent(x.file.replace(/ /g, '_'))}` });
 // A found photo by its id, in the shape the screen needs; null when this server never found it.
 export function foundPhoto(dir, id) {
   loadFound(dir);
   const x = FOUND.get(String(id || ''));
-  if (!x) return null;
-  return { url: `/api/photos/${x.id}.jpg`, credit: x.credit, license: x.license, license_url: x.license_url,
-    page: `https://commons.wikimedia.org/wiki/File:${encodeURIComponent(x.file.replace(/ /g, '_'))}` };
+  return x ? shape(x) : null;
 }
 
 const inflight = new Map();
@@ -81,6 +95,7 @@ export async function photoFile(dir, id, { fetchFn = fetch } = {}) {
   if (!e) return null;
   const file = path.join(dir, `${e.id}.jpg`);
   if (fs.existsSync(file)) return file;
+  if (e.web) return null; // a web picture is kept when found; its page is never asked again
   if (!inflight.has(e.id)) {
     inflight.set(e.id, (async () => {
       const url = `https://commons.wikimedia.org/wiki/Special:FilePath/${encodeURIComponent(e.file.replace(/ /g, '_'))}?width=600`;

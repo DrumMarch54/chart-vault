@@ -90,3 +90,27 @@ test('a search that could not be made is not remembered; no date, a family or fr
   assert.equal(await chartPhoto(db, d, getImage(db, mom.id), { fetchFn: quiet }), null);
   assert.equal(quiet.calls, 0);
 });
+
+test('a chart Wikidata has nothing for takes a web picture from the pages of the Look Up search that found the person', async () => {
+  const sharp = (await import('sharp')).default;
+  const { storeLookup } = await import('../server/lookup.js');
+  const db = openDb(':memory:'), d = dir();
+  const pic = await sharp({ create: { width: 300, height: 300, channels: 3, background: '#224488' } }).jpeg().toBuffer();
+  storeLookup(db, { query: 'fay webonly', people: [{ kind: 'person', known_as: 'Fay Webonly', birth_name: 'Fay Ann Webonly', birth_date: '1991-02-03', sources: [{ url: 'https://fan.ex.com/fay' }] }], usd: 0 }, 'test');
+  const reply = (type, body) => ({ ok: true, status: 200, headers: { get: (k) => (k.toLowerCase() === 'content-type' ? type : null) }, body: (async function* () { yield Buffer.from(body); })(), json: async () => ({ search: [], entities: {} }) });
+  let asked = 0;
+  const f = async (url) => { asked++; return /wikidata/.test(url) ? reply('application/json', '{}') : /\.jpg$/.test(url) ? reply('image/jpeg', pic) : reply('text/html', '<title>Fay Webonly</title><meta property="og:image" content="https://cdn.ex.com/fay.jpg">'); };
+  const lookup = async () => [{ address: '93.184.216.34', family: 4 }];
+  const img = chart(db, 'Fay Ann Webonly', '1991-02-03', 'Fay Webonly');
+  const ph = await chartPhoto(db, d, img, { fetchFn: f, lookup });
+  assert.equal(ph.web, true); assert.equal(ph.site, 'fan.ex.com');
+  const n = asked;
+  assert.deepEqual(await chartPhoto(db, d, img, { fetchFn: f, lookup }), ph);
+  assert.equal(asked, n, 'kept, not searched again');
+  // "None" written before web pictures existed (source "search") is asked again at once.
+  const old = chart(db, 'Gus Early', '1985-05-05', '');
+  db.prepare("INSERT INTO person_photos (key, photo_id, source) VALUES ('gus early', NULL, 'search')").run();
+  const before = asked;
+  assert.equal(await chartPhoto(db, d, old, { fetchFn: f, lookup }), null);
+  assert.ok(asked > before);
+});

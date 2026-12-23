@@ -40,6 +40,7 @@ import { wordsFor, wordInfo } from './words.js';
 import { personFor, peopleKinds, parseWho, peopleToCheck, suggestKinds } from './people.js';
 import { photoFor, photoFile } from './photos.js';
 import { addLookupPhotos } from './lookup-photos.js';
+import { addWebPhotos } from './web-photos.js';
 import { linkPhoto, linkedPhoto, chartPhoto } from './chart-photo.js';
 import { noteFor, setNote, carryNote } from './notes.js';
 
@@ -688,6 +689,16 @@ export function createApp(db, { log = console.log } = {}) {
 
   // Look Up Someone: the vault first (free), then the web (paid, through ai.js). Nothing is saved here;
   // the screen draws the chart and the owner taps Save to Vault (PUT /api/quick/save).
+  // A picture of each one found, free: Wikidata + Commons first (lookup-photos.js), then the share picture of a page the
+  // search returned (web-photos.js, owner 2026-12-23). Each is asked once per search and kept with it (`kept` = a search
+  // already in the table, rewritten when a picture was looked for).
+  async function pictures(r, kept) {
+    if (!(r.people || []).length) return;
+    const before = `${r.photos_checked}|${r.web_photos_checked}`;
+    if (!r.photos_checked) { await addLookupPhotos(paths.photos, r.people); r.photos_checked = true; }
+    if (!r.web_photos_checked) { await addWebPhotos(paths.photos, r.people); r.web_photos_checked = true; }
+    if (kept && before !== `${r.photos_checked}|${r.web_photos_checked}`) keepLookupResult(db, r.id, r);
+  }
   app.post('/api/lookup', express.json({ limit: '4kb' }), async (req, res, next) => {
     const body = req.body || {};
     try {
@@ -697,10 +708,11 @@ export function createApp(db, { log = console.log } = {}) {
       }
       // The same words searched before: the kept answer, free, unless a new search was asked for (Search Again).
       const saved = body.fresh ? null : savedLookup(db, body.query);
+      if (saved) await pictures(saved, true);
       if (saved) return res.json({ ...saved, saved: true, spend: spendState() });
       const r = await lookupPerson(db, body.query);
       // A picture of each one found (server/lookup-photos.js, free); kept with the search so a past one shows it too.
-      await addLookupPhotos(paths.photos, r.people); r.photos_checked = true;
+      await pictures(r, false);
       rememberLookup({ query: r.query, people: r.people, note: r.note, searches: r.searches, pages: r.pages, usd: r.usd });
       const id = storeLookup(db, r, COMMIT);
       log(`lookup #${id}: ${r.people.length} people, ${r.searches} searches, ${r.pages || 0} pages, ${r.calls} calls, $${r.usd}`);
@@ -717,7 +729,7 @@ export function createApp(db, { log = console.log } = {}) {
     const r = pastLookup(db, Number(req.params.id));
     if (!r) return res.status(404).json({ error: 'That past search is gone.' });
     // A search kept before pictures were looked for (2026-12-10) gets them the first time it is opened, once.
-    if (!r.photos_checked && (r.people || []).length) { await addLookupPhotos(paths.photos, r.people); r.photos_checked = true; keepLookupResult(db, r.id, r); }
+    await pictures(r, true);
     res.json(r);
   });
   // Ask a Question under a kept search (owner 2026-12-13): paid (web search when needed), the answer kept with the search.

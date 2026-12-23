@@ -46,7 +46,8 @@
       if (!personP.has(key)) personP.set(key, api(`/api/images/${img.id}/person`).then((r) => r.person).catch((e) => { personP.delete(key); throw e; }));
       return personP.get(key);
     };
-    const creditLine = (ph) => h('div', { class: 'muted small pcredit' }, 'Photo: ', ph.credit ? `${ph.credit} · ` : '',
+    const creditLine = (ph) => (ph.web ? h('div', { class: 'muted small pcredit' }, 'Picture from the web: ', h('a', { href: ph.page, target: '_blank', rel: 'noopener noreferrer' }, ph.site || 'its page'), ' · may not be them') : creditLineCommons(ph));
+    const creditLineCommons = (ph) => h('div', { class: 'muted small pcredit' }, 'Photo: ', ph.credit ? `${ph.credit} · ` : '',
       ph.license_url ? h('a', { href: ph.license_url, target: '_blank', rel: 'noopener noreferrer' }, ph.license) : ph.license, ' · ',
       h('a', { href: ph.page, target: '_blank', rel: 'noopener noreferrer' }, 'Wikimedia Commons'));
 

@@ -159,7 +159,7 @@
         $img.onerror = () => { $thumb.remove(); $big.remove(); };
         $img.onload = () => $thumb.classList.remove('hidden');
         fill($thumb, $img);
-        const credit = h('div', { class: 'muted small pcredit' }, 'Picture: ', ph.credit ? `${ph.credit} · ` : '',
+        const credit = ph.web ? h('div', { class: 'muted small pcredit' }, 'Picture from the web: ', h('a', { href: ph.page, target: '_blank', rel: 'noopener noreferrer' }, ph.site || 'its page'), ' · may not be them') : h('div', { class: 'muted small pcredit' }, 'Picture: ', ph.credit ? `${ph.credit} · ` : '',
           ph.license_url ? h('a', { href: ph.license_url, target: '_blank', rel: 'noopener noreferrer' }, ph.license) : ph.license, ' · ',
           h('a', { href: ph.page, target: '_blank', rel: 'noopener noreferrer' }, 'Wikimedia Commons'));
         $thumb.onclick = () => {
