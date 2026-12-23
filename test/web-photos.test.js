@@ -52,6 +52,8 @@ test('never a private or local address, also behind a public name or a redirect'
   assert.deepEqual(hop.asked, ['https://ex.com/a']);
   const big = site({ 'https://ex.com/big': reply(200, 'text/html', 'x'.repeat(5000)) });
   await assert.rejects(safeGet('https://ex.com/big', { fetchFn: big, lookup: publicDns, maxBytes: 1000, accept: '*/*' }), /too big/);
+  const long = site({ 'https://ex.com/big': reply(200, 'text/html', 'x'.repeat(5000), { 'content-length': '5000' }) });
+  assert.equal((await safeGet('https://ex.com/big', { fetchFn: long, lookup: publicDns, maxBytes: 1000, accept: '*/*', cut: true })).body.length, 1000, 'a long page is read up to the cap');
 });
 
 test('found: the first page about them with a real picture; a wrong page, a logo and a tiny picture are passed over', async () => {

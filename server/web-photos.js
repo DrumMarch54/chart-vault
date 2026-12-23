@@ -44,8 +44,9 @@ async function allowed(url, lookup) {
   const addrs = await lookup(host, { all: true }).catch(() => []);
   return addrs.length && !addrs.some((a) => privateAddress(a.address)) ? u : null;
 }
-// GET with every hop checked and the body capped. Returns { url, type, body } or throws.
-export async function safeGet(url, { fetchFn = fetch, lookup = dns.lookup, maxBytes, accept, signal }) {
+// GET with every hop checked and the body capped. Returns { url, type, body } or throws. `cut`: a page longer than the
+// cap is read up to it, not refused (a YouTube channel is over 1.5 MB; its picture is named near the top).
+export async function safeGet(url, { fetchFn = fetch, lookup = dns.lookup, maxBytes, accept, signal, cut = false }) {
   let at = url;
   for (let hop = 0; hop < 5; hop++) {
     const u = await allowed(at, lookup);
@@ -57,10 +58,10 @@ export async function safeGet(url, { fetchFn = fetch, lookup = dns.lookup, maxBy
       at = new URL(to, u).href; continue;
     }
     if (!res.ok) throw new Error(`${u.hostname} answered ${res.status}`);
-    if (Number(res.headers.get('content-length')) > maxBytes) throw new Error('too big');
+    if (!cut && Number(res.headers.get('content-length')) > maxBytes) throw new Error('too big');
     const chunks = []; let size = 0;
-    for await (const c of res.body) { size += c.length; if (size > maxBytes) throw new Error('too big'); chunks.push(c); }
-    return { url: u.href, type: String(res.headers.get('content-type') || '').toLowerCase(), body: Buffer.concat(chunks) };
+    for await (const c of res.body) { size += c.length; if (size > maxBytes && !cut) throw new Error('too big'); chunks.push(c); if (size > maxBytes) break; }
+    return { url: u.href, type: String(res.headers.get('content-type') || '').toLowerCase(), body: Buffer.concat(chunks).subarray(0, maxBytes) };
   }
   throw new Error('too many redirects');
 }
@@ -68,7 +69,7 @@ export async function safeGet(url, { fetchFn = fetch, lookup = dns.lookup, maxBy
 const unescape = (s) => String(s || '').replace(/&amp;/g, '&').replace(/&quot;/g, '"').replace(/&#0?39;|&#x27;|&apos;/g, "'").replace(/&lt;/g, '<').replace(/&gt;/g, '>').trim();
 // The page's share picture and title, from its <head>. Pure, so the tests drive it.
 export function pagePicture(html, pageUrl) {
-  const head = String(html).slice(0, 400_000);
+  const head = String(html).slice(0, PAGE_BYTES);
   const meta = (name) => {
     const tag = new RegExp(`<meta\\b[^>]*\\b(?:property|name)\\s*=\\s*["']${name}["'][^>]*>`, 'i').exec(head);
     const c = tag && /\bcontent\s*=\s*(?:"([^"]*)"|'([^']*)')/i.exec(tag[0]);
@@ -103,7 +104,7 @@ async function one(dir, p, opts) {
   const names = [p.known_as, p.birth_name, ...(p.names || []).map((n) => n.chart)].filter(Boolean);
   for (const page of pagesOf(p)) {
     try {
-      const html = await safeGet(page, { ...opts, maxBytes: PAGE_BYTES, accept: 'text/html' });
+      const html = await safeGet(page, { ...opts, maxBytes: PAGE_BYTES, accept: 'text/html', cut: true });
       if (!/html/.test(html.type)) continue;
       const { image, title } = pagePicture(html.body.toString('utf8'), html.url);
       if (!image || !pageIsAbout(title, names)) continue;
