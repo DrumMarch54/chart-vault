@@ -313,7 +313,14 @@ async function callReaderNow(actor, input, { what = '', maxUsd = 0.1, perItem = 
   const entry = { at: new Date().toISOString(), model: actor, what, ok: false, status: null, seconds: 0, usd: 0, tokens: null, error: '' };
   try {
     const url = `https://api.apify.com/v2/acts/${actor.replace('/', '~')}/run-sync-get-dataset-items?maxTotalChargeUsd=${maxUsd}&timeout=${timeout}&clean=true`;
-    const r = readerFetch ? await readerFetch(actor, input, key) : await postJson(url, input, key, (timeout + 15) * 1000);
+    let r = readerFetch ? await readerFetch(actor, input, key) : await postJson(url, input, key, (timeout + 15) * 1000);
+    // A run that ran out of time keeps (and bills) the rows it had: they are picked up by its run ID (X, 2026-12-24).
+    const ranOut = r.status === 400 && /run ID: (\w+), status: TIMED-OUT/.exec((r.json && r.json.error && r.json.error.message) || r.text || '');
+    if (ranOut) {
+      const kept = readerFetch ? await readerFetch(`runs/${ranOut[1]}`, null, key)
+        : await fetch(`https://api.apify.com/v2/actor-runs/${ranOut[1]}/dataset/items?clean=true`, { headers: { authorization: `Bearer ${key}` }, signal: AbortSignal.timeout(20_000) }).then(async (x) => ({ status: x.status, json: await x.json() })).catch(() => null);
+      if (kept && kept.status === 200 && Array.isArray(kept.json) && kept.json.length) r = kept;
+    }
     entry.status = r.status;
     if (r.status < 200 || r.status > 299 || !Array.isArray(r.json)) {
       const said = (r.json && r.json.error && r.json.error.message) || r.text || 'no answer';

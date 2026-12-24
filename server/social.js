@@ -18,7 +18,11 @@ const FB_ROW = 0.006, FB_START = 0.001, FB_ROWS = 6;
 const KEEP = 30;
 const WORDS = /b-?day|birth ?day|born ?day|\bhbd\b|cumple|another year|around the sun|\bturn(s|ed|ing)? \d{1,2}\b|\bchapter \d{1,2}\b|🎂|🥳/i;
 const clean = (s, n = 240) => String(s ?? '').replace(/\s+/g, ' ').trim().slice(0, n);
-const dayOf = (t) => { if (typeof t === 'number') t = t * 1000; const d = new Date(t || NaN); return Number.isNaN(d.getTime()) ? '' : d.toISOString().slice(0, 10); };
+const msOf = (t) => new Date((typeof t === 'number' ? t * 1000 : t) || NaN).getTime();
+const dayOf = (t) => { const ms = msOf(t); return Number.isNaN(ms) ? '' : new Date(ms).toISOString().slice(0, 10); };
+// "2026-12-18 02:05 UTC (Dec 17, 6 PM US Pacific)": an evening in America is stamped the next day (Pepino, 2026-12-24).
+const PACIFIC = new Intl.DateTimeFormat('en-US', { timeZone: 'America/Los_Angeles', month: 'short', day: 'numeric', hour: 'numeric' });
+const whenOf = (ms) => `${new Date(ms).toISOString().slice(0, 16).replace('T', ' ')} UTC (${PACIFIC.format(ms).replace(/\s/g, ' ')} US Pacific)`;
 const cents = (n) => Math.ceil(n * 100) / 100;
 const web = (u, host) => (typeof u === 'string' && new RegExp(`^https://([a-z0-9-]+\\.)?${host}/`).test(u) ? u : '');
 
@@ -29,29 +33,31 @@ export function birthdayLines(posts, where, handle) {
     const day = dayOf(p.timestamp), url = web(p.url, 'instagram\\.com');
     if (!day || !url) continue;
     const by = clean(p.ownerUsername, 40) || '?';
-    if (WORDS.test(p.caption || '')) out.push({ site: 'Instagram', day, by: `@${by}`, url, kind: where === 'own' ? `caption of @${handle}'s own post` : `caption of a post that tags @${handle}`, text: clean(p.caption) });
+    if (WORDS.test(p.caption || '')) out.push({ site: 'Instagram', day, ms: msOf(p.timestamp), by: `@${by}`, url, kind: where === 'own' ? `caption of @${handle}'s own post` : `caption of a post that tags @${handle}`, text: clean(p.caption) });
     for (const c of Array.isArray(p.latestComments) ? p.latestComments : []) {
       if (!c || !WORDS.test(c.text || '')) continue;
-      out.push({ site: 'Instagram', day: dayOf(c.timestamp) || day, by: `@${clean(c.ownerUsername, 40) || '?'}`, url, kind: `comment under ${where === 'own' ? `@${handle}'s own post` : `a post by @${by} that tags @${handle}`} of ${day}${p.caption ? ` ("${clean(p.caption, 80)}")` : ''}`, text: clean(c.text) });
+      out.push({ site: 'Instagram', day: dayOf(c.timestamp) || day, ms: msOf(c.timestamp) || msOf(p.timestamp), by: `@${clean(c.ownerUsername, 40) || '?'}`, url, kind: `comment under ${where === 'own' ? `@${handle}'s own post` : `a post by @${by} that tags @${handle}`} of ${day}${p.caption ? ` ("${clean(p.caption, 80)}")` : ''}`, text: clean(c.text) });
     }
   }
   return out;
 }
-const xLines = (rows) => (rows || []).map((t) => ({ site: 'X', day: dayOf(t.created_at), by: `@${clean(t.handle || (t.user && (t.user.handle || t.user.screen_name)), 40) || '?'}`, url: web(t.tweet_url, '(x|twitter)\\.com'), kind: 'post found by searching X for the name', text: clean(t.text) }))
+const xLines = (rows) => (rows || []).map((t) => ({ site: 'X', day: dayOf(t.created_at), ms: msOf(t.created_at), by: `@${clean(t.handle || (t.user && (t.user.handle || t.user.screen_name)), 40) || '?'}`, url: web(t.tweet_url, '(x|twitter)\\.com'), kind: 'post found by searching X for the name', text: clean(t.text) }))
   .filter((l) => l.day && l.url && WORDS.test(l.text));
-const fbLines = (rows) => (rows || []).map((t) => ({ site: 'Facebook', day: dayOf(t.time || t.timestamp), by: clean((t.user && t.user.name) || (t.pageName && t.pageName.name) || t.pageName, 60) || '?', url: web(t.url, 'facebook\\.com'), kind: 'public post found by searching Facebook for the name', text: clean(t.text) }))
+const fbLines = (rows) => (rows || []).map((t) => ({ site: 'Facebook', day: dayOf(t.time || t.timestamp), ms: msOf(t.time || t.timestamp), by: clean((t.user && t.user.name) || (t.pageName && t.pageName.name) || t.pageName, 60) || '?', url: web(t.url, 'facebook\\.com'), kind: 'public post found by searching Facebook for the name', text: clean(t.text) }))
   .filter((l) => l.day && l.url && WORDS.test(l.text));
 
-const PICK_SYSTEM = `You pick ONE person's own Instagram account from the accounts that came up, for a numerology app that will read that account for birthday wishes. You are told who the person is. Pick an account only when its name and its bio clearly fit that person: the same name or stage name, and something that fits what they are known for, who they are with or where they are from. A shared name alone is not enough. Never a fan page, a clips page, a parody or a business. When none clearly fits, give an empty username. Plain American English, short.`;
+const PICK_SYSTEM = `You pick ONE person's own Instagram account from the accounts that came up, for a numerology app that will read that account for birthday wishes. You are told who the person is. Weigh all of it: the name or stage name, the bio, the followers, and the newest posts (who posts with them, who they mention, where). An account marked "a name found for them" is one an earlier search tied to this person: pick it when it is a real personal account and nothing on it says it is somebody else, even if its bio does not name their friends. For any other account a shared name alone is not enough. Never a fan page, a clips page, a parody or a business. When none fits, give an empty username. In friends, list the accounts shown that belong to people they are known for being with, never their own. Plain American English, short.`;
 const PICK_TOOL = { name: 'account', description: 'The person\'s own Instagram account, or none. Call exactly once.', strict: true,
-  input_schema: { type: 'object', additionalProperties: false, required: ['username', 'why'], properties: {
-    username: { type: 'string', description: 'The username exactly as listed, or empty when none is clearly theirs.' },
+  input_schema: { type: 'object', additionalProperties: false, required: ['username', 'friends', 'why'], properties: {
+    username: { type: 'string', description: 'The username exactly as listed, or empty when none is theirs.' },
+    friends: { type: 'array', items: { type: 'string' }, description: 'Usernames from the list that belong to their friends or the people they appear with. Empty if none.' },
     why: { type: 'string', description: 'A few words: what fits, or why none does.' } } } };
 // Their Instagram account, found the way the owner would (2026-12-24, Pepino: Instagram's own search for "Pepino" showed
 // only shops, and the first try gave up). Three ways at once, then one AI call picks from every account that came up:
 //   - a web search for the name, what they are known for and "instagram" (the accounts its results link or name),
 //   - every one-word name the Look Up already found ("PepinoWillDoIt"), opened as an account,
 //   - Instagram's own user search for the name.
+const CIRCLE = 2; // how many of their friends' accounts are searched beside their name
 const SEEK_SYSTEM = `Find ONE person's own Instagram account for a numerology app. Search the web: their name with what they are known for or who they are with, and the word instagram; try a second way if the first shows nothing. Then call accounts with every Instagram username a result showed that could be theirs, likeliest first (at most five). Only usernames a search result showed: never make one up. None shown: an empty list.`;
 const SEEK_TOOL = { name: 'accounts', description: 'Instagram usernames the search results showed. Call exactly once, after searching.', strict: true,
   input_schema: { type: 'object', additionalProperties: false, required: ['usernames'], properties: { usernames: { type: 'array', items: { type: 'string' } } } } };
@@ -68,6 +74,8 @@ async function webHandles(about) {
 async function findHandle(p, names, query) {
   const about = `The person: ${names[0]}${p.who ? ` (${p.who})` : ''}.${names.length > 1 ? ` Other names: ${names.slice(1, 6).join(', ')}.` : ''}${p.match_why ? ` ${p.match_why}.` : ''}${query ? ` The owner searched: "${clean(query, 200)}".` : ''}`;
   let usd = 0;
+  const named = new Set(names.slice(1).filter((n) => !/\s/.test(n)).map(handleOf).filter(Boolean));
+  const newest = (a) => { const l = (a.latestPosts || []).slice(0, 12).map((p) => [p.ownerUsername && handleOf(p.ownerUsername) !== handleOf(a.username) ? `by @${clean(p.ownerUsername, 30)}` : '', clean(p.caption, 70)].filter(Boolean).join(': ')).filter(Boolean).slice(0, 5); return l.length ? ` · newest posts: ${l.map((x) => `"${x}"`).join(', ')}` : ''; };
   const guesses = names.filter((n) => !/\s/.test(n)).map(handleOf).filter(Boolean);
   const [seek, search] = await Promise.allSettled([
     webHandles(about),
@@ -84,18 +92,19 @@ async function findHandle(p, names, query) {
     catch (err) { if (!(err instanceof AiError)) throw err; failed = failed || err; }
   }
   if (!seen.size) { if (failed) throw failed; return { handle: '', usd, why: 'No Instagram account came up for the name.' }; }
-  const list = [...seen].map(([u, a], i) => `${i + 1}. ${u} · name "${clean(a.fullName, 60)}" · ${a.followersCount ?? '?'} followers${a.verified ? ' · verified' : ''}${a.private ? ' · private' : ''} · bio: "${clean(a.biography, 160)}"`).join('\n');
+  const list = [...seen].map(([u, a], i) => `${i + 1}. ${u} · name "${clean(a.fullName, 60)}" · ${a.followersCount ?? '?'} followers${a.verified ? ' · verified' : ''}${a.private ? ' · private' : ''} · bio: "${clean(a.biography, 160)}"${named.has(u) ? ' · a name found for them' : ''}${newest(a)}`).join('\n');
   const user = `${about}\n\nInstagram accounts that came up:\n${list}\n\nNow call account.`;
   const res = await callModel('lookup', { max_tokens: 3000, output_config: { effort: 'low' }, system: PICK_SYSTEM, tools: [PICK_TOOL], messages: [{ role: 'user', content: user }] }, { estimateUsd: estimate('lookup', { inputChars: user.length + 1500, outputTokens: 200 }), what: `lookup social find ${clean(names[0], 40)}` });
   const a = ((res.message.content || []).find((b) => b.type === 'tool_use' && b.name === 'account') || {}).input || {};
   const handle = seen.has(handleOf(a.username)) ? handleOf(a.username) : '';
-  return { handle, usd: usd + res.usd, why: clean(a.why, 160) };
+  const friends = (Array.isArray(a.friends) ? a.friends : []).map(handleOf).filter((u) => seen.has(u) && u !== handle).slice(0, CIRCLE);
+  return { handle, friends, usd: usd + res.usd, why: clean(a.why, 160) };
 }
 
-const SYSTEM = `You read social media posts to find ONE person's birthday for a numerology app. You get the lines that mention a birthday: from that person's own Instagram account and the posts that tag it, and posts found by searching X and Facebook for their name. Each line says the day it was written (UTC: where they live it may still have been the day before).
+const SYSTEM = `You read social media posts to find ONE person's birthday for a numerology app. You get the lines that mention a birthday: from that person's own Instagram account and the posts that tag it, and posts found by searching X and Facebook for their name. Each line says when it was written, oldest first, in UTC and in US Pacific time. Use the day it was where they live: for an American an evening post carries the next day's UTC date.
 Decide which lines are about THIS person's own birthday: a friend's post or comment wishing them a happy birthday, their own "25 today", comments under their own birthday post. Leave out the rest: their own post wishing somebody else (a friend, their mother, a child) a happy birthday and the comments under it, a brand's or a place's birthday, a line that is not about a birthday.
 Lines found by SEARCHING X or Facebook can be about somebody else with the same name, or about a thing with that name: count one only when it clearly means this person (it names who they are with, what they are known for, or their account).
-People post on the day itself, sometimes a day late ("belated" means it was earlier). The same day in more than one year, or from more than one person, is strong. One late comment alone is weak: say so.
+The birthday is the local day the FIRST wishes of that year went up, above all a post by a friend who is with them or tags them. Comments keep coming for a day or two after, so a pile of comments dated the day after a friend's post does not move the date; "belated" means it was earlier. The same day in more than one year, or from more than one person, is strong. One late comment alone is weak: say so.
 An age said ("happy 30th", "25 today", "turning 21") gives the birth year: the year of the post minus the age. No age said: give the day and month only.
 Never guess. When nothing is clearly about their birthday, leave date empty and say why in note. Plain American English, short.`;
 const TOOL = {
@@ -111,7 +120,7 @@ const TOOL = {
 const fullDate = (s) => { const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(s); if (!m) return ''; const d = new Date(Date.UTC(+m[1], +m[2] - 1, +m[3])); return d.getUTCMonth() === +m[2] - 1 && d.getUTCDate() === +m[3] && +m[1] >= 1000 ? s : ''; };
 const monthDay = (s) => (/^\d{2}-\d{2}$/.test(s) && fullDate(`2000-${s}`) ? s : '');
 async function judge(p, handle, lines, read) {
-  const user = `The person: ${p.known_as || p.birth_name}${p.who ? ` (${p.who})` : ''}${p.birth_name && p.birth_name !== p.known_as ? `, birth name ${p.birth_name}` : ''}${handle ? `, Instagram @${handle}` : ''}.\nRead: ${read}.\n\n${lines.map((l, i) => `${i + 1}. ${l.day} · ${l.site} · ${l.by} · ${l.kind}: "${l.text}"`).join('\n')}\n\nNow call birthday.`;
+  const user = `The person: ${p.known_as || p.birth_name}${p.who ? ` (${p.who})` : ''}${p.birth_name && p.birth_name !== p.known_as ? `, birth name ${p.birth_name}` : ''}${handle ? `, Instagram @${handle}` : ''}.\nRead: ${read}.\n\n${lines.map((l, i) => `${i + 1}. ${whenOf(l.ms)} · ${l.site} · ${l.by} · ${l.kind}: "${l.text}"`).join('\n')}\n\nNow call birthday.`;
   const res = await callModel('lookup', { max_tokens: 8000, output_config: { effort: 'medium' }, system: `${SYSTEM}\nToday is ${new Date().toISOString().slice(0, 10)}.`, tools: [TOOL], messages: [{ role: 'user', content: user }] },
     { estimateUsd: estimate('lookup', { inputChars: user.length + 3000, outputTokens: 400 }), what: `lookup social ${clean(p.known_as || p.birth_name, 40)}` });
   const use = (res.message.content || []).find((b) => b.type === 'tool_use' && b.name === 'birthday');
@@ -129,22 +138,23 @@ export async function birthdayHunt(db, id, index, typed) {
   if (!p0 || (p0.kind && p0.kind !== 'person')) throw new AiError('That is not a person.');
   const names = [...new Set([p0.known_as, p0.birth_name, ...(p0.names || []).map((n) => n.chart)].map((n) => clean(n, 80)).filter(Boolean))];
   if (!names.length) throw new AiError('There is no name to search for.');
-  let usd = 0, handle = handleOf(typed) || handleOf(p0.ig), found = false, why = '';
+  let usd = 0, handle = handleOf(typed) || handleOf(p0.ig), found = false, why = '', friends = [];
   const errors = [];
   if (!handle) {
-    try { const f = await findHandle(p0, names, load().query); usd += f.usd; handle = f.handle; found = !!handle; why = f.why; } catch (err) { if (!(err instanceof AiError)) throw err; errors.push(err); }
+    try { const f = await findHandle(p0, names, load().query); usd += f.usd; handle = f.handle; found = !!handle; why = f.why; friends = f.friends || []; } catch (err) { if (!(err instanceof AiError)) throw err; errors.push(err); }
   }
   const run = (actor, input, opts) => callReader(actor, input, opts).then((r) => { usd += r.usd; return r.items; }, (err) => { if (!(err instanceof AiError)) throw err; errors.push(err); return null; });
   const ones = [...new Set([handle, ...names.filter((n) => !/\s/.test(n)).map((n) => n.toLowerCase())].filter(Boolean))];
-  const xTerms = [/\s/.test(names[0]) ? `"${names[0]}" (birthday OR bday)` : '', ...ones.filter((n) => n !== names[0].toLowerCase() || ones.length === 1).map((n) => `${n} (birthday OR bday)`)].filter(Boolean).slice(0, 3);
+  const xTerms = [/\s/.test(names[0]) ? `"${names[0]}" (birthday OR bday)` : '', ...friends.map((f) => `"${names[0]}" ${f} (birthday OR bday)`), ...(handle ? [handle] : ones.filter((n) => n !== names[0].toLowerCase() || ones.length === 1)).map((n) => `${n} (birthday OR bday)`)].filter(Boolean).slice(0, 3);
   const [own, tagged, x] = await Promise.all([
     handle ? run('apify/instagram-post-scraper', { username: [handle], resultsLimit: IG_POSTS, dataDetailLevel: 'detailedData' }, { what: `instagram @${handle} posts`, maxUsd: cents(IG_POSTS * IG), perItem: IG }) : null,
     handle ? run('apify/instagram-tagged-scraper', { username: [handle], resultsLimit: IG_TAGGED }, { what: `instagram @${handle} tagged`, maxUsd: cents(IG_TAGGED * IG), perItem: IG }) : null,
-    run('altimis/scweet', { scrape: 'tweets', search_terms: xTerms, max_items: X_ROWS, search_sort: 'Top' }, { what: `social x "${clean(names[0], 40)}"`, maxUsd: cents(X_START + X_ROWS * X_ROW), perItem: X_ROW, start: X_START }),
+    run('altimis/scweet', { scrape: 'tweets', search_terms: xTerms, max_items: X_ROWS, search_sort: 'Top' }, { what: `social x "${clean(names[0], 40)}"`, maxUsd: cents(X_START + X_ROWS * X_ROW), perItem: X_ROW, start: X_START, timeout: 120 }),
   ]);
   if (own === null && tagged === null && x === null && errors.length) throw errors[0]; // no key, the cap, or nothing answered
   const read = { instagram: own ? own.length : 0, tagged: tagged ? tagged.length : 0, x: x ? x.length : 0, facebook: null };
-  let lines = [...birthdayLines(tagged, 'tagged', handle), ...birthdayLines(own, 'own', handle), ...xLines(x)].slice(0, KEEP);
+  const inOrder = (all, n) => [...new Map(all.map((l) => [`${l.url} ${l.by} ${l.text}`, l])).values()].slice(0, n).sort((a, b) => a.ms - b.ms);
+  let lines = inOrder([...birthdayLines(tagged, 'tagged', handle), ...birthdayLines(own, 'own', handle), ...xLines(x)], KEEP);
   const said = () => [handle ? `${read.instagram} of their newest Instagram posts and ${read.tagged} posts that tag them` : 'no Instagram account found', `${read.x} X posts with the name beside "birthday"`, read.facebook === null ? '' : `${read.facebook} public Facebook posts`].filter(Boolean).join(', ');
   let got = lines.length ? await judge(p0, handle, lines, said()) : null;
   if (got) usd += got.usd;
@@ -154,7 +164,7 @@ export async function birthdayHunt(db, id, index, typed) {
     const fb = await run('apify/facebook-search-scraper', { categories: [...new Set(fbNames)].map((n) => `happy birthday ${n}`), searchType: 'posts', resultsLimit: FB_ROWS }, { what: `social facebook "${clean(names[0], 40)}"`, maxUsd: cents(FB_START + 2 * FB_ROWS * FB_ROW), perItem: FB_ROW, start: FB_START });
     read.facebook = fb ? fb.length : 0;
     const more = fbLines(fb);
-    if (more.length) { lines = [...lines, ...more].slice(0, KEEP + 10); const again = await judge(p0, handle, lines, said()); usd += again.usd; if (again.date || !got || got.unread) got = again; }
+    if (more.length) { lines = inOrder([...lines, ...more], KEEP + 10); const again = await judge(p0, handle, lines, said()); usd += again.usd; if (again.date || !got || got.unread) got = again; }
   }
   const check = { handle, found, at: new Date().toISOString(), read, lines: lines.length, date: '', what: '', note: '', url: '', site: '', usd: Math.round(usd * 10000) / 10000 };
   if (got && got.date) Object.assign(check, { date: got.date, what: got.what || 'Birthday posts on social media', weak: got.weak, note: got.note, url: got.line.url, site: got.line.site });
@@ -164,6 +174,10 @@ export async function birthdayHunt(db, id, index, typed) {
   // Written to the search as it stands now: a question asked meanwhile is kept.
   const r = load(), p = r.people[index];
   if (check.date) {
+    // a second search that corrects the first takes its date away
+    const old = p.social;
+    if (old && old.date && old.date !== check.date) p.dates = (p.dates || []).filter((d) => !(d.date === old.date && d.from && d.from.url === old.url));
+    if (old && old.date && p.birth_date === old.date && check.date.length === 10) p.birth_date = '';
     const dates = Array.isArray(p.dates) ? p.dates : (p.dates = []);
     const partial = check.date.length === 5;
     if (!dates.some((d) => d.date === check.date)) {

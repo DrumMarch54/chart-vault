@@ -275,7 +275,7 @@
         const cards = new Map(), $slot = h('div', { class: 'lk-slot' }), $also = h('div', { class: 'stack' });
         let cur = main[0] || null, openOthers = false;
         // A new search with no full birth date goes on to social media right away, once (owner 2026-12-24).
-        if (r.reader && !r.past && !r.saved && cur && !cur.social && (!cur.kind || cur.kind === 'person') && !cur.birth_date && !(cur.dates || []).some((d) => !d.partial)) r.autoIg = cur;
+        if (r.reader && !r.past && !r.saved && cur && !cur.social && (!cur.kind || cur.kind === 'person') && !cur.birth_date && !(cur.dates || []).some((d) => !d.partial || (!d.no_year && Number(String(d.date).slice(0, 4)) < 1925)) && !/centur|\bB\.?C\b|\blegend(ary)? figure|\bdied\b/i.test(cur.who || '')) r.autoIg = cur; // nobody wished Saint Nicholas a happy birthday on X
         const row = (p) => h('button', { type: 'button', class: 'lk-row', onclick: () => { count('lookup.also'); cur = p; show(); $slot.scrollIntoView({ block: 'start', behavior: 'smooth' }); } },
           p.photo ? h('span', { class: 'pthumb lk-mini' + (p.kind === 'business' ? ' logo' : '') }, h('img', { src: p.photo.url, alt: '', loading: 'lazy', onerror: (e) => e.target.parentNode.remove() })) : null,
           h('span', { class: 'lk-t' }, h('b', {}, p.known_as || p.birth_name), h('span', { class: 'lk-l' }, [p.related || p.who, bornText(p)].filter(Boolean).join(' · '))), h('span', { class: 'lk-go', 'aria-hidden': 'true' }, '›'));

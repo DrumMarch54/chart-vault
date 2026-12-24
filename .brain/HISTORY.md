@@ -1383,6 +1383,12 @@ we shouldn't have any rules for telling me which model to do for what." The Mode
 `.claude/response-style.txt` and "Design on Fable, build on Opus" from `public/CLAUDE.md`. The 2026-11-25
 entry above is history only. Never tell the owner to switch model or effort.
 
+## 2026-12-24: Pepino's birthday was one day off
+The first run with a working key passed over @pepinoclemenza (bio without his friend's name), then, given the account, answered
+December 18 from nine comments. The raw posts showed a friend's "Don't forget to wish pep a HAPPY BIRTHDAY!" on December 17,
+8:26 AM Las Vegas time: comments trail a birthday, and an American evening is stamped the next day in UTC. Also: the X reader
+timed out but had billed 100 rows, and "Santa" (Saint Nicholas) had started a social media search. Rules in features/look-up.md.
+
 ## 2026-12-24: Look Up reads social media for birthday posts
 The owner searched "Pepino, Steve Will Do It's Friend" and got no date, then said the way to find it is to go to the person's
 Instagram and search "birthday" / "bday" until a friend's wish shows up (they had found Pepino's that way before). The rule was
