@@ -1376,3 +1376,9 @@ Famous People lists "Educators" twice (two groups of that name in the study's da
 ## 2026-12-23 Karmic Connections, House Number, Names to Check rebuilt (owner: "let's go with your pick")
 The three layouts the old-screens sweep left open, built as mockups 1A, 2A and 3A. Names to Check's "Looks right" and "Save"
 became one ✓: the server call depends on whether the name was changed. Rules: features/number-tools.md.
+
+## 2026-12-23 — Model rule removed
+Owner, after a chat answered a bug question with only "Switch to Opus": "We need to take that rule out ...
+we shouldn't have any rules for telling me which model to do for what." The Model line is gone from
+`.claude/response-style.txt` and "Design on Fable, build on Opus" from `public/CLAUDE.md`. The 2026-11-25
+entry above is history only. Never tell the owner to switch model or effort.

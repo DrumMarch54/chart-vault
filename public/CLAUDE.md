@@ -30,7 +30,7 @@
 
 ## Designing a change you can see (owner 2026-11-26: "you just slopped it in there")
 1. Mockup FIRST: any change to how a screen looks or is laid out gets a picture (two or three options, drawn at
-   390 px with the real data) and the owner picks before a line is built. Design on Fable, build on Opus.
+   390 px with the real data) and the owner picks before a line is built.
    Draw every mockup in GLASS ON COLOR and BLUEPRINT NIGHT, the two looks the owner uses, never a white one (owner
    2026-12-07: a Light mockup was "a theme I no longer use"; 2026-12-10, after a second white mockup: "I'm never in the
    white app theme. Please remember this"). Link the app's own `public/app.css`, set `data-style` (glass / blueprint) +
