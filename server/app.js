@@ -24,6 +24,7 @@ import { pushState, addSub, removeSub, notify } from './push.js';
 import { readingFor, writeReading, answerQuestion, deleteReadings, readingEstimate, readingChoices } from './reading.js';
 import { startAsk, getAsk, listAsks, deleteAsk, recoverAsks, asksRunning, askLevels } from './ask.js';
 import { startQuestion, listQuestions, getQuestion, deleteQuestion, keyOfResearch } from './questions.js';
+import { instagramBirthday } from './instagram.js';
 import { lookupPerson, vaultMatches, rememberLookup, storeLookup, pastLookups, pastLookup, savedLookup, deleteLookup, keepLookupResult, askLookup } from './lookup.js';
 import { startResearch, moreResearch, checkDates, closeResearch, reopenResearch, findResearch, answerResearch, addFromDatabase, checkFits, CHECK_USD_EACH, recoverResearch, pastResearch, getResearch, deleteResearch, setOff, fixPerson, researchShares, writeSummary, researchCost, summaryEstimate, researchRunning, RESEARCH_LEVELS } from './research.js';
 import { factsFor } from './facts.js';
@@ -610,8 +611,8 @@ export function createApp(db, { log = console.log } = {}) {
     try {
       const b = req.body || {};
       const str = (v) => (typeof v === 'string' ? v : undefined);
-      const out = setAiSettings({ key: str(b.key), kie_key: str(b.kie_key), google_key: str(b.google_key), gemini_effort: str(b.gemini_effort), cap: b.cap });
-      log(`ai settings saved: key ${out.key_set ? 'set' : 'cleared'}, KIE key ${out.kie_set ? 'set' : 'not set'}, Google key ${out.google_set ? 'set' : 'not set'}, thinking ${out.gemini_effort}, cap $${out.cap}`);
+      const out = setAiSettings({ key: str(b.key), kie_key: str(b.kie_key), google_key: str(b.google_key), apify_key: str(b.apify_key), reader_cap: b.reader_cap, gemini_effort: str(b.gemini_effort), cap: b.cap });
+      log(`ai settings saved: key ${out.key_set ? 'set' : 'cleared'}, KIE key ${out.kie_set ? 'set' : 'not set'}, Google key ${out.google_set ? 'set' : 'not set'}, Instagram reader key ${out.reader_set ? 'set' : 'not set'} (cap $${out.reader_cap}), thinking ${out.gemini_effort}, cap $${out.cap}`);
       res.json(out);
     } catch (err) { if (err instanceof AiError) return res.status(400).json({ error: err.message }); next(err); }
   });
@@ -716,7 +717,7 @@ export function createApp(db, { log = console.log } = {}) {
       rememberLookup({ query: r.query, people: r.people, note: r.note, searches: r.searches, pages: r.pages, usd: r.usd });
       const id = storeLookup(db, r, COMMIT);
       log(`lookup #${id}: ${r.people.length} people, ${r.searches} searches, ${r.pages || 0} pages, ${r.calls} calls, $${r.usd}`);
-      res.json({ ...r, id, spend: spendState(), warning: pendingWarning() });
+      res.json({ ...r, id, reader: aiSettings().reader_set, spend: spendState(), warning: pendingWarning() });
     } catch (err) {
       if (err instanceof AiError) { rememberLookup({ query: String(body.query || '').slice(0, 200), error: err.message }); return res.status(400).json({ error: err.message }); }
       next(err);
@@ -741,6 +742,20 @@ export function createApp(db, { log = console.log } = {}) {
       res.json({ ...a, spend: spendState(), warning: pendingWarning() });
     } catch (err) {
       if (err instanceof AiError) { rememberLookup({ query: `#${req.params.id}`, question: question.slice(0, 200), error: err.message }); return res.status(400).json({ error: err.message }); }
+      next(err);
+    }
+  });
+  // Birthday posts on Instagram for one person of a kept search (owner 2026-12-24, server/instagram.js): paid, kept with the search.
+  app.post('/api/lookups/:id/instagram', express.json({ limit: '4kb' }), async (req, res, next) => {
+    const b = req.body || {};
+    try {
+      const out = await instagramBirthday(db, Number(req.params.id), Number(b.person) || 0, String(b.handle || ''));
+      const c = out.check;
+      log(`lookup #${req.params.id} instagram @${c.handle}: ${c.posts} posts, ${c.tagged} tagged, ${c.lines} birthday lines, ${c.date || 'no date'}, $${c.usd}`);
+      rememberLookup({ query: `#${req.params.id}`, question: `Instagram @${c.handle}`, answer: `${c.posts} posts, ${c.tagged} tagged, ${c.lines} birthday lines → ${c.date ? `${c.date} (${c.what})` : 'no date'}${c.note ? ` · ${c.note}` : ''}`, searches: 0, usd: c.usd });
+      res.json({ ...out, spend: spendState(), warning: pendingWarning() });
+    } catch (err) {
+      if (err instanceof AiError) { rememberLookup({ query: `#${req.params.id}`, question: `Instagram ${String(b.handle || '').slice(0, 60)}`, error: err.message }); return res.status(400).json({ error: err.message }); }
       next(err);
     }
   });

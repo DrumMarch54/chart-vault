@@ -15,6 +15,7 @@
     'lookup.past_remove': 'Look Up: remove a past search', 'lookup.photo': 'Look Up: the picture opened or closed', 'lookup.ask': 'Look Up: Ask a Question',
     'lookup.one_word': 'Look Up: with 0 or with the day', 'lookup.sources': 'Look Up: Sources and Notes', 'lookup.vault': 'Look Up: Already in Your Vault',
     'lookup.also': 'Look Up: open another result', 'lookup.fresh': 'Look Up: Search Again on a saved answer',
+    'lookup.instagram': 'Look Up: Check Instagram for birthday posts',
   };
 
   function install(A) {
@@ -180,12 +181,37 @@
       const have = p.vault || [];
       const vaultRow = have.length ? factRow(() => { count('lookup.vault'); openSheet('Already in Your Vault', (close) => [h('div', { class: 'grid' }, ...have.map((i) => { const c = cell(i); c.addEventListener('click', (e) => { e.preventDefault(); close(); go(c.getAttribute('href')); }); return c; }))]); }) : null;
       if (vaultRow) vaultRow.set('Same date or name', 'Already in Your Vault', `${have.length} chart${have.length === 1 ? '' : 's'}`);
+      // Birthday posts on Instagram (owner 2026-12-24, server/instagram.js): only while no full date is known. The account's
+      // name comes from the search when it showed one, else it is typed. What it found stays on the card.
+      const chk = p.ig_check, idx = r ? r.people.indexOf(p) : -1;
+      let $ig = null;
+      if (person && !other && r && r.id && idx >= 0 && (chk || !full)) {
+        const $h = h('input', { type: 'text', placeholder: 'Their Instagram name', 'aria-label': 'Their Instagram name', autocomplete: 'off', autocapitalize: 'none', spellcheck: 'false', maxlength: 60, value: p.ig || '' });
+        const $say = h('div', { class: chk ? 'lk-note' : 'lk-l' }, chk ? h('span', { class: 'lk-l' }, `Instagram @${chk.handle} · ${money(chk.usd || 0)}`) : null,
+          chk ? h('div', {}, chk.date ? `${longDate(chk.date) || partialDate(chk.date)}: ${chk.what}.${chk.weak ? ' Check it: could be a day off.' : ''} ` : '', chk.note || '', chk.url ? ' ' : '', chk.url ? h('a', { href: chk.url, target: '_blank', rel: 'noopener noreferrer' }, 'See the post') : null)
+            : 'Reads their posts and the posts that tag them for birthday wishes. 5 to 17 cents.');
+        const $run = h('button', { type: 'button', class: 'btn btn-block', onclick: () => run() }, chk ? 'Check Instagram Again' : 'Check Instagram for Birthday Posts');
+        const run = async () => {
+          if (!$h.value.trim()) { toast('Type their Instagram name first.', true); $h.focus(); return; }
+          count('lookup.instagram');
+          $run.disabled = true; $run.textContent = 'Reading Instagram… 20 to 90 s';
+          try {
+            const out = await postJson(`/api/lookups/${r.id}/instagram`, { person: idx, handle: $h.value.trim() });
+            Object.assign(p, out.person);
+            if (out.warning) toast(out.warning.text);
+            toast(out.check.date ? 'Found a birthday on Instagram' : 'No birthday found on Instagram');
+            if (r.redraw) r.redraw(p);
+          } catch (err) { $run.disabled = false; $run.textContent = 'Check Instagram for Birthday Posts'; $say.className = 'err small'; $say.textContent = err.network ? `${err.message} If it finished, open this search again from Past Searches.` : `Did not work: ${err.message}`; }
+        };
+        $ig = h('div', { class: 'stack lk-ig' }, $say, h('div', { class: 'row lookup-fields' }, $h), $run);
+        if (r.autoIg === p) { r.autoIg = null; setTimeout(run, 0); }
+      }
       put(); draw();
       if ($day.value && !$year.value) { $fields.classList.remove('hidden'); $fix.textContent = 'Hide the Boxes'; } // only the year is missing: its box is ready
       return h('div', { class: 'card lookup-card' },
         h('div', { class: 'lookup-head' }, $thumb, h('div', { class: 'lookup-headtext' }, h('h2', { class: 'lookup-who' }, p.known_as || p.birth_name), p.who ? h('div', { class: 'lk-who' }, p.who) : null),
           maybe || other ? h('span', { class: 'lk-pill' }, maybe ? 'Maybe' : 'Same name') : null),
-        $big, $chips, $chart, changes.length ? $names : nameRow.el, dateRow.el, infoRow.el, vaultRow ? vaultRow.el : null, $fields, $save, h('div', { class: 'lk-two' }, $quick, $fix));
+        $big, $chips, $chart, changes.length ? $names : nameRow.el, dateRow.el, $ig, infoRow.el, vaultRow ? vaultRow.el : null, $fields, $save, h('div', { class: 'lk-two' }, $quick, $fix));
     }
 
     routes.lookup = function lookupView(_, query) {
@@ -235,6 +261,8 @@
         const main = r.people.filter((p) => p.match !== 'same_name'), others = r.people.filter((p) => p.match === 'same_name');
         const cards = new Map(), $slot = h('div', { class: 'lk-slot' }), $also = h('div', { class: 'stack' });
         let cur = main[0] || null, openOthers = false;
+        // A new search that found their Instagram but no full date reads it right away, once (owner 2026-12-24).
+        if (r.reader && !r.past && !r.saved && cur && cur.ig && !cur.ig_check && (!cur.kind || cur.kind === 'person') && !cur.birth_date && !(cur.dates || []).some((d) => !d.partial)) r.autoIg = cur;
         const row = (p) => h('button', { type: 'button', class: 'lk-row', onclick: () => { count('lookup.also'); cur = p; show(); $slot.scrollIntoView({ block: 'start', behavior: 'smooth' }); } },
           p.photo ? h('span', { class: 'pthumb lk-mini' + (p.kind === 'business' ? ' logo' : '') }, h('img', { src: p.photo.url, alt: '', loading: 'lazy', onerror: (e) => e.target.parentNode.remove() })) : null,
           h('span', { class: 'lk-t' }, h('b', {}, p.known_as || p.birth_name), h('span', { class: 'lk-l' }, [p.related || p.who, bornText(p)].filter(Boolean).join(' · '))), h('span', { class: 'lk-go', 'aria-hidden': 'true' }, '›'));
@@ -247,6 +275,7 @@
             same.length ? h('details', { class: 'lookup-others', open: openOthers || !main.length ? '' : null, ontoggle: (e) => { openOthers = e.target.open; if (openOthers) count('lookup.others'); } },
               h('summary', { class: 'slabel' }, h('b', {}, 'Others With This Name'), h('span', {}, `${same.length} · Show or Hide`)), h('div', { class: 'stack' }, ...same.map(row))) : null);
         };
+        r.redraw = (p) => { cards.delete(p); show(); };
         show();
         fill($box,
           r.past ? h('div', { class: 'lk-saved' }, h('span', {}, `Saved ${whenOf(r.past.at)}. Free.`), h('button', { type: 'button', class: 'linkbtn', onclick: () => { count('lookup.fresh'); send(true, true, r.query, null, r.id || true); } }, 'Search Again')) : null,

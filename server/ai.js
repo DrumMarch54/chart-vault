@@ -48,16 +48,18 @@ export const GEMINI_ROUTES = [
 ];
 // What a paid call was FOR, from its `what` label: the Settings screen's "Spent This Month on What" (owner 2026-11-27:
 // "somewhere where I can go into the settings of the app and see how much I've spent on what").
+const READER_AREA = 'Instagram Reader';
 export const AREAS = [
   [/^combo card/, 'Combination Cards'], [/^reading /, 'Chart Readings'], [/^question /, 'Questions About a Chart'],
   [/^ask turn/, 'Ask: My Vault'], [/^spot question/, 'Ask About This (Number Screen)'], [/^combo question/, 'Ask About This Reading (Picked Numbers)'], [/^lookup /, 'Look Up Someone'],
-  [/^research /, 'Ask: Internet'],
+  [/^research /, 'Ask: Internet'], [/^instagram /, READER_AREA],
 ];
 export const areaOf = (what) => (AREAS.find(([re]) => re.test(String(what || ''))) || [null, 'Other'])[1];
 const LOG_KEEP = 200; // the last paid calls kept in data/ai.json for the Settings screen
 // The web search tool (Look Up Someone) is billed per search on top of the tokens: $10 per 1,000.
 export const WEB_SEARCH_USD = 0.01;
 export const DEFAULT_CAP = 8;
+export const DEFAULT_READER_CAP = 2; // dollars a month for the Instagram reader alone (owner 2026-12-24: "its own monthly spending cap")
 export const WARN_AT = 0.8;
 
 const file = () => path.join(config.dataDir, 'ai.json');
@@ -67,8 +69,10 @@ function load() {
   try { return normalize(JSON.parse(fs.readFileSync(file(), 'utf8'))); } catch { return normalize({}); }
 }
 function normalize(o) {
-  const cap = Number(o.cap);
+  const cap = Number(o.cap), rcap = Number(o.reader_cap);
   return {
+    apify_key: typeof o.apify_key === 'string' ? o.apify_key.trim() : '', // the Instagram reader (Apify), Look Up's birthday posts
+    reader_cap: Number.isFinite(rcap) && rcap >= 0 ? rcap : DEFAULT_READER_CAP,
     key: typeof o.key === 'string' ? o.key.trim() : '',
     kie_key: typeof o.kie_key === 'string' ? o.kie_key.trim() : '', // Gemini through KIE.ai (combination cards)
     google_key: typeof o.google_key === 'string' ? o.google_key.trim() : '', // Gemini through Google, the backup
@@ -92,10 +96,11 @@ export function aiSettings() {
   return { key_set: !!o.key, key_hint: o.key ? o.key.slice(-4) : '',
     kie_set: !!o.kie_key, kie_hint: o.kie_key ? o.kie_key.slice(-4) : '', google_set: !!o.google_key, google_hint: o.google_key ? o.google_key.slice(-4) : '',
     gemini_effort: o.gemini_effort,
+    reader_set: !!o.apify_key, reader_hint: o.apify_key ? o.apify_key.slice(-4) : '', reader_cap: o.reader_cap, reader_spent: readerSpent(o),
     cap: o.cap, model: MODELS.text.label, ask_model: MODELS.ask.label, card_model: MODELS.card.label, ...spendState(o) };
 }
 // Saves the key (when given; an empty string clears it) and the cap (when given).
-export function setAiSettings({ key, kie_key, google_key, gemini_effort, cap } = {}) {
+export function setAiSettings({ key, kie_key, google_key, apify_key, reader_cap, gemini_effort, cap } = {}) {
   const o = load();
   if (gemini_effort !== undefined && gemini_effort !== null && gemini_effort !== '') {
     if (!EFFORTS.includes(gemini_effort)) throw new AiError('The thinking level must be Low, Medium, High or Extra High.');
@@ -104,6 +109,12 @@ export function setAiSettings({ key, kie_key, google_key, gemini_effort, cap } =
   if (typeof key === 'string') o.key = key.trim();
   if (typeof kie_key === 'string') o.kie_key = kie_key.trim();
   if (typeof google_key === 'string') o.google_key = google_key.trim();
+  if (typeof apify_key === 'string') o.apify_key = apify_key.trim();
+  if (reader_cap !== undefined && reader_cap !== null && reader_cap !== '') {
+    const c = Number(reader_cap);
+    if (!Number.isFinite(c) || c < 0 || c > 1000) throw new AiError('The Instagram cap must be a dollar amount from 0 to 1000.');
+    o.reader_cap = Math.round(c * 100) / 100;
+  }
   if (cap !== undefined && cap !== null && cap !== '') {
     const c = Number(cap);
     if (!Number.isFinite(c) || c < 0 || c > 1000) throw new AiError('The monthly cap must be a dollar amount from 0 to 1000.');
@@ -113,6 +124,16 @@ export function setAiSettings({ key, kie_key, google_key, gemini_effort, cap } =
   return aiSettings();
 }
 export function hasKey() { return !!load().key; }
+const readerSpent = (o) => round((((o.spend[month()] || {}).by || {})[READER_AREA] || {}).usd);
+// May the Instagram reader run? Its own key, its own monthly cap, and the whole app's cap on top.
+export function canRead(estimateUsd = 0) {
+  const o = load();
+  if (!o.apify_key) return { ok: false, reason: 'No Instagram reader key yet. Add it in Settings → AI Reading.' };
+  const s = spendState(o), spent = readerSpent(o);
+  if (s.level === 'over' || s.spent + estimateUsd > o.cap) return { ok: false, reason: `The monthly cap of $${o.cap.toFixed(2)} is reached ($${s.spent.toFixed(2)} spent in ${s.month}). Raise the cap in Settings → AI Reading to continue.` };
+  if (spent + estimateUsd > o.reader_cap) return { ok: false, reason: `The Instagram cap of $${o.reader_cap.toFixed(2)} a month is reached ($${spent.toFixed(2)} spent). Raise it in Settings → AI Reading to continue.` };
+  return { ok: true };
+}
 
 export function spendState(o = load()) {
   const m = month();
@@ -182,10 +203,10 @@ function record(entry) { CALLS.push(entry); if (CALLS.length > 50) CALLS.splice(
 export function redact(text) {
   let s = String(text ?? '');
   const o = load();
-  const words = [o.key, o.kie_key, o.google_key, ...redactionWords()].filter((w) => w && w.length >= 8);
+  const words = [o.key, o.kie_key, o.google_key, o.apify_key, ...redactionWords()].filter((w) => w && w.length >= 8);
   for (const w of words) s = s.split(w).join('[secret]');
   // An Anthropic key that is not the stored one (pasted in a question, say) still never goes out.
-  return s.replace(/sk-ant-[A-Za-z0-9_-]{8,}/g, '[secret]').replace(/AIza[A-Za-z0-9_-]{20,}/g, '[secret]');
+  return s.replace(/sk-ant-[A-Za-z0-9_-]{8,}/g, '[secret]').replace(/AIza[A-Za-z0-9_-]{20,}/g, '[secret]').replace(/apify_api_[A-Za-z0-9]{12,}/g, '[secret]');
 }
 
 export class AiError extends Error {}
@@ -278,6 +299,40 @@ async function postJson(url, body, key, ms = 300_000) {
   try { json = JSON.parse(text); } catch { /* not JSON: the text is the error */ }
   return { status: r.status, json, text };
 }
+// --- The Instagram reader (owner 2026-12-24): a web search cannot see inside Instagram, so a paid reader (Apify) opens a
+// public profile's posts. One run of one actor: `input` in, the posts out. Priced per post handed back (`perItem`), the
+// run itself capped at `maxUsd` by Apify. Recorded and booked like every paid call, under its own cap (`canRead`).
+// Tests and the dev app hand in a fake: (actor, input, key) => ({ status, json }).
+let readerFetch = null;
+export function useReaderFetch(fn) { readerFetch = fn; }
+export const callReader = (actor, input, opts = {}) => working(opts.what, () => callReaderNow(actor, input, opts));
+async function callReaderNow(actor, input, { what = '', maxUsd = 0.1, perItem = 0.0027 } = {}) {
+  const gate = canRead(maxUsd);
+  if (!gate.ok) throw new AiError(gate.reason);
+  const key = load().apify_key, t0 = Date.now();
+  const entry = { at: new Date().toISOString(), model: actor, what, ok: false, status: null, seconds: 0, usd: 0, tokens: null, error: '' };
+  try {
+    const url = `https://api.apify.com/v2/acts/${actor.replace('/', '~')}/run-sync-get-dataset-items?maxTotalChargeUsd=${maxUsd}&timeout=75&clean=true`;
+    const r = readerFetch ? await readerFetch(actor, input, key) : await postJson(url, input, key, 90_000);
+    entry.status = r.status;
+    if (r.status < 200 || r.status > 299 || !Array.isArray(r.json)) {
+      const said = (r.json && r.json.error && r.json.error.message) || r.text || 'no answer';
+      throw Object.assign(new Error(said), { status: r.status });
+    }
+    const items = r.json.filter((x) => x && !x.error);
+    const usd = Math.min(maxUsd, round(r.json.length * perItem));
+    entry.ok = true; entry.usd = usd; entry.seconds = round((Date.now() - t0) / 1000);
+    record(entry);
+    addSpend(usd, { what, model: 'Instagram reader', seconds: entry.seconds });
+    return { items, usd, seconds: entry.seconds };
+  } catch (err) {
+    entry.seconds = round((Date.now() - t0) / 1000);
+    entry.error = redact(err && err.message ? err.message : String(err)).slice(0, 500);
+    record(entry);
+    const st = err && err.status;
+    throw new AiError(st === 401 ? 'The Instagram reader key was refused. Check it in Settings → AI Reading.' : st === 402 || st === 403 ? 'The Instagram reader account is out of credit or not allowed to run this. Check it at apify.com.' : err && err.name === 'TimeoutError' ? 'Instagram took too long to answer. Try again in a minute.' : 'The Instagram reader did not answer. Try again in a minute.');
+  }
+}
 // One card call: { system, user, schema } in, { text, finish, usd, seconds, model, via } out. Every attempt is recorded
 // (a KIE failure too, with its error word for word); only the answer that worked is paid and booked.
 // `schema` is optional: with it the answer is JSON in that shape, without it plain text.
@@ -343,7 +398,7 @@ export function estimate(kind, { inputChars = 0, outputTokens = 1500, cachedChar
 // For the snapshot: plain lines, never the key.
 export function aiReport() {
   const s = aiSettings();
-  const lines = [`AI: key ${s.key_set ? `set (…${s.key_hint})` : 'NOT SET'}   reading model ${MODELS.reading.id}   ask model ${MODELS.ask.id}   Gemini ${MODELS.text.id} (thinking ${s.gemini_effort}) for readings, questions, Ask About This, cards · KIE key ${s.kie_set ? `set (…${s.kie_hint})` : 'NOT SET'} · Google key ${s.google_set ? `set (…${s.google_hint})` : 'NOT SET'}`,
+  const lines = [`AI: key ${s.key_set ? `set (…${s.key_hint})` : 'NOT SET'}   reading model ${MODELS.reading.id}   ask model ${MODELS.ask.id}   Gemini ${MODELS.text.id} (thinking ${s.gemini_effort}) for readings, questions, Ask About This, cards · KIE key ${s.kie_set ? `set (…${s.kie_hint})` : 'NOT SET'} · Google key ${s.google_set ? `set (…${s.google_hint})` : 'NOT SET'} · Instagram reader key ${s.reader_set ? `set (…${s.reader_hint})` : 'NOT SET'}, $${s.reader_spent.toFixed(4)} of its cap $${s.reader_cap.toFixed(2)}`,
     `spend ${s.month}: $${s.spent.toFixed(4)} of cap $${s.cap.toFixed(2)} (${s.calls} calls, level ${s.level})`];
   const calls = recentCalls(20);
   lines.push(`LAST ${calls.length} AI CALLS`);

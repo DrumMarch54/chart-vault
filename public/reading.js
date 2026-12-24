@@ -276,6 +276,8 @@
       const $kie = h('input', { type: 'password', placeholder: 'Paste the KIE key', autocomplete: 'off', spellcheck: 'false' });
       const $google = h('input', { type: 'password', placeholder: 'Paste the Google key (starts with AIza)', autocomplete: 'off', spellcheck: 'false' });
       const $cap = h('input', { type: 'text', inputmode: 'decimal', placeholder: '8', maxlength: 7 });
+      const $apify = h('input', { type: 'password', placeholder: 'Paste the Instagram reader key (starts with apify_api_)', autocomplete: 'off', spellcheck: 'false' });
+      const $rcap = h('input', { type: 'text', inputmode: 'decimal', placeholder: '2', 'aria-label': 'Instagram dollars a month', maxlength: 7 });
       // How hard Gemini thinks (owner 2026-12-05): one setting for readings, questions, Ask About This and combination cards.
       const EFFORTS = [['low', 'Low'], ['medium', 'Medium'], ['high', 'High'], ['xhigh', 'Extra High']];
       const $effort = h('select', { class: 'pickbox', 'aria-label': 'Gemini thinking level' }, ...EFFORTS.map(([v, l]) => h('option', { value: v }, l)));
@@ -288,6 +290,8 @@
           h('div', { class: 'stat' }, h('span', {}, 'AI key'), h('b', { class: s.key_set ? 'ok' : 'err' }, s.key_set ? `Set, ends in ${s.key_hint}` : 'Not set')),
           h('div', { class: 'stat' }, h('span', {}, 'Gemini key (KIE)'), h('b', { class: s.kie_set ? 'ok' : 'err' }, s.kie_set ? `Set, ends in ${s.kie_hint}` : 'Not set')),
           h('div', { class: 'stat' }, h('span', {}, 'Gemini key (Google backup)'), h('b', { class: s.google_set ? 'ok' : 'err' }, s.google_set ? `Set, ends in ${s.google_hint}` : 'Not set')),
+          h('div', { class: 'stat' }, h('span', {}, 'Instagram reader key'), h('b', { class: s.reader_set ? 'ok' : 'err' }, s.reader_set ? `Set, ends in ${s.reader_hint}` : 'Not set')),
+          h('div', { class: 'stat' }, h('span', {}, 'Instagram this month'), h('b', {}, `${money(s.reader_spent || 0)} of ${money(s.reader_cap || 0)}`)),
           h('div', { class: 'stat' }, h('span', {}, 'Spent this month'), h('b', {}, money(s.spent))),
           h('div', { class: 'stat' }, h('span', {}, 'Monthly cap'), h('b', {}, money(s.cap))),
           h('div', { class: 'stat' }, h('span', {}, 'Left this month'), h('b', { class: s.level === 'over' ? 'err' : s.level === 'near' ? 'warn' : 'ok' }, money(s.remaining))),
@@ -306,19 +310,20 @@
             h('div', { class: 'ai-log-top' }, h('span', {}, x.area), h('b', {}, money(x.usd))),
             h('div', { class: 'muted small' }, `${String(x.at).slice(0, 16).replace('T', ' ')} · ${x.model} · ${x.what}`))))
             : h('p', { class: 'muted small' }, 'No paid calls kept yet. Every call from now on is listed here with its price.'));
-        $cap.value = String(s.cap);
+        $cap.value = String(s.cap); $rcap.value = String(s.reader_cap);
         $effort.value = s.gemini_effort || 'high';
         fill($warn, warningNode(s.warning));
       };
       const save = async (clear = false) => {
         count('ai.save');
         try {
-          const body = { cap: $cap.value.trim(), gemini_effort: $effort.value };
+          const body = { cap: $cap.value.trim(), reader_cap: $rcap.value.trim(), gemini_effort: $effort.value };
+          if (!clear && $apify.value.trim()) body.apify_key = $apify.value.trim();
           if (clear) body.key = ''; else if ($key.value.trim()) body.key = $key.value.trim();
           if (!clear && $kie.value.trim()) body.kie_key = $kie.value.trim();
           if (!clear && $google.value.trim()) body.google_key = $google.value.trim();
           const s = await api('/api/ai/settings', { method: 'PUT', headers: { 'content-type': 'application/json' }, body: JSON.stringify(body) });
-          show(s); $key.value = ''; $kie.value = ''; $google.value = ''; $msg.textContent = clear ? 'Key removed. Readings and questions are off until a key is added.' : 'Saved.'; $msg.className = 'ok small'; toast('Saved');
+          show(s); $key.value = ''; $kie.value = ''; $google.value = ''; $apify.value = ''; $msg.textContent = clear ? 'Key removed. Readings and questions are off until a key is added.' : 'Saved.'; $msg.className = 'ok small'; toast('Saved');
         } catch (err) { $msg.textContent = err.message; $msg.className = 'err small'; }
       };
       render(h('div', { class: 'screen stack' }, pageTop('AI Reading'),
@@ -333,6 +338,9 @@
           h('h2', {}, 'Gemini thinking level'),
           h('p', { class: 'muted small' }, 'How hard Gemini thinks before it writes readings, answers and combination cards. Higher is deeper, slower and costs more: a card is about 10 cents on Medium, 20 on High, 35 on Extra High. Low is fastest and cheapest.'),
           $effort,
+          h('h2', {}, 'Instagram reader, for birthday posts'),
+          h('p', { class: 'muted small' }, 'Look Up can open a person\'s Instagram and read the birthday wishes there when the web has no birth date. It needs a key from apify.com (Settings, then API & Integrations; it starts with apify_api_). 5 to 17 cents a person, and it stops for the month at the amount in the second box. Leave the first box empty to keep the key already saved.'),
+          $apify, $rcap,
           h('h2', {}, 'Monthly cap, in dollars'),
           h('p', { class: 'muted small' }, 'Readings and questions stop when the month\'s spend reaches this. You are warned here and in the app at 80% and at the cap. A reading costs about 15 to 30 cents; a question about a chart about 3 to 10 cents; a question to My Vault about a cent; a combination card about 10 to 25 cents. Every price shows on its button before you tap.'),
           $cap, $msg,

@@ -35,6 +35,7 @@ Full transparency (owner 2026-11-14): the owner picks, so never hide a doubt. Fo
 Lay out every real alternative, because the owner picks the right one: in other_names, the brand name if it differs, earlier registered names (say the years), and the parent or another entity of the same name; in other_dates, the founding date when it differs from the incorporation date, a re-incorporation, a date under an earlier name, or a date another source gives, each saying what it is. For a person: other spellings of the birth name, a stage or pen name, and other birth dates the sources give. Never a fan nickname ("T-Swizzle", "Van the Man"): the owner picks a name for a chart from this list. Only names the person really had, used or was billed under, or a real different spelling: never a label writers add to tell two people apart ("Henry Ford I", because his grandson is Henry Ford II), even when an encyclopedia lists it under other names. Never a death date in other_dates. Nothing goes in them that no source says.
 Dig for the FULL LEGAL BIRTH NAME and the EXACT BIRTH DATE (owner 2026-11-22: "be clever"). Start with encyclopedias and official bios. When the date or the full name is missing there, keep searching other ways:
 - the person's own Instagram, Facebook, X/Twitter or TikTok: search their name or handle with "birthday", "bday", "b-day", "born on", "happy birthday"; posts of their own birthday, and friends', family's or fans' "happy birthday" posts, give the day; an age said in a dated post gives the year;
+- their Instagram name: when any search result shows the person's own Instagram account, put its name in instagram ("stevewilldoit"). The app can then open that account and read the birthday wishes on it and on the posts that tag them, which a web search cannot see (owner 2026-12-24). Look for it whenever the birth date is missing or has no year; never guess one.
 - death and grave records for anyone who has died: Find a Grave, obituaries, funeral home pages, death indexes;
 - genealogy and public records: FamilySearch, Ancestry, court and arrest records, news of a trial (they often give the full name and age), marriage records, school or sports rosters, IMDb, official team or league pages, a music label's bio;
 - profile sites: Famous Birthdays, IMDb, Wikitubia and other fan wikis, Playboard, The Famous People, local news profiles;
@@ -60,7 +61,7 @@ const ANSWER_TOOL = {
     properties: {
       people: { type: 'array', items: {
         type: 'object', additionalProperties: false,
-        required: ['kind', 'related', 'match', 'match_why', 'known_as', 'birth_name', 'name_source', 'birth_date', 'date_what', 'date_source', 'register', 'other_names', 'other_dates', 'name_changes', 'name_story', 'who', 'sure', 'note', 'sources'],
+        required: ['kind', 'related', 'match', 'match_why', 'known_as', 'birth_name', 'name_source', 'birth_date', 'date_what', 'date_source', 'register', 'other_names', 'other_dates', 'name_changes', 'name_story', 'who', 'instagram', 'sure', 'note', 'sources'],
         properties: {
           kind: { type: 'string', enum: ['person', 'business', 'product', 'event', 'country'], description: 'person; product for a thing made, sold or released; business for any business, company, brand or organization; event for something that happened on a day; country for a country, nation or state.' },
           related: { type: 'string', description: 'Empty for what the owner asked for. A few words for a result that only comes along with it, like "Its maker".' },
@@ -84,6 +85,7 @@ const ANSWER_TOOL = {
             properties: { name: { type: 'string', description: 'The full legal name after the change, like "Michelle LaVaughn Robinson Obama".' }, what: { type: 'string', description: 'A few words, like "Married name (1992, to Barack Obama)".' }, how: { type: 'string', description: 'How it changed, confirmed by a source, like "Kept Robinson as a middle name, took Obama as her last name".' }, source: { type: 'string', description: 'The URL (from the search results) that gives it. Empty if none.' } } } },
           name_story: { type: 'string', description: 'A person whose name changed or who married: one short plain line on what happened, like "Married Barack Obama in 1992. Kept Robinson as a middle name, took Obama as her last name." Empty otherwise.' },
           who: { type: 'string', description: 'A few words: what they are known for, like "American rapper from Queens" or "American maker of phones and computers".' },
+          instagram: { type: 'string', description: 'A person: the name of their own Instagram account when a search result showed it, without the @, like "stevewilldoit". Empty if none was shown or it is not surely theirs.' },
           sure: { type: 'boolean', description: 'true when the sources agree on both the name and the date and there is no other name or date to choose from.' },
           note: { type: 'string', description: 'What disagrees or is uncertain for this result. Empty if nothing.' },
           sources: { type: 'array', items: { type: 'string' }, description: 'The URLs from the search results that give the name or the date.' },
@@ -95,6 +97,11 @@ const ANSWER_TOOL = {
 };
 
 const clean = (s, n = 200) => String(s ?? '').replace(/\s+/g, ' ').trim().slice(0, n);
+// An Instagram account's name from what was given: "@Name", "name" or its profile address. '' when it is not one.
+export const handleOf = (s) => {
+  const t = String(s ?? '').trim().replace(/^https?:\/\/(www\.)?instagram\.com\//i, '').replace(/^@/, '').replace(/[/?#].*$/, '').toLowerCase();
+  return /^[a-z0-9._]{1,30}$/.test(t) && !/^(p|reel|reels|explore|stories|tv)$/.test(t) ? t : '';
+};
 const validDate = (s) => {
   const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(s || ''));
   if (!m) return '';
@@ -231,6 +238,7 @@ export async function lookupPerson(db, query) {
       who: clean(p.who, 160), name_story: kind === 'person' ? clean(p.name_story, 240) : '', sure: !!p.sure, note: noteOf(p.note), register: kind === 'business' ? clean(p.register, 120) : '',
       sources: (Array.isArray(p.sources) ? p.sources : []).filter((u) => found.has(u)).slice(0, 4).map((url) => ({ url, site: hostOf(url), title: found.get(url) })),
     };
+    if (kind === 'person' && handleOf(p.instagram)) person.ig = handleOf(p.instagram);
     // Every name and date to choose from, the main answer first (owner 2026-11-14: "lay everything out and I
     // will click what's correct"). `chart` is what the chart is drawn from: a business without its legal ending.
     // A business name with a legal ending is offered both ways (owner 2026-11-14: "tell me, and let me see it
@@ -401,7 +409,7 @@ export function rememberLookup(entry) { RECENT.push({ at: new Date().toISOString
 export function lookupReport(db) {
   const kept = db ? db.prepare('SELECT count(*) n, max(created_at) last FROM lookups').get() : null;
   const lines = [`LOOK UP SOMEONE: last ${RECENT.length} this process${kept ? ` · ${kept.n} past searches kept (Past Searches on the Look Up screen)${kept.last ? `, newest ${kept.last}` : ''}` : ''}`];
-  for (const e of RECENT.slice().reverse()) if (e.question) lines.push(`  ${e.at} "${e.query}" QUESTION "${e.question}" → ${e.error ? `FAILED ${e.error}` : `${e.answer.slice(0, 160)} · ${e.searches} searches · $${e.usd}`}`); else lines.push(`  ${e.at} "${e.query}" → ${e.error ? `FAILED ${e.error}` : `${e.people.map((p) => `${KINDS.includes(p.kind) ? `[${p.kind}] ` : ''}${p.related ? `(${p.related}) ` : ''}${p.known_as || '?'} = ${p.birth_name || '(no birth name)'} ${p.birth_date || '(no date)'}${p.sure ? '' : ' UNSURE'}${p.match && p.match !== 'fits' ? ` · ${p.match === 'same_name' ? 'OTHER PERSON, same name' : 'maybe'}${p.match_why ? ` (${p.match_why})` : ''}` : ''}${p.register ? ` · register: ${p.register}` : ''}${p.name_story ? ` · NAMES: ${p.name_story}` : ''}${(p.names || []).length > 1 ? ` · names: ${p.names.map((n) => `${n.chart} (${n.what}${n.ending ? `, ${n.with ? 'with' : 'without'} ${n.ending}` : ''})`).join(', ')}` : ''}${(p.dates || []).length > 1 ? ` · dates: ${p.dates.map((d) => `${d.date} (${d.what}${d.no_year ? ', no year' : d.partial ? ', not a full date' : ''})`).join(', ')}` : ''}`).join('; ') || 'nobody'}${e.note ? ` · note: ${e.note}` : ''} · ${e.searches} searches${e.pages ? `, ${e.pages} pages opened` : ''} · $${e.usd}`}`);
+  for (const e of RECENT.slice().reverse()) if (e.question) lines.push(`  ${e.at} "${e.query}" QUESTION "${e.question}" → ${e.error ? `FAILED ${e.error}` : `${e.answer.slice(0, 160)} · ${e.searches} searches · $${e.usd}`}`); else lines.push(`  ${e.at} "${e.query}" → ${e.error ? `FAILED ${e.error}` : `${e.people.map((p) => `${KINDS.includes(p.kind) ? `[${p.kind}] ` : ''}${p.related ? `(${p.related}) ` : ''}${p.known_as || '?'} = ${p.birth_name || '(no birth name)'} ${p.birth_date || '(no date)'}${p.sure ? '' : ' UNSURE'}${p.match && p.match !== 'fits' ? ` · ${p.match === 'same_name' ? 'OTHER PERSON, same name' : 'maybe'}${p.match_why ? ` (${p.match_why})` : ''}` : ''}${p.register ? ` · register: ${p.register}` : ''}${p.name_story ? ` · NAMES: ${p.name_story}` : ''}${(p.names || []).length > 1 ? ` · names: ${p.names.map((n) => `${n.chart} (${n.what}${n.ending ? `, ${n.with ? 'with' : 'without'} ${n.ending}` : ''})`).join(', ')}` : ''}${p.ig ? ` · instagram @${p.ig}` : ''}${(p.dates || []).length > 1 ? ` · dates: ${p.dates.map((d) => `${d.date} (${d.what}${d.no_year ? ', no year' : d.partial ? ', not a full date' : ''})`).join(', ')}` : ''}`).join('; ') || 'nobody'}${e.note ? ` · note: ${e.note}` : ''} · ${e.searches} searches${e.pages ? `, ${e.pages} pages opened` : ''} · $${e.usd}`}`);
   if (!RECENT.length) lines.push('  none');
   return lines;
 }
