@@ -2671,8 +2671,8 @@
     const iso = (d) => `${d.y}-${String(d.m).padStart(2, '0')}-${String(d.d).padStart(2, '0')}`;
     const longDay = (d) => `${MON[d.m - 1]} ${d.d}, ${d.y}`;
     const ageOn = (d) => d.y - birthYear - (d.m < e.month.sum || (d.m === e.month.sum && (d.d || 31) < e.day.sum) ? 1 : 0);
-    const periods = Numeroscope.destinyPeriods(birthYear, 12);
-    const periodOf = (y) => periods.find((p) => y >= p.start && y <= p.end);
+    // Periods never run out: the rhythm repeats, so a chart centuries old (a country, a company) has one for any year.
+    const periodOf = (y) => { const ps = Numeroscope.periodsThrough(birthYear, y); return ps[ps.length - 1]; };
     const planet = (p) => (window.DestinyWords && DestinyWords.periods[p.number] ? DestinyWords.periods[p.number].planet : '');
     // The drawn charts of a date (the same as Today's full-screen day), opened over this popup.
     const dayCharts = (d) => { if (toolsUi && toolsUi.dayFull) { count('rows.day_charts'); toolsUi.dayFull({ y: d.y, m: d.m, d: d.d }); } };
@@ -2709,7 +2709,9 @@
       $periodsCard.scrollIntoView({ behavior: 'smooth', block: 'start' });
     };
     const drawPeriods = () => {
-      const ps = periods.filter((p) => p.start <= birthYear + 99);
+      // A life: every period up to age 99. Past that (a country, a company): the twelve around the year shown.
+      const n = Numeroscope.periodsThrough(birthYear, year).length, at = Math.floor((n - 1) / 12) * 12;
+      const ps = year <= birthYear + 99 ? Numeroscope.periodsThrough(birthYear, birthYear + 99) : Numeroscope.destinyPeriods(birthYear, at + 12).slice(at);
       // The period shown in the rows is gold; the one today falls in says "Now". Tapping the gold one opens its words
       // (like a number on a chart: the first tap picks, the next opens); another period moves the rows there.
       const show = (p) => { year = Math.max(p.start, birthYear); drawYear(); drawPeriods(); };
