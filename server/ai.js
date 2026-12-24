@@ -306,14 +306,14 @@ async function postJson(url, body, key, ms = 300_000) {
 let readerFetch = null;
 export function useReaderFetch(fn) { readerFetch = fn; }
 export const callReader = (actor, input, opts = {}) => working(opts.what, () => callReaderNow(actor, input, opts));
-async function callReaderNow(actor, input, { what = '', maxUsd = 0.1, perItem = 0.0027, start = 0 } = {}) {
+async function callReaderNow(actor, input, { what = '', maxUsd = 0.1, perItem = 0.0027, start = 0, timeout = 60 } = {}) {
   const gate = canRead(maxUsd);
   if (!gate.ok) throw new AiError(gate.reason);
   const key = load().apify_key, t0 = Date.now();
   const entry = { at: new Date().toISOString(), model: actor, what, ok: false, status: null, seconds: 0, usd: 0, tokens: null, error: '' };
   try {
-    const url = `https://api.apify.com/v2/acts/${actor.replace('/', '~')}/run-sync-get-dataset-items?maxTotalChargeUsd=${maxUsd}&timeout=60&clean=true`;
-    const r = readerFetch ? await readerFetch(actor, input, key) : await postJson(url, input, key, 75_000);
+    const url = `https://api.apify.com/v2/acts/${actor.replace('/', '~')}/run-sync-get-dataset-items?maxTotalChargeUsd=${maxUsd}&timeout=${timeout}&clean=true`;
+    const r = readerFetch ? await readerFetch(actor, input, key) : await postJson(url, input, key, (timeout + 15) * 1000);
     entry.status = r.status;
     if (r.status < 200 || r.status > 299 || !Array.isArray(r.json)) {
       const said = (r.json && r.json.error && r.json.error.message) || r.text || 'no answer';

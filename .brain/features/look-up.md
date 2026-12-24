@@ -122,4 +122,9 @@
   connection). Kept on the person (`social`, `ig`). Own key (`apify_key`) and own monthly cap (`reader_cap`, $2) in Settings ->
   AI Reading, under the app's cap too. 5 to 30 cents a person. Prices and field names were read off Apify's actor pages
   2026-12-24; no live run had been seen when this was written: check the first ones in the live report (LOOK UP SOMEONE lines).
+  First live run (Pepino, 2026-12-24) found nothing, for two bugs: the AI's answer was cut off at 1,500 tokens and the app passed
+  that off as "none clearly theirs" (now 8,000, and a cut-off answer says so); and Instagram's own search for "Pepino" showed only
+  shops. The account is now looked for three ways at once (`findHandle`): a web search for the name + who they are + "instagram",
+  every one-word name the Look Up found opened as an account, Instagram's user search; one AI call picks from all of them. A
+  one-word everyday name is searched on X only through the account names ("pepino" is a cucumber).
   Not built, owner asked what else exists: see `.brain/HISTORY.md` 2026-12-24 for the list and why people-finder sites are left out.

@@ -42,23 +42,51 @@ const xLines = (rows) => (rows || []).map((t) => ({ site: 'X', day: dayOf(t.crea
 const fbLines = (rows) => (rows || []).map((t) => ({ site: 'Facebook', day: dayOf(t.time || t.timestamp), by: clean((t.user && t.user.name) || (t.pageName && t.pageName.name) || t.pageName, 60) || '?', url: web(t.url, 'facebook\\.com'), kind: 'public post found by searching Facebook for the name', text: clean(t.text) }))
   .filter((l) => l.day && l.url && WORDS.test(l.text));
 
-const PICK_SYSTEM = `You pick ONE person's own Instagram account from Instagram's search results, for a numerology app that will read that account for birthday wishes. You are told who the person is. Pick an account only when its name and its bio clearly fit that person: the same name or stage name, and something that fits what they are known for, who they are with or where they are from. A shared name alone is not enough. Never a fan page, a clips page, a parody or a business. When none clearly fits, give an empty username. Plain American English, short.`;
+const PICK_SYSTEM = `You pick ONE person's own Instagram account from the accounts that came up, for a numerology app that will read that account for birthday wishes. You are told who the person is. Pick an account only when its name and its bio clearly fit that person: the same name or stage name, and something that fits what they are known for, who they are with or where they are from. A shared name alone is not enough. Never a fan page, a clips page, a parody or a business. When none clearly fits, give an empty username. Plain American English, short.`;
 const PICK_TOOL = { name: 'account', description: 'The person\'s own Instagram account, or none. Call exactly once.', strict: true,
   input_schema: { type: 'object', additionalProperties: false, required: ['username', 'why'], properties: {
     username: { type: 'string', description: 'The username exactly as listed, or empty when none is clearly theirs.' },
     why: { type: 'string', description: 'A few words: what fits, or why none does.' } } } };
-// Their Instagram account, found the way the owner would: search their name, look at who comes up.
-async function findHandle(p, names) {
-  const one = names.find((n) => !/\s/.test(n) && n.toLowerCase() !== String(names[0]).toLowerCase());
-  const queries = [names[0], one].filter(Boolean).slice(0, 2);
-  const runs = await Promise.allSettled(queries.map((q) => callReader('apify/instagram-scraper', { search: q, searchType: 'user', resultsType: 'details', searchLimit: IG_FIND }, { what: `instagram find "${clean(q, 40)}"`, maxUsd: cents(IG_FIND * IG), perItem: IG })));
-  if (runs.every((r) => r.status === 'rejected')) throw runs[0].reason;
-  let usd = 0; const seen = new Map();
-  for (const r of runs) if (r.status === 'fulfilled') { usd += r.value.usd; for (const a of r.value.items) { const u = handleOf(a.username); if (u && !seen.has(u)) seen.set(u, a); } }
-  if (!seen.size) return { handle: '', usd, why: 'Instagram\'s search showed no account for the name.' };
+// Their Instagram account, found the way the owner would (2026-12-24, Pepino: Instagram's own search for "Pepino" showed
+// only shops, and the first try gave up). Three ways at once, then one AI call picks from every account that came up:
+//   - a web search for the name, what they are known for and "instagram" (the accounts its results link or name),
+//   - every one-word name the Look Up already found ("PepinoWillDoIt"), opened as an account,
+//   - Instagram's own user search for the name.
+const SEEK_SYSTEM = `Find ONE person's own Instagram account for a numerology app. Search the web: their name with what they are known for or who they are with, and the word instagram; try a second way if the first shows nothing. Then call accounts with every Instagram username a result showed that could be theirs, likeliest first (at most five). Only usernames a search result showed: never make one up. None shown: an empty list.`;
+const SEEK_TOOL = { name: 'accounts', description: 'Instagram usernames the search results showed. Call exactly once, after searching.', strict: true,
+  input_schema: { type: 'object', additionalProperties: false, required: ['usernames'], properties: { usernames: { type: 'array', items: { type: 'string' } } } } };
+async function webHandles(about) {
+  const res = await callModel('lookup', { max_tokens: 4000, output_config: { effort: 'low' }, system: SEEK_SYSTEM, tools: [{ type: 'web_search_20250305', name: 'web_search', max_uses: 2 }, SEEK_TOOL], messages: [{ role: 'user', content: about }] },
+    { estimateUsd: estimate('lookup', { inputChars: 40000, outputTokens: 400 }) + 0.02, what: 'lookup social find (web)' });
+  const out = [];
+  for (const b of res.message.content || []) {
+    if (b.type === 'tool_use' && b.name === 'accounts') for (const u of (b.input && b.input.usernames) || []) out.push(handleOf(u));
+    if (b.type === 'web_search_tool_result' && Array.isArray(b.content)) for (const r of b.content) { const m = /^https?:\/\/(www\.)?instagram\.com\/([A-Za-z0-9._]+)\/?(\?|$)/.exec((r && r.url) || ''); if (m) out.push(handleOf(m[2])); }
+  }
+  return { handles: out.filter(Boolean), usd: res.usd };
+}
+async function findHandle(p, names, query) {
+  const about = `The person: ${names[0]}${p.who ? ` (${p.who})` : ''}.${names.length > 1 ? ` Other names: ${names.slice(1, 6).join(', ')}.` : ''}${p.match_why ? ` ${p.match_why}.` : ''}${query ? ` The owner searched: "${clean(query, 200)}".` : ''}`;
+  let usd = 0;
+  const guesses = names.filter((n) => !/\s/.test(n)).map(handleOf).filter(Boolean);
+  const [seek, search] = await Promise.allSettled([
+    webHandles(about),
+    callReader('apify/instagram-scraper', { search: names[0], searchType: 'user', resultsType: 'details', searchLimit: IG_FIND }, { what: `instagram find "${clean(names[0], 40)}"`, maxUsd: cents(IG_FIND * IG), perItem: IG, timeout: 120 }),
+  ]);
+  if (seek.status === 'fulfilled') { usd += seek.value.usd; guesses.push(...seek.value.handles); }
+  const seen = new Map();
+  const add = (items) => { for (const a of items || []) { const u = handleOf(a.username); if (u && !seen.has(u)) seen.set(u, a); } };
+  if (search.status === 'fulfilled') { usd += search.value.usd; add(search.value.items); }
+  const open = [...new Set(guesses)].filter((u) => !seen.has(u)).slice(0, 6);
+  let failed = search.status === 'rejected' ? search.reason : null;
+  if (open.length) {
+    try { const r = await callReader('apify/instagram-scraper', { directUrls: open.map((u) => `https://www.instagram.com/${u}/`), resultsType: 'details', resultsLimit: 1 }, { what: `instagram find ${open.length} accounts`, maxUsd: cents(open.length * IG), perItem: IG, timeout: 120 }); usd += r.usd; add(r.items); }
+    catch (err) { if (!(err instanceof AiError)) throw err; failed = failed || err; }
+  }
+  if (!seen.size) { if (failed) throw failed; return { handle: '', usd, why: 'No Instagram account came up for the name.' }; }
   const list = [...seen].map(([u, a], i) => `${i + 1}. ${u} · name "${clean(a.fullName, 60)}" · ${a.followersCount ?? '?'} followers${a.verified ? ' · verified' : ''}${a.private ? ' · private' : ''} · bio: "${clean(a.biography, 160)}"`).join('\n');
-  const user = `The person: ${names[0]}${p.who ? ` (${p.who})` : ''}.${names.length > 1 ? ` Other names: ${names.slice(1, 5).join(', ')}.` : ''}${p.match_why ? ` ${p.match_why}.` : ''}\n\nInstagram's search results:\n${list}\n\nNow call account.`;
-  const res = await callModel('lookup', { max_tokens: 600, output_config: { effort: 'low' }, system: PICK_SYSTEM, tools: [PICK_TOOL], messages: [{ role: 'user', content: user }] }, { estimateUsd: estimate('lookup', { inputChars: user.length + 1500, outputTokens: 200 }), what: `lookup social find ${clean(names[0], 40)}` });
+  const user = `${about}\n\nInstagram accounts that came up:\n${list}\n\nNow call account.`;
+  const res = await callModel('lookup', { max_tokens: 3000, output_config: { effort: 'low' }, system: PICK_SYSTEM, tools: [PICK_TOOL], messages: [{ role: 'user', content: user }] }, { estimateUsd: estimate('lookup', { inputChars: user.length + 1500, outputTokens: 200 }), what: `lookup social find ${clean(names[0], 40)}` });
   const a = ((res.message.content || []).find((b) => b.type === 'tool_use' && b.name === 'account') || {}).input || {};
   const handle = seen.has(handleOf(a.username)) ? handleOf(a.username) : '';
   return { handle, usd: usd + res.usd, why: clean(a.why, 160) };
@@ -84,9 +112,11 @@ const fullDate = (s) => { const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(s); if (!m)
 const monthDay = (s) => (/^\d{2}-\d{2}$/.test(s) && fullDate(`2000-${s}`) ? s : '');
 async function judge(p, handle, lines, read) {
   const user = `The person: ${p.known_as || p.birth_name}${p.who ? ` (${p.who})` : ''}${p.birth_name && p.birth_name !== p.known_as ? `, birth name ${p.birth_name}` : ''}${handle ? `, Instagram @${handle}` : ''}.\nRead: ${read}.\n\n${lines.map((l, i) => `${i + 1}. ${l.day} · ${l.site} · ${l.by} · ${l.kind}: "${l.text}"`).join('\n')}\n\nNow call birthday.`;
-  const res = await callModel('lookup', { max_tokens: 1500, output_config: { effort: 'medium' }, system: `${SYSTEM}\nToday is ${new Date().toISOString().slice(0, 10)}.`, tools: [TOOL], messages: [{ role: 'user', content: user }] },
+  const res = await callModel('lookup', { max_tokens: 8000, output_config: { effort: 'medium' }, system: `${SYSTEM}\nToday is ${new Date().toISOString().slice(0, 10)}.`, tools: [TOOL], messages: [{ role: 'user', content: user }] },
     { estimateUsd: estimate('lookup', { inputChars: user.length + 3000, outputTokens: 400 }), what: `lookup social ${clean(p.known_as || p.birth_name, 40)}` });
-  const a = ((res.message.content || []).find((b) => b.type === 'tool_use' && b.name === 'birthday') || {}).input || {};
+  const use = (res.message.content || []).find((b) => b.type === 'tool_use' && b.name === 'birthday');
+  if (!use) return { usd: res.usd, date: '', what: '', weak: false, note: `The AI did not finish reading the ${lines.length} lines that mention a birthday. Search again.`, unread: true };
+  const a = use.input || {};
   const date = fullDate(clean(a.date, 10)) || monthDay(clean(a.date, 10)), line = lines[Number(a.line) - 1];
   return { usd: res.usd, date: date && line ? date : '', line, what: clean(a.what, 120), weak: !!a.weak, note: clean(a.note, 240) };
 }
@@ -102,11 +132,11 @@ export async function birthdayHunt(db, id, index, typed) {
   let usd = 0, handle = handleOf(typed) || handleOf(p0.ig), found = false, why = '';
   const errors = [];
   if (!handle) {
-    try { const f = await findHandle(p0, names); usd += f.usd; handle = f.handle; found = !!handle; why = f.why; } catch (err) { if (!(err instanceof AiError)) throw err; errors.push(err); }
+    try { const f = await findHandle(p0, names, load().query); usd += f.usd; handle = f.handle; found = !!handle; why = f.why; } catch (err) { if (!(err instanceof AiError)) throw err; errors.push(err); }
   }
   const run = (actor, input, opts) => callReader(actor, input, opts).then((r) => { usd += r.usd; return r.items; }, (err) => { if (!(err instanceof AiError)) throw err; errors.push(err); return null; });
-  const short = (names.find((n) => !/\s/.test(n)) || '').toLowerCase();
-  const xTerms = [`"${names[0]}" (birthday OR bday)`, handle && handle !== names[0].toLowerCase() ? `${handle} (birthday OR bday)` : short && short !== names[0].toLowerCase() ? `${short} (birthday OR bday)` : ''].filter(Boolean);
+  const ones = [...new Set([handle, ...names.filter((n) => !/\s/.test(n)).map((n) => n.toLowerCase())].filter(Boolean))];
+  const xTerms = [/\s/.test(names[0]) ? `"${names[0]}" (birthday OR bday)` : '', ...ones.filter((n) => n !== names[0].toLowerCase() || ones.length === 1).map((n) => `${n} (birthday OR bday)`)].filter(Boolean).slice(0, 3);
   const [own, tagged, x] = await Promise.all([
     handle ? run('apify/instagram-post-scraper', { username: [handle], resultsLimit: IG_POSTS, dataDetailLevel: 'detailedData' }, { what: `instagram @${handle} posts`, maxUsd: cents(IG_POSTS * IG), perItem: IG }) : null,
     handle ? run('apify/instagram-tagged-scraper', { username: [handle], resultsLimit: IG_TAGGED }, { what: `instagram @${handle} tagged`, maxUsd: cents(IG_TAGGED * IG), perItem: IG }) : null,
@@ -124,7 +154,7 @@ export async function birthdayHunt(db, id, index, typed) {
     const fb = await run('apify/facebook-search-scraper', { categories: [...new Set(fbNames)].map((n) => `happy birthday ${n}`), searchType: 'posts', resultsLimit: FB_ROWS }, { what: `social facebook "${clean(names[0], 40)}"`, maxUsd: cents(FB_START + 2 * FB_ROWS * FB_ROW), perItem: FB_ROW, start: FB_START });
     read.facebook = fb ? fb.length : 0;
     const more = fbLines(fb);
-    if (more.length) { lines = [...lines, ...more].slice(0, KEEP + 10); const again = await judge(p0, handle, lines, said()); usd += again.usd; if (again.date || !got) got = again; }
+    if (more.length) { lines = [...lines, ...more].slice(0, KEEP + 10); const again = await judge(p0, handle, lines, said()); usd += again.usd; if (again.date || !got || got.unread) got = again; }
   }
   const check = { handle, found, at: new Date().toISOString(), read, lines: lines.length, date: '', what: '', note: '', url: '', site: '', usd: Math.round(usd * 10000) / 10000 };
   if (got && got.date) Object.assign(check, { date: got.date, what: got.what || 'Birthday posts on social media', weak: got.weak, note: got.note, url: got.line.url, site: got.line.site });

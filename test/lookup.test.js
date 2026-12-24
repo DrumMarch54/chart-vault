@@ -457,7 +457,10 @@ test('social: the account is found, Instagram and X are read, Facebook only with
   const pick = { stop_reason: 'tool_use', usage: { input_tokens: 10, output_tokens: 10 }, content: [{ type: 'tool_use', id: 'p1', name: 'account', input: { username: 'smallfriend', why: 'Bio names Big Star' } }] };
   const bday = (input) => ({ stop_reason: 'tool_use', usage: { input_tokens: 10, output_tokens: 10 }, content: [{ type: 'tool_use', id: 'b1', name: 'birthday', input: { weak: false, note: '', ...input } }] });
   // 1. no age anywhere on Instagram or X: a month and day, so Facebook is searched too, and its age gives the year
-  script.push(pick, bday({ date: '06-03', what: 'Friends\' posts on June 3', line: 1 }), bday({ date: '1994-06-03', what: 'Birthday posts on June 3; year from "28th" in 2022', line: 5 }));
+  const seek = { stop_reason: 'tool_use', usage: { input_tokens: 10, output_tokens: 10, server_tool_use: { web_search_requests: 1 } }, content: [
+    { type: 'web_search_tool_result', tool_use_id: 'w1', content: [{ type: 'web_search_result', url: 'https://www.instagram.com/SmallFriend/', title: 'Small Friend' }, { type: 'web_search_result', url: 'https://www.instagram.com/p/XYZ/', title: 'a post' }] },
+    { type: 'tool_use', id: 'k1', name: 'accounts', input: { usernames: ['@smallfriend'] } }] };
+  script.push(seek, pick, bday({ date: '06-03', what: 'Friends\' posts on June 3', line: 1 }), bday({ date: '1994-06-03', what: 'Birthday posts on June 3; year from "28th" in 2022', line: 5 }));
   const r = await hunt();
   assert.equal(r.error, undefined);
   assert.deepEqual(ran.map((x) => x[0]).sort(), ['altimis/scweet', 'apify/facebook-search-scraper', 'apify/instagram-post-scraper', 'apify/instagram-scraper', 'apify/instagram-tagged-scraper']);
@@ -466,6 +469,7 @@ test('social: the account is found, Instagram and X are read, Facebook only with
   assert.equal(by('apify/instagram-post-scraper').username[0], 'smallfriend');
   assert.deepEqual(by('altimis/scweet').search_terms, ['"Small Friend" (birthday OR bday)', 'smallfriend (birthday OR bday)']);
   assert.deepEqual(by('apify/facebook-search-scraper').categories, ['happy birthday Small Friend', 'happy birthday Samuel Friend']);
+  assert.match(requests.at(-4).messages[0].content, /The person: Small Friend \(A friend of Big Star\)\. Other names: Samuel Friend\..*The owner searched: "small friend youtuber"/);
   assert.match(requests.at(-3).messages[0].content, /1\. smallfriend · name "Small Friend" · 900 followers · bio: "with @bigstar"/);
   const said = requests.at(-1).messages[0].content;
   assert.match(said, /1\. 2024-06-03 · Instagram · @bestie · caption of a post that tags @smallfriend: "Happy birthday/);
