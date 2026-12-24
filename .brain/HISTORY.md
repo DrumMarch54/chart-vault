@@ -1382,3 +1382,20 @@ Owner, after a chat answered a bug question with only "Switch to Opus": "We need
 we shouldn't have any rules for telling me which model to do for what." The Model line is gone from
 `.claude/response-style.txt` and "Design on Fable, build on Opus" from `public/CLAUDE.md`. The 2026-11-25
 entry above is history only. Never tell the owner to switch model or effort.
+
+## 2026-12-24: Look Up reads social media for birthday posts
+The owner searched "Pepino, Steve Will Do It's Friend" and got no date, then said the way to find it is to go to the person's
+Instagram and search "birthday" / "bday" until a friend's wish shows up (they had found Pepino's that way before). The rule was
+already in the search instructions since 2026-11-22, but the web search tool does not return Instagram posts or comments: the
+live report showed 7 searches, 0 pages opened, handles found, no date, and the same searches run by hand found nothing. So the
+instruction could never work as written. Built a real reader (Apify actors, paid per post) behind ai.js with its own key and
+its own monthly cap; the owner said yes to both. Lesson: a search instruction naming a site means nothing if the tool cannot
+see that site; check what the tool actually returned before adding more words to the prompt.
+
+Second round, same day: the owner added the key and said "I'm never gonna want to go hunt down a person's Instagram handle. It's
+up to you to find that", asked for X and Facebook, and asked what else finds a birth date (police and jail records, obituaries,
+people-finder databases). Built: the app finds the Instagram account itself, searches X, and Facebook only without a full date;
+the search runs in the background because it outlasts a phone's connection. What else was weighed: obituaries, court, arrest and
+jail pages are already in the web search's instructions and open to it (web_fetch); voter rolls and people-finder sites sell
+birth dates of private people behind a paywall and their terms forbid automated reading, so they were not built in; the owner
+can still type a date found there by hand (Fix by Hand).

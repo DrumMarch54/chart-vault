@@ -113,7 +113,8 @@ Who they are: `.brain/USER.md`. Why a rule exists: grep `.brain/HISTORY.md`.
   listed, never deleted by the app; "Keep Them All" hides a group (`duplicates_kept`).
 - Paid AI calls go through ONE door, `server/ai.js` (`callModel`, and `callGemini` for combination cards: Gemini 4 Neon
   on high, KIE first, Google's Gemini API when KIE fails, owner 2026-12-05): key, monthly cap and spend in
-  `data/ai.json`, every call recorded and in the snapshot, `canSpend` refuses at the cap. No other
+  `data/ai.json`, every call recorded and in the snapshot, `canSpend` refuses at the cap. The social media reader
+  (Apify, `callReader`, own key + own cap `canRead`, owner 2026-12-24; server/social.js) goes through it too. No other
   outside or paid call anywhere. No user accounts; one shared password (WEB_TOKEN).
   No WEB_TOKEN = nobody gets in (503), never everyone. Sign-in link: `/?t=<password>`.
 - Phone notification when a paid call is done (owner 2026-12-07; `server/push.js`, the video app's shape): every paid call
