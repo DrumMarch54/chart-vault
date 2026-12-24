@@ -127,10 +127,12 @@
   shops. The account is now looked for three ways at once (`findHandle`): a web search for the name + who they are + "instagram",
   every one-word name the Look Up found opened as an account, Instagram's user search; one AI call picks from all of them. A
   one-word everyday name is searched on X only through the account names ("pepino" is a cucumber).
-  Second live run (Pepino, 2026-12-24) taught four rules: (1) the birthday is the LOCAL day of the FIRST wishes: a friend's post
+  Second live run (Pepino, 2026-12-24) taught five rules: (1) the birthday is the LOCAL day of the FIRST wishes: a friend's post
   on Dec 17, 8 AM in Las Vegas beat nine comments stamped Dec 18; lines go to the AI oldest first with UTC and US Pacific times.
   (2) An account under a name the Look Up already found is picked unless something says it is somebody else; the AI also sees the
   newest posts. (3) Friends' accounts are searched on X beside the name; a one-word name is never searched there alone.
+  (5) A post carries only its newest dozen comments: the two posts most about a birthday are opened in full (`birthdayPosts`,
+  Pepino: the first wish and "Pepinos 41st!" = the year were in the hidden ones; Dec 17, 1985).
   (4) A reader run that times out still bills its rows: `callReader` picks them up by run ID. A second search that corrects the
   first takes the first date away. People of long ago (born before 1925, "4th-century") never start the search by themselves.
   The reader key is a PREPAID one bought at agi.apify.com with Stripe Link (owner: never the subscription): it dies 14 days after

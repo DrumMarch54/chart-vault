@@ -505,6 +505,20 @@ test('social: the account is found, Instagram and X are read, Facebook only with
   const fixed = (await hunt()).person;
   assert.equal(fixed.birth_date, '1994-06-02');
   assert.ok(!fixed.dates.some((d) => d.date === '1994-06-03' && d.from.url === again.person.social.url));
+  // the birthday post's hidden comments are read in full: the first wish and the age are there
+  ran.length = 0;
+  useReaderFetch(async (actor, input) => { ran.push([actor, input]);
+    if (/tagged/.test(actor)) return { status: 200, json: [{ url: POST2, timestamp: '2024-06-03T02:00:00.000Z', commentsCount: 31, ownerUsername: 'bestie', caption: 'handsome', latestComments: [{ text: 'Happy birthday legend', ownerUsername: 'late', timestamp: '2024-06-03T18:00:00.000Z' }] }, { url: POST1, timestamp: '2024-05-01T02:00:00.000Z', commentsCount: 9, caption: 'a trip', ownerUsername: 'q' }] };
+    if (/comment-scraper/.test(actor)) return { status: 200, json: [{ postUrl: POST2, text: 'HB!!', ownerUsername: 'early', timestamp: '2024-06-03T02:16:00.000Z' }, { postUrl: POST2, text: "lol Friend's 30th", ownerUsername: 'age', timestamp: '2024-06-03T06:00:00.000Z' }, { postUrl: POST2, text: 'nice hat', ownerUsername: 'no', timestamp: '2024-06-03T06:01:00.000Z' }, { postUrl: POST2, text: 'Happy birthday legend', ownerUsername: 'late', timestamp: '2024-06-03T18:00:00.000Z' }] };
+    return { status: 200, json: [] }; });
+  script.push(bday({ date: '1994-06-02', what: 'First wish June 2', line: 1 }));
+  await hunt();
+  assert.deepEqual(ran.find((x) => /comment-scraper/.test(x[0]))[1].directUrls, [POST2]);
+  const deepSaid = requests.at(-1).messages[0].content;
+  assert.match(deepSaid, /1\. 2024-06-03 02:16 UTC \(Jun 2, 7 PM US Pacific\) · Instagram · @early · comment under the birthday post by @bestie/);
+  assert.match(deepSaid, /2\. .*Friend's 30th/);
+  assert.doesNotMatch(deepSaid, /nice hat|a trip/);
+  assert.equal(deepSaid.match(/Happy birthday legend/g).length, 1);
   // its own cap stops it; nothing is read
   setAiSettings({ reader_cap: 0.05 });
   ran.length = 0;

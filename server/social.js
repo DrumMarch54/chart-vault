@@ -15,8 +15,11 @@ import { handleOf } from './lookup.js';
 const IG = 0.0027, IG_POSTS = 30, IG_TAGGED = 20, IG_FIND = 5;
 const X_ROW = 0.0003, X_START = 0.006, X_ROWS = 100; // the X reader takes no fewer than 100
 const FB_ROW = 0.006, FB_START = 0.001, FB_ROWS = 6;
-const KEEP = 30;
+const DEEP_POSTS = 2, DEEP_ROWS = 40; // the birthday posts whose every comment is read
+const KEEP = 50;
 const WORDS = /b-?day|birth ?day|born ?day|\bhbd\b|cumple|another year|around the sun|\bturn(s|ed|ing)? \d{1,2}\b|\bchapter \d{1,2}\b|🎂|🥳/i;
+// Under a birthday post these say it too: "HB", "Pepino's 41st", "thought you were in your 20s".
+const UNDER = new RegExp(`${WORDS.source}|\\bhb\\b|\\b[1-9]\\d ?(st|nd|rd|th)\\b|\\b[1-9]0'?s\\b|\\byears? old\\b|\\bbig [1-9]\\d\\b`, 'i');
 const clean = (s, n = 240) => String(s ?? '').replace(/\s+/g, ' ').trim().slice(0, n);
 const msOf = (t) => new Date((typeof t === 'number' ? t * 1000 : t) || NaN).getTime();
 const dayOf = (t) => { const ms = msOf(t); return Number.isNaN(ms) ? '' : new Date(ms).toISOString().slice(0, 10); };
@@ -41,6 +44,23 @@ export function birthdayLines(posts, where, handle) {
   }
   return out;
 }
+// A post comes with its newest dozen comments only; the first wishes and the age are in the rest (Pepino, 2026-12-24:
+// 31 comments, the first wish and "Pepinos 41st!" among the hidden ones). The posts most about a birthday are opened in full.
+export function birthdayPosts(posts) {
+  const seen = new Map();
+  for (const p of posts || []) {
+    const url = web(p.url, 'instagram\\.com'), shown = Array.isArray(p.latestComments) ? p.latestComments : [];
+    const n = (WORDS.test(p.caption || '') ? 2 : 0) + shown.filter((c) => c && WORDS.test(c.text || '')).length;
+    if (url && n && Number(p.commentsCount) > 0) seen.set(url, { url, n: Math.max(n, (seen.get(url) || { n: 0 }).n), post: p });
+  }
+  return [...seen.values()].sort((a, b) => b.n - a.n).slice(0, DEEP_POSTS);
+}
+const deepLines = (rows, tops) => (rows || []).flatMap((c) => {
+  const top = tops.find((t) => t.url.replace(/\/$/, '') === String(c.postUrl || '').replace(/\/$/, ''));
+  if (!top || !UNDER.test(c.text || '') || Number.isNaN(msOf(c.timestamp))) return [];
+  const by = clean(top.post.ownerUsername, 40) || '?';
+  return [{ site: 'Instagram', day: dayOf(c.timestamp), ms: msOf(c.timestamp), by: `@${clean(c.ownerUsername, 40) || '?'}`, url: top.url, kind: `comment under the birthday post by @${by} of ${dayOf(top.post.timestamp)}${top.post.caption ? ` ("${clean(top.post.caption, 80)}")` : ''}`, text: clean(c.text) }];
+});
 const xLines = (rows) => (rows || []).map((t) => ({ site: 'X', day: dayOf(t.created_at), ms: msOf(t.created_at), by: `@${clean(t.handle || (t.user && (t.user.handle || t.user.screen_name)), 40) || '?'}`, url: web(t.tweet_url, '(x|twitter)\\.com'), kind: 'post found by searching X for the name', text: clean(t.text) }))
   .filter((l) => l.day && l.url && WORDS.test(l.text));
 const fbLines = (rows) => (rows || []).map((t) => ({ site: 'Facebook', day: dayOf(t.time || t.timestamp), ms: msOf(t.time || t.timestamp), by: clean((t.user && t.user.name) || (t.pageName && t.pageName.name) || t.pageName, 60) || '?', url: web(t.url, 'facebook\\.com'), kind: 'public post found by searching Facebook for the name', text: clean(t.text) }))
@@ -105,7 +125,7 @@ const SYSTEM = `You read social media posts to find ONE person's birthday for a 
 Decide which lines are about THIS person's own birthday: a friend's post or comment wishing them a happy birthday, their own "25 today", comments under their own birthday post. Leave out the rest: their own post wishing somebody else (a friend, their mother, a child) a happy birthday and the comments under it, a brand's or a place's birthday, a line that is not about a birthday.
 Lines found by SEARCHING X or Facebook can be about somebody else with the same name, or about a thing with that name: count one only when it clearly means this person (it names who they are with, what they are known for, or their account).
 The birthday is the local day the FIRST wishes of that year went up, above all a post by a friend who is with them or tags them. Comments keep coming for a day or two after, so a pile of comments dated the day after a friend's post does not move the date; "belated" means it was earlier. The same day in more than one year, or from more than one person, is strong. One late comment alone is weak: say so.
-An age said ("happy 30th", "25 today", "turning 21") gives the birth year: the year of the post minus the age. No age said: give the day and month only.
+An age said ("happy 30th", "25 today", "turning 21") gives the birth year: the year of the post minus the age. One comment's age ("Pepino's 41st") is enough to give the year: say in note that one comment gave it. No age said: give the day and month only.
 Never guess. When nothing is clearly about their birthday, leave date empty and say why in note. Plain American English, short.`;
 const TOOL = {
   name: 'birthday', description: 'What the posts show about this person\'s birthday. Call exactly once.', strict: true,
@@ -127,7 +147,7 @@ async function judge(p, handle, lines, read) {
   if (!use) return { usd: res.usd, date: '', what: '', weak: false, note: `The AI did not finish reading the ${lines.length} lines that mention a birthday. Search again.`, unread: true };
   const a = use.input || {};
   const date = fullDate(clean(a.date, 10)) || monthDay(clean(a.date, 10)), line = lines[Number(a.line) - 1];
-  return { usd: res.usd, date: date && line ? date : '', line, what: clean(a.what, 120), weak: !!a.weak, note: clean(a.note, 240) };
+  return { usd: res.usd, date: date && line ? date : '', line, what: clean(a.what, 200), weak: !!a.weak, note: clean(a.note, 240) };
 }
 
 // One person of a kept search (`index` in its people): search social media, add what it shows to their dates.
@@ -152,9 +172,11 @@ export async function birthdayHunt(db, id, index, typed) {
     run('altimis/scweet', { scrape: 'tweets', search_terms: xTerms, max_items: X_ROWS, search_sort: 'Top' }, { what: `social x "${clean(names[0], 40)}"`, maxUsd: cents(X_START + X_ROWS * X_ROW), perItem: X_ROW, start: X_START, timeout: 120 }),
   ]);
   if (own === null && tagged === null && x === null && errors.length) throw errors[0]; // no key, the cap, or nothing answered
+  const tops = birthdayPosts([...(tagged || []), ...(own || [])]);
+  const deep = tops.length ? await run('apify/instagram-comment-scraper', { directUrls: tops.map((t) => t.url), resultsLimit: DEEP_ROWS }, { what: `instagram @${handle} birthday comments`, maxUsd: cents(DEEP_POSTS * DEEP_ROWS * IG), perItem: IG }) : null;
   const read = { instagram: own ? own.length : 0, tagged: tagged ? tagged.length : 0, x: x ? x.length : 0, facebook: null };
   const inOrder = (all, n) => [...new Map(all.map((l) => [`${l.url} ${l.by} ${l.text}`, l])).values()].slice(0, n).sort((a, b) => a.ms - b.ms);
-  let lines = inOrder([...birthdayLines(tagged, 'tagged', handle), ...birthdayLines(own, 'own', handle), ...xLines(x)], KEEP);
+  let lines = inOrder([...deepLines(deep, tops), ...birthdayLines(tagged, 'tagged', handle), ...birthdayLines(own, 'own', handle), ...xLines(x)], KEEP);
   const said = () => [handle ? `${read.instagram} of their newest Instagram posts and ${read.tagged} posts that tag them` : 'no Instagram account found', `${read.x} X posts with the name beside "birthday"`, read.facebook === null ? '' : `${read.facebook} public Facebook posts`].filter(Boolean).join(', ');
   let got = lines.length ? await judge(p0, handle, lines, said()) : null;
   if (got) usd += got.usd;
