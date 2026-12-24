@@ -109,12 +109,17 @@
   picture, or its pages are asked. No such Look Up = no web picture; the friend / family / me rule above still holds. "None" from
   before this (`source` 'search') is asked again; 'search2' waits the 30 days.
   Real sites tried 2026-12-23: YouTube, Wikipedia and Instagram gave pictures; TikTok, IMDb and Britannica did not. Snapshot: WEB PHOTOS.
-- Birthday posts on Instagram (owner 2026-12-24, "go to their Instagram ... type in birthday or B day ... until you find someone
-  wishing them a happy birthday"; `server/instagram.js`, `POST /api/lookups/:id/instagram`): a web search cannot see inside
-  Instagram (Pepino: 7 searches, handles found, no date), so a paid reader (Apify, `callReader` in ai.js) opens the account: 40 own
-  posts with comments + 20 posts that tag them. Only lines with a birthday word go to ONE small Haiku call, which says which are
-  THEIR birthday; the date joins `dates` with its post as `from`, never over a fuller date. The answer form's `instagram` gives the
-  handle (`ig`); a new search with a handle and no full date reads it at once, else the card's box + "Check Instagram for Birthday
-  Posts" (shown only while no full date). Kept on the person (`ig_check`). Own key (`apify_key`) and own monthly cap (`reader_cap`,
-  $2) in Settings -> AI Reading, under the app's cap too. 5 to 17 cents a person. Facebook is not read. Prices and field names were
-  read off Apify's actor pages 2026-12-24; the first live run was not seen from the build session.
+- Birthday posts on social media (owner 2026-12-24, "go to their Instagram or their Facebook or any social media ... type in
+  birthday or B day ... until you find someone wishing them a happy birthday"; `server/social.js`): a web search cannot see inside
+  these sites (Pepino: 7 searches, handles found, no date), so a paid reader (Apify, `callReader` in ai.js) does it. The owner
+  NEVER types or hunts a handle ("It's up to you to find that"): the app searches Instagram's users for the name and one small AI
+  call picks theirs or none (a shared name alone is not enough). Then, at once: 30 own posts with comments + 20 posts that tag
+  them + an X search (name beside birthday / bday). Facebook's public post search runs ONLY when that gave no full date (dearest
+  a post). Only lines with a birthday word go to ONE small Haiku call, which says which are THEIR birthday (a searched line may
+  be a namesake); the date joins `dates` with its post as `from`, never over a fuller date. A new search with no full date starts
+  it by itself; else the card's "Search Social Media for Birthday Posts" (shown only while no full date). It runs in the
+  background (`POST /api/lookups/:id/social` starts, `GET` says how it went: 1 to 3 min is longer than a phone holds a
+  connection). Kept on the person (`social`, `ig`). Own key (`apify_key`) and own monthly cap (`reader_cap`, $2) in Settings ->
+  AI Reading, under the app's cap too. 5 to 30 cents a person. Prices and field names were read off Apify's actor pages
+  2026-12-24; no live run had been seen when this was written: check the first ones in the live report (LOOK UP SOMEONE lines).
+  Not built, owner asked what else exists: see `.brain/HISTORY.md` 2026-12-24 for the list and why people-finder sites are left out.

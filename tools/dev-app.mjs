@@ -114,8 +114,12 @@ seedPeople(db, [
 // A FAKE AI model: the Reading section, Ask the Vault and the AI settings can be looked at without spending
 // a cent. A fake key is stored in the throwaway data folder; answers arrive after a second, like the real thing.
 const { useClientFactory, useGeminiFetch, useReaderFetch, setAiSettings } = await import('../server/ai.js');
-// A FAKE Instagram reader (the real one is Apify, paid): two friends' birthday posts that tag the handle.
-useReaderFetch(async (actor, input) => { await new Promise((r) => setTimeout(r, 1500)); const h = input.username[0];
+// A FAKE social media reader (the real one is Apify, paid): the account found, two friends' birthday posts that tag it, one X post.
+useReaderFetch(async (actor, input) => { await new Promise((r) => setTimeout(r, 1500));
+  if (actor === 'apify/instagram-scraper') return { status: 200, json: [{ username: 'pepino_example', fullName: 'Pepino', biography: 'with the boys', followersCount: 1200 }] };
+  if (actor === 'altimis/scweet') return { status: 200, json: [{ handle: 'bigstar', text: 'happy birthday Pepino!', created_at: '2024-06-03T20:00:00Z', tweet_url: 'https://x.com/bigstar/status/1' }] };
+  if (/facebook/.test(actor)) return { status: 200, json: [] };
+  const h = input.username[0];
   return { status: 200, json: /tagged/.test(actor) ? [{ url: 'https://www.instagram.com/p/DEV1/', timestamp: '2024-06-03T18:00:00.000Z', ownerUsername: 'bestie', caption: `Happy 28th birthday @${h}` }, { url: 'https://www.instagram.com/p/DEV2/', timestamp: '2023-06-03T19:00:00.000Z', ownerUsername: 'cousin', caption: `hbd @${h} 🎂` }] : [] }; });
 setAiSettings({ key: 'sk-ant-dev-fake-key-0000000000000000', kie_key: 'kie-dev-fake-key-00000000', apify_key: 'apify_api_devfakekey0000000000', cap: 8 });
 // Write It on a combination card: a fake Gemini answer in the schema (the real one is Gemini 4 Neon on high, paid).
@@ -134,6 +138,7 @@ useGeminiFetch(async (url, body) => {
 });
 const FAKE_READING = '## Nexus\nThe 19/1 day vibration with the 6/6 life path makes a 16/7 nexus: the Heavenly Prince carrying the Awakening Soul [Chart Notes].\n\n## Big Picture\nEnthusiastic (19/1) magnetism (15/6) in the outer diamond, read with the 36/9 pillar: a charismatic group leader [Main Combo Guide].\n\n## Pain Points\n- 16/7 in the mind center: fear and overthinking shut the communication down [Name Numeroscope Guide].\n- 12/3 in the love aura: misunderstandings at home [Name Chart Auras].\n\n## One Sentence\nA radiant leader whose mind must learn to trust what it already knows.';
 useClientFactory(() => ({ messages: { create: async (params) => {
+  if (params.tools && params.tools.some((t) => t.name === 'account')) return { content: [{ type: 'tool_use', id: 'p1', name: 'account', input: { username: 'pepino_example', why: 'Name and bio fit' } }], stop_reason: 'tool_use', usage: { input_tokens: 800, output_tokens: 60 } };
   if (params.tools && params.tools.some((t) => t.name === 'birthday')) return { content: [{ type: 'tool_use', id: 'b1', name: 'birthday', input: { date: '1996-06-03', what: 'Friends\' happy birthday posts on June 3, 2023 and 2024; year from "happy 28th" in 2024', line: 1, weak: false, note: '' } }], stop_reason: 'tool_use', usage: { input_tokens: 1200, output_tokens: 120 } };
   await new Promise((r) => setTimeout(r, 1000));
   const usage = { input_tokens: 42000, output_tokens: 700 };
@@ -198,11 +203,11 @@ useClientFactory(() => ({ messages: { create: async (params) => {
         { type: 'text', text: '1975 is right. Britannica and his record label both say July 6, 1975. The 1976 comes from one fan page; no reliable source says it.', citations: [{ type: 'web_search_result_location', url }] },
       ], stop_reason: 'end_turn', usage: { input_tokens: 6000, output_tokens: 120, server_tool_use: { web_search_requests: 1 } } };
     }
-    // No birth date on the web, but their Instagram shown (say "pepino"): the Instagram reader takes over (server/instagram.js).
+    // No birth date on the web (say "pepino"): the social media reader takes over (server/social.js).
     if (/pepino/i.test(String(params.messages[0].content))) {
       const u = 'https://www.youtube.com/@pepino';
       return { content: [{ type: 'web_search_tool_result', tool_use_id: 'srv1', content: [{ type: 'web_search_result', url: u, title: 'Pepino - YouTube' }] },
-        { type: 'tool_use', id: 'a1', name: 'give_answer', input: { note: 'No birth date on the web.', people: [{ kind: 'person', match: 'fits', known_as: 'Pepino', birth_name: 'Joseph Pepino Example', name_source: u, birth_date: '', instagram: 'pepino_example', who: 'A YouTuber\'s friend', sure: false, note: '', sources: [u] }] } }],
+        { type: 'tool_use', id: 'a1', name: 'give_answer', input: { note: 'No birth date on the web.', people: [{ kind: 'person', match: 'fits', known_as: 'Pepino', birth_name: 'Joseph Pepino Example', name_source: u, birth_date: '', instagram: '', who: 'A YouTuber\'s friend', sure: false, note: '', sources: [u] }] } }],
         stop_reason: 'tool_use', usage: { input_tokens: 9000, output_tokens: 300, server_tool_use: { web_search_requests: 1 } } };
     }
     // Same name, two people (say "james holmes shooter"): the one that fits, and a same-name other folded below.

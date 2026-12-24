@@ -1,0 +1,151 @@
+// Birthday posts on social media (owner 2026-12-24: "go to their Instagram or their Facebook or any social media ... and
+// just type in birthday or B day ... until you find someone wishing them a happy birthday"; "I'm never gonna want to go
+// hunt down a person's Instagram handle. It's up to you to find that"). A web search cannot see inside these sites, so a
+// paid reader (server/ai.js `callReader`, Apify) does what the owner does by hand:
+//   1. finds the person's Instagram account (Instagram's own user search; one small AI call picks theirs, or none),
+//   2. reads that account's newest posts with their comments, and the newest posts that TAG it,
+//   3. searches X for the name beside "birthday",
+//   4. only when no full date came of that, searches Facebook's public posts the same way.
+// The app keeps only lines that mention a birthday; one small AI call says which are about THIS person's birthday and
+// what day that makes. The day a post went up is the evidence; the date is offered with its post, never chosen for the owner.
+import { callReader, callModel, estimate, AiError } from './ai.js';
+import { handleOf } from './lookup.js';
+
+// Dollars, Apify's prices on the free plan, read off each actor's page 2026-12-24.
+const IG = 0.0027, IG_POSTS = 30, IG_TAGGED = 20, IG_FIND = 5;
+const X_ROW = 0.0003, X_START = 0.006, X_ROWS = 100; // the X reader takes no fewer than 100
+const FB_ROW = 0.006, FB_START = 0.001, FB_ROWS = 6;
+const KEEP = 30;
+const WORDS = /b-?day|birth ?day|born ?day|\bhbd\b|cumple|another year|around the sun|\bturn(s|ed|ing)? \d{1,2}\b|\bchapter \d{1,2}\b|🎂|🥳/i;
+const clean = (s, n = 240) => String(s ?? '').replace(/\s+/g, ' ').trim().slice(0, n);
+const dayOf = (t) => { if (typeof t === 'number') t = t * 1000; const d = new Date(t || NaN); return Number.isNaN(d.getTime()) ? '' : d.toISOString().slice(0, 10); };
+const cents = (n) => Math.ceil(n * 100) / 100;
+const web = (u, host) => (typeof u === 'string' && new RegExp(`^https://([a-z0-9-]+\\.)?${host}/`).test(u) ? u : '');
+
+// Instagram: captions and the comments under them that mention a birthday, each with the day it was written.
+export function birthdayLines(posts, where, handle) {
+  const out = [];
+  for (const p of posts || []) {
+    const day = dayOf(p.timestamp), url = web(p.url, 'instagram\\.com');
+    if (!day || !url) continue;
+    const by = clean(p.ownerUsername, 40) || '?';
+    if (WORDS.test(p.caption || '')) out.push({ site: 'Instagram', day, by: `@${by}`, url, kind: where === 'own' ? `caption of @${handle}'s own post` : `caption of a post that tags @${handle}`, text: clean(p.caption) });
+    for (const c of Array.isArray(p.latestComments) ? p.latestComments : []) {
+      if (!c || !WORDS.test(c.text || '')) continue;
+      out.push({ site: 'Instagram', day: dayOf(c.timestamp) || day, by: `@${clean(c.ownerUsername, 40) || '?'}`, url, kind: `comment under ${where === 'own' ? `@${handle}'s own post` : `a post by @${by} that tags @${handle}`} of ${day}${p.caption ? ` ("${clean(p.caption, 80)}")` : ''}`, text: clean(c.text) });
+    }
+  }
+  return out;
+}
+const xLines = (rows) => (rows || []).map((t) => ({ site: 'X', day: dayOf(t.created_at), by: `@${clean(t.handle || (t.user && (t.user.handle || t.user.screen_name)), 40) || '?'}`, url: web(t.tweet_url, '(x|twitter)\\.com'), kind: 'post found by searching X for the name', text: clean(t.text) }))
+  .filter((l) => l.day && l.url && WORDS.test(l.text));
+const fbLines = (rows) => (rows || []).map((t) => ({ site: 'Facebook', day: dayOf(t.time || t.timestamp), by: clean((t.user && t.user.name) || (t.pageName && t.pageName.name) || t.pageName, 60) || '?', url: web(t.url, 'facebook\\.com'), kind: 'public post found by searching Facebook for the name', text: clean(t.text) }))
+  .filter((l) => l.day && l.url && WORDS.test(l.text));
+
+const PICK_SYSTEM = `You pick ONE person's own Instagram account from Instagram's search results, for a numerology app that will read that account for birthday wishes. You are told who the person is. Pick an account only when its name and its bio clearly fit that person: the same name or stage name, and something that fits what they are known for, who they are with or where they are from. A shared name alone is not enough. Never a fan page, a clips page, a parody or a business. When none clearly fits, give an empty username. Plain American English, short.`;
+const PICK_TOOL = { name: 'account', description: 'The person\'s own Instagram account, or none. Call exactly once.', strict: true,
+  input_schema: { type: 'object', additionalProperties: false, required: ['username', 'why'], properties: {
+    username: { type: 'string', description: 'The username exactly as listed, or empty when none is clearly theirs.' },
+    why: { type: 'string', description: 'A few words: what fits, or why none does.' } } } };
+// Their Instagram account, found the way the owner would: search their name, look at who comes up.
+async function findHandle(p, names) {
+  const one = names.find((n) => !/\s/.test(n) && n.toLowerCase() !== String(names[0]).toLowerCase());
+  const queries = [names[0], one].filter(Boolean).slice(0, 2);
+  const runs = await Promise.allSettled(queries.map((q) => callReader('apify/instagram-scraper', { search: q, searchType: 'user', resultsType: 'details', searchLimit: IG_FIND }, { what: `instagram find "${clean(q, 40)}"`, maxUsd: cents(IG_FIND * IG), perItem: IG })));
+  if (runs.every((r) => r.status === 'rejected')) throw runs[0].reason;
+  let usd = 0; const seen = new Map();
+  for (const r of runs) if (r.status === 'fulfilled') { usd += r.value.usd; for (const a of r.value.items) { const u = handleOf(a.username); if (u && !seen.has(u)) seen.set(u, a); } }
+  if (!seen.size) return { handle: '', usd, why: 'Instagram\'s search showed no account for the name.' };
+  const list = [...seen].map(([u, a], i) => `${i + 1}. ${u} · name "${clean(a.fullName, 60)}" · ${a.followersCount ?? '?'} followers${a.verified ? ' · verified' : ''}${a.private ? ' · private' : ''} · bio: "${clean(a.biography, 160)}"`).join('\n');
+  const user = `The person: ${names[0]}${p.who ? ` (${p.who})` : ''}.${names.length > 1 ? ` Other names: ${names.slice(1, 5).join(', ')}.` : ''}${p.match_why ? ` ${p.match_why}.` : ''}\n\nInstagram's search results:\n${list}\n\nNow call account.`;
+  const res = await callModel('lookup', { max_tokens: 600, output_config: { effort: 'low' }, system: PICK_SYSTEM, tools: [PICK_TOOL], messages: [{ role: 'user', content: user }] }, { estimateUsd: estimate('lookup', { inputChars: user.length + 1500, outputTokens: 200 }), what: `lookup social find ${clean(names[0], 40)}` });
+  const a = ((res.message.content || []).find((b) => b.type === 'tool_use' && b.name === 'account') || {}).input || {};
+  const handle = seen.has(handleOf(a.username)) ? handleOf(a.username) : '';
+  return { handle, usd: usd + res.usd, why: clean(a.why, 160) };
+}
+
+const SYSTEM = `You read social media posts to find ONE person's birthday for a numerology app. You get the lines that mention a birthday: from that person's own Instagram account and the posts that tag it, and posts found by searching X and Facebook for their name. Each line says the day it was written (UTC: where they live it may still have been the day before).
+Decide which lines are about THIS person's own birthday: a friend's post or comment wishing them a happy birthday, their own "25 today", comments under their own birthday post. Leave out the rest: their own post wishing somebody else (a friend, their mother, a child) a happy birthday and the comments under it, a brand's or a place's birthday, a line that is not about a birthday.
+Lines found by SEARCHING X or Facebook can be about somebody else with the same name, or about a thing with that name: count one only when it clearly means this person (it names who they are with, what they are known for, or their account).
+People post on the day itself, sometimes a day late ("belated" means it was earlier). The same day in more than one year, or from more than one person, is strong. One late comment alone is weak: say so.
+An age said ("happy 30th", "25 today", "turning 21") gives the birth year: the year of the post minus the age. No age said: give the day and month only.
+Never guess. When nothing is clearly about their birthday, leave date empty and say why in note. Plain American English, short.`;
+const TOOL = {
+  name: 'birthday', description: 'What the posts show about this person\'s birthday. Call exactly once.', strict: true,
+  input_schema: { type: 'object', additionalProperties: false, required: ['date', 'what', 'line', 'weak', 'note'], properties: {
+    date: { type: 'string', description: 'YYYY-MM-DD when an age gives the year, MM-DD when only the day and month are shown, empty when nothing is clearly their birthday.' },
+    what: { type: 'string', description: 'A few words on how it was found, like "Friends\' happy birthday posts on Instagram, June 3 in 2023 and 2024; year from happy 30th in 2024". Empty if no date.' },
+    line: { type: 'integer', description: 'The number of the line that shows it best. 0 if no date.' },
+    weak: { type: 'boolean', description: 'true when only one line shows it, or the day could be off by one.' },
+    note: { type: 'string', description: 'One short sentence for the owner: a doubt, or why no birthday was found. Empty if nothing to say.' },
+  } },
+};
+const fullDate = (s) => { const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(s); if (!m) return ''; const d = new Date(Date.UTC(+m[1], +m[2] - 1, +m[3])); return d.getUTCMonth() === +m[2] - 1 && d.getUTCDate() === +m[3] && +m[1] >= 1000 ? s : ''; };
+const monthDay = (s) => (/^\d{2}-\d{2}$/.test(s) && fullDate(`2000-${s}`) ? s : '');
+async function judge(p, handle, lines, read) {
+  const user = `The person: ${p.known_as || p.birth_name}${p.who ? ` (${p.who})` : ''}${p.birth_name && p.birth_name !== p.known_as ? `, birth name ${p.birth_name}` : ''}${handle ? `, Instagram @${handle}` : ''}.\nRead: ${read}.\n\n${lines.map((l, i) => `${i + 1}. ${l.day} · ${l.site} · ${l.by} · ${l.kind}: "${l.text}"`).join('\n')}\n\nNow call birthday.`;
+  const res = await callModel('lookup', { max_tokens: 1500, output_config: { effort: 'medium' }, system: `${SYSTEM}\nToday is ${new Date().toISOString().slice(0, 10)}.`, tools: [TOOL], messages: [{ role: 'user', content: user }] },
+    { estimateUsd: estimate('lookup', { inputChars: user.length + 3000, outputTokens: 400 }), what: `lookup social ${clean(p.known_as || p.birth_name, 40)}` });
+  const a = ((res.message.content || []).find((b) => b.type === 'tool_use' && b.name === 'birthday') || {}).input || {};
+  const date = fullDate(clean(a.date, 10)) || monthDay(clean(a.date, 10)), line = lines[Number(a.line) - 1];
+  return { usd: res.usd, date: date && line ? date : '', line, what: clean(a.what, 120), weak: !!a.weak, note: clean(a.note, 240) };
+}
+
+// One person of a kept search (`index` in its people): search social media, add what it shows to their dates.
+// Returns { person, check }. The check is kept on the person (`social`) whether or not a birthday was found.
+export async function birthdayHunt(db, id, index, typed) {
+  const load = () => { const row = db.prepare('SELECT result FROM lookups WHERE id = ?').get(id); if (!row) throw new AiError('That past search is gone.'); return JSON.parse(row.result); };
+  const p0 = (load().people || [])[index];
+  if (!p0 || (p0.kind && p0.kind !== 'person')) throw new AiError('That is not a person.');
+  const names = [...new Set([p0.known_as, p0.birth_name, ...(p0.names || []).map((n) => n.chart)].map((n) => clean(n, 80)).filter(Boolean))];
+  if (!names.length) throw new AiError('There is no name to search for.');
+  let usd = 0, handle = handleOf(typed) || handleOf(p0.ig), found = false, why = '';
+  const errors = [];
+  if (!handle) {
+    try { const f = await findHandle(p0, names); usd += f.usd; handle = f.handle; found = !!handle; why = f.why; } catch (err) { if (!(err instanceof AiError)) throw err; errors.push(err); }
+  }
+  const run = (actor, input, opts) => callReader(actor, input, opts).then((r) => { usd += r.usd; return r.items; }, (err) => { if (!(err instanceof AiError)) throw err; errors.push(err); return null; });
+  const short = (names.find((n) => !/\s/.test(n)) || '').toLowerCase();
+  const xTerms = [`"${names[0]}" (birthday OR bday)`, handle && handle !== names[0].toLowerCase() ? `${handle} (birthday OR bday)` : short && short !== names[0].toLowerCase() ? `${short} (birthday OR bday)` : ''].filter(Boolean);
+  const [own, tagged, x] = await Promise.all([
+    handle ? run('apify/instagram-post-scraper', { username: [handle], resultsLimit: IG_POSTS, dataDetailLevel: 'detailedData' }, { what: `instagram @${handle} posts`, maxUsd: cents(IG_POSTS * IG), perItem: IG }) : null,
+    handle ? run('apify/instagram-tagged-scraper', { username: [handle], resultsLimit: IG_TAGGED }, { what: `instagram @${handle} tagged`, maxUsd: cents(IG_TAGGED * IG), perItem: IG }) : null,
+    run('altimis/scweet', { scrape: 'tweets', search_terms: xTerms, max_items: X_ROWS, search_sort: 'Top' }, { what: `social x "${clean(names[0], 40)}"`, maxUsd: cents(X_START + X_ROWS * X_ROW), perItem: X_ROW, start: X_START }),
+  ]);
+  if (own === null && tagged === null && x === null && errors.length) throw errors[0]; // no key, the cap, or nothing answered
+  const read = { instagram: own ? own.length : 0, tagged: tagged ? tagged.length : 0, x: x ? x.length : 0, facebook: null };
+  let lines = [...birthdayLines(tagged, 'tagged', handle), ...birthdayLines(own, 'own', handle), ...xLines(x)].slice(0, KEEP);
+  const said = () => [handle ? `${read.instagram} of their newest Instagram posts and ${read.tagged} posts that tag them` : 'no Instagram account found', `${read.x} X posts with the name beside "birthday"`, read.facebook === null ? '' : `${read.facebook} public Facebook posts`].filter(Boolean).join(', ');
+  let got = lines.length ? await judge(p0, handle, lines, said()) : null;
+  if (got) usd += got.usd;
+  // Facebook only when that gave no full date: it costs the most a post and personal walls are mostly closed.
+  if (!got || got.date.length !== 10) {
+    const fbNames = [names[0], p0.birth_name && clean(p0.birth_name, 80) !== names[0] ? clean(p0.birth_name, 80).split(' ').filter((w, i, a) => i === 0 || i === a.length - 1).join(' ') : ''].filter(Boolean);
+    const fb = await run('apify/facebook-search-scraper', { categories: [...new Set(fbNames)].map((n) => `happy birthday ${n}`), searchType: 'posts', resultsLimit: FB_ROWS }, { what: `social facebook "${clean(names[0], 40)}"`, maxUsd: cents(FB_START + 2 * FB_ROWS * FB_ROW), perItem: FB_ROW, start: FB_START });
+    read.facebook = fb ? fb.length : 0;
+    const more = fbLines(fb);
+    if (more.length) { lines = [...lines, ...more].slice(0, KEEP + 10); const again = await judge(p0, handle, lines, said()); usd += again.usd; if (again.date || !got) got = again; }
+  }
+  const check = { handle, found, at: new Date().toISOString(), read, lines: lines.length, date: '', what: '', note: '', url: '', site: '', usd: Math.round(usd * 10000) / 10000 };
+  if (got && got.date) Object.assign(check, { date: got.date, what: got.what || 'Birthday posts on social media', weak: got.weak, note: got.note, url: got.line.url, site: got.line.site });
+  else check.note = (got && got.note) || (lines.length ? `${lines.length} lines mention a birthday, none clearly theirs.` : `Read ${said()}: none mentions their birthday.`);
+  if (!handle && why) check.account = why;
+  if (errors.length) check.failed = [...new Set(errors.map((e) => e.message))].slice(0, 3);
+  // Written to the search as it stands now: a question asked meanwhile is kept.
+  const r = load(), p = r.people[index];
+  if (check.date) {
+    const dates = Array.isArray(p.dates) ? p.dates : (p.dates = []);
+    const partial = check.date.length === 5;
+    if (!dates.some((d) => d.date === check.date)) {
+      const d = { date: check.date, what: `${check.what}${check.weak ? ' (check it: could be a day off)' : ''}`, ...(partial ? { partial: true, no_year: true } : {}), from: { url: check.url, site: new URL(check.url).hostname.replace(/^www\./, '') } };
+      const first = dates[0];
+      if (!first || (first.partial && (!partial || !first.no_year))) dates.unshift(d); else dates.push(d);
+    }
+    if (!p.birth_date && !partial) p.birth_date = check.date;
+    p.sure = false;
+  }
+  if (handle) p.ig = handle;
+  p.social = check;
+  db.prepare('UPDATE lookups SET result = ?, usd = COALESCE(usd, 0) + ? WHERE id = ?').run(JSON.stringify({ ...r, usd: Math.round(((r.usd || 0) + check.usd) * 10000) / 10000 }), check.usd, id);
+  return { person: p, check };
+}

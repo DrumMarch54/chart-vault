@@ -413,68 +413,94 @@ test('a married woman: birth name, married name with how it changed, the name sh
   assert.equal(p.sure, false); // more than one name = check it
 });
 
-// Birthday posts on Instagram (owner 2026-12-24, server/instagram.js) with a FAKE reader: nothing is spent.
-test('instagram: a handle the search found is read; a birthday from tagged posts joins the dates with its post', async () => {
+// Birthday posts on social media (owner 2026-12-24, server/social.js) with a FAKE reader: nothing is spent.
+test('social: the account is found, Instagram and X are read, Facebook only without a full date; the date joins the choices', async () => {
   const { useReaderFetch, aiSettings } = await import('../server/ai.js');
-  const { birthdayLines } = await import('../server/instagram.js');
+  const { birthdayLines } = await import('../server/social.js');
   const { handleOf } = await import('../server/lookup.js');
   assert.deepEqual(['@Pepino.WillDoIt', 'https://www.instagram.com/pepino/?hl=en', 'two words', 'https://instagram.com/p/abc'].map(handleOf), ['pepino.willdoit', 'pepino', '', '']);
   script.length = 0; requests.length = 0;
   const YT = 'https://www.youtube.com/@smallfriend';
   script.push({ stop_reason: 'tool_use', usage: { input_tokens: 10, output_tokens: 10, server_tool_use: { web_search_requests: 1 } }, content: [...searched([YT]),
-    answer([{ kind: 'person', match: 'fits', known_as: 'Small Friend', birth_name: 'Samuel Friend', name_source: YT, birth_date: '', other_dates: [{ date: '1994', what: 'Year from his age in 2020', source: YT }], instagram: '@SmallFriend', who: 'A friend', sure: false, note: '', sources: [YT] }])] });
+    answer([{ kind: 'person', match: 'fits', known_as: 'Small Friend', birth_name: 'Samuel Friend', name_source: YT, birth_date: '', other_dates: [{ date: '1994', what: 'Year from his age in 2020', source: YT }], instagram: '', who: 'A friend of Big Star', sure: false, note: '', sources: [YT] }])] });
   const first = await post('/api/lookup', { query: 'small friend youtuber', web: true });
   assert.equal(first.status, 200);
-  assert.equal(first.body.people[0].ig, 'smallfriend');
+  assert.equal(first.body.people[0].ig, undefined);
   assert.equal(first.body.reader, false);
-  // no key: refused in plain words, nothing read
-  const no = await post(`/api/lookups/${first.body.id}/instagram`, { person: 0 });
-  assert.equal(no.status, 400);
-  assert.match(no.body.error, /No Instagram reader key yet/);
+  const url = `/api/lookups/${first.body.id}/social`;
+  // started, then asked how it went: the phone never holds one long connection
+  const hunt = async (body = { person: 0 }) => {
+    const st = await post(url, body);
+    assert.equal(st.status, 202);
+    for (let i = 0; i < 200; i++) { const r = await (await fetch(`${base}${url}?person=0`, { headers: { cookie } })).json(); if (!r.running) return r; await new Promise((res) => setTimeout(res, 10)); }
+    throw new Error('never finished');
+  };
+  // no key: said in plain words, nothing read
+  assert.match((await hunt()).error, /No social media reader key yet/);
   setAiSettings({ apify_key: 'apify_api_FAKEFAKEFAKEFAKE1234', reader_cap: 1 });
   assert.equal(aiSettings().reader_hint, '1234');
-  const POST1 = 'https://www.instagram.com/p/AAA/', POST2 = 'https://www.instagram.com/p/BBB/';
+  const POST1 = 'https://www.instagram.com/p/AAA/', POST2 = 'https://www.instagram.com/p/BBB/', TW = 'https://x.com/bigstar/status/1', FB = 'https://www.facebook.com/aunt/posts/9';
   const ran = [];
+  let withAge = false;
   useReaderFetch(async (actor, input, key) => {
-    ran.push([actor, input.username[0], input.resultsLimit, key.slice(0, 10)]);
+    ran.push([actor, key.slice(0, 10), input]);
+    if (actor === 'apify/instagram-scraper') return { status: 200, json: [{ username: 'SmallFriend', fullName: 'Small Friend', biography: 'with @bigstar', followersCount: 900 }, { username: 'small.friend.fans', fullName: 'Small Friend fans', biography: 'fan page' }] };
     if (/tagged/.test(actor)) return { status: 200, json: [
-      { url: POST1, timestamp: '2024-06-03T18:00:00.000Z', ownerUsername: 'bestie', caption: 'Happy 30th birthday to my guy @smallfriend', latestComments: [] },
+      { url: POST1, timestamp: '2024-06-03T18:00:00.000Z', ownerUsername: 'bestie', caption: withAge ? 'Happy 30th birthday to my guy @smallfriend' : 'Happy birthday to my guy @smallfriend', latestComments: [] },
       { url: POST2, timestamp: '2023-06-03T20:00:00.000Z', ownerUsername: 'other', caption: 'hbd @smallfriend 🎂', latestComments: [{ text: 'love you both', ownerUsername: 'x' }] }] };
-    return { status: 200, json: [{ url: 'https://www.instagram.com/p/CCC/', timestamp: '2024-01-01T00:00:00.000Z', ownerUsername: 'smallfriend', caption: 'new video', latestComments: [{ text: 'nice', ownerUsername: 'y' }, { text: 'happy bday mom!', ownerUsername: 'z', timestamp: '2024-01-02T00:00:00.000Z' }] }] };
+    if (/post-scraper/.test(actor)) return { status: 200, json: [{ url: 'https://www.instagram.com/p/CCC/', timestamp: '2024-01-01T00:00:00.000Z', ownerUsername: 'smallfriend', caption: 'new video', latestComments: [{ text: 'nice', ownerUsername: 'y' }, { text: 'happy bday mom!', ownerUsername: 'z', timestamp: '2024-01-02T00:00:00.000Z' }] }] };
+    if (actor === 'altimis/scweet') return { status: 200, json: [{ handle: 'bigstar', text: 'Happy birthday Small Friend!!', created_at: 'Mon Jun 03 21:00:00 +0000 2024', tweet_url: TW }, { handle: 'x', text: 'Small Friend new video', created_at: '2024-02-02T00:00:00Z', tweet_url: 'https://x.com/x/status/2' }] };
+    if (/facebook/.test(actor)) return { status: 200, json: [{ url: FB, time: '2022-06-03T15:00:00.000Z', user: { name: 'Aunt May' }, text: 'Happy 28th birthday Samuel Friend, my nephew' }] };
+    return { status: 500, text: 'unknown actor' };
   });
   assert.equal(birthdayLines([{ url: POST1, timestamp: '2024-06-03T18:00:00.000Z', caption: 'a trip' }], 'own', 'x').length, 0);
-  script.push({ stop_reason: 'tool_use', usage: { input_tokens: 10, output_tokens: 10 }, content: [{ type: 'tool_use', id: 'b1', name: 'birthday', input: { date: '1994-06-03', what: 'Friends\' birthday posts on June 3, 2023 and 2024; year from "30th" in 2024', line: 1, weak: false, note: '' } }] });
-  const r = await post(`/api/lookups/${first.body.id}/instagram`, { person: 0 });
-  assert.equal(r.status, 200);
-  assert.deepEqual(ran.map((x) => x.slice(0, 3)).sort(), [['apify/instagram-post-scraper', 'smallfriend', 40], ['apify/instagram-tagged-scraper', 'smallfriend', 20]]);
+  const pick = { stop_reason: 'tool_use', usage: { input_tokens: 10, output_tokens: 10 }, content: [{ type: 'tool_use', id: 'p1', name: 'account', input: { username: 'smallfriend', why: 'Bio names Big Star' } }] };
+  const bday = (input) => ({ stop_reason: 'tool_use', usage: { input_tokens: 10, output_tokens: 10 }, content: [{ type: 'tool_use', id: 'b1', name: 'birthday', input: { weak: false, note: '', ...input } }] });
+  // 1. no age anywhere on Instagram or X: a month and day, so Facebook is searched too, and its age gives the year
+  script.push(pick, bday({ date: '06-03', what: 'Friends\' posts on June 3', line: 1 }), bday({ date: '1994-06-03', what: 'Birthday posts on June 3; year from "28th" in 2022', line: 5 }));
+  const r = await hunt();
+  assert.equal(r.error, undefined);
+  assert.deepEqual(ran.map((x) => x[0]).sort(), ['altimis/scweet', 'apify/facebook-search-scraper', 'apify/instagram-post-scraper', 'apify/instagram-scraper', 'apify/instagram-tagged-scraper']);
+  const by = (a) => ran.find((x) => x[0] === a)[2];
+  assert.equal(by('apify/instagram-scraper').search, 'Small Friend');
+  assert.equal(by('apify/instagram-post-scraper').username[0], 'smallfriend');
+  assert.deepEqual(by('altimis/scweet').search_terms, ['"Small Friend" (birthday OR bday)', 'smallfriend (birthday OR bday)']);
+  assert.deepEqual(by('apify/facebook-search-scraper').categories, ['happy birthday Small Friend', 'happy birthday Samuel Friend']);
+  assert.match(requests.at(-3).messages[0].content, /1\. smallfriend · name "Small Friend" · 900 followers · bio: "with @bigstar"/);
   const said = requests.at(-1).messages[0].content;
-  assert.match(said, /1\. 2024-06-03 · @bestie · caption of a post by @bestie that tags @smallfriend: "Happy 30th/);
-  assert.match(said, /3\. 2024-01-02 · @z · comment under @smallfriend's own post of 2024-01-01/);
-  assert.doesNotMatch(said, /love you both|"nice"/);
-  const p = r.body.person;
+  assert.match(said, /1\. 2024-06-03 · Instagram · @bestie · caption of a post that tags @smallfriend: "Happy birthday/);
+  assert.match(said, /3\. 2024-01-02 · Instagram · @z · comment under @smallfriend's own post of 2024-01-01/);
+  assert.match(said, /4\. 2024-06-03 · X · @bigstar · post found by searching X for the name: "Happy birthday Small Friend!!"/);
+  assert.match(said, /5\. 2022-06-03 · Facebook · Aunt May · public post found by searching Facebook for the name/);
+  assert.doesNotMatch(said, /love you both|"nice"|Small Friend new video/);
+  const p = r.person;
   assert.equal(p.birth_date, '1994-06-03');
-  assert.deepEqual(p.dates[0], { date: '1994-06-03', what: 'Friends\' birthday posts on June 3, 2023 and 2024; year from "30th" in 2024', from: { url: POST1, site: 'instagram.com' } });
+  assert.equal(p.ig, 'smallfriend');
+  assert.deepEqual(p.dates[0], { date: '1994-06-03', what: 'Birthday posts on June 3; year from "28th" in 2022', from: { url: FB, site: 'facebook.com' } });
   assert.equal(p.dates[1].date, '1994');
-  assert.ok(r.body.check.usd >= 0.0081);
-  // kept with the search: opening it again shows it, free
-  const again = await (await fetch(`${base}/api/lookups/${first.body.id}`, { headers: { cookie } })).json();
-  assert.equal(again.people[0].ig_check.date, '1994-06-03');
-  assert.equal(aiSettings().reader_spent, 0.0081);
+  assert.deepEqual(p.social.read, { instagram: 1, tagged: 2, x: 2, facebook: 1 });
+  assert.equal(p.social.found, true);
+  assert.ok(p.social.usd >= 0.0027 * 5 + 0.0066 + 0.007);
+  assert.ok(Math.abs(aiSettings().reader_spent - (0.0027 * 5 + 0.0066 + 0.007)) < 0.0002);
+  // 2. the account is known now and an age is on Instagram: a full date, so Facebook is not searched
+  withAge = true; ran.length = 0;
+  script.push(bday({ date: '1994-06-03', what: 'Year from "30th"', line: 1 }));
+  const again = await hunt();
+  assert.deepEqual(ran.map((x) => x[0]).sort(), ['altimis/scweet', 'apify/instagram-post-scraper', 'apify/instagram-tagged-scraper']);
+  assert.equal(again.person.social.read.facebook, null);
+  assert.equal(again.person.dates.filter((d) => d.date === '1994-06-03').length, 1);
   // its own cap stops it; nothing is read
   setAiSettings({ reader_cap: 0.05 });
   ran.length = 0;
-  const capped = await post(`/api/lookups/${first.body.id}/instagram`, { person: 0, handle: 'someoneelse' });
-  assert.equal(capped.status, 400);
-  assert.match(capped.body.error, /Instagram cap of \$0\.05 a month is reached/);
+  assert.match((await hunt()).error, /social media cap of \$0\.05 a month is reached/);
   assert.equal(ran.length, 0);
-  // no birthday line: no AI call, said plainly
+  // no birthday line anywhere: no AI call, said plainly, what was found before stays
   setAiSettings({ reader_cap: 2 });
   useReaderFetch(async () => ({ status: 200, json: [{ url: POST1, timestamp: '2024-06-03T18:00:00.000Z', ownerUsername: 'a', caption: 'a trip' }] }));
   const before = requests.length;
-  const none = await post(`/api/lookups/${first.body.id}/instagram`, { person: 0, handle: 'quiet_one' });
-  assert.equal(none.status, 200);
+  const none = await hunt({ person: 0, handle: 'quiet_one' });
   assert.equal(requests.length, before);
-  assert.match(none.body.check.note, /none mentions a birthday/);
-  assert.equal(none.body.person.birth_date, '1994-06-03'); // what was found before stays
+  assert.match(none.person.social.note, /none mentions their birthday/);
+  assert.equal(none.person.birth_date, '1994-06-03');
   useReaderFetch(null);
 });

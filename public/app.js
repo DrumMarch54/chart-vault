@@ -1650,7 +1650,7 @@
     ['Import Tags', '#/import', 'UserTag.backup, Smart Switch, gallery tags, tag file'],
     ['My Chart', '#/mychart', 'me, my own chart, my name, my birthday, year rows'],
     ['Notify Me When the AI Is Done', '#/notify', 'notification, notifications, alert, phone, push, ping, buzz, done, finished, paid call, switch apps'],
-    ['AI Reading', '#/ai', 'AI key, spend, cost, money, cap, readings, ask the vault, model, Instagram reader key, birthday posts, apify'],
+    ['AI Reading', '#/ai', 'AI key, spend, cost, money, cap, readings, ask the vault, model, social media reader key, Instagram, Facebook, X, Twitter, birthday posts, apify'],
     ['Status and Backup', '#/status', 'backup, back up now, updates, build, version, missing files, recompute, what you use most, usage, space, server'],
     ['Archetype Pics', '#/?kind=archetype', 'pictures for a number, archetype images'],
   ];

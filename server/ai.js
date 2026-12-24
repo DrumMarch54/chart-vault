@@ -48,11 +48,11 @@ export const GEMINI_ROUTES = [
 ];
 // What a paid call was FOR, from its `what` label: the Settings screen's "Spent This Month on What" (owner 2026-11-27:
 // "somewhere where I can go into the settings of the app and see how much I've spent on what").
-const READER_AREA = 'Instagram Reader';
+const READER_AREA = 'Social Media Reader';
 export const AREAS = [
   [/^combo card/, 'Combination Cards'], [/^reading /, 'Chart Readings'], [/^question /, 'Questions About a Chart'],
   [/^ask turn/, 'Ask: My Vault'], [/^spot question/, 'Ask About This (Number Screen)'], [/^combo question/, 'Ask About This Reading (Picked Numbers)'], [/^lookup /, 'Look Up Someone'],
-  [/^research /, 'Ask: Internet'], [/^instagram /, READER_AREA],
+  [/^research /, 'Ask: Internet'], [/^(instagram|social) /, READER_AREA],
 ];
 export const areaOf = (what) => (AREAS.find(([re]) => re.test(String(what || ''))) || [null, 'Other'])[1];
 const LOG_KEEP = 200; // the last paid calls kept in data/ai.json for the Settings screen
@@ -112,7 +112,7 @@ export function setAiSettings({ key, kie_key, google_key, apify_key, reader_cap,
   if (typeof apify_key === 'string') o.apify_key = apify_key.trim();
   if (reader_cap !== undefined && reader_cap !== null && reader_cap !== '') {
     const c = Number(reader_cap);
-    if (!Number.isFinite(c) || c < 0 || c > 1000) throw new AiError('The Instagram cap must be a dollar amount from 0 to 1000.');
+    if (!Number.isFinite(c) || c < 0 || c > 1000) throw new AiError('The social media cap must be a dollar amount from 0 to 1000.');
     o.reader_cap = Math.round(c * 100) / 100;
   }
   if (cap !== undefined && cap !== null && cap !== '') {
@@ -128,10 +128,10 @@ const readerSpent = (o) => round((((o.spend[month()] || {}).by || {})[READER_ARE
 // May the Instagram reader run? Its own key, its own monthly cap, and the whole app's cap on top.
 export function canRead(estimateUsd = 0) {
   const o = load();
-  if (!o.apify_key) return { ok: false, reason: 'No Instagram reader key yet. Add it in Settings → AI Reading.' };
+  if (!o.apify_key) return { ok: false, reason: 'No social media reader key yet. Add it in Settings → AI Reading.' };
   const s = spendState(o), spent = readerSpent(o);
   if (s.level === 'over' || s.spent + estimateUsd > o.cap) return { ok: false, reason: `The monthly cap of $${o.cap.toFixed(2)} is reached ($${s.spent.toFixed(2)} spent in ${s.month}). Raise the cap in Settings → AI Reading to continue.` };
-  if (spent + estimateUsd > o.reader_cap) return { ok: false, reason: `The Instagram cap of $${o.reader_cap.toFixed(2)} a month is reached ($${spent.toFixed(2)} spent). Raise it in Settings → AI Reading to continue.` };
+  if (spent + estimateUsd > o.reader_cap) return { ok: false, reason: `The social media cap of $${o.reader_cap.toFixed(2)} a month is reached ($${spent.toFixed(2)} spent). Raise it in Settings → AI Reading to continue.` };
   return { ok: true };
 }
 
@@ -306,31 +306,31 @@ async function postJson(url, body, key, ms = 300_000) {
 let readerFetch = null;
 export function useReaderFetch(fn) { readerFetch = fn; }
 export const callReader = (actor, input, opts = {}) => working(opts.what, () => callReaderNow(actor, input, opts));
-async function callReaderNow(actor, input, { what = '', maxUsd = 0.1, perItem = 0.0027 } = {}) {
+async function callReaderNow(actor, input, { what = '', maxUsd = 0.1, perItem = 0.0027, start = 0 } = {}) {
   const gate = canRead(maxUsd);
   if (!gate.ok) throw new AiError(gate.reason);
   const key = load().apify_key, t0 = Date.now();
   const entry = { at: new Date().toISOString(), model: actor, what, ok: false, status: null, seconds: 0, usd: 0, tokens: null, error: '' };
   try {
-    const url = `https://api.apify.com/v2/acts/${actor.replace('/', '~')}/run-sync-get-dataset-items?maxTotalChargeUsd=${maxUsd}&timeout=75&clean=true`;
-    const r = readerFetch ? await readerFetch(actor, input, key) : await postJson(url, input, key, 90_000);
+    const url = `https://api.apify.com/v2/acts/${actor.replace('/', '~')}/run-sync-get-dataset-items?maxTotalChargeUsd=${maxUsd}&timeout=60&clean=true`;
+    const r = readerFetch ? await readerFetch(actor, input, key) : await postJson(url, input, key, 75_000);
     entry.status = r.status;
     if (r.status < 200 || r.status > 299 || !Array.isArray(r.json)) {
       const said = (r.json && r.json.error && r.json.error.message) || r.text || 'no answer';
       throw Object.assign(new Error(said), { status: r.status });
     }
     const items = r.json.filter((x) => x && !x.error);
-    const usd = Math.min(maxUsd, round(r.json.length * perItem));
+    const usd = Math.min(maxUsd, round(start + r.json.length * perItem));
     entry.ok = true; entry.usd = usd; entry.seconds = round((Date.now() - t0) / 1000);
     record(entry);
-    addSpend(usd, { what, model: 'Instagram reader', seconds: entry.seconds });
+    addSpend(usd, { what, model: 'Social media reader', seconds: entry.seconds });
     return { items, usd, seconds: entry.seconds };
   } catch (err) {
     entry.seconds = round((Date.now() - t0) / 1000);
     entry.error = redact(err && err.message ? err.message : String(err)).slice(0, 500);
     record(entry);
     const st = err && err.status;
-    throw new AiError(st === 401 ? 'The Instagram reader key was refused. Check it in Settings → AI Reading.' : st === 402 || st === 403 ? 'The Instagram reader account is out of credit or not allowed to run this. Check it at apify.com.' : err && err.name === 'TimeoutError' ? 'Instagram took too long to answer. Try again in a minute.' : 'The Instagram reader did not answer. Try again in a minute.');
+    throw new AiError(st === 401 ? 'The social media reader key was refused. Check it in Settings → AI Reading.' : st === 402 || st === 403 ? 'The social media reader account is out of credit or not allowed to run this. Check it at apify.com.' : err && err.name === 'TimeoutError' ? 'The site took too long to answer. Try again in a minute.' : 'The social media reader did not answer. Try again in a minute.');
   }
 }
 // One card call: { system, user, schema } in, { text, finish, usd, seconds, model, via } out. Every attempt is recorded

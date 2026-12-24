@@ -276,8 +276,8 @@
       const $kie = h('input', { type: 'password', placeholder: 'Paste the KIE key', autocomplete: 'off', spellcheck: 'false' });
       const $google = h('input', { type: 'password', placeholder: 'Paste the Google key (starts with AIza)', autocomplete: 'off', spellcheck: 'false' });
       const $cap = h('input', { type: 'text', inputmode: 'decimal', placeholder: '8', maxlength: 7 });
-      const $apify = h('input', { type: 'password', placeholder: 'Paste the Instagram reader key (starts with apify_api_)', autocomplete: 'off', spellcheck: 'false' });
-      const $rcap = h('input', { type: 'text', inputmode: 'decimal', placeholder: '2', 'aria-label': 'Instagram dollars a month', maxlength: 7 });
+      const $apify = h('input', { type: 'password', placeholder: 'Paste the social media reader key (starts with apify_api_)', autocomplete: 'off', spellcheck: 'false' });
+      const $rcap = h('input', { type: 'text', inputmode: 'decimal', placeholder: '2', 'aria-label': 'Social media dollars a month', maxlength: 7 });
       // How hard Gemini thinks (owner 2026-12-05): one setting for readings, questions, Ask About This and combination cards.
       const EFFORTS = [['low', 'Low'], ['medium', 'Medium'], ['high', 'High'], ['xhigh', 'Extra High']];
       const $effort = h('select', { class: 'pickbox', 'aria-label': 'Gemini thinking level' }, ...EFFORTS.map(([v, l]) => h('option', { value: v }, l)));
@@ -290,8 +290,8 @@
           h('div', { class: 'stat' }, h('span', {}, 'AI key'), h('b', { class: s.key_set ? 'ok' : 'err' }, s.key_set ? `Set, ends in ${s.key_hint}` : 'Not set')),
           h('div', { class: 'stat' }, h('span', {}, 'Gemini key (KIE)'), h('b', { class: s.kie_set ? 'ok' : 'err' }, s.kie_set ? `Set, ends in ${s.kie_hint}` : 'Not set')),
           h('div', { class: 'stat' }, h('span', {}, 'Gemini key (Google backup)'), h('b', { class: s.google_set ? 'ok' : 'err' }, s.google_set ? `Set, ends in ${s.google_hint}` : 'Not set')),
-          h('div', { class: 'stat' }, h('span', {}, 'Instagram reader key'), h('b', { class: s.reader_set ? 'ok' : 'err' }, s.reader_set ? `Set, ends in ${s.reader_hint}` : 'Not set')),
-          h('div', { class: 'stat' }, h('span', {}, 'Instagram this month'), h('b', {}, `${money(s.reader_spent || 0)} of ${money(s.reader_cap || 0)}`)),
+          h('div', { class: 'stat' }, h('span', {}, 'Social media reader key'), h('b', { class: s.reader_set ? 'ok' : 'err' }, s.reader_set ? `Set, ends in ${s.reader_hint}` : 'Not set')),
+          h('div', { class: 'stat' }, h('span', {}, 'Social media this month'), h('b', {}, `${money(s.reader_spent || 0)} of ${money(s.reader_cap || 0)}`)),
           h('div', { class: 'stat' }, h('span', {}, 'Spent this month'), h('b', {}, money(s.spent))),
           h('div', { class: 'stat' }, h('span', {}, 'Monthly cap'), h('b', {}, money(s.cap))),
           h('div', { class: 'stat' }, h('span', {}, 'Left this month'), h('b', { class: s.level === 'over' ? 'err' : s.level === 'near' ? 'warn' : 'ok' }, money(s.remaining))),
@@ -338,8 +338,8 @@
           h('h2', {}, 'Gemini thinking level'),
           h('p', { class: 'muted small' }, 'How hard Gemini thinks before it writes readings, answers and combination cards. Higher is deeper, slower and costs more: a card is about 10 cents on Medium, 20 on High, 35 on Extra High. Low is fastest and cheapest.'),
           $effort,
-          h('h2', {}, 'Instagram reader, for birthday posts'),
-          h('p', { class: 'muted small' }, 'Look Up can open a person\'s Instagram and read the birthday wishes there when the web has no birth date. It needs a key from apify.com (Settings, then API & Integrations; it starts with apify_api_). 5 to 17 cents a person, and it stops for the month at the amount in the second box. Leave the first box empty to keep the key already saved.'),
+          h('h2', {}, 'Social media reader, for birthday posts'),
+          h('p', { class: 'muted small' }, 'When the web has no birth date, Look Up finds the person\'s Instagram and reads Instagram, X and Facebook for birthday wishes. It needs a key from apify.com (Settings, then API & Integrations; it starts with apify_api_). 5 to 30 cents a person, and it stops for the month at the amount in the second box. Leave the first box empty to keep the key already saved.'),
           $apify, $rcap,
           h('h2', {}, 'Monthly cap, in dollars'),
           h('p', { class: 'muted small' }, 'Readings and questions stop when the month\'s spend reaches this. You are warned here and in the app at 80% and at the cap. A reading costs about 15 to 30 cents; a question about a chart about 3 to 10 cents; a question to My Vault about a cent; a combination card about 10 to 25 cents. Every price shows on its button before you tap.'),

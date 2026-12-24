@@ -24,7 +24,7 @@ import { pushState, addSub, removeSub, notify } from './push.js';
 import { readingFor, writeReading, answerQuestion, deleteReadings, readingEstimate, readingChoices } from './reading.js';
 import { startAsk, getAsk, listAsks, deleteAsk, recoverAsks, asksRunning, askLevels } from './ask.js';
 import { startQuestion, listQuestions, getQuestion, deleteQuestion, keyOfResearch } from './questions.js';
-import { instagramBirthday } from './instagram.js';
+import { birthdayHunt } from './social.js';
 import { lookupPerson, vaultMatches, rememberLookup, storeLookup, pastLookups, pastLookup, savedLookup, deleteLookup, keepLookupResult, askLookup } from './lookup.js';
 import { startResearch, moreResearch, checkDates, closeResearch, reopenResearch, findResearch, answerResearch, addFromDatabase, checkFits, CHECK_USD_EACH, recoverResearch, pastResearch, getResearch, deleteResearch, setOff, fixPerson, researchShares, writeSummary, researchCost, summaryEstimate, researchRunning, RESEARCH_LEVELS } from './research.js';
 import { factsFor } from './facts.js';
@@ -612,7 +612,7 @@ export function createApp(db, { log = console.log } = {}) {
       const b = req.body || {};
       const str = (v) => (typeof v === 'string' ? v : undefined);
       const out = setAiSettings({ key: str(b.key), kie_key: str(b.kie_key), google_key: str(b.google_key), apify_key: str(b.apify_key), reader_cap: b.reader_cap, gemini_effort: str(b.gemini_effort), cap: b.cap });
-      log(`ai settings saved: key ${out.key_set ? 'set' : 'cleared'}, KIE key ${out.kie_set ? 'set' : 'not set'}, Google key ${out.google_set ? 'set' : 'not set'}, Instagram reader key ${out.reader_set ? 'set' : 'not set'} (cap $${out.reader_cap}), thinking ${out.gemini_effort}, cap $${out.cap}`);
+      log(`ai settings saved: key ${out.key_set ? 'set' : 'cleared'}, KIE key ${out.kie_set ? 'set' : 'not set'}, Google key ${out.google_set ? 'set' : 'not set'}, social media reader key ${out.reader_set ? 'set' : 'not set'} (cap $${out.reader_cap}), thinking ${out.gemini_effort}, cap $${out.cap}`);
       res.json(out);
     } catch (err) { if (err instanceof AiError) return res.status(400).json({ error: err.message }); next(err); }
   });
@@ -745,19 +745,33 @@ export function createApp(db, { log = console.log } = {}) {
       next(err);
     }
   });
-  // Birthday posts on Instagram for one person of a kept search (owner 2026-12-24, server/instagram.js): paid, kept with the search.
-  app.post('/api/lookups/:id/instagram', express.json({ limit: '4kb' }), async (req, res, next) => {
-    const b = req.body || {};
-    try {
-      const out = await instagramBirthday(db, Number(req.params.id), Number(b.person) || 0, String(b.handle || ''));
-      const c = out.check;
-      log(`lookup #${req.params.id} instagram @${c.handle}: ${c.posts} posts, ${c.tagged} tagged, ${c.lines} birthday lines, ${c.date || 'no date'}, $${c.usd}`);
-      rememberLookup({ query: `#${req.params.id}`, question: `Instagram @${c.handle}`, answer: `${c.posts} posts, ${c.tagged} tagged, ${c.lines} birthday lines → ${c.date ? `${c.date} (${c.what})` : 'no date'}${c.note ? ` · ${c.note}` : ''}`, searches: 0, usd: c.usd });
-      res.json({ ...out, spend: spendState(), warning: pendingWarning() });
-    } catch (err) {
-      if (err instanceof AiError) { rememberLookup({ query: `#${req.params.id}`, question: `Instagram ${String(b.handle || '').slice(0, 60)}`, error: err.message }); return res.status(400).json({ error: err.message }); }
-      next(err);
-    }
+  // Birthday posts on social media for one person of a kept search (owner 2026-12-24, server/social.js): paid, kept with the
+  // search. It can take two minutes, longer than a phone holds a connection: the POST only starts it, the GET says how it went.
+  const hunts = new Map(); // "id:person" -> { running } | { error }
+  app.post('/api/lookups/:id/social', express.json({ limit: '4kb' }), (req, res) => {
+    const b = req.body || {}, id = Number(req.params.id), idx = Number(b.person) || 0, key = `${id}:${idx}`;
+    if (hunts.get(key)?.running) return res.status(202).json({ running: true });
+    hunts.set(key, { running: true });
+    birthdayHunt(db, id, idx, String(b.handle || '')).then(({ check: c }) => {
+      hunts.delete(key);
+      const read = `Instagram ${c.handle ? `@${c.handle}${c.found ? ' (found)' : ''} ${c.read.instagram} posts, ${c.read.tagged} tagged` : `no account${c.account ? ` (${c.account})` : ''}`}, X ${c.read.x}${c.read.facebook === null ? '' : `, Facebook ${c.read.facebook}`}`;
+      log(`lookup #${id} social: ${read}, ${c.lines} birthday lines, ${c.date || 'no date'}, $${c.usd}${c.failed ? ` · FAILED: ${c.failed.join(' | ')}` : ''}`);
+      rememberLookup({ query: `#${id}`, question: 'Social media birthday posts', answer: `${read}, ${c.lines} birthday lines → ${c.date ? `${c.date} on ${c.site} (${c.what})` : 'no date'}${c.note ? ` · ${c.note}` : ''}${c.failed ? ` · FAILED: ${c.failed.join(' | ')}` : ''}`, searches: 0, usd: c.usd });
+    }, (err) => {
+      const said = err instanceof AiError ? err.message : 'Something went wrong on the server.';
+      hunts.set(key, { error: said });
+      log(`lookup #${id} social FAILED: ${err instanceof AiError ? said : err && err.stack ? err.stack : err}`);
+      rememberLookup({ query: `#${id}`, question: 'Social media birthday posts', error: said });
+    });
+    res.status(202).json({ running: true });
+  });
+  app.get('/api/lookups/:id/social', (req, res) => {
+    const id = Number(req.params.id), idx = Number(req.query.person) || 0, h = hunts.get(`${id}:${idx}`) || {};
+    if (h.running) return res.json({ running: true });
+    if (h.error) { hunts.delete(`${id}:${idx}`); return res.json({ running: false, error: h.error }); }
+    const r = pastLookup(db, id);
+    if (!r || !r.people[idx]) return res.status(404).json({ error: 'That past search is gone.' });
+    res.json({ running: false, person: r.people[idx], spend: spendState(), warning: pendingWarning() });
   });
   app.delete('/api/lookups/:id', (req, res) => {
     if (!deleteLookup(db, Number(req.params.id))) return res.status(404).json({ error: 'That past search is gone.' });
