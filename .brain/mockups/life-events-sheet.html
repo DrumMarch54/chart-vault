@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Life Events: both options in ONE picture</title>
+<!-- The one-picture pattern of ask-anything-sheet.html (owner 2026-12-23). Screenshot at 840 px wide. -->
+<style>
+body { margin: 0; width: 840px; background: #0b0b12; color: #fff; font: 600 24px/1.3 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+.band { background: #ffd24a; color: #111; font-weight: 900; font-size: 34px; padding: 16px 22px; }
+.band span { display: block; font-weight: 600; font-size: 22px; }
+.two { display: grid; grid-template-columns: 390px 390px; gap: 20px; padding: 20px; }
+.col { display: flex; flex-direction: column; gap: 12px; }
+.letter { display: flex; align-items: center; gap: 14px; }
+.letter i { flex: none; font-style: normal; font-weight: 900; font-size: 54px; width: 84px; height: 84px; border-radius: 20px; background: #fff; color: #111; display: flex; align-items: center; justify-content: center; }
+.letter b { font-size: 28px; line-height: 1.15; }
+iframe { border: 3px solid #fff; border-radius: 22px; width: 390px; display: block; box-sizing: border-box; background: #111; }
+ul { margin: 0; padding: 0 0 0 26px; font-weight: 500; font-size: 23px; }
+li { margin: 6px 0; }
+li.good::marker { content: "+  "; } li.bad::marker { content: "−  "; }
+.rec { display: inline-block; background: #37d67a; color: #06210f; font-weight: 900; font-size: 20px; padding: 4px 12px; border-radius: 10px; }
+.notes h3 { margin: 0 0 6px; font-size: 28px; }
+.notes ol { margin: 0; padding-left: 30px; font-weight: 500; font-size: 23px; } .notes li { margin: 12px 0; }
+</style>
+</head>
+<body>
+<div class="band">PICK ONE: A OR B<span>The new Events screen. Shown: everyone's arrests, charges and prison (real numbers)</span></div>
+<div class="two">
+  <div class="col">
+    <div class="letter"><i>A</i><b>Counts on Top,<br>List Under</b></div>
+    <iframe src="life-events.html?v=a&look=glass" height="1040" scrolling="no"></iframe>
+    <ul><li class="good">The pattern and the people on one screen</li><li class="good">Short rows: more people per screen</li><li class="bad">Only the top five numbers show</li><li class="bad">A row shows 3 of its 6 numbers</li></ul>
+  </div>
+  <div class="col">
+    <div class="letter"><i>B</i><b>Two Tabs<br><span class="rec">My Pick</span></b></div>
+    <iframe src="life-events.html?v=b&look=glass" height="1040" scrolling="no"></iframe>
+    <ul><li class="good">Each row shows all 6 numbers, like Year Rows</li><li class="good">Patterns get a full screen (below)</li><li class="bad">One tap to see the patterns</li></ul>
+  </div>
+</div>
+<div class="band">B'S SECOND TAB: PATTERNS<span>All nine periods, each beside what chance alone gives (shown in Blueprint Night)</span></div>
+<div class="two">
+  <div class="col"><iframe src="life-events.html?v=bp&look=blueprint" height="930" scrolling="no"></iframe></div>
+  <div class="col notes">
+    <h3>Same for A and B</h3>
+    <ol>
+      <li>A third tab in Find: Look Up, Ask, Events.</li>
+      <li>Free. No AI. Opens at once.</li>
+      <li>Pick a kind of event or type any words.</li>
+      <li>Tap a row: that person's Year Rows open at that event (already built).</li>
+      <li>"Chance" = the count if the event had landed on any year of those same people's lives.</li>
+      <li>Only the year known: the period shows, no year row.</li>
+    </ol>
+  </div>
+</div>
+</body>
+</html>

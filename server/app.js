@@ -39,6 +39,7 @@ import { askAboutSpot, spotContext } from './spot-ask.js';
 import { askAboutCombo } from './combo-ask.js';
 import { wordsFor, wordInfo } from './words.js';
 import { personFor, peopleKinds, parseWho, peopleToCheck, suggestKinds } from './people.js';
+import { searchEvents } from './events.js';
 import { photoFor, photoFile } from './photos.js';
 import { addLookupPhotos } from './lookup-photos.js';
 import { addWebPhotos } from './web-photos.js';
@@ -230,6 +231,8 @@ export function createApp(db, { log = console.log } = {}) {
       res.type('jpeg').sendFile(file);
     } catch (err) { res.status(502).json({ error: `The photo could not be fetched: ${err.message}` }); }
   });
+  // Life events across the vault (server/events.js): free, no AI. ?kind= one of its kinds, ?q= words, ?offset= for more rows.
+  app.get('/api/events', (req, res) => res.json(searchEvents(db, { q: String(req.query.q || '').slice(0, 80), kind: String(req.query.kind || ''), offset: Math.max(0, Number(req.query.offset) || 0) })));
   app.get('/api/people/kinds', (req, res) => res.json(peopleKinds(db)));
   app.get('/api/people/check', (req, res) => res.json(peopleToCheck(db)));
 

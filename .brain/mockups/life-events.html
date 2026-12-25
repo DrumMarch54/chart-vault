@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Life Events Across the Vault: Mockup</title>
+<!-- Owner 2026-12-10: "search the vault ... for events in people's life ... see what they were in in the yearly rows for
+     the destiny rhythms during a particular event". 2026-12-25: "Fix these" (rows show the period and the year row) and
+     "Do it" (counted across the vault). ?v=a|b|bp &look=glass|blueprint. a = counts on top, list under. b = two tabs,
+     Events (shown) / Patterns. bp = b's Patterns tab.
+     Every number is REAL: server/events.js run on the live vault's names and dates, 2026-12-25 (231 events of the kind
+     "Arrest, Charge or Prison", 116 people, 146 known to the day). -->
+<link rel="stylesheet" href="../../public/app.css">
+<style>
+body { margin: 0; color: var(--text); font: 16px/1.45 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+.m-phone { max-width: 390px; margin: 0 auto; padding: 10px 12px 24px; min-height: 100vh; display: flex; flex-direction: column; gap: 10px; box-sizing: border-box; }
+.m-top { display: flex; align-items: center; gap: 12px; }
+.m-back { width: 44px; height: 44px; border-radius: 12px; background: var(--panel2); display: flex; align-items: center; justify-content: center; font-size: 22px; }
+.m-top h1 { margin: 0; font-size: 22px; flex: 1; }
+.findtabs.three { grid-template-columns: 1fr 1fr 1fr; }
+.slabel { margin: 8px 0 0; }
+.m-kinds { display: flex; gap: 8px; overflow: hidden; }
+.m-kind { flex: none; min-height: 40px; display: flex; align-items: center; gap: 6px; padding: 0 13px; border-radius: 20px; background: var(--panel2); font-size: 14.5px; white-space: nowrap; }
+.m-kind small { color: var(--muted); font-size: 12.5px; }
+.m-kind.on { background: var(--accent); color: var(--accent-text); font-weight: 700; } .m-kind.on small { color: inherit; opacity: .8; }
+.m-box { min-height: 46px; border-radius: 12px; background: var(--panel); display: flex; align-items: center; padding: 0 14px; color: var(--muted); font-size: 15px; }
+/* counts as boxes (A) */
+.m-boxes { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; }
+.m-n { background: var(--panel); border-radius: 12px; padding: 8px 2px 7px; text-align: center; display: flex; flex-direction: column; gap: 1px; }
+.m-n b { font-size: 21px; line-height: 1.1; } .m-n span { font-size: 11.5px; color: var(--muted); }
+.m-n strong { font-size: 15px; margin-top: 3px; } .m-n em { font-style: normal; font-size: 11px; color: var(--muted); }
+.m-n.up { box-shadow: inset 0 0 0 2px var(--accent); }
+.m-note { font-size: 12.5px; color: var(--muted); margin: -2px 2px 0; }
+/* a row of the list */
+.m-rows { display: flex; flex-direction: column; gap: 8px; }
+.m-row { background: var(--panel); border-radius: 14px; padding: 11px 12px; display: flex; flex-direction: column; gap: 5px; }
+.m-row .h { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; }
+.m-row .h b { font-size: 16px; } .m-row .h span { font-size: 12.5px; color: var(--muted); white-space: nowrap; }
+.m-row p { margin: 0; font-size: 14px; color: var(--muted); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.m-pills { display: flex; flex-wrap: wrap; gap: 6px; }
+.m-pill { font-size: 12.5px; font-weight: 700; padding: 4px 9px; border-radius: 9px; background: var(--panel2); white-space: nowrap; }
+.m-pill.p { background: var(--accent); color: var(--accent-text); }
+.m-pill i { font-style: normal; font-weight: 500; opacity: .75; }
+/* the six numbers of the row (B) */
+.m-six { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+.m-self { background: var(--panel2); border-radius: 10px; padding: 6px 8px; }
+.m-self u { text-decoration: none; display: block; font-size: 10.5px; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); font-weight: 700; }
+.m-self > div { display: grid; grid-template-columns: repeat(3, 1fr); text-align: center; margin-top: 3px; }
+.m-self > div > div { font-weight: 700; font-size: 15px; line-height: 1.2; }
+.m-self > div > div span { display: block; font-size: 10px; font-weight: 500; color: var(--muted); }
+/* bars (B's Patterns tab) */
+.m-sub { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; padding: 4px; background: var(--panel); border-radius: 12px; }
+.m-sub span { min-height: 40px; display: flex; align-items: center; justify-content: center; border-radius: 9px; font-weight: 700; font-size: 14.5px; color: var(--muted); }
+.m-sub span.on { background: var(--panel2); color: var(--text); box-shadow: inset 0 0 0 2px var(--accent); }
+.m-bars { background: var(--panel); border-radius: 14px; padding: 10px 12px; display: flex; flex-direction: column; gap: 9px; }
+.m-bar { display: grid; grid-template-columns: 86px 1fr 92px; align-items: center; gap: 8px; font-size: 13.5px; }
+.m-bar b { font-size: 14px; white-space: nowrap; } .m-bar em { font-style: normal; color: var(--muted); font-size: 12px; text-align: right; white-space: nowrap; } .m-bar em strong { color: var(--text); font-size: 14px; }
+.m-track { position: relative; height: 14px; border-radius: 7px; background: var(--panel2); }
+.m-track i { position: absolute; left: 0; top: 0; bottom: 0; border-radius: 7px; background: var(--accent); }
+.m-track s { position: absolute; top: -3px; bottom: -3px; width: 3px; border-radius: 2px; background: var(--text); }
+.m-key { display: flex; gap: 14px; font-size: 12px; color: var(--muted); margin: 0 2px; align-items: center; }
+.m-key i { display: inline-block; width: 22px; height: 10px; border-radius: 5px; background: var(--accent); vertical-align: middle; margin-right: 5px; }
+.m-key s { display: inline-block; width: 3px; height: 14px; border-radius: 2px; background: var(--text); vertical-align: middle; margin-right: 6px; }
+</style>
+</head>
+<body>
+<div id="root"></div>
+<script>
+const Q = new URLSearchParams(location.search), v = Q.get('v') || 'a', look = Q.get('look') || 'glass';
+document.documentElement.dataset.style = look; document.documentElement.dataset.theme = 'dark';
+const head = `<div class="m-top"><div class="m-back">‹</div><h1>Find</h1></div>
+  <div class="findtabs three"><button class="findtab">Look Up</button><button class="findtab">Ask</button><button class="findtab on">Events</button></div>`;
+const kinds = `<div class="m-kinds"><span class="m-kind on">Arrest, Charge or Prison <small>231</small></span><span class="m-kind">Founded or Launched <small>156</small></span><span class="m-kind">Died <small>60</small></span></div>
+  <div class="m-box">Or type words: married, Grammy, banned…</div>`;
+// REAL rows (the newest four of 231) and REAL counts.
+const EV = [
+  ['Russell Brand', 'Nov 5, 2026', 51, 'Convicted of one count of rape and three of sexual assault against four women; acquitted on three other counts', '1 Sun', 'The One-Year Period', 'Oct 21 – Nov 14', ['8/8', '14/5', '15/6'], ['9/9', '16/7', '7/7']],
+  ['EDP445', 'Nov 4, 2026', 35, 'Arrested near Las Vegas on four felony child sex crime charges from Kern County, California', '8 Saturn', 'Middle of the Period', 'Sep 18 – Nov 8', ['9', '18/9', '9'], ['9', '18/9', '9']],
+  ['Tommy Robinson', 'Oct 28, 2026', 43, 'Convicted in October of harassing two Daily Mail journalists; sentencing due in December', '7 Neptune', 'Middle of the Period', 'Sep 18 – Nov 8', ['8', '16/7', '8'], ['8', '16/7', '8']],
+  ['Cam Higby', 'Oct 2026', 26, "Charged with felony unlawful voting and identity theft alongside James O'Keefe", '1 Sun', 'The One-Year Period', null],
+];
+const PER = [[8, 'Saturn', 45, 47], [7, 'Neptune', 42, 39.2], [5, 'Mercury', 40, 26.4], [6, 'Venus', 39, 29.9], [9, 'Mars', 34, 34], [4, 'Uranus', 16, 23.5], [2, 'Moon', 7, 10.9], [3, 'Jupiter', 5, 14.1], [1, 'Sun', 3, 5.9]];
+const ROW = [['7', 16, 13.5], ['8', 16, 14.1], ['2', 13, 10.6], ['9', 13, 16.4], ['3', 12, 11.9]];
+const up = (n, c) => n - c >= 5 && n >= c * 1.3;
+const rowA = (e) => `<div class="m-row"><div class="h"><b>${e[0]}</b><span>${e[1]} · Age ${e[2]}</span></div><p>${e[3]}</p>
+  <div class="m-pills"><span class="m-pill p">${e[4]}</span>${e[6] ? `<span class="m-pill"><i>Year Row</i> ${e[7].join(' · ')}</span>` : `<span class="m-pill"><i>Day Not Known: No Year Row</i></span>`}</div></div>`;
+const self = (label, n) => `<div class="m-self"><u>${label}</u><div><div>${n[0]}<span>Num.</span></div><div>${n[1]}<span>Aura</span></div><div>${n[2]}<span>Shad.</span></div></div></div>`;
+const rowB = (e) => `<div class="m-row"><div class="h"><b>${e[0]}</b><span>${e[1]} · Age ${e[2]}</span></div><p>${e[3]}</p>
+  <div class="m-pills"><span class="m-pill p">${e[4]}</span><span class="m-pill"><i>${e[5]}</i></span>${e[6] ? `<span class="m-pill"><i>Row</i> ${e[6]}</span>` : `<span class="m-pill"><i>Day Not Known: No Year Row</i></span>`}</div>
+  ${e[6] ? `<div class="m-six">${self('Human Self', e[7])}${self('Psychic Self', e[8])}</div>` : ''}</div>`;
+const A = `${head}${kinds}
+  <div class="slabel"><b>Destiny Period</b><span>231 Events · 116 People</span></div>
+  <div class="m-boxes">${PER.slice(0, 5).map(([n, p, c, ch]) => `<div class="m-n${up(c, ch) ? ' up' : ''}"><b>${n}</b><span>${p}</span><strong>${c}</strong><em>Chance ${Math.round(ch)}</em></div>`).join('')}</div>
+  <div class="slabel"><b>Year Row Number</b><span>146 Known to the Day</span></div>
+  <div class="m-boxes">${ROW.map(([n, c, ch]) => `<div class="m-n${up(c, ch) ? ' up' : ''}"><b>${n}</b><strong>${c}</strong><em>Chance ${Math.round(ch)}</em></div>`).join('')}</div>
+  <p class="m-note">Tap a box for only those events. A gold ring = well above chance.</p>
+  <div class="slabel"><b>The Events</b><span>Newest First</span></div>
+  <div class="m-rows">${EV.slice(0, 3).map(rowA).join('')}</div>`;
+const sub = (on) => `<div class="m-sub"><span class="${on === 0 ? 'on' : ''}">Events · 231</span><span class="${on === 1 ? 'on' : ''}">Patterns</span></div>`;
+const B = `${head}${kinds}${sub(0)}
+  <div class="slabel"><b>The Events</b><span>Newest First</span></div>
+  <div class="m-rows">${[EV[0], EV[1], EV[3]].map(rowB).join('')}</div>`;
+const bar = (label, c, ch, max) => `<div class="m-bar"><b>${label}</b><div class="m-track"><i style="width:${Math.round(c / max * 100)}%"></i><s style="left:calc(${Math.round(ch / max * 100)}% - 1px)"></s></div><em><strong>${c}</strong> · Chance ${Math.round(ch)}</em></div>`;
+const BP = `${head}${kinds}${sub(1)}
+  <div class="slabel"><b>Destiny Period</b><span>231 Events · 116 People</span></div>
+  <div class="m-bars">${PER.map(([n, p, c, ch]) => bar(`${n} ${p}`, c, ch, 50)).join('')}</div>
+  <div class="m-key"><span><i></i>How Many Events</span><span><s></s>By Chance Alone</span></div>
+  <div class="slabel"><b>Year Row Number</b><span>146 Known to the Day</span></div>
+  <div class="m-bars">${ROW.map(([n, c, ch]) => bar(n, c, ch, 20)).join('')}</div>
+  <p class="m-note">Tap a line for only those events.</p>`;
+document.getElementById('root').innerHTML = `<div class="m-phone">${v === 'a' ? A : v === 'b' ? B : BP}</div>`;
+</script>
+</body>
+</html>
