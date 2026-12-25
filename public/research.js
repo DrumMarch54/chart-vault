@@ -53,7 +53,7 @@
     // runs the screen asks again every few seconds; `redraw` is called when the state changes. Paused = it would
     // pass the money limit: the owner taps Keep Going or leaves it there.
     let watch = 0;
-    function statusCard(g, id, redraw, compact) {
+    function statusCard(g, id, redraw, compact, place) {
       const cost = each(g);
       const more = async () => {
         count('research.more');
@@ -68,9 +68,9 @@
       watch++;
       // A paid step that found nothing stops by itself (owner 2026-12-25: "we don't want to be wasteful"): more of the same
       // is one tap, and so is asking it another way (the Ask box opens with the same words to change).
-      if (g.status === 'paused' && g.empty) return h('div', { class: 'card stack rs-status' }, h('b', {}, `Stopped Before Spending More: Nothing Found for ${money(g.usd)}`),
-        h('div', { class: 'muted' }, `${g.stop} Nothing more is spent unless you say so.`),
-        h('button', { type: 'button', class: 'btn-primary btn-block', onclick: () => { count('research.reword'); go(`#/ask?q=${encodeURIComponent(g.query || '')}`); } }, 'Ask It Another Way'),
+      if (g.status === 'paused' && g.empty) return h('div', { class: 'card stack rs-status' }, h('b', {}, 'Stopped Before Spending More'),
+        h('div', { class: 'muted' }, `${g.stop} Spent so far: ${money(g.usd)}. Nothing more is spent unless you say so.`),
+        h('button', { type: 'button', class: 'btn-primary btn-block', onclick: () => { count('research.reword'); go(`#/ask?q=${encodeURIComponent(g.query || '')}&place=${place || 'internet'}`); } }, 'Ask It Another Way'),
         moreBtn(g.mode === 'fit' ? 'Test More Names Anyway' : `Search One More Round Anyway (about ${cost})`));
       if (g.status === 'paused') return h('div', { class: 'card stack rs-status' }, h('b', {}, `Stopped to ask: ${g.people.length} found for ${money(g.usd)}`),
         h('div', { class: 'muted' }, g.mode === 'fit' ? `${g.stop} Nothing more is spent unless you say so.` : `Another round would pass your $${g.limit.toFixed(0)} limit. Each round is about ${cost} and brings up to 30 more.`),

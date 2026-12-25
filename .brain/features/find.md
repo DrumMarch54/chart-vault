@@ -31,6 +31,16 @@ look anything up or ask any sort of question ... laid out in a very intuitive wa
   stops fitting is unticked with the reason, never deleted. No page = No Date Found, never a guess.
 - A spot the app cannot place is said on the screen; it never searches without the number.
 - The $2 stop holds for every step (names and dates). A personal category keeps the careful way (a page for everyone).
+- A number with NO spot named (owner 2026-12-24: assassinated people "who bear the number 51/6 in any way") = the key
+  `chart.any`: the number in ANY spot of the five charts, tested by the app; the card says the first spot + "N More". Never
+  boiled down to a spot the owner did not name (it became "whole name = 51": Charlie Kirk, Gandhi and XXXTentacion all dropped).
+  It is COMMON: 51 anywhere is in 1,500 of 4,000 ordinary charts, 16 anywhere in 3,648; the answer is who has it, not a rarity.
+- How a public figure DIED (assassinated, murdered, killed, executed) is public record, never a personal category (14 people
+  were dropped as "private"). The living victim of a crime stays personal.
+- A paid step that finds nothing stops and asks (owner 2026-12-25: "We don't want to be wasteful"): a round that found people
+  none of whom has the number, or the first parts of names with no match = status `paused` + `empty`, whatever is left of
+  the $2. The card says what was tested and what was spent, then Ask It Another Way (the Ask box with the same words and place)
+  and one "Anyway" button. Past Questions says "Stopped: Nothing Found".
 
 ## Counts
 - What These Charts Share keeps its count (`research.counted`). After an app update the kept count opens at once and

@@ -154,6 +154,8 @@ useClientFactory(() => ({ messages: { create: async (params) => {
   if (params.tools && params.tools.some((t) => t.name === 'give_plan')) {
     const q = String(params.messages[0].content), base = { kind: 'list', members: 'person', category: 'Computer Coders', what_counts: 'People known for writing software.', found_line: '{n} well-known people write code.', rules: [], slices: [], question: '', personal: false, wikidata: [] };
     const plan = /\b25\b|twenty.?five/i.test(q) ? { ...base, members: 'business', category: 'Successful Businesses', what_counts: 'Well-known, successful businesses and brands.', found_line: '{n} well-known businesses have a name that adds up to 25/7.', rules: [{ key: 'name.total', number: 25, ds: false }], slices: ['Tech', 'Food and drink', 'Cars'] }
+      // a number no fake name makes: the search stops after its first part and asks (the empty stop)
+      : /\b97\b/.test(q) ? { ...base, members: 'business', category: 'Successful Businesses', found_line: '{n} well-known businesses have a name that adds up to 97/7.', rules: [{ key: 'name.total', number: 97, ds: false }], slices: ['Tech', 'Food and drink', 'Cars', 'Banks', 'Shops', 'Airlines'] }
       : /when did/i.test(q) ? { ...base, kind: 'answer' } : /which one/i.test(q) && !/answer to your question/.test(q) ? { ...base, question: 'Do you mean the band or the company?' } : base;
     return { content: [{ type: 'tool_use', id: 'p1', name: 'give_plan', input: plan }], stop_reason: 'tool_use', usage: { input_tokens: 600, output_tokens: 90 } };
   }

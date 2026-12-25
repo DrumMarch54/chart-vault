@@ -1405,3 +1405,14 @@ the search runs in the background because it outlasts a phone's connection. What
 jail pages are already in the web search's instructions and open to it (web_fetch); voter rolls and people-finder sites sell
 birth dates of private people behind a paywall and their terms forbid automated reading, so they were not built in; the owner
 can still type a date found there by hand (Fix by Hand).
+
+## 2026-12-25: "51/6 in any way" found nobody for $1.86
+The owner asked both places for famous assassinated people "who bear the number 51/6 in any way". The plan had no way to say
+"anywhere", so it picked the whole name (`name.total = 51`). The vault AI had found Charlie Kirk and Gandhi by looking anywhere
+and the app's re-test threw them out; XXXTentacion was never picked. On the internet two rounds listed 46 people, none with a
+51 name, 14 were dropped because "victim" made the category personal, and it ran on to the $2 pause. Measured before building:
+Kirk has 51 as the outer diamond (day 14 beside month 10) and in four more diamonds; XXXTentacion's three charts hold it in
+four to eight spots. Built `chart.any` (any spot of the five charts), made a death public record in both prompts, and made a
+paid step that finds nothing stop and ask at once. Owner on the stop: "Yes, definitely. If it makes sense, let's do it. We
+don't want to be wasteful and we want to be efficient." Lesson: when the owner names no spot, the plan must not invent one;
+and a search that has nothing to show after a paid step has no business paying for the next.

@@ -36,20 +36,21 @@ export function startQuestion(db, { question, place = 'vault', level = 'quick', 
   return { key: `a${startAsk(db, q, { build, log, level, researchId: rid }).id}`, existing: false };
 }
 
-const rstatus = (s) => (s === 'checking' ? 'running' : s || 'done');
+// 'nothing' = it stopped by itself because a paid step found nothing (research.js `empty`): its own words in the list.
+const rstatus = (s, empty) => (s === 'checking' ? 'running' : s === 'paused' && empty ? 'nothing' : s || 'done');
 // Every question, newest first, as the rows of Past Questions. A search that belongs to a Both question is not listed twice.
 export function listQuestions(db, limit = 300) {
   const online = "json_array_length(json_extract(r.result, '$.people')) - coalesce(json_array_length(json_extract(r.off, '$.p')), 0)";
-  const asks = db.prepare(`SELECT a.id, a.question, a.status, a.ids, a.created_at, a.research_id, json_extract(r.result, '$.status') rstatus, json_extract(r.result, '$.mode') mode, ${online} found
+  const asks = db.prepare(`SELECT a.id, a.question, a.status, a.ids, a.created_at, a.research_id, json_extract(r.result, '$.status') rstatus, json_extract(r.result, '$.empty') empty, json_extract(r.result, '$.mode') mode, ${online} found
     FROM asks a LEFT JOIN research r ON r.id = a.research_id ORDER BY a.id DESC LIMIT ?`).all(limit).map((a) => {
-    const both = a.research_id !== null, r = both ? rstatus(a.rstatus) : '';
+    const both = a.research_id !== null, r = both ? rstatus(a.rstatus, a.empty) : '';
     let charts = 0; try { const full = getAsk(db, a.id); charts = full ? vaultHalf(db, full, a.research_id).items.length : 0; } catch { /* none */ }
     return { key: `a${a.id}`, place: both ? 'both' : 'vault', question: a.question, charts: charts + (both ? a.found || 0 : 0),
-      status: a.status === 'running' || r === 'running' ? 'running' : ['asking', 'paused', 'interrupted'].includes(r) ? r : a.status, created_at: a.created_at };
+      status: a.status === 'running' || r === 'running' ? 'running' : ['asking', 'paused', 'nothing', 'interrupted'].includes(r) ? r : a.status, created_at: a.created_at };
   });
-  const rows = db.prepare(`SELECT r.id, r.query, r.created_at, json_extract(r.result, '$.status') rstatus, json_extract(r.result, '$.mode') mode, ${online} found
+  const rows = db.prepare(`SELECT r.id, r.query, r.created_at, json_extract(r.result, '$.status') rstatus, json_extract(r.result, '$.empty') empty, json_extract(r.result, '$.mode') mode, ${online} found
     FROM research r WHERE r.id NOT IN (SELECT research_id FROM asks WHERE research_id IS NOT NULL) ORDER BY r.id DESC LIMIT ?`).all(limit)
-    .map((r) => ({ key: `r${r.id}`, place: 'internet', question: r.query, charts: r.mode === 'answer' ? null : r.found || 0, status: rstatus(r.rstatus), created_at: r.created_at }));
+    .map((r) => ({ key: `r${r.id}`, place: 'internet', question: r.query, charts: r.mode === 'answer' ? null : r.found || 0, status: rstatus(r.rstatus, r.empty), created_at: r.created_at }));
   return [...asks, ...rows].sort((a, b) => (a.created_at < b.created_at ? 1 : -1)).slice(0, limit);
 }
 

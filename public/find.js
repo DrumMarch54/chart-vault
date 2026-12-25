@@ -74,7 +74,8 @@
     // ---------- Ask ----------
     routes.ask = function askView(_, query) {
       count('screen.ask');
-      let place = read('askPlace', 'vault'); if (!PILL[place]) place = 'vault';
+      // Ask It Another Way hands over the question and where it looked.
+      let place = (query && query.get('place')) || read('askPlace', 'vault'); if (!PILL[place]) place = 'vault';
       const draft = (v) => { try { if (v === undefined) return sessionStorage.getItem('askDraft') || ''; sessionStorage.setItem('askDraft', v); } catch {} return ''; };
       const $q = h('textarea', { class: 'askq', rows: 3, placeholder: 'Ask anything in plain words…', autocomplete: 'off', enterkeyhint: 'send', maxlength: MAX, 'aria-label': 'Your question' });
       $q.value = (query && query.get('q')) || draft();
@@ -91,7 +92,7 @@
       const $root = h('div', { class: 'screen stack askscreen' }, top('ask'), $warn,
         h('div', { class: 'askbox' }, $q, $left, slabel('Where to Look'), $where, pick.node, $send), $past, $spend);
 
-      const STATUS = { running: 'Working on It…', asking: 'It Has a Question for You', paused: 'Stopped to Ask About the Price', interrupted: 'Cut Short by a Restart', failed: 'No Answer' };
+      const STATUS = { running: 'Working on It…', asking: 'It Has a Question for You', paused: 'Stopped to Ask About the Price', nothing: 'Stopped: Nothing Found', interrupted: 'Cut Short by a Restart', failed: 'No Answer' };
       const row = (r) => h('button', { type: 'button', class: 'isx-row askrow', onclick: () => { count('ask.past'); go(`#/answer?q=${r.key}`); } },
         h('span', { class: 'askpill' }, PILL[r.place]),
         h('span', { class: 'isx-t' }, h('b', {}, r.question), h('span', { class: r.status === 'failed' ? 'askbad' : '' }, [STATUS[r.status] || (r.charts === null ? 'Answer' : charts(r.charts)), day(r.created_at)].join(' · '))), go1());
@@ -229,7 +230,7 @@
           again && !live ? againPanel(q) : null,
           shownParts.length ? h('div', { class: 'anscard' }, ...shownParts) : null,
           // Paused at the money limit, cut short, or with a question of its own: the owner decides, right here.
-          g && ['asking', 'paused', 'interrupted'].includes(g.status) || (g && g.status === 'failed' && g.people.length) ? R && R.statusCard(g, g.id, () => load(), true) : null,
+          g && ['asking', 'paused', 'interrupted'].includes(g.status) || (g && g.status === 'failed' && g.people.length) ? R && R.statusCard(g, g.id, () => load(), true, q.place) : null,
           vItems.length ? slabel(both ? 'In Your Vault' : 'The Charts', n1(vItems.length)) : null, ...(vItems.length ? gridOf('vault', vItems.map((i) => () => vaultCell(i))) : []),
           oCells.length ? slabel(both ? 'From the Internet' : 'The Charts', hint) : null, ...(oCells.length ? gridOf('online', oCells) : []),
           more.length ? slabel('More, Only If You Want It') : null, more.length ? h('div', { class: 'stack' }, ...more) : null,
