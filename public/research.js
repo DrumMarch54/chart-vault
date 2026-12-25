@@ -11,7 +11,7 @@
   'use strict';
   const USAGE_LABELS = {
     'screen.research': 'Answer: patterns, who is in, save, or one person',
-    'research.more': 'Research: keep going or search for more', 'research.angle': 'Research: search from a suggested angle', 'research.angle_own': 'Research: search from my own angle', 'research.check': 'Research: Check the Dates', 'research.done': 'Research: What Next? Done', 'research.auto': 'Research: Search Everything', 'research.answer': 'Research: answer the question', 'research.what_counts': 'Research: keep What Counts', 'research.fits': 'Research: Check Who Fits', 'research.database': 'Research: Add From the Free Database',
+    'research.more': 'Research: keep going or search for more', 'research.reword': 'Research: Ask It Another Way (after an empty search)', 'research.angle': 'Research: search from a suggested angle', 'research.angle_own': 'Research: search from my own angle', 'research.check': 'Research: Check the Dates', 'research.done': 'Research: What Next? Done', 'research.auto': 'Research: Search Everything', 'research.answer': 'Research: answer the question', 'research.what_counts': 'Research: keep What Counts', 'research.fits': 'Research: Check Who Fits', 'research.database': 'Research: Add From the Free Database',
     'research.tick': 'Research: tick or untick someone', 'research.show': 'Research: Show the Answer',
     'research.open_person': 'Research: open a person', 'research.name_now': 'Research: Birth Name or Name Now',
     'research.fix': 'Research: keep a fixed name or date', 'research.save': 'Research: Save to Vault', 'research.save_all': 'Research: save the ticked ones',
@@ -66,6 +66,12 @@
         return h('div', { class: 'card stack rs-status' }, h('b', {}, w.title), h('div', { class: 'muted' }, w.sub));
       }
       watch++;
+      // A paid step that found nothing stops by itself (owner 2026-12-25: "we don't want to be wasteful"): more of the same
+      // is one tap, and so is asking it another way (the Ask box opens with the same words to change).
+      if (g.status === 'paused' && g.empty) return h('div', { class: 'card stack rs-status' }, h('b', {}, `Stopped Before Spending More: Nothing Found for ${money(g.usd)}`),
+        h('div', { class: 'muted' }, `${g.stop} Nothing more is spent unless you say so.`),
+        h('button', { type: 'button', class: 'btn-primary btn-block', onclick: () => { count('research.reword'); go(`#/ask?q=${encodeURIComponent(g.query || '')}`); } }, 'Ask It Another Way'),
+        moreBtn(g.mode === 'fit' ? 'Test More Names Anyway' : `Search One More Round Anyway (about ${cost})`));
       if (g.status === 'paused') return h('div', { class: 'card stack rs-status' }, h('b', {}, `Stopped to ask: ${g.people.length} found for ${money(g.usd)}`),
         h('div', { class: 'muted' }, g.mode === 'fit' ? `${g.stop} Nothing more is spent unless you say so.` : `Another round would pass your $${g.limit.toFixed(0)} limit. Each round is about ${cost} and brings up to 30 more.`),
         moreBtn('Keep Going (up to $2 More)'));

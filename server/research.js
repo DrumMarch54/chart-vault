@@ -22,7 +22,7 @@ import { findItem, membersOf, fillFromWikipedia, LINK_KINDS } from './wikidata.j
 import { FIELDS, FLAGS, parseWho, whoSql } from './people.js';
 import { meaningFor } from './meaning.js';
 import { chunksFor, coreText } from './knowledge.js';
-import { RULE_CATALOG, cleanRules, needsDate, needsName, firstFit } from './rules.js';
+import { RULE_CATALOG, cleanRules, needsDate, wantsDate, needsName, firstFit } from './rules.js';
 
 // The search runs in ROUNDS (owner 2026-11-23: "shoot for as many as we can find ... the more data, the better"):
 // each round asks for up to 30 more, naming everyone already found, until a round brings fewer than DRY new ones.
@@ -52,7 +52,8 @@ const KINDS_LIST = [...Object.entries(FIELDS).map(([k, v]) => `field:${k} = ${v}
 const systemFor = (n) => `You build a research group for a numerology app. The owner names a category of people or of businesses ("computer coders", "coffee chains", "lottery winners"). The words may come from voice-to-text, so a word can be misheard. Find ${n} well-known, clearly fitting examples, each with the name and the date a chart is drawn from. Search the web, then call give_group exactly once.
 What the category holds: people (kind "person") or businesses, companies, brands, bands, teams and other organizations (kind "business"). Never a fictional character.
 Who to pick: the examples a knowledgeable person would name first, undisputed members of the category, and varied (not all from one country, decade, company or team unless the category says so). Only public figures and publicly known businesses. Never a private person. Anyone in the news counts, including people known for a crime.
-Personal categories: when the category is about gender identity, sexual orientation, health or a diagnosis, disability, religion or belief, immigration status, or having been the victim of a crime, set personal to true and list ONLY people who have said it about themselves in public (their own statement, an interview, a memoir, their official bio). member_source must then be a page from the search results that says so. Never someone who was outed, is rumored or speculated about, or is described that way only by other people. Fewer than ${n} is fine.
+Personal categories: when the category is about gender identity, sexual orientation, health or a diagnosis, disability, religion or belief, immigration status, or having been the victim of a crime they lived through (an assault, abuse), set personal to true and list ONLY people who have said it about themselves in public (their own statement, an interview, a memoir, their official bio). member_source must then be a page from the search results that says so. Never someone who was outed, is rumored or speculated about, or is described that way only by other people. Fewer than ${n} is fine.
+NOT personal: how a public figure died. People who were assassinated, murdered, killed or executed are public record: personal stays false and they are listed like any other category.
 For a person: known_as (the name the public knows), birth_name (the FULL BIRTH NAME: every first, middle and last name given at birth, spelled as the sources spell it), birth_date. name_now: the full name the person uses today when they changed their name after birth (a transition, a legal change, a religious name, a marriage); empty when they still use the birth name; a stage name or nickname is known_as, never name_now.
 For a business: known_as (the brand), birth_name (the REGISTERED NAME as the official register writes it, legal ending included, like "Apple Inc."), birth_date (the DATE OF INCORPORATION or registration; a body that was never registered: its founding date). name_now is empty.
 How to search: you have at most ${ROUND_SEARCHES} searches. Start with lists of the category, then spend the rest on the birth names and dates you are least sure of. A name or date you know well but did not see in a search result is allowed: leave its source empty (it is shown as not checked online) and set sure to false. Never guess: a name or date you do not know stays empty. Never blend two people.
@@ -73,7 +74,7 @@ const GROUP_TOOL = {
     type: 'object', additionalProperties: false, required: ['category', 'personal', 'note', 'vault_kinds', 'angles', 'people'],
     properties: {
       category: { type: 'string', description: 'The category as a short title in Title Case, like "Computer Coders".' },
-      personal: { type: 'boolean', description: 'true when the category is about gender identity, sexual orientation, health, disability, religion, immigration status or being a victim.' },
+      personal: { type: 'boolean', description: 'true when the category is about gender identity, sexual orientation, health, disability, religion, immigration status or being the living victim of a crime. Never for how a public figure died (assassinated, murdered, killed).' },
       note: { type: 'string', description: 'One short sentence for the owner: a doubt about what was meant, or why fewer were found. Empty if nothing to say.' },
       vault_kinds: { type: 'array', items: { type: 'string' }, description: 'Kinds from the list that mean the same as the category, like "field:tech". Empty if none.' },
       angles: { type: 'array', items: { type: 'string' }, description: 'Three narrower ways to find more members next time, like "Startup Founders".' },
@@ -209,10 +210,10 @@ const PLAN_SYSTEM = `You prepare a research for a numerology app. The owner name
 - kind: "answer" when the owner asks for a fact or an explanation that is not a list of people or businesses ("when did Apple go public", "why did Lehman Brothers fail"); otherwise "list".
 - members: who the list holds: "person", "business" (companies, brands, products, bands, teams, organizations) or "mixed".
 - found_line: for a list, ONE short sentence that answers the owner, with {n} where the count goes ("{n} well-known businesses have a name that adds up to 25/7.", "{n} celebrities were born on the 17th."). Empty for an answer.
-- rules: ONLY when the owner names a number a member's name, birth date or chart must have. One entry per number: key from THE SPOTS below, exactly as listed; number; ds. ds true = the owner names ONE digit and means everything that comes down to it ("a 9 life path", "a 7 name"); false = that exact number ("25", "25/7", "19/1" → 25, 25, 19). "Life path" with no other word = essence.littleLp. A business or person "with a name of 25", "whose name equals 25" = name.total. An example in the question ("for example Palantir") is not a rule. Otherwise an empty list. The app does every sum: never add up a letter yourself.
+- rules: ONLY when the owner names a number a member's name, birth date or chart must have. One entry per number: key from THE SPOTS below, exactly as listed; number; ds. ds true = the owner names ONE digit and means everything that comes down to it ("a 9 life path", "a 7 name"); false = that exact number ("25", "25/7", "19/1" → 25, 25, 19). "Life path" with no other word = essence.littleLp. A business or person "with a name of 25", "whose name equals 25" = name.total. A number with NO spot named ("who bear the number 51", "51/6 in any way", "have a 16 somewhere") = chart.any: never pick a spot the owner did not name. An example in the question ("for example Palantir") is not a rule. Otherwise an empty list. The app does every sum: never add up a letter yourself.
 - slices: with rules only, eight different parts of the category that together cover it widely, a few words each ("Tech and software companies", "Food and drink brands", "Car makers", "Fashion and luxury", "Banks and insurance", "Asian companies" ...). The app tests hundreds of names from each. Empty without rules.
 - question: ONLY when the words could clearly mean two different groups and the difference would change who is collected, one short question to the owner with the choices ("Do you mean people who stream on YouTube as their main work, or anyone with a YouTube channel?"). Otherwise empty. Never ask when the owner already answered.
-- personal: true for gender identity, sexual orientation, health, disability, religion, immigration status or being a victim.
+- personal: true for gender identity, sexual orientation, health, disability, religion, immigration status or being the living victim of a crime (an assault, abuse). How a public figure DIED is never personal: people who were assassinated, murdered, killed or executed are public record (personal false).
 - wikidata: up to two ways Wikidata ties people to this category, each { link, words }. link is one of: occupation (their job: "YouTuber", "rapper", "computer programmer"), position (an office held: "President of the United States"), perpetrator (they carried out an event of a type: "mass shooting"), member (member of an organization), award (an award received). words: the plain English name of that occupation, office, event type, organization or award as Wikidata would title it. Empty list when Wikidata has no clean way (personal categories, businesses, loose groups).
 what_counts and category leave the number out when there are rules ("Well-known, successful businesses and brands."); the app tests the number.
 THE SPOTS
@@ -432,7 +433,7 @@ export function moreResearch(db, id, { log = () => {}, angle = '', auto = false,
   else if (!keep) { r.angle = ''; r.auto = false; }
   r.closed = false;
   r.limit = round(Math.max(r.limit || LIMIT_USD, r.usd) + LIMIT_USD);
-  r.status = 'running'; r.stop = '';
+  r.status = 'running'; r.stop = ''; delete r.empty;
   if (r.mode === 'answer') { saveResult(db, id, r); runAnswer(db, id, log); return; }
   if (r.mode === 'fit') {
     // More names: the parts the last search suggested (or the owner's own words); `keep` just carries on where it stopped.
@@ -505,7 +506,7 @@ async function runFit(db, id, log) {
       const each = estimate(kindOf(r), { inputChars: 3000 + r.fit.seen.length * 14, outputTokens: 4000 });
       if (r.usd + each * parts.length > r.limit) { r.status = 'paused'; r.stop = `Testing more names would pass $${r.limit.toFixed(2)}.`; saveResult(db, id, r); return; }
       // Names alone are enough for businesses tested on the name; anything else needs the birth name or the date too.
-      const biz = r.fit.business && !needsDate(r.rules);
+      const biz = r.fit.business && !wantsDate(r.rules);
       const got = await Promise.allSettled(parts.map((s) => listNames(r, s, biz)));
       const now = loadResult(db, id); if (!now) return;
       const seen = new Set(now.fit.seen.map((x) => x.toLowerCase()));
@@ -535,9 +536,13 @@ async function runFit(db, id, log) {
         now.status = 'failed'; now.stop = now.fit.error;
         saveResult(db, id, now); rememberResearch({ id, query: now.query, error: now.stop }); return;
       }
+      // Names tested and none fits: stop and ask before the next parts are paid for (see `empty` in runRounds).
+      const none = !down && !now.people.length && now.fit.tested > 0 && now.fit.next < now.fit.slices.length && now.fit.dry < FIT_DRY;
+      if (none) { now.status = 'paused'; now.empty = true; now.stop = `The app tested ${fmtCount(now.fit.tested)} ${now.fit.tested === 1 ? 'name' : 'names'}: none fits.`; }
       saveResult(db, id, now);
-      if (down) break;
       log(`research #${id} "${now.category}" names: ${now.fit.tested} tested, ${now.people.length} fit, $${now.usd}`);
+      if (none) { rememberResearch({ id, query: now.query, round: 'names', category: now.category, fresh: 0, found: 0, unchecked: 0, searches: now.searches, usd: now.usd, note: `stopped to ask: ${now.fit.tested} names tested, none fits` }); return; }
+      if (down) break;
     }
     // 2. The date of each one that fits, on a web page.
     const r = loadResult(db, id); if (!r) return;
@@ -640,11 +645,18 @@ async function runRounds(db, id, log) {
         if (now.dry_ways >= DRY_WAYS) { now.status = 'done'; now.auto = false; now.stop = `${DRY_WAYS} ways of searching in a row found nobody new.`; }
         else if (!next) { now.status = 'done'; now.auto = false; now.stop = 'Every suggested angle has been tried.'; }
         else { now.angle = next; now.tried = [...(now.tried || []), next]; moved = true; }
-      } else if (dry) { now.status = 'done'; now.stop = now.rounds === 1 && !unique.length ? 'Nobody was found.' : now.angle ? `No more new ones turned up for “${now.angle}”.` : 'No more new ones turned up searching the plain way.'; }
+      }
+      // Nothing to show after a paid round (owner 2026-12-25: "we don't want to be wasteful"; 2026-12-23 two rounds found
+      // 46 people, none with the number, for $1.86): stop and ask, whatever is left of the limit. `empty` tells the screen.
+      const empty = !now.people.length && now.status === 'running' && (unique.length > 0 || moved);
+      if (empty) {
+        now.status = 'paused'; now.auto = false; now.empty = true; moved = false;
+        now.stop = (now.rules || []).length ? `This round found ${fmtCount(unique.length)}, and the app tested each one: none has the number.` : 'This way of searching found nobody.';
+      } else if (dry && !now.auto && now.status === 'running') { now.status = 'done'; now.stop = now.rounds === 1 && !unique.length ? 'Nobody was found.' : now.angle ? `No more new ones turned up for “${now.angle}”.` : 'No more new ones turned up searching the plain way.'; }
       saveResult(db, id, now);
       log(`research #${id} "${now.category}" round ${now.rounds}: ${unique.length} new, ${now.people.length} in all, $${now.usd}`);
       rememberResearch({ id, query: now.query, round: now.rounds, category: now.category, personal: now.personal, fresh: unique.length, found: now.people.length, dropped: now.dropped, unchecked: now.people.filter((p) => !p.checked).length, kinds: now.vault_kinds.join(', '), searches: got.searches, usd: got.usd, note: got.note });
-      if (dry && !moved) break;
+      if (empty || (dry && !moved)) break;
     }
     // The patterns are NOT explained by themselves any more (owner 2026-12-23: "That was unnecessary. I already asked the
     // specific question I wanted"): that paid reading waits for its own button on What These Charts Share.
@@ -827,7 +839,7 @@ export function getResearch(db, id) {
   const vault = vaultMembers(db, r.vault_kinds || []).filter((v) => !taken.has(v.id)).map((v) => ({ ...v, on: !offV.has(v.id) }));
   const stored = parse(row.summary, null);
   const summary = stored && stored.v === READING_V ? stored : null; // an older kind of summary is not shown: the reading is written anew
-  return { id: row.id, mode: r.mode || '', found_line: r.found_line || '', says: r.says || null, rules: (r.rules || []).length, name_number: ((r.rules || []).find((x) => needsName([x])) || {}).number || null, more_usd: r.fit && r.fit.next ? round((r.usd / r.fit.next) * Math.max(1, Math.min(8, (r.fit.slices.length - r.fit.next) + (r.angles || []).length))) : null, tested: (r.fit && r.fit.tested) || 0, trouble: r.fit && r.fit.error ? `Some names were not tested: ${r.fit.error}` : r.status === 'done' && /stopped:|went wrong|did not answer|cap/i.test(r.stop || '') ? r.stop : '', parts: r.fit ? [r.fit.next, r.fit.slices.length] : null, query: r.query, category: r.category, status: r.status || 'done', stop: r.stop || '', closed: !!r.closed, auto: !!r.auto, what_counts: r.what_counts || '', question: r.question || '', planned: !!r.planned, wikidata_used: r.wikidata_used || [], wikidata_done: !!r.wikidata_done, filling: r.filling || null, angles: r.angles || [], tried: r.tried || [], angle: r.angle || '', checking: r.checking || null, rounds: r.rounds ?? 1, limit: r.limit || LIMIT_USD, level: r.level || 'quick', personal: !!r.personal, dropped: r.dropped || 0, note: r.note || '',
+  return { id: row.id, mode: r.mode || '', empty: r.status === 'paused' && !!r.empty, found_line: r.found_line || '', says: r.says || null, rules: (r.rules || []).length, name_number: ((r.rules || []).find((x) => needsName([x])) || {}).number || null, more_usd: r.fit && r.fit.next ? round((r.usd / r.fit.next) * Math.max(1, Math.min(8, (r.fit.slices.length - r.fit.next) + (r.angles || []).length))) : null, tested: (r.fit && r.fit.tested) || 0, trouble: r.fit && r.fit.error ? `Some names were not tested: ${r.fit.error}` : r.status === 'done' && /stopped:|went wrong|did not answer|cap/i.test(r.stop || '') ? r.stop : '', parts: r.fit ? [r.fit.next, r.fit.slices.length] : null, query: r.query, category: r.category, status: r.status || 'done', stop: r.stop || '', closed: !!r.closed, auto: !!r.auto, what_counts: r.what_counts || '', question: r.question || '', planned: !!r.planned, wikidata_used: r.wikidata_used || [], wikidata_done: !!r.wikidata_done, filling: r.filling || null, angles: r.angles || [], tried: r.tried || [], angle: r.angle || '', checking: r.checking || null, rounds: r.rounds ?? 1, limit: r.limit || LIMIT_USD, level: r.level || 'quick', personal: !!r.personal, dropped: r.dropped || 0, note: r.note || '',
     vault_kinds: parseWho(r.vault_kinds || []).map((k) => k.label), people, vault, summary,
     usd: r.usd || 0, seconds: r.seconds || 0, searches: r.searches || 0, at: row.created_at, build: row.build };
 }

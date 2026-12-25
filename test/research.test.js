@@ -512,6 +512,67 @@ test('ask: a page that moves the date takes out whoever no longer fits; an unkno
   PLAN.extra = {}; script.length = 0;
 });
 
+test('ask: a number with no spot named is looked for anywhere in the chart (owner 2026-12-24, "51/6 in any way")', async () => {
+  const { fitOf, cleanRules, needsDate, wantsDate, needsName } = await import('../server/rules.js');
+  const any51 = cleanRules([{ key: 'chart.any', number: 51, ds: false }]);
+  assert.deepEqual([needsDate(any51), wantsDate(any51), needsName(any51)], [false, true, true], 'testable on the name alone, better with the date');
+  // Charlie Kirk, 14.10.1993: 51 as the outer diamond (day 14 = 5 beside month 10 = 1) and in other diamonds; never as his whole name.
+  assert.match(fitOf(any51, 'Charlie Kirk', '1993-10-14').label, /^Outer Diamond 51\/6 \+ \d+ More$/);
+  assert.equal(fitOf(cleanRules([{ key: 'name.total', number: 51, ds: false }]), 'Charlie Kirk', '1993-10-14'), null);
+  const P = (name, birth_date) => ({ kind: 'person', name, birth_name: name, birth_date });
+  const list = [P('Charlie Kirk', '1993-10-14'), P('Al One', '1950-01-17'), P('Bo Two', '1951-02-02'), P('Cy Three', '1952-03-17'), P('Dee Four', '')];
+  const fits = list.filter((x) => fitOf(any51, x.name, x.birth_date)).map((x) => x.name);
+  assert.ok(fits.includes('Charlie Kirk') && fits.length < list.length, `some fit and some do not: ${fits}`);
+  PLAN.extra = { category: 'Assassinated People', members: 'person', personal: false, found_line: '{n} assassinated people have 51 in their chart.', rules: [{ key: 'chart.any', number: 51, ds: false }], slices: ['Politicians'] };
+  script.push({ content: [{ type: 'tool_use', id: 'n1', name: 'give_names', input: { people: list, more: [] } }], stop_reason: 'tool_use', usage: { input_tokens: 900, output_tokens: 300 } },
+    { content: [{ type: 'tool_use', id: 'k', name: 'give_checks', input: { people: [] } }], stop_reason: 'tool_use', usage: { input_tokens: 100, output_tokens: 20 } });
+  const r = await call('POST', '/api/questions', { question: 'famous people that were assassinated who bear the number 51/6 in any way', place: 'internet' });
+  const q = await answered(r.body.key);
+  assert.equal(q.online.personal, false, 'how a public figure died is not a personal category');
+  assert.deepEqual(q.online.people.map((p) => p.known_as), fits);
+  assert.match(q.online.people[0].fit, /^Outer Diamond 51\/6/);
+  const plan = requests.findLast((x) => x.tools && x.tools.some((t) => t.name === 'give_plan'));
+  assert.match(plan.system, /chart\.any = the number ANYWHERE in the chart/);
+  assert.match(plan.system, /How a public figure DIED is never personal/);
+  await call('DELETE', `/api/questions/${r.body.key}`);
+  PLAN.extra = {}; script.length = 0;
+});
+
+test('a paid step that finds nothing stops and asks before spending more (owner 2026-12-25)', async () => {
+  // Rounds: six people found, the app tests each one, none has the number: stop there, one round paid.
+  PLAN.extra = { category: 'Gay People', rules: [{ key: 'name.total', number: 25, ds: false }] };
+  const six = Array.from({ length: 6 }, (_, i) => person(`Zed Person ${'abcdef'[i]}`, `Zed Person ${'abcdef'[i]}`, `196${i}-0${i + 1}-1${i}`, U('Z')));
+  const { fitOf, cleanRules } = await import('../server/rules.js');
+  assert.ok(six.every((p) => !fitOf(cleanRules(PLAN.extra.rules), p.birth_name, p.birth_date)), 'none of the six is a 25');
+  script.push(reply([...searched([U('Z')]), group({ people: six })], 3));
+  const r = await call('POST', '/api/research', { query: 'gay people with a name of 25' });
+  await settle();
+  let g = (await call('GET', `/api/research/${r.body.id}`)).body;
+  assert.deepEqual([g.status, g.empty, g.rounds, g.people.length], ['paused', true, 1, 0]);
+  assert.match(g.stop, /found 6, and the app tested each one: none has the number/);
+  assert.equal(script.length, 0, 'no second round was asked for');
+  // One more round by the owner's tap: nobody new at all, so it ends.
+  script.push(none());
+  assert.equal((await call('POST', `/api/research/${r.body.id}/more`, { keep: true })).status, 200);
+  await settle();
+  g = (await call('GET', `/api/research/${r.body.id}`)).body;
+  assert.deepEqual([g.status, g.empty, g.rounds], ['done', false, 2]);
+  await call('DELETE', `/api/research/${r.body.id}`);
+  // Names added up by the app: the first three parts hold no match, the fourth part is not paid for until asked.
+  PLAN.extra = { ...NAME25, slices: ['One', 'Two', 'Three', 'Four'] };
+  script.push(names(['Toyota']), names(['Microsoft']), names(['Honda']));
+  const f = await call('POST', '/api/questions', { question: 'big businesses that have a name of twenty five', place: 'internet' });
+  let q = await answered(f.body.key);
+  assert.deepEqual([q.online.status, q.online.empty, q.online.people.length], ['paused', true, 0]);
+  assert.match(q.online.stop, /tested 3 names: none fits/);
+  script.push(names(['SpaceX']), { content: [{ type: 'tool_use', id: 'k', name: 'give_checks', input: { people: [] } }], stop_reason: 'tool_use', usage: { input_tokens: 100, output_tokens: 20 } });
+  assert.equal((await call('POST', `/api/research/${q.online.id}/more`, { keep: true })).status, 200);
+  q = await answered(f.body.key);
+  assert.deepEqual([q.online.status, q.online.empty, q.online.people.map((p) => p.known_as)], ['done', false, ['SpaceX']]);
+  await call('DELETE', `/api/questions/${f.body.key}`);
+  PLAN.extra = {}; script.length = 0;
+});
+
 test('ask: a plain question gets one line with its page, no charts', async () => {
   PLAN.extra = { kind: 'answer' };
   script.push({ content: [...searched([U('Apple')]), { type: 'tool_use', id: 'x', name: 'give_answer', input: { answer: 'Apple went public on December 12, 1980.', more: ['At $22 a share.'], sources: [U('Apple'), 'https://made-up.example/a'] } }], stop_reason: 'tool_use', usage: { input_tokens: 3000, output_tokens: 90, server_tool_use: { web_search_requests: 1 } } });
