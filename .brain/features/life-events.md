@@ -41,7 +41,11 @@ Files: `server/events.js` (`allEvents`, `searchEvents`, `EVENT_KINDS`), `GET /ap
   no page, no event. Only for a person the vault has a researched record for (a public figure): never a family member.
 - The owner's own and the web's can be removed (hold); the log says what was removed.
 - `GET/POST /api/images/:id/events`, `POST /api/images/:id/events/find`, `DELETE /api/person-events/:id`; `test/person-events.test.js`.
-- The buttons are NOT on a screen yet: the owner picks A or B of `.brain/mockups/life-events-add-sheet.png` first.
+- On screen (owner picked design A of `.brain/mockups/life-events-add-sheet.png`, 2026-12-25): the Year Rows popup's Life
+  Events card, opened from a chart (`yearRowsFor` reads `GET /api/images/:id/events`). Under the list: "+ Add an Event" (a
+  sheet: what, year, month, day) and "Find More on the Web" with its price ON the button (only for a person with a researched
+  record). An added row says Added by You / Found on the Web; tapped, its gold card shows the page and Hold to Remove. The card
+  shows even with no events ("No events yet."). A Quick Chart's Year Rows (no saved person) has no buttons.
 
 ## Filling the missing days (free, by a session; `tools/people/wiki-lines.mjs`, `add-dates.mjs`)
 BRIEF.md's third pass again, cheaper: `wiki-lines.mjs "<name>" <years>` prints only the sentences of the person's Wikipedia

@@ -1,0 +1,186 @@
+[
+ {
+  "title": "Boris Johnson",
+  "kind": "person",
+  "events": [
+   {
+    "year": 2022,
+    "date": "2022-04-12",
+    "what": "Fined over lockdown parties (Partygate); resigned as Prime Minister"
+   },
+   {
+    "year": 2023,
+    "date": "2023-06-09",
+    "what": "Resigned as MP; a committee found he misled Parliament"
+   }
+  ],
+  "sources": [
+   "https://en.wikipedia.org/wiki/Boris_Johnson"
+  ]
+ },
+ {
+  "title": "Bonnie Blue",
+  "kind": "person",
+  "events": [
+   {
+    "year": 2025,
+    "date": "2025-12-04",
+    "what": "Arrested in a police raid in Bali, Indonesia, and deported"
+   }
+  ],
+  "sources": [
+   "https://en.wikipedia.org/wiki/Bonnie_Blue"
+  ]
+ },
+ {
+  "title": "Jesse Ventura",
+  "kind": "person",
+  "events": [
+   {
+    "year": 2014,
+    "date": "2014-07-29",
+    "what": "Won a defamation verdict against the estate of Chris Kyle; later overturned on appeal"
+   }
+  ],
+  "sources": [
+   "https://en.wikipedia.org/wiki/Jesse_Ventura"
+  ]
+ },
+ {
+  "title": "Andrew Tate",
+  "kind": "person",
+  "events": [
+   {
+    "year": 2022,
+    "date": "2022-08-19",
+    "what": "Banned from major social media platforms; arrested in Romania in December"
+   },
+   {
+    "year": 2023,
+    "date": "2023-06-20",
+    "what": "Charged in Romania with rape, human trafficking and forming an organized crime group"
+   },
+   {
+    "year": 2025,
+    "date": "2025-05-28",
+    "what": "UK prosecutors confirmed charges including rape and human trafficking had been authorized"
+   },
+   {
+    "year": 2025,
+    "date": "2025-05-28",
+    "what": "UK prosecutors confirmed charges against him and his brother, including rape and human trafficking"
+   }
+  ],
+  "sources": [
+   "https://en.wikipedia.org/wiki/Andrew_Tate"
+  ]
+ },
+ {
+  "title": "Tristan Tate",
+  "kind": "person",
+  "events": [
+   {
+    "year": 2023,
+    "date": "2023-06-20",
+    "what": "Charged in Romania with human trafficking and forming an organized crime group; denies it"
+   },
+   {
+    "year": 2025,
+    "date": "2025-05-28",
+    "what": "UK prosecutors confirmed 11 charges against him, including rape and human trafficking; he denies them"
+   }
+  ],
+  "sources": [
+   "https://en.wikipedia.org/wiki/Legal_affairs_of_the_Tate_brothers"
+  ]
+ },
+ {
+  "title": "Ellen DeGeneres",
+  "kind": "person",
+  "events": [
+   {
+    "year": 2003,
+    "date": "2003-09",
+    "what": "The Ellen DeGeneres Show began; voiced Dory in Finding Nemo"
+   }
+  ],
+  "sources": [
+   "https://en.wikipedia.org/wiki/Ellen_DeGeneres"
+  ]
+ },
+ {
+  "title": "Marilyn Manson",
+  "kind": "person",
+  "events": [
+   {
+    "year": 2023,
+    "date": "2023-09-18",
+    "what": "Pleaded no contest to a misdemeanor for blowing his nose on a camerawoman at a 2019 concert"
+   },
+   {
+    "year": 2025,
+    "date": "2025-01-24",
+    "what": "Los Angeles prosecutors declined to file criminal charges after a four-year investigation"
+   }
+  ],
+  "sources": [
+   "https://en.wikipedia.org/wiki/Marilyn_Manson"
+  ]
+ },
+ {
+  "title": "Volodymyr Zelensky",
+  "kind": "person",
+  "events": [
+   {
+    "year": 2026,
+    "date": "2026-10",
+    "what": "Offered to hold elections if Russia agreed to a two-month ceasefire, amid US-led peace talks"
+   }
+  ],
+  "sources": [
+   "https://en.wikipedia.org/wiki/Volodymyr_Zelenskyy"
+  ]
+ },
+ {
+  "title": "Kai Cenat",
+  "kind": "person",
+  "events": [
+   {
+    "year": 2023,
+    "date": "2023-08-04",
+    "what": "Charged with inciting a riot after a giveaway in Union Square, New York, drew thousands"
+   }
+  ],
+  "sources": [
+   "https://en.wikipedia.org/wiki/Kai_Cenat"
+  ]
+ },
+ {
+  "title": "Miles Spiel",
+  "kind": "person",
+  "events": [
+   {
+    "year": 2024,
+    "date": "2024-10-24",
+    "what": "'One Take Freestyle' reached No. 1 on Spotify's US Viral chart, later certified gold"
+   }
+  ],
+  "sources": [
+   "https://en.wikipedia.org/wiki/1900Rugrat"
+  ]
+ },
+ {
+  "title": "Cheiro",
+  "kind": "person",
+  "events": [
+   {
+    "year": 1936,
+    "date": "1936-10-19",
+    "what": "Dies in Hollywood, California"
+   }
+  ],
+  "sources": [
+   "https://en.wikipedia.org/wiki/Cheiro"
+  ]
+ }
+]

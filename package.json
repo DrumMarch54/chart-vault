@@ -1,6 +1,6 @@
 {
   "name": "chart-vault",
-  "version": "0.15.7",
+  "version": "0.15.8",
   "private": true,
   "description": "Safe copy of numerology chart screenshots and their tags",
   "type": "module",

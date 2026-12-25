@@ -4,7 +4,8 @@
 // an answer is kept only when it names an event the seed really holds (same person, same year, same words), is a real
 // date inside that year, says more than the seed already does, and agrees with a month the seed already holds.
 //   node tools/people/add-dates.mjs <dir with out-*.json> <batch number> [--skip "Title|what starts with" ...]
-//   then: node tools/people/merge.mjs
+//   then: node tools/people/merge.mjs. Run again after a merge = a NEW batch number (the seed then holds the earlier dates,
+//   so the same number would be rewritten with only the new ones and the earlier dates would be lost).
 import fs from 'node:fs';
 import path from 'node:path';
 import { keyOf } from '../../server/people.js';

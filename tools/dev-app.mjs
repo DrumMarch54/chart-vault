@@ -140,6 +140,11 @@ useGeminiFetch(async (url, body) => {
 });
 const FAKE_READING = '## Nexus\nThe 19/1 day vibration with the 6/6 life path makes a 16/7 nexus: the Heavenly Prince carrying the Awakening Soul [Chart Notes].\n\n## Big Picture\nEnthusiastic (19/1) magnetism (15/6) in the outer diamond, read with the 36/9 pillar: a charismatic group leader [Main Combo Guide].\n\n## Pain Points\n- 16/7 in the mind center: fear and overthinking shut the communication down [Name Numeroscope Guide].\n- 12/3 in the love aura: misunderstandings at home [Name Chart Auras].\n\n## One Sentence\nA radiant leader whose mind must learn to trust what it already knows.';
 useClientFactory(() => ({ messages: { create: async (params) => {
+  // Find More on the Web (Year Rows -> Life Events): two dated events with their page, and one with a made-up page that the app must drop.
+  if (params.tools && params.tools.some((t) => t.name === 'give_events')) { const url = 'https://en.wikipedia.org/wiki/Example_Person'; await new Promise((r) => setTimeout(r, 1500)); return { content: [
+    { type: 'web_search_tool_result', tool_use_id: 'e1', content: [{ type: 'web_search_result', url, title: 'Example Person - Wikipedia' }] },
+    { type: 'tool_use', id: 'e2', name: 'give_events', input: { events: [{ date: '2019-03-14', what: 'Signed a satellite radio deal', source: url }, { date: '2021-11', what: 'Lost a defamation case by default', source: url }, { date: '2020-01-01', what: 'An event with no real page', source: 'https://made-up.example/x' }] } },
+  ], stop_reason: 'tool_use', usage: { input_tokens: 9000, output_tokens: 400, server_tool_use: { web_search_requests: 2 } } }; }
   if (params.tools && params.tools.some((t) => t.name === 'accounts')) return { content: [{ type: 'tool_use', id: 'k1', name: 'accounts', input: { usernames: ['pepino_example'] } }], stop_reason: 'tool_use', usage: { input_tokens: 9000, output_tokens: 60, server_tool_use: { web_search_requests: 1 } } };
   if (params.tools && params.tools.some((t) => t.name === 'account')) return { content: [{ type: 'tool_use', id: 'p1', name: 'account', input: { username: 'pepino_example', why: 'Name and bio fit' } }], stop_reason: 'tool_use', usage: { input_tokens: 800, output_tokens: 60 } };
   if (params.tools && params.tools.some((t) => t.name === 'birthday')) {

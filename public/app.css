@@ -356,6 +356,18 @@ html[data-style="glass"] .pyr .n-blue, html[data-style="blueprint"] .pyr .n-blue
 .evbanner .muted { color: #5b5f6b; }
 .evbanner .evb-btn { margin: 10px 8px 0 0; }
 .evbanner .linkbtn { margin-top: 10px; }
+/* A person's own events (owner 2026-12-25, design A of .brain/mockups/life-events-add-sheet.png): where an added one came
+   from, the two buttons under the list, the Add an Event sheet. */
+.evrowbtn i.evsrc { grid-column: 2; font-style: normal; font-size: 11.5px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; opacity: .7; }
+.evmore { display: grid; gap: 8px; padding: 10px 6px 4px; }
+.evmore .btn { min-height: 48px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0; font-weight: 700; padding: 6px 10px; }
+.evmore .btn small, .evmore .btn:disabled small { font-weight: 500; opacity: .75; font-size: 12.5px; }
+.evbanner .evb-from { margin-top: 6px; } .evbanner .evb-from a { color: inherit; text-decoration: underline; }
+.evbanner .hold.evb-btn { min-height: var(--tap); padding: 0 16px; border-radius: var(--radius); vertical-align: middle; }
+.evform label { display: block; font-size: 13px; color: var(--muted); margin: 10px 2px 4px; }
+.evform .evwhen { display: grid; grid-template-columns: 1.1fr 1.5fr .9fr; gap: 8px; }
+.evform .evwhen .pickbox { width: 100%; min-height: var(--tap); margin: 0; }
+.evform button { justify-content: center; }
 details.fold > summary { cursor: pointer; font-weight: 700; font-size: 15px; min-height: 40px; display: flex; align-items: center; list-style: none; }
 details.fold > summary::-webkit-details-marker { display: none; }
 details.fold > summary::before { content: '›'; display: inline-block; width: 18px; font-size: 20px; transition: transform .15s; }

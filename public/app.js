@@ -52,7 +52,7 @@
     'screen.home': 'Home Screen', 'screen.chart': 'Chart Viewer', 'screen.settings': 'Settings', 'settings.search': 'Settings: search', 'settings.look': 'Settings: change the look', 'screen.quick': 'Quick Chart',
     'screen.tags': 'All Tags', 'screen.upload': 'Upload Screenshots', 'screen.import': 'Import Tags', 'screen.status': 'Status and Backup',
     'viewer.add_tag': 'Add a tag to a chart', 'quick.save': 'Save a quick chart', 'quick.full_screen': 'Quick Chart full screen',
-    'quick.year_rows': 'Year Rows and Day Vibrations', 'rows.on_date': 'Year Rows: pick a date', 'rows.life_event': 'Year Rows: a life event tapped', 'rows.day_charts': 'Year Rows: charts of a date opened', 'rows.day_open': 'Year Rows: Day Vibrations opened', 'rows.meaning': 'Year Rows: tap a number for its meaning', 'quick.show_parts': 'Show and Hide Parts', 'quick.augment': 'Augmentation On or Off', 'quick.clear': 'Quick Chart: Clear', 'quick.clear_undo': 'Quick Chart: Undo a Clear', 'status.backup': 'Back Up Now', 'status.logout': 'Log Out',
+    'quick.year_rows': 'Year Rows and Day Vibrations', 'rows.on_date': 'Year Rows: pick a date', 'rows.life_event': 'Year Rows: a life event tapped', 'rows.event_add': 'Year Rows: Add an Event', 'rows.event_find': 'Year Rows: Find More on the Web', 'rows.event_remove': 'Year Rows: an added event removed', 'rows.day_charts': 'Year Rows: charts of a date opened', 'rows.day_open': 'Year Rows: Day Vibrations opened', 'rows.meaning': 'Year Rows: tap a number for its meaning', 'quick.show_parts': 'Show and Hide Parts', 'quick.augment': 'Augmentation On or Off', 'quick.clear': 'Quick Chart: Clear', 'quick.clear_undo': 'Quick Chart: Undo a Clear', 'status.backup': 'Back Up Now', 'status.logout': 'Log Out',
     'screen.position': 'Search by Position', 'home.quick': 'Home → Quick Chart', 'home.recent_all': 'Home → Recently Opened: Show All', 'app.back_to_start': 'Back to the home screen after a while away', 'home.position': 'Home → Search by Position', 'viewer.fix_inputs': 'Fix a chart\'s name or date', 'status.recompute': 'Recompute chart numbers',
     'viewer.show_screenshot': 'See the original screenshot', 'viewer.show_drawn': 'Back to the drawn chart', 'viewer.name_tap': 'Tap a name on a chart', 'viewer.year_rows': 'Year Rows from a chart',
     'position.add_more': 'Tap + Another number', 'reading.show_number': 'Most Often → ring a number on the chart', 'viewer.whole_pyramid': 'Whole Name Pyramid from a chart', 'viewer.share': 'Share Picture from a chart', 'quick.share': 'Share Picture from the Quick Chart', 'quick.whole_pyramid': 'Whole Name Pyramid from the Quick Chart',
@@ -2656,8 +2656,9 @@
   function yearRowsFor(img, event = null) {
     const inp = img && img.inputs;
     if (!inp || !(inp.day && inp.month && inp.year)) { toast('This chart has no full birth date yet. Swipe up, tap More, then Edit Name and Date.', true); return; }
-    const open = (events) => openForecast({ day: inp.day, month: inp.month, year: inp.year, name: inp.name || '', augment: true }, { events, event });
-    api(`/api/images/${img.id}/person`).then((r) => open((r.person && r.person.events) || []), () => open([]));
+    // The person's events as ONE list (researched, the owner's own, the web's) and who may get more: server/person-events.js.
+    const open = (r) => openForecast({ day: inp.day, month: inp.month, year: inp.year, name: inp.name || '', augment: true }, { events: (r && r.events) || [], event, person: r ? { image: img.id, title: r.title, known: r.known, find_usd: r.find_usd } : null });
+    api(`/api/images/${img.id}/events`).then(open, () => open(null));
   }
   function openForecast(input, opts = {}) {
     const e = Numeroscope.essence(input.day, input.month, input.year);
@@ -2681,7 +2682,8 @@
     const inMonth = (x, m) => x.month <= m && x.until.month >= m;
     // Life events (owner 2026-12-04, "what destiny rhythm was he in, what was the situation in the yearly rows"): a tap goes
     // straight to the destiny period and the year rows of that moment, the row marked Event; the day's drawn charts are one tap.
-    const events = (opts.events || []).filter((ev) => ev.year && ev.year >= birthYear);
+    const person = opts.person && opts.person.title ? opts.person : null; // a chart with a name under its picture: events can be added
+    let events = (opts.events || []).filter((ev) => ev.year && ev.year >= birthYear);
     // The event to open at. One the record does not list (the day of death, from Find -> Events) joins the list; a
     // researched day the list lacks (the death known to the day) is taken over.
     let openAt = null;
@@ -2701,13 +2703,74 @@
         h('div', { class: 'evb-what' }, evPick.ev.what),
         h('div', { class: 'evb-when' }, `${when} · age ${ageOn({ y: t.y, m: t.m || 12, d: t.d })}${p ? ` · ${p.number} ${planet(p)} period` : ''}`),
         h('div', { class: 'muted small' }, t.d ? 'The year row of that day is marked Event.' : t.m ? `Only the month is known: every row touching ${MON[t.m - 1]} is marked Event.` : 'Only the year is known: no row is marked.'),
+        from(evPick.ev),
         t.d ? h('button', { type: 'button', class: 'btn evb-btn', onclick: () => dayCharts(t) }, `Charts of ${longDay(t)} ›`) : null,
+        person && (evPick.ev.id || evPick.ev.day_id) ? holdButton(evPick.ev.id ? 'Hold to Remove' : 'Hold to Remove This Day', () => removeEvent(evPick.ev), { cls: 'btn-danger evb-btn' }) : null,
         h('button', { type: 'button', class: 'linkbtn', onclick: () => { evPick = null; drawEvents(); drawBanner(); drawYear(); } }, 'Clear'));
     };
     const $evList = h('div', { class: 'evlist' });
-    const drawEvents = () => fill($evList, ...events.map((ev) => { const t = evDate(ev), p = periodOf(t.y), on = evPick && evPick.ev === ev;
+    // An event the owner added or the web search found (owner 2026-12-25, design A): it says so, shows its page, and can
+    // be removed by holding. A researched one cannot; a day the web gave a researched event can.
+    const SRC = { owner: 'Added by You', web: 'Found on the Web' };
+    const hostOf = (u) => { try { return new URL(u).hostname.replace(/^www\./, ''); } catch { return ''; } };
+    const from = (ev) => { const web = ev.source === 'web' || ev.day_from === 'web', mine = ev.source === 'owner' || ev.day_from === 'owner';
+      if (!web && !mine) return null;
+      const what = ev.source === 'record' ? (web ? 'Day found on the web' : 'Day added by you') : SRC[ev.source];
+      return h('div', { class: 'muted small evb-from' }, ev.url && hostOf(ev.url) ? [`${what}: `, h('a', { href: ev.url, target: '_blank', rel: 'noopener' }, hostOf(ev.url))] : what); };
+    const drawEvents = () => fill($evList, ...(events.length ? events.map((ev) => { const t = evDate(ev), p = periodOf(t.y), on = evPick && evPick.ev === ev;
       return h('button', { type: 'button', class: `evrowbtn ${on ? 'on' : ''}`, onclick: () => pickEvent(ev) },
-        h('b', {}, evLabel(ev)), h('span', {}, ev.what), p ? h('i', { class: 'evper' }, `${p.number} ${planet(p)}`) : null); }));
+        h('b', {}, evLabel(ev)), h('span', {}, ev.what), p ? h('i', { class: 'evper' }, `${p.number} ${planet(p)}`) : null,
+        SRC[ev.source] ? h('i', { class: 'evsrc' }, SRC[ev.source]) : null); }) : [h('p', { class: 'muted small', style: 'margin:4px 6px' }, 'No events yet.')]));
+    // After an add, a web find or a removal: the list again from the server. An event this popup was opened at that the
+    // record does not list (the day of death) stays; the picked one stays picked when it is still there.
+    const takeEvents = (list) => {
+      const same = (a, b) => a.year === b.year && a.what === b.what;
+      const fresh = (list || []).filter((ev) => ev.year && ev.year >= birthYear);
+      if (openAt && !fresh.some((x) => same(x, openAt))) fresh.push(openAt);
+      const was = evPick && evPick.ev; events = fresh;
+      const now2 = was && events.find((x) => same(x, was));
+      evPick = now2 ? { ...evDate(now2), ev: now2 } : null;
+      drawEvents(); drawBanner(); drawYear();
+    };
+    const removeEvent = async (ev) => {
+      try { count('rows.event_remove'); await api(`/api/person-events/${ev.id || ev.day_id}`, { method: 'DELETE' }); const r = await api(`/api/images/${person.image}/events`); if (ev.id) evPick = null; takeEvents(r.events); toast(ev.id ? 'Removed.' : 'The day is removed.'); }
+      catch (err) { toast(err.message, true); }
+    };
+    const money = (usd) => { const c = Math.round(usd * 100); return usd < 0.005 ? 'under a cent' : c === 1 ? '1 cent' : usd < 1 ? `${c} cents` : `$${usd.toFixed(2)}`; };
+    const addSheet = () => {
+      count('rows.event_add');
+      const bg = h('div', { class: 'sheet-bg', onclick: (e) => { if (e.target === bg) shut(); } });
+      const shut = () => { bg.remove(); untrackOverlay(bg); };
+      const $what = h('input', { type: 'text', maxlength: '200', placeholder: 'Moved to Arizona', 'aria-label': 'What happened', enterkeyhint: 'next' });
+      const $y = h('input', { type: 'text', inputmode: 'numeric', maxlength: '4', placeholder: 'Year', 'aria-label': 'Year' });
+      const $m = h('select', { class: 'pickbox', 'aria-label': 'Month' }, h('option', { value: '' }, 'Month'), ...MON.map((n, i) => h('option', { value: String(i + 1) }, n)));
+      const $d = h('input', { type: 'text', inputmode: 'numeric', maxlength: '2', placeholder: 'Day', 'aria-label': 'Day' });
+      const $save = h('button', { type: 'button', class: 'btn-primary', onclick: async () => {
+        if (!$what.value.trim()) { toast('Say what happened, in a few words.', true); $what.focus(); return; }
+        if (!/^\d{4}$/.test($y.value.trim())) { toast('Type the year, four digits.', true); $y.focus(); return; }
+        if ($d.value.trim() && !$m.value) { toast('Pick the month too, or leave the day empty.', true); return; }
+        $save.disabled = true;
+        try { const r = await postJson(`/api/images/${person.image}/events`, { what: $what.value, year: $y.value.trim(), month: $m.value, day: $d.value.trim() });
+          shut(); takeEvents(r.events); const mine = events.find((x) => x.id === r.id); if (mine) pickEvent(mine); toast(r.added ? 'Added.' : 'That event is already on the list.'); }
+        catch (err) { toast(err.message, true); $save.disabled = false; }
+      } }, 'Save');
+      bg.append(h('div', { class: 'sheet evform' }, h('h3', {}, 'Add an Event'),
+        h('label', {}, 'What happened'), $what,
+        h('label', {}, 'When'), h('div', { class: 'evwhen' }, $y, $m, $d),
+        h('p', { class: 'muted small', style: 'margin:8px 2px 0' }, 'Only the year is needed. With the day, the event gets its year row.'),
+        $save, h('button', { type: 'button', onclick: shut }, 'Cancel')));
+      document.body.append(bg); trackOverlay(bg, shut); setTimeout(() => $what.focus(), 60);
+    };
+    // Find More on the Web: ONE paid search for this person (the price is on the button). Only what a page states is kept.
+    const $find = person && person.known ? h('button', { type: 'button', class: 'btn', onclick: async () => {
+      count('rows.event_find'); $find.disabled = true; const label = [...$find.childNodes]; fill($find, 'Searching the Web…', h('small', {}, 'About half a minute. You can keep reading.'));
+      try { const r = await api(`/api/images/${person.image}/events/find`, { method: 'POST' });
+        takeEvents(r.events); const got = [r.added ? `${r.added} new event${r.added === 1 ? '' : 's'}` : '', r.dated ? `${r.dated} got ${r.dated === 1 ? 'its' : 'their'} day` : ''].filter(Boolean).join(', ');
+        toast(`${got || 'Nothing new that a page states'}. Cost ${money(r.usd)}.`); }
+      catch (err) { toast(err.message, true); }
+      fill($find, ...label); $find.disabled = false;
+    } }, 'Find More on the Web', h('small', {}, `About ${money(person.find_usd || 0.02)} · each one with its page`)) : null;
+    const $evMore = person ? h('div', { class: 'evmore' }, h('button', { type: 'button', class: 'btn', onclick: addSheet }, '+ Add an Event'), $find) : null;
     const pickEvent = (ev) => {
       count('rows.life_event');
       const t = evDate(ev); evPick = { ...t, ev };
@@ -2761,7 +2824,7 @@
     const $periodsCard = h('div', { class: 'wcard' }, h('div', { class: 'wlabel' }, 'Destiny Periods'), $periods);
     const $pop = h('div', { class: 'wordpop' },
       h('div', { class: 'pagetop yrtop' }, h('button', { type: 'button', class: 'btn iconbtn', 'aria-label': 'Close', onclick: close }, '‹'), h('h1', {}, name || 'Year Rows'), h('span', { class: 'muted small' }, `${e.day.sum} ${MON[e.month.sum - 1]} ${birthYear}`)),
-      events.length ? h('div', { class: 'wcard' }, h('div', { class: 'wlabel' }, 'Life Events'), $evList, h('p', { class: 'muted small', style: 'margin:6px 2px 0' }, 'Tap one: the destiny period and the year rows below go to that moment.')) : null,
+      events.length || person ? h('div', { class: 'wcard' }, h('div', { class: 'wlabel' }, 'Life Events'), $evList, h('p', { class: 'muted small', style: 'margin:6px 2px 0' }, 'Tap one: the destiny period and the year rows below go to that moment.'), $evMore) : null,
       $evBanner,
       $periodsCard,
       h('div', { class: 'wcard' }, $yearTitle,

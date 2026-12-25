@@ -1437,5 +1437,5 @@ people, 918 events without a day. Most could not be dated: the event is vague ("
 `add-dates.mjs` then refused anything that was not the seed's exact event or that moved a month the seed already held.
 The researchers also reported stored years and months that look wrong (JiDion, Johnny Somali, Daniel Larson, Erika Kirk,
 Andrew Callaghan, Logan Paul): nothing was changed on their word; the list is in this day's chat. The buttons waited for
-the owner's pick of `.brain/mockups/life-events-add-sheet.png`. Lesson: "900 events have no day" did not mean 900 days were
+the owner's pick of `.brain/mockups/life-events-add-sheet.png` ("A", one letter, the same hour). In all: 101 dates, 86 to the day. Lesson: "900 events have no day" did not mean 900 days were
 findable; say the likely yield before the work, not after.
