@@ -42,6 +42,9 @@ From the birth year's digit sum. Period lengths in years, 27-year cycles:
   Born 1936 (19/1): 1, 2, 4, 8, 7, 5. Born 1943 (17/8): 8, 7, 5, 1, 2, 4.
 - Rhythm 2 (years 3, 6): 3-6-3-6-3-6 (or 6-3-6-3-6-3).
 - Rhythm 3 (year 9): 9-9-9.
+The rhythm repeats without end (`periodsThrough`): a country or company centuries old has a period and year rows
+for any year (owner 2026-12-24, the United States 1776 on Sep 11, 2001: age 225, first year of a 3 period). The Year Rows
+screen shows a life's periods up to age 99; past that, the twelve around the year shown.
 The birth year is the first year of the first period. Each year is labelled by
 its position: F0 birth year, F1 first year of a period, F2 middle, F3 last
 year, F4 the one-year period (rhythm 1 only). A 2-year period is F1 then F3.

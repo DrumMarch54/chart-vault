@@ -299,10 +299,26 @@
     return out;
   }
 
+  // Every period from the birth year up to and including the one `year` falls in. The rhythm repeats without end
+  // (27-year cycles), so a country or a company centuries old has a period too (owner 2026-12-24: the United
+  // States, born 1776, showed nothing for 2001).
+  function periodsThrough(birthYear, year) {
+    const y = Number(birthYear) || 0, to = Math.min(Number(year) || 0, 9999);
+    if (y < 1000 || y > 9999 || to < y) return [];
+    const seq = rhythm(digitSum(digitsOf(y)));
+    const out = [];
+    for (let i = 0, start = y; start <= to; i++) {
+      const years = seq[i % seq.length].years;
+      out.push({ number: years, start, end: start + years - 1, years, planet: PLANETS[years] });
+      start += years;
+    }
+    return out;
+  }
+
   // Which formula a year uses: F0 birth year, F4 a one-year period, F1 first, F3 last, F2 in between.
   // Also what the period rows need: this period's number, the one before it, the age turned that year.
   function yearFormula(birthYear, year) {
-    const periods = destinyPeriods(birthYear, 40);
+    const periods = periodsThrough(birthYear, year);
     const i = periods.findIndex((p) => year >= p.start && year <= p.end);
     if (i < 0) return null;
     const p = periods[i], prev = periods[i - 1] || null;
@@ -414,6 +430,6 @@
   };
   const combos = (v) => (v ? ROW_COMBOS[v.sum] || null : null);
 
-  const api = { LAYOUT, LETTERS, VOWELS, PLANETS, TENSION, MEANINGS, ROW_COMBOS, combos, FORMULAS, digitSum, val, add, joined, letterValue, lettersOf, nameWord, rhombus, essence, birth: essence, psyche, rhythm, numeroscope, letterWords, pyramid, weighPyramid, singleName, sequence, destinyPeriods, yearFormula, yearRows, dayRows };
+  const api = { LAYOUT, LETTERS, VOWELS, PLANETS, TENSION, MEANINGS, ROW_COMBOS, combos, FORMULAS, digitSum, val, add, joined, letterValue, lettersOf, nameWord, rhombus, essence, birth: essence, psyche, rhythm, numeroscope, letterWords, pyramid, weighPyramid, singleName, sequence, destinyPeriods, periodsThrough, yearFormula, yearRows, dayRows };
   root.Numeroscope = api;
 })(typeof globalThis !== 'undefined' ? globalThis : this);

@@ -291,6 +291,11 @@ test('destiny periods and formulas follow the course examples (born 1936, 1937, 
   assert.equal([1940, 1941, 1944, 1945, 1946, 1947].map((y) => f(1940, y)).join(' '), 'F0 F2 F3 F4 F1 F3');
   assert.equal(N.yearFormula(1936, 1945).previous.number, 4); assert.equal(N.yearFormula(1936, 1945).period.number, 8); assert.equal(N.yearFormula(1936, 1945).age, 9);
   assert.equal(N.destinyPeriods('', 3).length, 0); assert.equal(N.yearFormula(1990, 1980), null);
+  // The rhythm never runs out: the United States (1776, 21/3) on September 11, 2001, age 225.
+  const us = N.yearFormula(1776, 2001);
+  assert.equal(`${us.period.number}:${us.period.start}-${us.period.end} ${us.code} ${us.age}`, '3:2001-2003 F1 225');
+  assert.ok(N.yearRows({ day: 4, month: 7, year: 1776, name: 'United States of America' }, 2001).rows.length);
+  assert.equal(N.yearFormula(1000, 9999).period.end >= 9999, true);
 });
 
 test('JFK 1963 (F2): vertical 5-1-6 = 51/6 and horizontal 6-11/2-5 = 65/2 around November 22', () => {
