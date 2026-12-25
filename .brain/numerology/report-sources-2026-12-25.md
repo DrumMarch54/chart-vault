@@ -41,3 +41,16 @@ Name: first name, middle name, surname, life expression (plus "How to awaken the
 23 reports = only the numbers those 23 people have (the lists per section are in catalog.mjs's output). A number no
 report has needs another report or the course book. The reports' names for spots (Outer Influence, Soul Archetype,
 Mental Charisma) should go into lingo.md when this is built.
+
+## CORRECTED the same day after a per-number check (own-words.mjs, per-number.mjs): this section wins over the lists above
+Owner's rule (2026-12-25): only text written for the number IN the spot counts; the report's general number text stays out.
+- NOT spot-specific after all (general number text, leave out): little life path ("core number of the soul"), the
+  two-digit year vibration ("YOUR YEAR VIBRATION IS 27/9"), every name chart diamond (one short general paragraph).
+- Spot-specific and missing from the store: dharma number (3-10, 12, 13, 14, 16; `nlm-dharma.md` is a NotebookLM
+  SUMMARY of this text and does not match it: 14/5 "long-term vision" vs the report's "express your feelings by
+  putting them into words"); month vibration (1, 2, 3, 5-9, 11, 12; store has a shorter doc, no 1); year digit sum
+  (1-9, 4 already covered); brand aura 16; name pillar 46 and 57.
+- Owner to decide: day vibration for two-digit days ("More in depth with the 19 aspect of 1": written for the birth
+  day, 11, 13, 15, 16, 19, 20, 22, 23, 26, 28, 29, 30, 31, about 85% not in the store).
+- Held but not shown: psyche report challenge number on the INNER chart (10-18), psyche-cases-book emotion center 36, 39.
+- Overview the owner reads: claude.ai artifact "What I Found in the Personal Reports". Nothing built until they say so.
