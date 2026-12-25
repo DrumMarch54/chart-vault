@@ -79,7 +79,7 @@
           rest.length ? h('details', { class: 'lk-more' }, h('summary', {}, `${rest.length} More ${rest.length === 1 ? 'Wish' : 'Wishes'}`), ...rest.map((l) => wish(l, ''))) : null];
       };
       const rd = c.read || {}, note = (t) => h('div', { class: 'lk-note' }, t);
-      return [h('b', { class: 'lk-when' }, longDate(c.date) || partialDate(c.date)), c.note ? note(c.note) : null, ...years.flatMap(part),
+      return [h('b', { class: 'lk-when' }, longDate(c.date) || partialDate(c.date)), c.note ? note(c.note.replace(/ ?\(lines? [\d, and]+\)/gi, '').replace(/\blines? \d+(?:(?:, | and )\d+)*/gi, (m) => (/^L/.test(m) ? 'One wish' : 'one wish'))) : null, ...years.flatMap(part),
         h('div', { class: 'slabel' }, h('b', {}, 'What Was Searched')), note(`${readText}${rd.opened ? ` · ${plural(rd.comments, 'comment')} on ${plural(rd.opened, 'birthday post')}` : ''}`),
         ...(c.back || []).map((b) => note(`${b.year}: ${b.reached ? `${plural(b.posts, 'post')} listed, ${plural(b.comments, 'comment')} read` : 'Instagram did not reach back that far'}, ${plural(b.x, 'X post')}. ${b.found ? `Found ${plural(b.found, 'wish', 'wishes')}.` : 'Nothing about their birthday.'}`)),
         note(`Cost: ${money(c.usd || 0)}`), h('div', { class: 'slabel' }, h('b', {}, 'What the Labels Mean')),
