@@ -137,4 +137,14 @@
   first takes the first date away. People of long ago (born before 1925, "4th-century") never start the search by themselves.
   The reader key is a PREPAID one bought at agi.apify.com with Stripe Link (owner: never the subscription): it dies 14 days after
   buying, the rest is lost; the owner approves each purchase in Link. The free Apify account ($5 a month) is separate.
+  How We Got This Date (owner's design A, 2026-12-24, `.brain/mockups/birthday-proof.html`; "full transparency of what was done and
+  how it was confirmed"): the card shows how sure the DAY and the YEAR are, each with a label; See the Proof lists every wish
+  (who, when, their words, the post, the year's math), what was searched and the cost. The AI only names the lines
+  (`proof_lines`, `ages`); the app counts and labels (`proofOf`, `sureOf`): Confirmed = two different years agree, Strong = three
+  people (the day: on two posts), Likely = two people or many on one post, Check It = one, or ages that disagree. An age counts
+  only when the words hold that number.
+  "Check 2025 Too" (`birthdayYearBack`; owner: "an extra thing I can do, not automatic"): only by a tap, one year further back each
+  time: his newest 200 posts (dates only), every comment on two posts of that day, X in those days, everything weighed again.
+  Up to 60 cents; an account that posts too much to reach that day skips Instagram. Nothing found = the proof stays as it was.
+  Not proven on a real person yet (2026-12-25): the first real tap is the test.
   Not built, owner asked what else exists: see `.brain/HISTORY.md` 2026-12-24 for the list and why people-finder sites are left out.

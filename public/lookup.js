@@ -15,7 +15,7 @@
     'lookup.past_remove': 'Look Up: remove a past search', 'lookup.photo': 'Look Up: the picture opened or closed', 'lookup.ask': 'Look Up: Ask a Question',
     'lookup.one_word': 'Look Up: with 0 or with the day', 'lookup.sources': 'Look Up: Sources and Notes', 'lookup.vault': 'Look Up: Already in Your Vault',
     'lookup.also': 'Look Up: open another result', 'lookup.fresh': 'Look Up: Search Again on a saved answer',
-    'lookup.social': 'Look Up: Search Social Media for birthday posts',
+    'lookup.social': 'Look Up: Search Social Media for birthday posts', 'lookup.proof': 'Look Up: See the Proof', 'lookup.year_back': 'Look Up: Check one more year',
   };
 
   function install(A) {
@@ -52,6 +52,40 @@
     };
     const optRow = (on, title, sub, onclick) => h('button', { type: 'button', class: `lk-opt${on ? ' on' : ''}`, 'aria-pressed': String(!!on), onclick },
       h('span', { class: 'lk-dot', 'aria-hidden': 'true' }), h('span', { class: 'lk-t' }, h('b', {}, title), sub ? h('span', { class: 'lk-l' }, sub) : null));
+
+    // How a birthday found on social media was proven (owner's design A, 2026-12-24, .brain/mockups/birthday-proof.html): how
+    // sure the day and the year are, then every wish with who, when, their words and the post. The counts come from the
+    // server (`sureOf`); times are shown in US Pacific, the clock the day was judged by.
+    const plural = (n, one, many) => `${n} ${n === 1 ? one : many || `${one}s`}`;
+    const backYear = (c) => { const now = new Date(), y = now.getFullYear(), md = c.date.slice(-5), last = `${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}` >= md ? y : y - 1;
+      const seen = [...c.sure.day.years, ...(c.back || []).map((b) => b.year)]; return (seen.length ? Math.min(...seen) : last) - 1; };
+    const sureTag = (level) => h('span', { class: `lk-sure${level === 'Strong' || level === 'Confirmed' ? ' ok' : ''}` }, level || 'Missing');
+    function proofCard(c, open) {
+      const s = c.sure, md = c.date.slice(-5), [y] = c.date.length === 10 ? c.date.split('-') : [''];
+      const line = (title, sub, level) => h('div', { class: 'lk-proof' }, h('span', { class: 'lk-t' }, h('b', {}, title), h('span', { class: 'lk-l' }, sub)), sureTag(level));
+      const row = factRow(open); row.set('Every post, linked', 'See the Proof', '');
+      return h('div', { class: 'stack lk-names' }, h('div', { class: 'slabel' }, h('b', {}, 'How We Got This Date')),
+        line(`Day: ${MON[+md.slice(0, 2) - 1]} ${+md.slice(3)}`, s.day.people ? `${plural(s.day.people, 'person', 'people')}, ${plural(s.day.posts, 'post')}, ${s.day.years.length > 1 ? `in ${s.day.years.slice(0, -1).join(', ')} and ${s.day.years.slice(-1)}` : `all in ${s.day.years[0]}`}` : 'No wish written on the day itself', s.day.level),
+        line(`Year: ${y || 'Not Found'}`, !y ? 'Nobody said an age' : `${s.year.people ? `${plural(s.year.people, 'person', 'people')} said the age` : 'No age quoted'}${s.year.other.length ? `, but another number gives ${s.year.other.join(' or ')}` : ''}`, s.year.level), row.el);
+    }
+    const when = (ms) => new Date(ms).toLocaleString('en-US', { timeZone: 'America/Los_Angeles', month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' });
+    function proofSheet(c, readText, again) {
+      const wish = (l, label) => h('div', { class: `lk-wish${label ? ' key' : ''}` }, h('span', { class: 'lk-l' }, `${when(l.ms)}${label ? ` · ${label}` : ''}`), h('div', {}, `“${l.text}”`),
+        l.age ? h('b', {}, `${l.born + l.age} − ${l.age} = ${l.born}`) : null, h('span', { class: 'lk-l' }, `${l.by} on ${l.site} · `, h('a', { href: l.url, target: '_blank', rel: 'noopener noreferrer' }, 'See the Post')));
+      const years = [...new Set(c.proof.map((l) => l.year || new Date(l.ms).getUTCFullYear()))].sort();
+      const part = (y) => {
+        const all = c.proof.filter((l) => (l.year || new Date(l.ms).getUTCFullYear()) === y), first = all.find((l) => l.year), key = all.filter((l) => l === first || l.age), rest = all.filter((l) => !key.includes(l));
+        return [h('div', { class: 'slabel' }, h('b', {}, `Written in ${y}`)), ...key.map((l) => wish(l, [l === first ? 'First Wish' : '', l.age ? 'Gives the Year' : ''].filter(Boolean).join(' · '))),
+          rest.length ? h('details', { class: 'lk-more' }, h('summary', {}, `${rest.length} More ${rest.length === 1 ? 'Wish' : 'Wishes'}`), ...rest.map((l) => wish(l, ''))) : null];
+      };
+      const rd = c.read || {}, note = (t) => h('div', { class: 'lk-note' }, t);
+      return [h('b', { class: 'lk-when' }, longDate(c.date) || partialDate(c.date)), c.note ? note(c.note) : null, ...years.flatMap(part),
+        h('div', { class: 'slabel' }, h('b', {}, 'What Was Searched')), note(`${readText}${rd.opened ? ` · ${plural(rd.comments, 'comment')} on ${plural(rd.opened, 'birthday post')}` : ''}`),
+        ...(c.back || []).map((b) => note(`${b.year}: ${b.reached ? `${plural(b.posts, 'post')} listed, ${plural(b.comments, 'comment')} read` : 'Instagram did not reach back that far'}, ${plural(b.x, 'X post')}. ${b.found ? `Found ${plural(b.found, 'wish', 'wishes')}.` : 'Nothing about their birthday.'}`)),
+        note(`Cost: ${money(c.usd || 0)}`), h('div', { class: 'slabel' }, h('b', {}, 'What the Labels Mean')),
+        note('Confirmed: two different years agree. Strong: three or more people (for the day, on two or more posts). Likely: two people, or many on one post. Check It: one person, or numbers that disagree. Times are US Pacific.'),
+        h('button', { type: 'button', class: 'btn btn-block lk-close', onclick: again }, 'Search It All Again · 5 to 30¢')].filter(Boolean);
+    }
 
     // One result (layout A of .brain/mockups/lookup-result.html, owner 2026-12-22: "massive blobs of text ... less cluttered,
     // but you also need to be showing all of the relevant information"): who, the chart, then ONE row each for the name,
@@ -189,19 +223,22 @@
       if (person && !other && r && r.id && idx >= 0 && (chk || !full)) {
         const $h = chk && !chk.handle ? h('input', { type: 'text', placeholder: 'Their Instagram name, if you know it', 'aria-label': 'Their Instagram name', autocomplete: 'off', autocapitalize: 'none', spellcheck: 'false', maxlength: 60 }) : null;
         const rd = chk ? chk.read || {} : {};
-        const readText = chk ? [chk.handle ? `Instagram @${chk.handle}: ${rd.instagram || 0} posts, ${rd.tagged || 0} that tag them` : 'Instagram: no account found', `X: ${rd.x || 0} posts`, rd.facebook == null ? '' : `Facebook: ${rd.facebook} posts`].filter(Boolean).join(' · ') : '';
-        const $say = h('div', { class: chk ? 'lk-note' : 'lk-l' }, chk ? h('span', { class: 'lk-l' }, `Social media · ${money(chk.usd || 0)}`) : null,
+        const readText = chk ? [chk.handle ? `Instagram @${chk.handle}: ${plural(rd.instagram || 0, 'post')}, ${rd.tagged || 0} that tag them` : 'Instagram: no account found', `X: ${plural(rd.x || 0, 'post')}`, rd.facebook == null ? '' : `Facebook: ${rd.facebook} posts`].filter(Boolean).join(' · ') : '';
+        const shown = chk && chk.date && chk.sure, back = shown ? backYear(chk) : 0;
+        const $say = shown ? h('div', { class: 'stack' }, proofCard(chk, () => { count('lookup.proof'); openSheet('How We Got This Date', (close) => proofSheet(chk, readText, () => { close(); run(); })); }),
+            chk.failed ? h('div', { class: 'err small' }, chk.failed.join(' ')) : null)
+          : h('div', { class: chk ? 'lk-note' : 'lk-l' }, chk ? h('span', { class: 'lk-l' }, `Social media · ${money(chk.usd || 0)}`) : null,
           chk ? h('div', {}, chk.date ? `${longDate(chk.date) || partialDate(chk.date)}: ${chk.what}.${chk.weak ? ' Check it: could be a day off.' : ''} ` : '', chk.note || '', chk.url ? ' ' : '', chk.url ? h('a', { href: chk.url, target: '_blank', rel: 'noopener noreferrer' }, 'See the post') : null)
             : 'Finds their Instagram, then reads Instagram, X and Facebook for birthday wishes. 5 to 30 cents.',
           chk ? h('div', { class: 'lk-l' }, readText) : null, chk && chk.failed ? h('div', { class: 'err small' }, chk.failed.join(' ')) : null);
-        const label = chk ? 'Search Social Media Again' : 'Search Social Media for Birthday Posts';
-        const $run = h('button', { type: 'button', class: 'btn btn-block', onclick: () => run() }, label);
+        const label = shown ? `Check ${back} Too · Up to 60¢` : chk ? 'Search Social Media Again' : 'Search Social Media for Birthday Posts';
+        const $run = h('button', { type: 'button', class: 'btn btn-block', onclick: () => run(shown ? 'back' : '') }, label);
         const fail = (text) => { $run.disabled = false; $run.textContent = label; $say.className = 'err small'; $say.textContent = text; };
-        const run = async () => {
-          count('lookup.social');
-          $run.disabled = true; $run.textContent = 'Searching social media… 1 to 3 min';
+        const run = async (mode) => {
+          count(mode === 'back' ? 'lookup.year_back' : 'lookup.social');
+          $run.disabled = true; $run.textContent = mode === 'back' ? `Checking ${back}… 1 to 3 min` : 'Searching social media… 1 to 3 min';
           const url = `/api/lookups/${r.id}/social`;
-          try { await postJson(url, { person: idx, handle: $h ? $h.value.trim() : '' }); } catch (err) { if (!err.network) return fail(`Did not work: ${err.message}`); }
+          try { await postJson(url, { person: idx, handle: $h ? $h.value.trim() : '', back: mode === 'back' }); } catch (err) { if (!err.network) return fail(`Did not work: ${err.message}`); }
           for (let i = 0; i < 75 && $run.isConnected; i++) {
             await new Promise((res) => setTimeout(res, 4000));
             let out = null;
@@ -210,14 +247,15 @@
             if (out.error) return fail(`Did not work: ${out.error}`);
             Object.assign(p, out.person);
             if (out.warning) toast(out.warning.text);
-            toast(p.social && p.social.date ? 'Found a birthday on social media' : 'No birthday found on social media');
+            const b1 = mode === 'back' && p.social && (p.social.back || []).slice(-1)[0];
+            toast(b1 ? (b1.found ? `Found ${b1.found} more in ${b1.year}` : `Nothing about it in ${b1.year}`) : p.social && p.social.date ? 'Found a birthday on social media' : 'No birthday found on social media');
             if (r.redraw) r.redraw(p);
             return;
           }
           if ($run.isConnected) fail('Still running. Open this search again from Past Searches in a minute.');
         };
         $ig = h('div', { class: 'stack lk-ig' }, $say, $h ? h('div', { class: 'row lookup-fields' }, $h) : null, $run);
-        if (r.autoIg === p) { r.autoIg = null; setTimeout(run, 0); }
+        if (r.autoIg === p) { r.autoIg = null; setTimeout(() => run(), 0); }
       }
       put(); draw();
       if ($day.value && !$year.value) { $fields.classList.remove('hidden'); $fix.textContent = 'Hide the Boxes'; } // only the year is missing: its box is ready

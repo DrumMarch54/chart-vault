@@ -482,7 +482,7 @@ test('social: the account is found, Instagram and X are read, Facebook only with
   assert.equal(p.ig, 'smallfriend');
   assert.deepEqual(p.dates[0], { date: '1994-06-03', what: 'Birthday posts on June 3; year from "28th" in 2022', from: { url: FB, site: 'facebook.com' } });
   assert.equal(p.dates[1].date, '1994');
-  assert.deepEqual(p.social.read, { instagram: 1, tagged: 2, x: 2, facebook: 1 });
+  assert.deepEqual(p.social.read, { instagram: 1, tagged: 2, x: 2, facebook: 1, comments: 0, opened: 0 });
   assert.equal(p.social.found, true);
   assert.ok(p.social.usd >= 0.0027 * 6 + 0.0066 + 0.007);
   assert.ok(Math.abs(aiSettings().reader_spent - (0.0027 * 6 + 0.0066 + 0.007)) < 0.0002);
@@ -519,6 +519,46 @@ test('social: the account is found, Instagram and X are read, Facebook only with
   assert.match(deepSaid, /2\. .*Friend's 30th/);
   assert.doesNotMatch(deepSaid, /nice hat|a trip/);
   assert.equal(deepSaid.match(/Happy birthday legend/g).length, 1);
+  // the proof is counted by the app: who, how many posts, which years; an age the words do not hold is refused
+  const { proofOf, sureOf, yearBefore } = await import('../server/social.js');
+  const L = (iso, by, text, url = 'https://www.instagram.com/p/1/') => ({ site: 'Instagram', day: iso.slice(0, 10), ms: Date.parse(iso), by, url, kind: 'k', text });
+  const ls = [L('2026-12-17T16:26:00Z', '@lena', "Don't forget to wish pep", 'https://www.instagram.com/p/2/'), L('2026-12-18T02:16:00Z', '@anissa', 'HB'), L('2026-12-18T06:23:00Z', '@tyler', 'Pepinos 41st!'), L('2026-12-19T08:00:00Z', '@rob', 'happy birthday'), L('2026-11-01T00:00:00Z', '@far', 'happy birthday')];
+  const pr = proofOf('1985-12-17', ls, [1, 2, 3, 4, 5, 99], [{ line: 3, age: 41 }, { line: 3, age: 14 }, { line: 4, age: 41 }]);
+  assert.equal(pr.length, 4); // the November line is no wish for December 17
+  assert.deepEqual([pr[2].age, pr[2].born, pr[2].year], [41, 1985, 2026]);
+  let sure = sureOf('1985-12-17', pr);
+  assert.deepEqual(sure.day, { people: 4, posts: 2, years: [2026], level: 'Strong' });
+  assert.equal(sure.year.level, 'Check It');
+  sure = sureOf('1985-12-17', [...pr, ...proofOf('1985-12-17', [L('2025-12-17T20:00:00Z', '@me', '40 today')], [1], [{ line: 1, age: 40 }])]);
+  assert.deepEqual([sure.day.level, sure.year.level, sure.year.years], ['Confirmed', 'Confirmed', [2025, 2026]]);
+  assert.equal(sureOf('1985-12-17', [...pr, { ...pr[2], by: '@z', age: 40, born: 1986 }]).year.level, 'Check It');
+  assert.equal(sureOf('12-17', pr).year.level, '');
+  assert.equal(yearBefore({ date: '1985-12-17', sure, back: [{ year: 2024 }] }), 2023);
+  assert.equal(yearBefore({ date: '12-30', sure: { day: { years: [] } } }, Date.parse('2026-12-24T00:00:00Z')), 2024);
+  // one more year back, by its own button: that day's posts and comments, X in those days, everything weighed again
+  const POST3 = 'https://www.instagram.com/p/DDD/', seenBack = [];
+  const was = (await (await fetch(`${base}${url}?person=0`, { headers: { cookie } })).json()).person.social;
+  const target = yearBefore(was);
+  useReaderFetch(async (actor, input) => { seenBack.push([actor, input]);
+    if (/post-scraper/.test(actor)) return { status: 200, json: [{ url: POST3, timestamp: `${target}-06-02T20:00:00.000Z`, ownerUsername: 'smallfriend', caption: `${target - 1994} today` }, { url: 'https://www.instagram.com/p/EEE/', timestamp: `${target}-09-02T20:00:00.000Z`, caption: 'later', ownerUsername: 'smallfriend' }] };
+    if (/comment-scraper/.test(actor)) return { status: 200, json: [{ postUrl: POST3, text: `happy ${target - 1994}th!!`, ownerUsername: 'pal', timestamp: `${target}-06-02T22:00:00.000Z` }, { postUrl: POST3, text: 'happy birthday, years late', ownerUsername: 'old', timestamp: '2025-01-01T00:00:00.000Z' }] };
+    return { status: 200, json: [] }; });
+  script.push(bday({ date: '1994-06-02', what: 'Two years agree', line: 1, proof_lines: [1, 2, 3, 4], ages: [{ line: 1, age: target - 1994 }] }));
+  const far = (await hunt({ person: 0, back: true })).person;
+  assert.equal(seenBack.find((x) => /post-scraper/.test(x[0]))[1].onlyPostsNewerThan, `${target}-05-12`);
+  assert.deepEqual(seenBack.find((x) => /comment-scraper/.test(x[0]))[1].directUrls, [POST3]);
+  assert.equal(seenBack.find((x) => /scweet/.test(x[0]))[1].since, `${target}-06-01`);
+  assert.doesNotMatch(requests.at(-1).messages[0].content, /years late/);
+  assert.equal(far.social.sure.day.level, 'Confirmed');
+  assert.equal(far.social.back[0].year, target);
+  assert.ok(far.social.back[0].found >= 1 && far.social.back[0].reached);
+  assert.ok(far.social.usd > was.usd);
+  // nothing that year: no AI call, the proof stays, and the next tap goes one year further
+  useReaderFetch(async () => ({ status: 200, json: [] }));
+  const calls = requests.length, dry = (await hunt({ person: 0, back: true })).person;
+  assert.equal(requests.length, calls);
+  assert.deepEqual([dry.social.back.length, dry.social.back[1].year, dry.social.back[1].found, dry.birth_date], [2, target - 1, 0, '1994-06-02']);
+  assert.equal(dry.social.proof.length, far.social.proof.length);
   // its own cap stops it; nothing is read
   setAiSettings({ reader_cap: 0.05 });
   ran.length = 0;

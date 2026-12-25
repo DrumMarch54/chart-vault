@@ -24,7 +24,7 @@ import { pushState, addSub, removeSub, notify } from './push.js';
 import { readingFor, writeReading, answerQuestion, deleteReadings, readingEstimate, readingChoices } from './reading.js';
 import { startAsk, getAsk, listAsks, deleteAsk, recoverAsks, asksRunning, askLevels } from './ask.js';
 import { startQuestion, listQuestions, getQuestion, deleteQuestion, keyOfResearch } from './questions.js';
-import { birthdayHunt } from './social.js';
+import { birthdayHunt, birthdayYearBack } from './social.js';
 import { lookupPerson, vaultMatches, rememberLookup, storeLookup, pastLookups, pastLookup, savedLookup, deleteLookup, keepLookupResult, askLookup } from './lookup.js';
 import { startResearch, moreResearch, checkDates, closeResearch, reopenResearch, findResearch, answerResearch, addFromDatabase, checkFits, CHECK_USD_EACH, recoverResearch, pastResearch, getResearch, deleteResearch, setOff, fixPerson, researchShares, writeSummary, researchCost, summaryEstimate, researchRunning, RESEARCH_LEVELS } from './research.js';
 import { factsFor } from './facts.js';
@@ -752,8 +752,10 @@ export function createApp(db, { log = console.log } = {}) {
     const b = req.body || {}, id = Number(req.params.id), idx = Number(b.person) || 0, key = `${id}:${idx}`;
     if (hunts.get(key)?.running) return res.status(202).json({ running: true });
     hunts.set(key, { running: true });
-    birthdayHunt(db, id, idx, String(b.handle || '')).then(({ check: c }) => {
+    const said1 = (c) => { const k = c.back[c.back.length - 1], s = c.sure; return `${k.year}: ${k.posts} posts${k.reached ? '' : ' (did not reach that day)'}, ${k.comments} comments, X ${k.x}, ${k.found} wishes kept → ${c.date}, day ${s.day.level}, year ${s.year.level || 'not known'}, $${k.usd}${c.failed ? ` · FAILED: ${c.failed.join(' | ')}` : ''}`; };
+    (b.back ? birthdayYearBack(db, id, idx) : birthdayHunt(db, id, idx, String(b.handle || ''))).then(({ check: c }) => {
       hunts.delete(key);
+      if (b.back) { log(`lookup #${id} social, a year back: ${said1(c)}`); rememberLookup({ query: `#${id}`, question: 'Social media, a year back', answer: said1(c), searches: 0, usd: c.back[c.back.length - 1].usd }); return; }
       const read = `Instagram ${c.handle ? `@${c.handle}${c.found ? ' (found)' : ''} ${c.read.instagram} posts, ${c.read.tagged} tagged` : `no account${c.account ? ` (${c.account})` : ''}`}, X ${c.read.x}${c.read.facebook === null ? '' : `, Facebook ${c.read.facebook}`}`;
       log(`lookup #${id} social: ${read}, ${c.lines} birthday lines, ${c.date || 'no date'}, $${c.usd}${c.failed ? ` · FAILED: ${c.failed.join(' | ')}` : ''}`);
       rememberLookup({ query: `#${id}`, question: 'Social media birthday posts', answer: `${read}, ${c.lines} birthday lines → ${c.date ? `${c.date} on ${c.site} (${c.what})` : 'no date'}${c.note ? ` · ${c.note}` : ''}${c.failed ? ` · FAILED: ${c.failed.join(' | ')}` : ''}`, searches: 0, usd: c.usd });

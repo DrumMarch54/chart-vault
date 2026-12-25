@@ -15,6 +15,7 @@ import { handleOf } from './lookup.js';
 const IG = 0.0027, IG_POSTS = 30, IG_TAGGED = 20, IG_FIND = 5;
 const X_ROW = 0.0003, X_START = 0.006, X_ROWS = 100; // the X reader takes no fewer than 100
 const FB_ROW = 0.006, FB_START = 0.001, FB_ROWS = 6;
+const IG_BASIC = 0.0017, BACK_POSTS = 200, DAY = 864e5; // a year back: the newest 200 posts, dates and captions only
 const DEEP_POSTS = 2, DEEP_ROWS = 40; // the birthday posts whose every comment is read
 const KEEP = 50;
 const WORDS = /b-?day|birth ?day|born ?day|\bhbd\b|cumple|another year|around the sun|\bturn(s|ed|ing)? \d{1,2}\b|\bchapter \d{1,2}\b|🎂|🥳/i;
@@ -59,7 +60,7 @@ const deepLines = (rows, tops) => (rows || []).flatMap((c) => {
   const top = tops.find((t) => t.url.replace(/\/$/, '') === String(c.postUrl || '').replace(/\/$/, ''));
   if (!top || !UNDER.test(c.text || '') || Number.isNaN(msOf(c.timestamp))) return [];
   const by = clean(top.post.ownerUsername, 40) || '?';
-  return [{ site: 'Instagram', day: dayOf(c.timestamp), ms: msOf(c.timestamp), by: `@${clean(c.ownerUsername, 40) || '?'}`, url: top.url, kind: `comment under the birthday post by @${by} of ${dayOf(top.post.timestamp)}${top.post.caption ? ` ("${clean(top.post.caption, 80)}")` : ''}`, text: clean(c.text) }];
+  return [{ site: 'Instagram', day: dayOf(c.timestamp), ms: msOf(c.timestamp), by: `@${clean(c.ownerUsername, 40) || '?'}`, url: top.url, kind: `comment under ${top.n ? 'the birthday' : 'a'} post by @${by} of ${dayOf(top.post.timestamp)}${top.post.caption ? ` ("${clean(top.post.caption, 80)}")` : ''}`, text: clean(c.text) }];
 });
 const xLines = (rows) => (rows || []).map((t) => ({ site: 'X', day: dayOf(t.created_at), ms: msOf(t.created_at), by: `@${clean(t.handle || (t.user && (t.user.handle || t.user.screen_name)), 40) || '?'}`, url: web(t.tweet_url, '(x|twitter)\\.com'), kind: 'post found by searching X for the name', text: clean(t.text) }))
   .filter((l) => l.day && l.url && WORDS.test(l.text));
@@ -129,16 +130,84 @@ An age said ("happy 30th", "25 today", "turning 21") gives the birth year: the y
 Never guess. When nothing is clearly about their birthday, leave date empty and say why in note. Plain American English, short.`;
 const TOOL = {
   name: 'birthday', description: 'What the posts show about this person\'s birthday. Call exactly once.', strict: true,
-  input_schema: { type: 'object', additionalProperties: false, required: ['date', 'what', 'line', 'weak', 'note'], properties: {
+  input_schema: { type: 'object', additionalProperties: false, required: ['date', 'what', 'line', 'proof_lines', 'ages', 'weak', 'note'], properties: {
     date: { type: 'string', description: 'YYYY-MM-DD when an age gives the year, MM-DD when only the day and month are shown, empty when nothing is clearly their birthday.' },
     what: { type: 'string', description: 'A few words on how it was found, like "Friends\' happy birthday posts on Instagram, June 3 in 2023 and 2024; year from happy 30th in 2024". Empty if no date.' },
     line: { type: 'integer', description: 'The number of the line that shows it best. 0 if no date.' },
+    proof_lines: { type: 'array', items: { type: 'integer' }, description: 'The number of EVERY line that is about this person\'s own birthday and fits the date, late wishes too. The owner is shown each one as the proof. Empty if no date.' },
+    ages: { type: 'array', description: 'Every line that says this person\'s age or which birthday it is, also one that does not fit the rest. Empty if none.', items: { type: 'object', additionalProperties: false, required: ['line', 'age'], properties: { line: { type: 'integer' }, age: { type: 'integer', description: 'The age they turned: 41 for "41st".' } } } },
     weak: { type: 'boolean', description: 'true when only one line shows it, or the day could be off by one.' },
     note: { type: 'string', description: 'One short sentence for the owner: a doubt, or why no birthday was found. Empty if nothing to say.' },
   } },
 };
 const fullDate = (s) => { const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(s); if (!m) return ''; const d = new Date(Date.UTC(+m[1], +m[2] - 1, +m[3])); return d.getUTCMonth() === +m[2] - 1 && d.getUTCDate() === +m[3] && +m[1] >= 1000 ? s : ''; };
 const monthDay = (s) => (/^\d{2}-\d{2}$/.test(s) && fullDate(`2000-${s}`) ? s : '');
+// The proof behind a date, counted by the app and never by the AI (owner 2026-12-24: "full transparency of what was done
+// and how it was confirmed"). A wish counts for a year when it was written from the evening before (time zones) to eight
+// days after that year's birthday; an age counts when the words really hold that number.
+const bdayYear = (ms, md) => { const y = new Date(ms).getUTCFullYear(); return [y - 1, y, y + 1].find((n) => { const d = (ms - Date.UTC(n, +md.slice(0, 2) - 1, +md.slice(3))) / DAY; return d >= -0.6 && d <= 8; }) || 0; };
+export function proofOf(date, lines, day, ages) {
+  const md = date.slice(-5), out = new Map();
+  const put = (n) => { const l = lines[Number(n) - 1]; if (!l) return null; if (!out.has(l)) out.set(l, { site: l.site, day: l.day, ms: l.ms, by: l.by, url: l.url, kind: l.kind, text: l.text, year: bdayYear(l.ms, md) }); return out.get(l); };
+  for (const n of day || []) { const l = lines[Number(n) - 1]; if (l && bdayYear(l.ms, md)) put(n); }
+  for (const g of Array.isArray(ages) ? ages : []) {
+    const l = lines[Number(g && g.line) - 1], age = Number(g && g.age);
+    if (!l || !(age > 0 && age < 120) || !(new RegExp(`(^|\\D)${age}(\\D|$)`).test(l.text) || (!/\d/.test(l.text) && /teen|twent|thirt|fort(y|ie)|fift|sixt|sevent|eight|ninet/i.test(l.text)))) continue;
+    const e = put(g.line), y = new Date(l.ms).getUTCFullYear();
+    e.age = age; e.born = (e.year || (l.ms < Date.UTC(y, +md.slice(0, 2) - 1, +md.slice(3)) ? y - 1 : y)) - age;
+  }
+  return [...out.values()].sort((a, b) => a.ms - b.ms);
+}
+// How sure: Confirmed = two different years agree, Strong = three people (the day: over two posts), Likely = two people,
+// Check It = one person, or ages that disagree. '' = nothing shows it.
+export function sureOf(date, proof) {
+  const count = (a, f) => new Set(a.map(f)).size;
+  const wish = proof.filter((l) => l.year), years = [...new Set(wish.map((l) => l.year))].sort();
+  const day = { people: count(wish, (l) => l.by), posts: count(wish, (l) => l.url), years };
+  day.level = years.length > 1 && day.people > 1 ? 'Confirmed' : day.people > 2 && day.posts > 1 ? 'Strong' : day.people > 1 ? 'Likely' : 'Check It';
+  const born = date.length === 10 ? Number(date.slice(0, 4)) : 0, aged = proof.filter((l) => l.age), yes = aged.filter((l) => l.born === born), no = aged.filter((l) => l.born !== born);
+  const year = { people: count(yes, (l) => l.by), years: [...new Set(yes.map((l) => l.born + l.age))].sort(), other: [...new Set(no.map((l) => l.born))].sort() };
+  year.level = !born ? '' : no.length || year.people < 2 ? 'Check It' : year.years.length > 1 ? 'Confirmed' : year.people > 2 ? 'Strong' : 'Likely';
+  return { day, year };
+}
+const inOrder = (all, n) => [...new Map(all.map((l) => [`${l.url} ${l.by} ${l.text}`, l])).values()].slice(0, n).sort((a, b) => a.ms - b.ms);
+const namesOf = (p) => [...new Set([p.known_as, p.birth_name, ...(p.names || []).map((n) => n.chart)].map((n) => clean(n, 80)).filter(Boolean))];
+// What X is searched for: the full name, the name beside each friend's account, their own account (or the one-word names).
+function xTermsOf(names, handle, friends) {
+  const ones = names.filter((n) => !/\s/.test(n)).map((n) => n.toLowerCase());
+  const accounts = handle ? [handle] : [...new Set(ones)].filter((n, i, all) => n !== names[0].toLowerCase() || all.length === 1);
+  return [/\s/.test(names[0]) ? `"${names[0]}" (birthday OR bday)` : '', ...friends.map((f) => `"${names[0]}" ${f} (birthday OR bday)`), ...accounts.map((n) => `${n} (birthday OR bday)`)].filter(Boolean).slice(0, 3);
+}
+const readerRun = (state) => (actor, input, opts) => callReader(actor, input, opts).then((r) => { state.usd += r.usd; return r.items; }, (err) => { if (!(err instanceof AiError)) throw err; state.errors.push(err); return null; });
+const comments = (run, tops, handle) => (tops.length ? run('apify/instagram-comment-scraper', { directUrls: tops.map((t) => t.url), resultsLimit: DEEP_ROWS }, { what: `instagram @${handle} birthday comments`, maxUsd: cents(DEEP_POSTS * DEEP_ROWS * IG), perItem: IG }) : null);
+const siteOf = (url) => new URL(url).hostname.replace(/^www\./, '');
+// Puts what a search found into the kept search as it stands now: a question asked meanwhile is kept.
+function keep(db, id, index, check, spent) {
+  const r = JSON.parse(db.prepare('SELECT result FROM lookups WHERE id = ?').get(id)?.result || 'null');
+  if (!r) throw new AiError('That past search is gone.');
+  const p = r.people[index];
+  if (check.date) {
+    // a later search that corrects the first takes its date away
+    const old = p.social;
+    const fixed = old && old.date && old.date !== check.date && !(old.date.length === 10 && old.date.endsWith(check.date)); // only losing the year corrects nothing
+    if (fixed) p.dates = (p.dates || []).filter((d) => !(d.date === old.date && d.from && d.from.url === old.url));
+    if (fixed && p.birth_date === old.date) p.birth_date = '';
+    const dates = Array.isArray(p.dates) ? p.dates : (p.dates = []), partial = check.date.length === 5;
+    if (!dates.some((d) => d.date === check.date)) {
+      const d = { date: check.date, what: `${check.what}${check.weak ? ' (check it: could be a day off)' : ''}`, ...(partial ? { partial: true, no_year: true } : {}), from: { url: check.url, site: siteOf(check.url) } };
+      const first = dates[0];
+      if (!first || (first.partial && (!partial || !first.no_year))) dates.unshift(d); else dates.push(d);
+    }
+    if (!p.birth_date && !partial) p.birth_date = check.date;
+    p.sure = false;
+  }
+  if (check.handle) p.ig = check.handle;
+  p.social = check;
+  db.prepare('UPDATE lookups SET result = ?, usd = COALESCE(usd, 0) + ? WHERE id = ?').run(JSON.stringify({ ...r, usd: Math.round(((r.usd || 0) + spent) * 10000) / 10000 }), spent, id);
+  return { person: p, check };
+}
+const answer = (check, got) => Object.assign(check, { date: got.date, what: got.what || 'Birthday posts on social media', weak: got.weak, note: got.note, url: got.line.url, site: got.line.site, proof: got.proof, sure: sureOf(got.date, got.proof) });
+
 async function judge(p, handle, lines, read) {
   const user = `The person: ${p.known_as || p.birth_name}${p.who ? ` (${p.who})` : ''}${p.birth_name && p.birth_name !== p.known_as ? `, birth name ${p.birth_name}` : ''}${handle ? `, Instagram @${handle}` : ''}.\nRead: ${read}.\n\n${lines.map((l, i) => `${i + 1}. ${whenOf(l.ms)} · ${l.site} · ${l.by} · ${l.kind}: "${l.text}"`).join('\n')}\n\nNow call birthday.`;
   const res = await callModel('lookup', { max_tokens: 8000, output_config: { effort: 'medium' }, system: `${SYSTEM}\nToday is ${new Date().toISOString().slice(0, 10)}.`, tools: [TOOL], messages: [{ role: 'user', content: user }] },
@@ -147,7 +216,7 @@ async function judge(p, handle, lines, read) {
   if (!use) return { usd: res.usd, date: '', what: '', weak: false, note: `The AI did not finish reading the ${lines.length} lines that mention a birthday. Search again.`, unread: true };
   const a = use.input || {};
   const date = fullDate(clean(a.date, 10)) || monthDay(clean(a.date, 10)), line = lines[Number(a.line) - 1];
-  return { usd: res.usd, date: date && line ? date : '', line, what: clean(a.what, 200), weak: !!a.weak, note: clean(a.note, 240) };
+  return { usd: res.usd, date: date && line ? date : '', line, proof: date && line ? proofOf(date, lines, [a.line, ...(Array.isArray(a.proof_lines) ? a.proof_lines : [])], a.ages) : [], what: clean(a.what, 200), weak: !!a.weak, note: clean(a.note, 240) };
 }
 
 // One person of a kept search (`index` in its people): search social media, add what it shows to their dates.
@@ -156,62 +225,93 @@ export async function birthdayHunt(db, id, index, typed) {
   const load = () => { const row = db.prepare('SELECT result FROM lookups WHERE id = ?').get(id); if (!row) throw new AiError('That past search is gone.'); return JSON.parse(row.result); };
   const p0 = (load().people || [])[index];
   if (!p0 || (p0.kind && p0.kind !== 'person')) throw new AiError('That is not a person.');
-  const names = [...new Set([p0.known_as, p0.birth_name, ...(p0.names || []).map((n) => n.chart)].map((n) => clean(n, 80)).filter(Boolean))];
+  const names = namesOf(p0);
   if (!names.length) throw new AiError('There is no name to search for.');
-  let usd = 0, handle = handleOf(typed) || handleOf(p0.ig), found = false, why = '', friends = [];
-  const errors = [];
+  const st = { usd: 0, errors: [] }, run = readerRun(st), errors = st.errors;
+  let handle = handleOf(typed) || handleOf(p0.ig), found = false, why = '', friends = (p0.social && p0.social.friends) || [];
   if (!handle) {
-    try { const f = await findHandle(p0, names, load().query); usd += f.usd; handle = f.handle; found = !!handle; why = f.why; friends = f.friends || []; } catch (err) { if (!(err instanceof AiError)) throw err; errors.push(err); }
+    try { const f = await findHandle(p0, names, load().query); st.usd += f.usd; handle = f.handle; found = !!handle; why = f.why; friends = f.friends || []; } catch (err) { if (!(err instanceof AiError)) throw err; errors.push(err); }
   }
-  const run = (actor, input, opts) => callReader(actor, input, opts).then((r) => { usd += r.usd; return r.items; }, (err) => { if (!(err instanceof AiError)) throw err; errors.push(err); return null; });
-  const ones = [...new Set([handle, ...names.filter((n) => !/\s/.test(n)).map((n) => n.toLowerCase())].filter(Boolean))];
-  const xTerms = [/\s/.test(names[0]) ? `"${names[0]}" (birthday OR bday)` : '', ...friends.map((f) => `"${names[0]}" ${f} (birthday OR bday)`), ...(handle ? [handle] : ones.filter((n) => n !== names[0].toLowerCase() || ones.length === 1)).map((n) => `${n} (birthday OR bday)`)].filter(Boolean).slice(0, 3);
   const [own, tagged, x] = await Promise.all([
     handle ? run('apify/instagram-post-scraper', { username: [handle], resultsLimit: IG_POSTS, dataDetailLevel: 'detailedData' }, { what: `instagram @${handle} posts`, maxUsd: cents(IG_POSTS * IG), perItem: IG }) : null,
     handle ? run('apify/instagram-tagged-scraper', { username: [handle], resultsLimit: IG_TAGGED }, { what: `instagram @${handle} tagged`, maxUsd: cents(IG_TAGGED * IG), perItem: IG }) : null,
-    run('altimis/scweet', { scrape: 'tweets', search_terms: xTerms, max_items: X_ROWS, search_sort: 'Top' }, { what: `social x "${clean(names[0], 40)}"`, maxUsd: cents(X_START + X_ROWS * X_ROW), perItem: X_ROW, start: X_START, timeout: 120 }),
+    run('altimis/scweet', { scrape: 'tweets', search_terms: xTermsOf(names, handle, friends), max_items: X_ROWS, search_sort: 'Top' }, { what: `social x "${clean(names[0], 40)}"`, maxUsd: cents(X_START + X_ROWS * X_ROW), perItem: X_ROW, start: X_START, timeout: 120 }),
   ]);
   if (own === null && tagged === null && x === null && errors.length) throw errors[0]; // no key, the cap, or nothing answered
   const tops = birthdayPosts([...(tagged || []), ...(own || [])]);
-  const deep = tops.length ? await run('apify/instagram-comment-scraper', { directUrls: tops.map((t) => t.url), resultsLimit: DEEP_ROWS }, { what: `instagram @${handle} birthday comments`, maxUsd: cents(DEEP_POSTS * DEEP_ROWS * IG), perItem: IG }) : null;
-  const read = { instagram: own ? own.length : 0, tagged: tagged ? tagged.length : 0, x: x ? x.length : 0, facebook: null };
-  const inOrder = (all, n) => [...new Map(all.map((l) => [`${l.url} ${l.by} ${l.text}`, l])).values()].slice(0, n).sort((a, b) => a.ms - b.ms);
-  let lines = inOrder([...deepLines(deep, tops), ...birthdayLines(tagged, 'tagged', handle), ...birthdayLines(own, 'own', handle), ...xLines(x)], KEEP);
+  const deep = await comments(run, tops, handle);
+  const read = { instagram: own ? own.length : 0, tagged: tagged ? tagged.length : 0, x: x ? x.length : 0, facebook: null, comments: deep ? deep.length : 0, opened: deep ? tops.length : 0 };
+  // the proof the owner paid for by going years back is weighed again with the new lines
+  const past = p0.social || {}, carry = past.back && past.handle === handle && past.proof ? past.proof : [];
+  let lines = inOrder([...carry, ...deepLines(deep, tops), ...birthdayLines(tagged, 'tagged', handle), ...birthdayLines(own, 'own', handle), ...xLines(x)], KEEP + carry.length);
   const said = () => [handle ? `${read.instagram} of their newest Instagram posts and ${read.tagged} posts that tag them` : 'no Instagram account found', `${read.x} X posts with the name beside "birthday"`, read.facebook === null ? '' : `${read.facebook} public Facebook posts`].filter(Boolean).join(', ');
   let got = lines.length ? await judge(p0, handle, lines, said()) : null;
-  if (got) usd += got.usd;
+  if (got) st.usd += got.usd;
   // Facebook only when that gave no full date: it costs the most a post and personal walls are mostly closed.
   if (!got || got.date.length !== 10) {
     const fbNames = [names[0], p0.birth_name && clean(p0.birth_name, 80) !== names[0] ? clean(p0.birth_name, 80).split(' ').filter((w, i, a) => i === 0 || i === a.length - 1).join(' ') : ''].filter(Boolean);
     const fb = await run('apify/facebook-search-scraper', { categories: [...new Set(fbNames)].map((n) => `happy birthday ${n}`), searchType: 'posts', resultsLimit: FB_ROWS }, { what: `social facebook "${clean(names[0], 40)}"`, maxUsd: cents(FB_START + 2 * FB_ROWS * FB_ROW), perItem: FB_ROW, start: FB_START });
     read.facebook = fb ? fb.length : 0;
     const more = fbLines(fb);
-    if (more.length) { lines = inOrder([...lines, ...more], KEEP + 10); const again = await judge(p0, handle, lines, said()); usd += again.usd; if (again.date || !got || got.unread) got = again; }
+    if (more.length) { lines = inOrder([...lines, ...more], KEEP + 10); const again = await judge(p0, handle, lines, said()); st.usd += again.usd; if (again.date || !got || got.unread) got = again; }
   }
-  const check = { handle, found, at: new Date().toISOString(), read, lines: lines.length, date: '', what: '', note: '', url: '', site: '', usd: Math.round(usd * 10000) / 10000 };
-  if (got && got.date) Object.assign(check, { date: got.date, what: got.what || 'Birthday posts on social media', weak: got.weak, note: got.note, url: got.line.url, site: got.line.site });
+  const spent = Math.round(st.usd * 10000) / 10000;
+  const check = { handle, found, friends, at: new Date().toISOString(), read, pace: paceOf(own), lines: lines.length, date: '', what: '', note: '', url: '', site: '', usd: spent };
+  if (got && got.date) answer(check, got);
   else check.note = (got && got.note) || (lines.length ? `${lines.length} lines mention a birthday, none clearly theirs.` : `Read ${said()}: none mentions their birthday.`);
   if (!handle && why) check.account = why;
   if (errors.length) check.failed = [...new Set(errors.map((e) => e.message))].slice(0, 3);
-  // Written to the search as it stands now: a question asked meanwhile is kept.
-  const r = load(), p = r.people[index];
-  if (check.date) {
-    // a second search that corrects the first takes its date away
-    const old = p.social;
-    if (old && old.date && old.date !== check.date) p.dates = (p.dates || []).filter((d) => !(d.date === old.date && d.from && d.from.url === old.url));
-    if (old && old.date && p.birth_date === old.date && check.date.length === 10) p.birth_date = '';
-    const dates = Array.isArray(p.dates) ? p.dates : (p.dates = []);
-    const partial = check.date.length === 5;
-    if (!dates.some((d) => d.date === check.date)) {
-      const d = { date: check.date, what: `${check.what}${check.weak ? ' (check it: could be a day off)' : ''}`, ...(partial ? { partial: true, no_year: true } : {}), from: { url: check.url, site: new URL(check.url).hostname.replace(/^www\./, '') } };
-      const first = dates[0];
-      if (!first || (first.partial && (!partial || !first.no_year))) dates.unshift(d); else dates.push(d);
-    }
-    if (!p.birth_date && !partial) p.birth_date = check.date;
-    p.sure = false;
+  if (carry.length) check.back = past.back;
+  // nothing found this time: what an earlier search proved stays on the card
+  if (!check.date && past.date && past.proof) return keep(db, id, index, { ...past, at: check.at, note: check.note, failed: check.failed, usd: Math.round(((past.usd || 0) + spent) * 10000) / 10000 }, spent);
+  return keep(db, id, index, check, spent);
+}
+// Posts a day, off the newest ones read (a pinned old post is left out by taking the middle one's age).
+const paceOf = (posts) => { const t = (posts || []).map((p) => msOf(p.timestamp)).filter((n) => !Number.isNaN(n)).sort((a, b) => b - a), m = Math.floor(t.length / 2); return t.length < 6 ? 0 : Math.round((m / Math.max((t[0] - t[m]) / DAY, 0.1)) * 100) / 100; };
+
+// One more year back (owner 2026-12-24: "an extra thing I can do, not automatic ... how certain you are about the date is
+// dependent on the level of research you do"): the same day the year before the oldest one that was looked at. The posts
+// around that day, every comment under two of them, and X in those days. The date is weighed again with all the proof so far.
+export function yearBefore(check, now = Date.now()) {
+  const md = check.date.slice(-5), y = new Date(now).getUTCFullYear(), last = Date.UTC(y, +md.slice(0, 2) - 1, +md.slice(3)) <= now ? y : y - 1;
+  const seen = [...((check.sure && check.sure.day.years) || []), ...(check.back || []).map((b) => b.year)];
+  return (seen.length ? Math.min(...seen) : last) - 1;
+}
+export async function birthdayYearBack(db, id, index) {
+  const row = db.prepare('SELECT result FROM lookups WHERE id = ?').get(id), p = row && (JSON.parse(row.result).people || [])[index], old = p && p.social;
+  if (!old || !old.date || !old.proof) throw new AiError('Search social media first.');
+  const st = { usd: 0, errors: [] }, run = readerRun(st), names = namesOf(p), handle = old.handle, md = old.date.slice(-5);
+  const year = yearBefore(old), at = Date.UTC(year, +md.slice(0, 2) - 1, +md.slice(3)), iso = (ms) => new Date(ms).toISOString().slice(0, 10);
+  // An account that posts so much that 200 posts never reach that day is not read for nothing.
+  const reach = !!handle && !(old.pace && old.pace * ((Date.now() - at) / DAY) > BACK_POSTS * 1.5);
+  const [posts, x] = await Promise.all([
+    reach ? run('apify/instagram-post-scraper', { username: [handle], resultsLimit: BACK_POSTS, onlyPostsNewerThan: iso(at - 21 * DAY), dataDetailLevel: 'basicData', skipPinnedPosts: true }, { what: `instagram @${handle} back to ${year}`, maxUsd: cents(BACK_POSTS * IG_BASIC), perItem: IG_BASIC, timeout: 180 }) : null,
+    run('altimis/scweet', { scrape: 'tweets', search_terms: xTermsOf(names, handle, old.friends || []), since: iso(at - DAY), until: iso(at + 3 * DAY), max_items: X_ROWS, search_sort: 'Top' }, { what: `social x "${clean(names[0], 40)}" ${year}`, maxUsd: cents(X_START + X_ROWS * X_ROW), perItem: X_ROW, start: X_START, timeout: 120 }),
+  ]);
+  if (posts === null && x === null) throw st.errors[0];
+  // Wishes land on a post of that day, or on the newest one before it.
+  const timed = (posts || []).filter((q) => web(q.url, 'instagram\\.com') && !Number.isNaN(msOf(q.timestamp)));
+  const near = timed.filter((q) => msOf(q.timestamp) >= at - 0.6 * DAY && msOf(q.timestamp) <= at + 6 * DAY), before = timed.filter((q) => msOf(q.timestamp) < at - 0.6 * DAY && msOf(q.timestamp) >= at - 21 * DAY);
+  const said = (q) => (WORDS.test(q.caption || '') ? 1 : 0);
+  const tops = [...near.sort((a, b) => said(b) - said(a) || msOf(a.timestamp) - msOf(b.timestamp)), ...before.sort((a, b) => msOf(b.timestamp) - msOf(a.timestamp))].slice(0, DEEP_POSTS).map((q) => ({ url: q.url, n: said(q), post: q }));
+  const deep = await comments(run, tops, handle);
+  const inDays = (l) => l.ms >= at - DAY && l.ms <= at + 9 * DAY;
+  const fresh = [...deepLines(deep, tops), ...birthdayLines(near, 'own', handle), ...xLines(x)].filter(inDays);
+  const back = { year, posts: posts ? posts.length : 0, x: x ? x.length : 0, comments: deep ? deep.length : 0, opened: deep ? tops.length : 0, reached: reach && posts !== null && (posts.length < BACK_POSTS || timed.some((q) => msOf(q.timestamp) < at)), found: 0, usd: 0 };
+  let got = null;
+  if (fresh.length) {
+    got = await judge(p, handle, inOrder([...old.proof, ...fresh], KEEP + 60), `the proof kept from earlier searches (it gave ${old.date}), and what was written around ${md} in ${year}`);
+    st.usd += got.usd;
   }
-  if (handle) p.ig = handle;
-  p.social = check;
-  db.prepare('UPDATE lookups SET result = ?, usd = COALESCE(usd, 0) + ? WHERE id = ?').run(JSON.stringify({ ...r, usd: Math.round(((r.usd || 0) + check.usd) * 10000) / 10000 }), check.usd, id);
-  return { person: p, check };
+  const spent = Math.round(st.usd * 10000) / 10000, check = { ...old, at: new Date().toISOString() };
+  delete check.failed;
+  // The year is not lost because one reading left it out.
+  if (got && got.date && !(old.date.length === 10 && got.date === md)) answer(check, got);
+  back.found = got && got.date ? got.proof.filter((l) => l.year === year).length : 0;
+  back.usd = spent;
+  if (got && got.unread) check.failed = [got.note];
+  if (st.errors.length) check.failed = [...new Set(st.errors.map((e) => e.message))].slice(0, 3);
+  check.back = [...(old.back || []), back];
+  check.usd = Math.round(((old.usd || 0) + spent) * 10000) / 10000;
+  return keep(db, id, index, check, spent);
 }

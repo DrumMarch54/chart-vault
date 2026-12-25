@@ -119,8 +119,10 @@ useReaderFetch(async (actor, input) => { await new Promise((r) => setTimeout(r, 
   if (actor === 'apify/instagram-scraper') return { status: 200, json: [{ username: 'pepino_example', fullName: 'Pepino', biography: 'with the boys', followersCount: 1200 }] };
   if (actor === 'altimis/scweet') return { status: 200, json: [{ handle: 'bigstar', text: 'happy birthday Pepino!', created_at: '2024-06-03T20:00:00Z', tweet_url: 'https://x.com/bigstar/status/1' }] };
   if (/facebook/.test(actor)) return { status: 200, json: [] };
+  if (/comment-scraper/.test(actor)) return { status: 200, json: input.directUrls.flatMap((postUrl) => [['cousin1', 'Happy birthday Pepino!!', '2024-06-03T21:16:00.000Z'], ['gymbro', 'HB brother', '2024-06-04T03:10:00.000Z'], ['latefan', 'happy belated birthday legend', '2024-06-05T18:00:00.000Z']].map(([ownerUsername, text, timestamp]) => ({ postUrl, ownerUsername, text, timestamp }))) };
+  if (input.onlyPostsNewerThan) return { status: 200, json: [{ url: 'https://www.instagram.com/p/DEV9/', timestamp: `${Number(input.onlyPostsNewerThan.slice(0, 4))}-06-03T19:00:00.000Z`, ownerUsername: input.username[0], caption: '26 today, birthday dinner 🎂', commentsCount: 0 }] };
   const h = input.username[0];
-  return { status: 200, json: /tagged/.test(actor) ? [{ url: 'https://www.instagram.com/p/DEV1/', timestamp: '2024-06-03T18:00:00.000Z', ownerUsername: 'bestie', caption: `Happy 28th birthday @${h}` }, { url: 'https://www.instagram.com/p/DEV2/', timestamp: '2023-06-03T19:00:00.000Z', ownerUsername: 'cousin', caption: `hbd @${h} 🎂` }] : [] }; });
+  return { status: 200, json: /tagged/.test(actor) ? [{ url: 'https://www.instagram.com/p/DEV1/', timestamp: '2024-06-03T18:00:00.000Z', ownerUsername: 'bestie', commentsCount: 9, caption: `Happy 28th birthday @${h}` }, { url: 'https://www.instagram.com/p/DEV2/', timestamp: '2023-06-03T19:00:00.000Z', ownerUsername: 'cousin', caption: `hbd @${h} 🎂` }] : [] }; });
 setAiSettings({ key: 'sk-ant-dev-fake-key-0000000000000000', kie_key: 'kie-dev-fake-key-00000000', apify_key: 'apify_api_devfakekey0000000000', cap: 8 });
 // Write It on a combination card: a fake Gemini answer in the schema (the real one is Gemini 4 Neon on high, paid).
 useGeminiFetch(async (url, body) => {
@@ -140,7 +142,10 @@ const FAKE_READING = '## Nexus\nThe 19/1 day vibration with the 6/6 life path ma
 useClientFactory(() => ({ messages: { create: async (params) => {
   if (params.tools && params.tools.some((t) => t.name === 'accounts')) return { content: [{ type: 'tool_use', id: 'k1', name: 'accounts', input: { usernames: ['pepino_example'] } }], stop_reason: 'tool_use', usage: { input_tokens: 9000, output_tokens: 60, server_tool_use: { web_search_requests: 1 } } };
   if (params.tools && params.tools.some((t) => t.name === 'account')) return { content: [{ type: 'tool_use', id: 'p1', name: 'account', input: { username: 'pepino_example', why: 'Name and bio fit' } }], stop_reason: 'tool_use', usage: { input_tokens: 800, output_tokens: 60 } };
-  if (params.tools && params.tools.some((t) => t.name === 'birthday')) return { content: [{ type: 'tool_use', id: 'b1', name: 'birthday', input: { date: '1996-06-03', what: 'Friends\' happy birthday posts on June 3, 2023 and 2024; year from "happy 28th" in 2024', line: 1, weak: false, note: '' } }], stop_reason: 'tool_use', usage: { input_tokens: 1200, output_tokens: 120 } };
+  if (params.tools && params.tools.some((t) => t.name === 'birthday')) {
+    const ls = String(params.messages[0].content).split('\n').filter((l) => /^\d+\. /.test(l)), ages = ls.flatMap((l) => { const m = /(\d\d)(?:th birthday| today)/.exec(l); return m ? [{ line: Number(l.split('.')[0]), age: Number(m[1]) }] : []; });
+    return { content: [{ type: 'tool_use', id: 'b1', name: 'birthday', input: { date: '1996-06-03', what: 'Friends\' happy birthday posts on June 3; year from "happy 28th" in 2024', line: 1, proof_lines: ls.map((l) => Number(l.split('.')[0])), ages, weak: false, note: '' } }], stop_reason: 'tool_use', usage: { input_tokens: 1200, output_tokens: 120 } };
+  }
   await new Promise((r) => setTimeout(r, 1000));
   const usage = { input_tokens: 42000, output_tokens: 700 };
   // Write It on a combination card: a fake card in the schema (the real one is Claude Fable 5.2, paid).

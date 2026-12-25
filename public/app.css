@@ -1282,6 +1282,15 @@ html[data-style="glass"] .nc-card { --nc-num: #d4c4ff; }
 .lk-dot { flex: none; width: 18px; height: 18px; border-radius: 50%; border: 2px solid var(--muted); }
 .lk-opt.on .lk-dot { border-color: var(--accent); background: radial-gradient(circle, var(--accent) 0 45%, transparent 50%); }
 .lk-names { gap: 8px; }
+.lk-proof { display: flex; align-items: center; gap: 10px; padding: 10px 12px; border-radius: 12px; background: var(--panel2); }
+.lk-sure { flex: none; padding: 5px 10px; border-radius: 12px; background: var(--warn-bg); color: var(--text); font-size: 13px; font-weight: 800; white-space: nowrap; }
+.lk-sure.ok { background: var(--ok-solid); color: var(--solid-text); }
+.lk-when { display: block; font-size: 22px; line-height: 1.2; }
+.lk-wish { display: flex; flex-direction: column; gap: 3px; margin-top: 8px; padding: 10px 12px; border: 2px solid transparent; border-radius: 12px; background: var(--panel2); font-size: 15px; line-height: 1.4; overflow-wrap: anywhere; }
+.lk-wish.key { border-color: var(--accent); }
+.lk-wish a { color: var(--text); font-weight: 700; }
+.lk-more summary { min-height: 44px; display: flex; align-items: center; font-weight: 700; cursor: pointer; }
+.lk-more summary::after { content: '›'; margin-left: 8px; } .lk-more[open] summary::after { transform: rotate(90deg); }
 .lk-two { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
 .lk-two > * { min-width: 0; width: 100%; justify-content: center; }
 .lk-mini { flex: 0 0 40px; width: 40px; height: 40px; border-radius: 10px; }
