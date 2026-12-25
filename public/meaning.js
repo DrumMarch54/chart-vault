@@ -462,6 +462,32 @@
             ...(own ? [slab(`${r.text} in the ${diaTitle(r)}${verdictText(r)}`, 'dia'), srcBox(r, diaTitle(r)), ...words(r, { onShow: () => showCharts(r, closeSub)() })] : []),
             ...general(r.guide, r.text));
         };
+        // What the Course Says on the pair, sorted by the EXACT pair (owner 2026-12-22, design A; server sortPair): this
+        // chart's own numbers first, or one plain line that the course has none here and then its words on the exact pair
+        // in other places; the other versions (15/6 + 7, 6 + 7) are folded, each under its own numbers. Nothing reworded.
+        const pairBody = (pw, a, b) => {
+          const empty = `The course has no words on ${a.text} and ${b.text} together in this center.`;
+          const sw = pw && pw.sorted && pw.sorted.split ? pw.sorted : null;
+          if (!sw) return wordsBody({ bits: pw ? pairSplit(pw.bits, [a.text, b.text]) : null, passages: pw ? pw.passages : [], empty });
+          const own = `${a.text} + ${b.text}`; // as the card's head writes the pair: main vibration first
+          const mine = sw.passages.filter((p) => p.exact), rest = sw.passages.filter((p) => !p.exact);
+          const here = sw.here && { ...sw.here, groups: sw.here.groups.map((g, i) => (i === 0 && !g.title ? { ...g, title: `Exactly ${own} Here` } : g)) };
+          const at = sw.place ? ` in the ${sw.place}` : ' here';
+          const parts = sw.none ? [h('div', { class: 'ns-empty' }, `The course has no words on exactly ${own}${at}.`), mine.length ? wordsBody({ bits: null, passages: mine, empty }) : null] : [wordsBody({ bits: here, passages: mine, empty })];
+          if (sw.none && sw.elsewhere.length) parts.push(h('div', { class: 'ns-words' }, ...sw.elsewhere.map((e) => group({ title: /^In /.test(e.title) ? `${own} ${e.title.replace(/^In /, 'in ')}` : `${own} · ${e.title}`, points: e.points }))));
+          if (sw.others.length || rest.length) {
+            const $more = h('div', { class: 'ns-words', hidden: true }, ...sw.others.map((o) => group({ title: o.label, note: `Written for ${o.label}. This chart has ${own}.`, points: o.points, cites: o.cites })),
+              rest.length ? h('div', { class: 'mblk mfoot' }, ...rest.map(card)) : null);
+            const label = "Other Versions, Not This Chart's";
+            const $btn = h('button', { type: 'button', class: 'mmore', 'aria-expanded': 'false', onclick: () => {
+              $more.hidden = !$more.hidden; $btn.setAttribute('aria-expanded', String(!$more.hidden));
+              $btn.textContent = $more.hidden ? label : `Hide the Other Versions`;
+              if (!$more.hidden) count('meaning.other_versions');
+            } }, label);
+            parts.push(h('div', { class: 'mblk mfoot' }, $btn), $more);
+          }
+          return h('div', {}, ...parts);
+        };
         const pairLabel = (x) => `${chartName(m)} ${spotName(m)} ${m.text} + ${spotName(x)} ${x.text}, in the Same Center`;
         // THE TWO TOGETHER: the course's points on the pair, then the reading (paid, written once, kept for every chart)
         const chipOf = (x) => h('span', { class: 'nc-chip' }, `${isSub(x) ? 'Sub' : 'Main'} Vibration `, h('b', {}, x.text));
@@ -477,7 +503,7 @@
           return [slab(`${a.text} and ${b.text} Together`, 'pair'), h('div', { class: 'ns-says' }, 'The two numbers in this center, read together'),
             h('div', { class: 'ns-card ns-pairc' }, h('div', { class: 'nc-head' }, chipOf(a), h('span', { class: 'nc-plus' }, '+'), chipOf(b)),
               h('div', { class: 'ns-cardh pair' }, 'What the Course Says'),
-              wordsBody({ bits: pw ? pairSplit(pw.bits, [m.text, x.text]) : null, passages: pw ? pw.passages : [], empty: `The course has no words on ${a.text} and ${b.text} together in this center.` }),
+              pairBody(pw, a, b),
               h('button', { type: 'button', class: 'cf-row', onclick: () => openFamily(a, b) },
                 h('span', { class: 'cf-row-t' }, h('b', {}, `Every Version of ${a.text} + ${b.text}`), h('span', {}, 'Each octave · all the Main Combo Guide says')), h('span', { class: 'ns-chev' }, '›'))),
             $reading];

@@ -87,10 +87,10 @@ export function pairCourse(a, b) {
 //   familyVersions(a, b) -> { source, title, heading, versions: [{ label, nums, places: [{ title, points }] }] } | null
 const NUM = /(?<![\d/])(\d{1,2})(?:\/(\d))?(?![\d/])/g;
 const LEAD = /^\*\*\s*(\d{1,2}(?:\/\d)?(?:\s*(?:or|\/)\s*\d{1,2}\/\d)?)\s*(?:\+|and|&)\s*(\d{1,2}(?:\/\d)?)\s*:?\s*\*\*\s*:?\s*/;
-export function familyVersions(a, b) {
+// The family's numbers a text names, per side, and the version they make ("15/6 + 7"): shared by the family screen
+// and by the Together card's sorting (sortPair).
+function namer(a, b) {
   const [x, y] = [ds(a), ds(b)].sort((p, q) => p - q);
-  const f = families().get(`${x}+${y}`);
-  if (!f) return null;
   const roots = x === y ? [x] : [x, y];
   // the family's numbers named in a text, in the guide's own spelling ("16/7", "9"), per side
   const named = (text) => {
@@ -112,6 +112,12 @@ export function familyVersions(a, b) {
     if (!p.length || !q.length) return null;
     return `${p.join(' or ')} + ${q.join(' or ')}`;
   };
+  return { x, y, named, labelOf };
+}
+export function familyVersions(a, b) {
+  const { x, y, named, labelOf } = namer(a, b);
+  const f = families().get(`${x}+${y}`);
+  if (!f) return null;
   const versions = new Map();
   const put = (label, place, point) => {
     if (!versions.has(label)) versions.set(label, { label, places: [] });
@@ -138,4 +144,52 @@ export function familyVersions(a, b) {
   const rank = (l) => (l === 'The Whole Family' ? 1e6 : l.split(/\s*\+\s*|\s+or\s+/).reduce((s, t) => s * 100 + parseInt(t, 10), 0));
   const list = [...versions.values()].sort((p, q) => rank(p.label) - rank(q.label));
   return { source: 'main-combo-guide', title: 'Main Combo Guide', heading: f.heading, versions: list };
+}
+
+// THE TOGETHER CARD, SORTED BY THE EXACT PAIR (owner 2026-12-22: "we're mixing info about the base digit sum combo with
+// what's supposed to be in this example 16/7 combo 15/6"; design A, "Sounds good" 2026-12-25). The points and passages of
+// a circle pair are stored once for the whole family (6 + 7 under every version). Each is sorted by the numbers IT names:
+//   here       this chart's exact pair (or "15/6 or 6 + 7", which names it), and points that name no version at all
+//   none       true when nothing is about the exact pair in this center: the card says so, in plain words
+//   elsewhere  the Main Combo Guide's words on the exact pair in OTHER places, each under its place (shown when `none`)
+//   others     the other versions, each under its own numbers (folded on the card)
+// A point naming no numbers takes the version of the course passage it was written from (two of its long words in the
+// passage), else of the point before it; with neither it belongs to the whole family and stays in view. Never reworded.
+//   sortPair(a, b, place, bits, passages) -> { own, place, split, none, here: bits | null, elsewhere, others, passages }
+const PLACES = { heart: 'Mind Center', solar: 'Emotion Center' };
+export const pairPlace = (position) => PLACES[String(position).replace(/Extra$/, '')] || '';
+export function sortPair(a, b, place, bits, passages = []) {
+  const { x, y, named, labelOf } = namer(a, b);
+  const mine = ds(a) <= ds(b) ? [fmt(Number(a)), fmt(Number(b))] : [fmt(Number(b)), fmt(Number(a))];
+  const own = `${mine[0]} + ${mine[1]}`;
+  // a version label is this chart's when each side lists this chart's number ("15/6 or 6 + 7" names 15/6 + 7)
+  const isMine = (label) => { if (!label) return false; const [l, r] = label.split(' + ').map((t) => t.split(' or ')); return x === y ? (l.includes(mine[0]) && r.includes(mine[1])) || (l.includes(mine[1]) && r.includes(mine[0])) : l.includes(mine[0]) && r.includes(mine[1]); };
+  const tail = (h) => String(h || '').split(' > ').pop();
+  const ps = passages.map((p) => { const version = labelOf(named(tail(p.heading))) || labelOf(named(String(p.text).slice(0, 160))); return { ...p, version, exact: !version || isMine(version) }; });
+  const words = (t) => new Set(String(t).toLowerCase().replace(/\*\*/g, '').match(/[a-z]{6,}/g) || []);
+  const fromPassage = (t) => { const w = words(t); let best = null, hits = 1; for (const p of ps) { if (!p.version) continue; const pw = words(p.text); const n = [...w].filter((k) => pw.has(k)).length; if (n > hits) { hits = n; best = p.version; } } return best; };
+  const here = [], others = new Map();
+  for (const g of (bits && bits.groups) || []) {
+    const keep = { ...g, points: [], ...(g.cites ? { cites: [] } : {}) };
+    let last = null;
+    g.points.forEach((t, i) => {
+      const label = labelOf(named(t)) || fromPassage(t) || last;
+      last = label;
+      if (!label || isMine(label)) { keep.points.push(t); if (keep.cites) keep.cites.push(g.cites[i]); return; }
+      if (!others.has(label)) others.set(label, { label, points: [], cites: [] });
+      others.get(label).points.push(t); others.get(label).cites.push(g.cites ? g.cites[i] : null);
+    });
+    if (keep.points.length) here.push(keep);
+  }
+  const fam = familyVersions(a, b);
+  const exact = fam ? fam.versions.filter((v) => isMine(v.label)).flatMap((v) => v.places) : [];
+  const at = `In the ${place}`;
+  // nothing of the stored points is about the exact pair: the guide's own words on it in this center, when it has them
+  if (!here.length && place) { const pts = exact.filter((pl) => pl.title === at).flatMap((pl) => pl.points); if (pts.length) here.push({ title: '', points: pts }); }
+  const none = !here.length && !ps.some((p) => p.version && p.exact);
+  const elsewhere = exact.filter((pl) => pl.title !== at).map((pl) => ({ title: pl.title, points: pl.points }));
+  const rank = (l) => l.split(/\s*\+\s*|\s+or\s+/).reduce((n, t) => n * 100 + parseInt(t, 10), 0);
+  const list = [...others.values()].sort((p, q) => rank(p.label) - rank(q.label)).map((o) => ({ label: o.label, points: o.points, ...(o.cites.some(Boolean) ? { cites: o.cites } : {}) }));
+  const split = list.length > 0 || ps.some((p) => !p.exact) || none;
+  return { own, place, split, none, here: here.length ? { groups: here, sources: (bits && bits.sources) || [] } : null, elsewhere, others: list, passages: ps };
 }

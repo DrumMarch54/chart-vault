@@ -32,6 +32,7 @@ import { bookOf } from './books.js';
 import { connectionsFor } from './connections.js';
 import { neighborsFor } from './neighbors.js';
 import { spotWhat } from './spot-what.js';
+import { sortPair, pairPlace } from './pair-course.js';
 
 const BY_KEY = new Map(POSITIONS.map((p) => [`${p.chart}.${p.key}`, p]));
 
@@ -429,6 +430,7 @@ export function meaningFor({ chart, position, sum, pair = null, rel = null, n: r
   // A sub-chart's circle: its own course words first, then the name chart's words on the same pair in the same center.
   const pairWords = partners.length ? [...forPair(k, chart, position, n, partners, taken), ...(twin ? forPair(k, 'name', position, n, partners, taken) : [])].slice(0, 3) : [];
   const pbits = partners.map((p) => pairBits(chart, position, n, p) || (twin ? pairBits('name', position, n, p) : null)).filter(Boolean);
+  const pairOne = (p) => pairBits(chart, position, n, p) || (twin ? pairBits('name', position, n, p) : null);
   const pairOut = partners.length ? { with: partners.map((p) => ({ sum: p, text: fmt(p, reduce(p)) })), bits: pbits.length ? { groups: pbits.flatMap((b) => b.groups), sources: pbits.flatMap((b) => b.sources) } : null, passages: pairWords } : null;
   const related = rels.map((r) => ({ ...head(r.chart, r.position, r.sum), role: r.role, n: r.n || 0, parts: r.parts, bits: bitsFor(`${r.chart}.${r.position}:${r.sum}`), passages: withFit(r.chart, r.position, forSpot(k, r.chart, r.position, r.sum, taken, 2)) }));
   // With Its Neighbors (owner 2026-11-27): every number this one makes a combination with, its chat-written card and its
@@ -441,7 +443,8 @@ export function meaningFor({ chart, position, sum, pair = null, rel = null, n: r
     kind: x.kind, chart: x.spot.chart, position: x.spot.position, n: x.spot.n, sum: x.spot.sum, text: fmt(x.spot.sum, reduce(x.spot.sum)), ...lab(`${x.spot.chart}.${x.spot.position}`), key: x.key,
     card: named(x.card), paid: named(x.paid),
     // the course's words on the two numbers of one center (owner 2026-12-05: shown above the reading, card or not)
-    pairWords: x.kind === 'circle' && pairOut ? pairOut : null,
+    // ... sorted by the exact pair: this chart's own first, the other versions apart (sortPair, owner 2026-12-22)
+    pairWords: x.kind === 'circle' && pairOut ? { ...pairOut, sorted: sortPair(n, x.spot.sum, pairPlace(position), pairOne(x.spot.sum), pairWords) } : null,
   }));
   return { ...base, bits, passages, nameChart: nameChart && nameChart.passages.length ? nameChart : null, pair: pairOut, related, neighbors };
 }

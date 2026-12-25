@@ -131,6 +131,15 @@
   labels. Nothing reworded. Quick Gist and jump chips are GONE (number screen design 2026-11-27, above): never bring them back.
 - A circle's pair points (owner 2026-11-07): the course writes a family ("3 + 6 (and 12/3 + 6, 3 + 15/6)"); a point naming
   a compound this chart does not have goes under "Only With 12/3, 15/6 …" with a note (`pairSplit` in meaning.js), never mixed in.
+- THE EXACT PAIR FIRST (owner 2026-12-22: "we're mixing info about the base digit sum combo with what's supposed to be in
+  this example 16/7 combo 15/6"; design A, "Sounds good" 2026-12-25; `sortPair` in server/pair-course.js, `pairBody` in
+  meaning.js, test/pair-sort.test.js): the Together card's lines are stored once for the whole family, so each line is sorted
+  by the numbers IT names. This chart's exact pair first ("Exactly 15/6 + 16/7 Here"); nothing on it = one plain line that
+  the course has no words on exactly that pair in that center, then the Main Combo Guide's words on the exact pair in OTHER
+  places, each under its place; every other version (15/6 + 7, 6 + 7) behind "Other Versions, Not This Chart's", each under
+  its own numbers with "Written for X. This chart has Y." A line naming no numbers goes with the course passage it was
+  written from, else with the line before it, else stays in view. A card whose lines are all its own looks as before.
+  Never reworded, never dropped. NOT done: the paid reading (combo-write.js) still reads the family as one.
 - Ask About This (owner 2026-11-07): a question box at the foot of every meaning page; Claude Opus 5.5 answers from the
   page's own course words + 6 more passages on the number (`server/spot-ask.js`, POST /api/meaning/ask, ~10k chars,
   about 2-3 cents). Not stored; every call is in the snapshot's AI calls.

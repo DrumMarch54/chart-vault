@@ -1439,3 +1439,13 @@ The researchers also reported stored years and months that look wrong (JiDion, J
 Andrew Callaghan, Logan Paul): nothing was changed on their word; the list is in this day's chat. The buttons waited for
 the owner's pick of `.brain/mockups/life-events-add-sheet.png` ("A", one letter, the same hour). In all: 101 dates, 86 to the day. Lesson: "900 events have no day" did not mean 900 days were
 findable; say the likely yield before the work, not after.
+
+## 2026-12-25: The Together card shows the exact pair first
+Owner 2026-12-22, with a screenshot: "we're mixing info about the base digit sum combo with what's supposed to be in this
+example 16/7 combo 15/6". That chat found the cause and offered A, B, C; no answer came for three days because the one-line
+summary of it in a later list read as noise ("what?"). Explained with the owner's own example, the answer was "Sounds good".
+The four lines on that card were written for 15/6 + plain 7 (three) and 6 + 7 (one); the app keeps one set of lines for the
+whole family and only caught a wrong two-part number, never a plain 7 where the chart has 16/7. No re-sorting of the store
+was needed: each line is sorted when shown, by the numbers it names, with the Main Combo Guide's own version sorting
+(`familyVersions`) for the exact pair in other places. Lesson: a fix waiting on a pick must be re-asked with the owner's
+own example, not a label; "Combination card showing the wrong pair's words" told them nothing.
