@@ -137,7 +137,7 @@ const TOOL = {
     proof_lines: { type: 'array', items: { type: 'integer' }, description: 'The number of EVERY line that is about this person\'s own birthday and fits the date, late wishes too. The owner is shown each one as the proof. Empty if no date.' },
     ages: { type: 'array', description: 'Every line that says this person\'s age or which birthday it is, also one that does not fit the rest. Empty if none.', items: { type: 'object', additionalProperties: false, required: ['line', 'age'], properties: { line: { type: 'integer' }, age: { type: 'integer', description: 'The age they turned: 41 for "41st".' } } } },
     weak: { type: 'boolean', description: 'true when only one line shows it, or the day could be off by one.' },
-    note: { type: 'string', description: 'One short sentence for the owner: a doubt, or why no birthday was found. Empty if nothing to say.' },
+    note: { type: 'string', description: 'One short sentence for the owner: a doubt, or why no birthday was found. Name the person who wrote it, never a line number. Empty if nothing to say.' },
   } },
 };
 const fullDate = (s) => { const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(s); if (!m) return ''; const d = new Date(Date.UTC(+m[1], +m[2] - 1, +m[3])); return d.getUTCMonth() === +m[2] - 1 && d.getUTCDate() === +m[3] && +m[1] >= 1000 ? s : ''; };
