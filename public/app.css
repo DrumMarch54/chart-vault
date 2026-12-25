@@ -1580,7 +1580,7 @@ html[data-style="glass"] .nc-card { --nc-num: #d4c4ff; }
 .askrow .isx-t > .askbad { color: var(--red); }
 /* Find (owner 2026-12-23, layout A of .brain/mockups/ask-anything-sheet.html): two tabs, one Ask box, one Answer screen. */
 .findtop { display: flex; flex-direction: column; gap: 10px; }
-.findtabs { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; padding: 4px; background: var(--panel); border-radius: 14px; }
+.findtabs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; padding: 4px; background: var(--panel); border-radius: 14px; }
 .findtab { min-height: 48px; min-width: 0; border: 0; border-radius: 10px; background: none; color: var(--muted); font-weight: 700; font-size: 15px; white-space: nowrap; padding: 0 2px; }
 .findtab.on { background: var(--panel2); color: var(--text); box-shadow: inset 0 0 0 2px var(--accent); }
 .askwhere .asklevel { min-height: 56px; }
@@ -1883,6 +1883,47 @@ html .pricebox.pt-pricebox input, html[data-style] .pricebox.pt-pricebox input {
 .house-in.datein input { min-height: 44px; font-size: 16px; }
 .datein .chip, .yearsin .chip { flex: none; min-height: 36px; font-size: 14px; }
 .reading > .rate { display: inline-block; margin: 8px 0 0; }
+
+/* Find -> Events (find.js; design B of .brain/mockups/life-events-sheet.png): life events across the vault. */
+.evkinds { display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none; margin-left: -12px; margin-right: -12px; padding: 0 12px; }
+.evkinds::-webkit-scrollbar { display: none; }
+.evkinds .chip { flex: none; background: var(--panel2); font-size: 14.5px; padding: 0 13px; }
+.evkinds .chip.active { background: var(--accent); color: var(--accent-text); }
+.evkinds .chip .count { font-size: 12.5px; opacity: .75; }
+.evsub { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; padding: 4px; background: var(--panel); border-radius: 12px; }
+.evsub button { min-height: 44px; border: 0; border-radius: 9px; background: none; color: var(--muted); font-weight: 700; font-size: 14.5px; }
+.evsub button.on { background: var(--panel2); color: var(--text); box-shadow: inset 0 0 0 2px var(--accent); }
+.evbody .slabel { margin: 14px 0 8px; }
+.evlist2 { display: flex; flex-direction: column; gap: 8px; margin-bottom: 10px; }
+.evcard { display: flex; flex-direction: column; align-items: stretch; justify-content: flex-start; gap: 6px; width: 100%; min-width: 0; text-align: left; border: 0; border-radius: 14px; padding: 11px 12px; background: var(--panel); color: var(--text); font: inherit; }
+.evhead { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; }
+.evhead b { font-size: 16px; min-width: 0; overflow-wrap: anywhere; }
+.evhead span { flex: none; font-size: 12.5px; color: var(--muted); white-space: nowrap; }
+.evcard p { margin: 0; text-align: left; font-size: 14px; line-height: 1.4; color: var(--muted); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.evpills { display: flex; flex-wrap: wrap; gap: 6px; }
+.evpill { font-size: 12.5px; font-weight: 500; padding: 4px 9px; border-radius: 9px; background: var(--panel2); color: var(--muted); }
+.evpill.per { font-weight: 700; background: var(--accent); color: var(--accent-text); white-space: nowrap; }
+.evsix { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+.evself { background: var(--panel2); border-radius: 10px; padding: 6px 8px; min-width: 0; }
+.evself u { display: block; text-decoration: none; font-size: 10.5px; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); font-weight: 700; }
+.evself > div { display: grid; grid-template-columns: repeat(3, 1fr); text-align: center; margin-top: 3px; }
+.evself > div > div { font-weight: 700; font-size: 15px; line-height: 1.2; }
+.evself > div > div span { display: block; font-size: 10px; font-weight: 500; color: var(--muted); }
+.evonly { display: flex; align-items: center; justify-content: space-between; gap: 10px; min-height: 44px; padding: 0 4px 0 12px; border-radius: 12px; background: var(--panel); font-size: 14px; font-weight: 700; }
+.evonly .linkbtn { min-height: 44px; color: var(--text); font-weight: 700; }
+.evbars { background: var(--panel); border-radius: 14px; padding: 4px 12px; display: flex; flex-direction: column; }
+.evbar { display: grid; grid-template-columns: 84px 1fr auto; align-items: center; gap: 8px; min-height: 44px; padding: 0; border: 0; border-radius: 0; background: none; color: var(--text); font: inherit; text-align: left; }
+.evbar b { font-size: 14px; white-space: nowrap; }
+.evbar em { font-style: normal; font-size: 12px; color: var(--muted); text-align: right; white-space: nowrap; min-width: 86px; }
+.evbar em strong { font-size: 14px; color: var(--text); }
+.evtrack { position: relative; display: block; height: 14px; border-radius: 7px; background: var(--panel2); }
+.evtrack i { position: absolute; left: 0; top: 0; bottom: 0; border-radius: 7px; background: var(--accent); }
+.evtrack s { position: absolute; top: -3px; bottom: -3px; width: 3px; border-radius: 2px; background: var(--text); }
+.evkey { display: flex; gap: 14px; align-items: center; margin: 8px 2px 0; font-size: 12px; color: var(--muted); }
+.evkey i { display: inline-block; width: 22px; height: 10px; border-radius: 5px; background: var(--accent); vertical-align: middle; margin-right: 5px; }
+.evkey s { display: inline-block; width: 3px; height: 14px; border-radius: 2px; background: var(--text); vertical-align: middle; margin-right: 6px; }
+.evnote { margin: 10px 2px 0; display: flex; flex-direction: column; gap: 4px; font-size: 12.5px; line-height: 1.4; color: var(--muted); }
+.evscreen input[type=search] { font-size: 16px; }
 
 /* ===== GENERATED by tools/make-look-colors.mjs: dark looks for fixed colors. Do not edit by hand. ===== */
 :where(html[data-style="glass"]) .qfields input, :where(html[data-style="blueprint"]) .qfields input { background-color: var(--panel); border: 1px solid var(--line); color: var(--text); }

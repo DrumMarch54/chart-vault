@@ -231,8 +231,8 @@ export function createApp(db, { log = console.log } = {}) {
       res.type('jpeg').sendFile(file);
     } catch (err) { res.status(502).json({ error: `The photo could not be fetched: ${err.message}` }); }
   });
-  // Life events across the vault (server/events.js): free, no AI. ?kind= one of its kinds, ?q= words, ?offset= for more rows.
-  app.get('/api/events', (req, res) => res.json(searchEvents(db, { q: String(req.query.q || '').slice(0, 80), kind: String(req.query.kind || ''), offset: Math.max(0, Number(req.query.offset) || 0) })));
+  // Life events across the vault (server/events.js): free, no AI. ?kind= one of its kinds, ?q= words, ?period= / ?num= one line of the patterns, ?offset= for more rows.
+  app.get('/api/events', (req, res) => res.json(searchEvents(db, { q: String(req.query.q || '').slice(0, 80), kind: String(req.query.kind || ''), period: String(req.query.period || ''), num: String(req.query.num || ''), offset: Math.max(0, Number(req.query.offset) || 0) })));
   app.get('/api/people/kinds', (req, res) => res.json(peopleKinds(db)));
   app.get('/api/people/check', (req, res) => res.json(peopleToCheck(db)));
 

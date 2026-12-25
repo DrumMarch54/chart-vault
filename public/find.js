@@ -2,6 +2,7 @@
      Look Up     #/lookup         one person or business (lookup.js), always Haiku, no Strength
      Ask         #/ask            ANY question or search in plain words; Where to Look = My Vault, Internet or Both
      Answer      #/answer?q=KEY   one line, then only the charts that fit; everything else waits behind a tap
+     Events      #/events         life events across the vault, each with its destiny period and year row; free, no AI
    Owner 2026-12-23: "I don't want to get back massive long blocks of text"; "it doesn't need to recount everything every
    time I reopen the screen unless I explicitly tell it to": a saved answer opens at once and free; Search Again pays.
    The server side is server/questions.js. A tab tap REPLACES the screen: Back from either tab goes home in one step.
@@ -12,16 +13,18 @@
     'home.find': 'Home → Find', 'find.tab': 'Find: switch tab', 'screen.ask': 'Find: Ask', 'screen.answer': 'Ask: the Answer screen',
     'ask.send': 'Ask: send a question', 'ask.example': 'Ask: tap an example', 'ask.past': 'Ask: open a past question', 'ask.place': 'Ask: Where to Look', 'ask.level': 'Ask: Strength',
     'ask.again': 'Ask: Search Again', 'ask.remove': 'Ask: remove a question', 'ask.size': 'Ask: chart size', 'ask.long': 'Ask: read the long answer',
+    'screen.events': 'Find: Events', 'events.kind': 'Events: pick a kind', 'events.words': 'Events: search by words', 'events.tab': 'Events: Events or Patterns', 'events.open': 'Events: open Year Rows at an event',
+    'events.line': 'Events: tap a line of the patterns', 'events.only_clear': 'Events: clear the one line', 'events.more': 'Events: Show More',
     'ask.share': 'Ask: What These Charts Share', 'ask.more': 'Ask: Find More', 'ask.who': 'Ask: Change Who Is In', 'ask.save': 'Ask: Save to Vault', 'ask.check': 'Ask: Check the Dates',
   };
-  const TABS = [['person', 'Look Up', '#/lookup'], ['ask', 'Ask', '#/ask']];
+  const TABS = [['person', 'Look Up', '#/lookup'], ['ask', 'Ask', '#/ask'], ['events', 'Events', '#/events']];
   const PLACES = [['vault', 'My Vault'], ['internet', 'Internet'], ['both', 'Both']];
   const PILL = { vault: 'Vault', internet: 'Internet', both: 'Both' };
   const MAX = 400;
   const EXAMPLES = [['vault', 'Who has 16 in a center and a 1 life path?'], ['internet', 'Well-known businesses with a name of 25'], ['internet', 'Celebrities born on the 17th'], ['both', 'Musicians with a 9 life path']];
 
   function install(A) {
-    const { routes, h, fill, api, toast, count, go, swap, render, drawnChart, holdButton, sizeControl } = A;
+    const { routes, h, fill, api, toast, count, go, swap, render, drawnChart, holdButton, sizeControl, openEvent } = A;
     const postJson = (url, body) => api(url, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(body || {}) });
     const n1 = (n) => n.toLocaleString('en-US');
     const money = (usd) => { const c = Math.round(usd * 100); return usd < 0.005 ? 'Under 1 Cent' : c === 1 ? '1 Cent' : usd < 1 ? `${c} Cents` : `$${usd.toFixed(2)}`; };
@@ -130,6 +133,87 @@
       list();
     };
     routes.both = () => swap('#/ask'); // the old Both tab
+
+    // ---------- Events ----------
+    // Life events across the whole vault (owner 2026-12-10, "see what they were in in the yearly rows for the destiny
+    // rhythms during a particular event"; design B of .brain/mockups/life-events-sheet.png, picked 2026-12-25). Free: the
+    // server counts (server/events.js). Two tabs: the events, each with its period and the six numbers of its year row;
+    // the patterns, every count beside what chance alone gives. A tap on a row opens that person's Year Rows at the event.
+    const ev = { kind: '', q: '', tab: 'events', period: null, num: '' }; // kept while the app is open
+    const PERIOD_WORDS = [[/^first year/, 'First Year of the Period'], [/^middle/, 'Middle of the Period'], [/^last year/, 'Last Year of the Period'], [/^the one-year/, 'The One-Year Period'], [/^birth year/, 'Birth Year']];
+    const SOURCE = { year: 'Year', day: 'Birth Day', sum: 'Sum', le: 'Life Expression', age: 'Age', last: 'Last Period', this: 'This Period', leaving: 'Leaving This Period', pillar: 'Pillar' };
+    routes.events = function eventsView() {
+      count('screen.events');
+      let data = null, turn = 0, failed = '';
+      const $kinds = h('div', { class: 'evkinds' }), $sub = h('div', { class: 'evsub', role: 'tablist', 'aria-label': 'Events or Patterns' }), $body = h('div', { class: 'evbody' });
+      const $q = h('input', { type: 'search', placeholder: 'Or type words: married, Grammy…', autocomplete: 'off', enterkeyhint: 'search', maxlength: 80, 'aria-label': 'Words in the event or the name', value: ev.q });
+      const $root = h('div', { class: 'screen stack askscreen evscreen' }, top('events'), $kinds, $q, $sub, $body);
+      const url = (offset) => `/api/events?kind=${encodeURIComponent(ev.kind)}&q=${encodeURIComponent(ev.q)}${ev.period ? `&period=${ev.period}` : ''}${ev.num ? `&num=${encodeURIComponent(ev.num)}` : ''}${offset ? `&offset=${offset}` : ''}`;
+      async function load() {
+        const mine = ++turn;
+        try { const r = await api(url(0)); if (mine !== turn) return; data = r; failed = ''; }
+        catch (err) { if (mine !== turn) return; failed = err.message; }
+        if ($root.isConnected) draw();
+      }
+      const self = (label, n) => h('div', { class: 'evself' }, h('u', {}, label), h('div', {}, ...['Num.', 'Aura', 'Shad.'].map((w, i) => h('div', {}, n[i] || '–', h('span', {}, w)))));
+      const card = (e) => {
+        const words = (PERIOD_WORDS.find(([re]) => re.test(e.period.words)) || [])[1];
+        return h('button', { type: 'button', class: 'evcard', onclick: () => { count('events.open'); if (openEvent) openEvent({ id: e.image_id, inputs: e.inputs }, { year: e.year, what: e.what, date: e.date || undefined }); } },
+          h('div', { class: 'evhead' }, h('b', {}, e.title), h('span', {}, `${e.when} · Age ${e.age}`)),
+          h('p', {}, e.what),
+          h('div', { class: 'evpills' }, h('span', { class: 'evpill per' }, `${e.period.number} ${e.period.planet}`), words ? h('span', { class: 'evpill' }, words) : null,
+            e.row ? h('span', { class: 'evpill' }, `Row ${e.row.label}${SOURCE[e.row.source] ? ` · ${SOURCE[e.row.source]}` : ''}`) : h('span', { class: 'evpill' }, e.known === 'month' ? 'Only the Month Is Known: No Year Row' : 'Only the Year Is Known: No Year Row')),
+          e.row ? h('div', { class: 'evsix' }, self('Human Self', e.row.human), self('Psychic Self', e.row.psychic)) : null);
+      };
+      const bars = (list, label, pick) => { const max = Math.max(1, ...list.map((p) => Math.max(p.count, p.chance)));
+        return h('div', { class: 'evbars' }, ...list.map((p) => h('button', { type: 'button', class: 'evbar', onclick: () => { count('events.line'); pick(p); ev.tab = 'events'; fill($body, h('p', { class: 'muted' }, 'Loading…')); drawSub(); load(); } },
+          h('b', {}, label(p)), h('span', { class: 'evtrack' }, h('i', { style: `width:${Math.round(p.count / max * 100)}%` }), h('s', { style: `left:calc(${Math.round(p.chance / max * 100)}% - 1px)` })),
+          h('em', {}, h('strong', {}, n1(p.count)), ` · Chance ${p.chance < 10 ? p.chance.toFixed(1).replace(/\.0$/, '') : n1(Math.round(p.chance))}`)))); };
+      function drawKinds() {
+        fill($kinds, ...(data ? data.kinds : []).filter((k) => k.count).map((k) => h('button', { type: 'button', class: `chip${ev.kind === k.key ? ' active' : ''}`, 'aria-pressed': String(ev.kind === k.key),
+          onclick: () => { count('events.kind'); ev.kind = ev.kind === k.key ? '' : k.key; ev.period = null; ev.num = ''; drawKinds(); load(); } }, h('span', { class: 't' }, k.label), h('span', { class: 'count' }, n1(k.count)))));
+      }
+      function drawSub() {
+        fill($sub, ...[['events', data ? `Events · ${n1(data.total)}` : 'Events'], ['patterns', 'Patterns']].map(([key, label]) => h('button', { type: 'button', role: 'tab', class: ev.tab === key ? 'on' : '', 'aria-selected': String(ev.tab === key),
+          onclick: () => { if (ev.tab === key) return; count('events.tab'); ev.tab = key; draw(); } }, label)));
+      }
+      function draw() {
+        drawKinds(); drawSub();
+        if (failed && !data) { fill($body, h('p', { class: 'err' }, `The events could not load: ${failed}`)); return; }
+        if (!data) { fill($body, h('p', { class: 'muted' }, 'Loading…')); return; }
+        if (!data.all) { fill($body, h('p', { class: 'muted' }, 'No life events yet: they come with the people the vault knows (the About card on a chart).')); return; }
+        if (!data.total) { fill($body, h('p', { class: 'muted' }, 'No event in your vault has these words. Try one word, or tap a kind above.')); return; }
+        if (ev.tab === 'patterns') {
+          const rows = data.patterns.human;
+          fill($body,
+            slabel('Destiny Period', `${n1(data.total)} ${data.total === 1 ? 'Event' : 'Events'} · ${n1(data.people)} ${data.people === 1 ? 'Person' : 'People'}`),
+            bars(data.patterns.periods, (p) => `${p.key} ${p.planet}`, (p) => { ev.period = p.key; ev.num = ''; }),
+            h('div', { class: 'evkey' }, h('span', {}, h('i', {}), 'How Many Events'), h('span', {}, h('s', {}), 'By Chance Alone')),
+            slabel('Year Row Number', `${n1(data.with_row)} Known to the Day`),
+            rows.length ? bars(rows, (p) => p.key, (p) => { ev.num = p.key; ev.period = null; }) : h('p', { class: 'muted', style: 'margin:0' }, 'None of these events is known to the day, so none has a year row.'),
+            h('div', { class: 'evnote' }, h('span', {}, 'Year row number = the Num. column of the Human Self.'), h('span', {}, 'Chance = the count if each event fell on any year of that same person\'s life (for a year row: any day of that same year).'), h('span', {}, 'Tap a line for only those events.')));
+          return;
+        }
+        const only = data.period ? `${data.period} ${(data.patterns.periods.find((p) => p.key === data.period) || {}).planet || ''} Period` : data.num ? `Year Row Number ${data.num}` : '';
+        const $list = h('div', { class: 'evlist2' }, ...data.items.map(card));
+        const $more = h('button', { type: 'button', class: 'btn btn-block' }, 'Show More');
+        $more.onclick = async () => {
+          count('events.more'); $more.disabled = true;
+          try { const r = await api(url(data.items.length)); data.items.push(...r.items); data.more = r.more; r.items.forEach((e) => $list.append(card(e))); if (!r.more) $more.remove(); }
+          catch (err) { toast(err.message, true); }
+          $more.disabled = false;
+        };
+        fill($body,
+          only ? h('div', { class: 'evonly' }, h('span', {}, `Only ${only}: ${n1(data.shown)} of ${n1(data.total)}`), h('button', { type: 'button', class: 'linkbtn', onclick: () => { count('events.only_clear'); ev.period = null; ev.num = ''; load(); } }, 'Show All')) : null,
+          slabel('The Events', 'Newest First · Tap One for Its Year Rows'),
+          $list, data.more ? $more : null);
+      }
+      let wait = 0;
+      $q.addEventListener('input', () => { clearTimeout(wait); wait = setTimeout(() => { const v = $q.value.trim(); if (v === ev.q) return; ev.q = v; ev.period = null; ev.num = ''; if (v) count('events.words'); load(); }, 350); });
+      $q.addEventListener('keydown', (e) => { if (e.key === 'Enter') $q.blur(); });
+      render($root);
+      draw(); load();
+    };
 
     // ---------- Answer ----------
     routes.answer = function answerView(_, query) {

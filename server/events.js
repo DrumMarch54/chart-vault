@@ -119,20 +119,23 @@ function tally(items, keyOf, chanceOf) {
 }
 
 // The search: a kind, words (every word must be in the event or the person's name), or both. Nothing asked = everything.
-export function searchEvents(db, { q = '', kind = '', limit = 60, offset = 0 } = {}, opts = {}) {
+// `period` (a destiny period number) and `num` (a year row number) narrow the LIST only: the counts stay those of the
+// whole search, so a tapped line of the patterns still stands among the others.
+export function searchEvents(db, { q = '', kind = '', period = '', num = '', limit = 40, offset = 0 } = {}, opts = {}) {
   const all = allEvents(db, opts), ws = words(q), k = KIND[kind] ? kind : '';
   const hit = (e) => (!k || e.kinds.includes(k)) && ws.every((w) => `${e.what} ${e.title}`.toLowerCase().includes(w));
-  const items = ws.length || k ? all.filter(hit) : all;
-  const rowed = items.filter((e) => e.row);
+  const found = ws.length || k ? all.filter(hit) : all;
+  const rowed = found.filter((e) => e.row);
+  const per = Number(period) >= 1 && Number(period) <= 9 ? Number(period) : 0, n = /^\d{1,2}(\/\d)?$/.test(String(num)) ? String(num) : '';
+  const items = per ? found.filter((e) => e.period.number === per) : n ? rowed.filter((e) => e._key.human === n) : found;
   const strip = ({ _life, _chance, _key, ...e }) => e;
   return {
-    q: ws.join(' '), kind: k, total: items.length, people: new Set(items.map((e) => e.person_id)).size, with_row: rowed.length,
+    q: ws.join(' '), kind: k, period: per || null, num: per ? '' : n, total: found.length, people: new Set(found.map((e) => e.person_id)).size, with_row: rowed.length,
     all: all.length, kinds: EVENT_KINDS.map((x) => ({ key: x.key, label: x.label, count: all.filter((e) => e.kinds.includes(x.key)).length })),
     patterns: {
-      periods: tally(items, (e) => e.period.number, (e) => e._life).map((p) => ({ ...p, planet: Numeroscope.PLANETS[p.key] })),
+      periods: tally(found, (e) => e.period.number, (e) => e._life).map((p) => ({ ...p, planet: Numeroscope.PLANETS[p.key] })),
       human: tally(rowed, (e) => e._key.human, (e) => e._chance.human),
-      psychic: tally(rowed, (e) => e._key.psychic, (e) => e._chance.psychic),
     },
-    items: items.slice(offset, offset + limit).map(strip), more: items.length > offset + limit,
+    shown: items.length, items: items.slice(offset, offset + limit).map(strip), more: items.length > offset + limit,
   };
 }

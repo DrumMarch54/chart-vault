@@ -1416,3 +1416,13 @@ four to eight spots. Built `chart.any` (any spot of the five charts), made a dea
 paid step that finds nothing stop and ask at once. Owner on the stop: "Yes, definitely. If it makes sense, let's do it. We
 don't want to be wasteful and we want to be efficient." Lesson: when the owner names no spot, the plan must not invent one;
 and a search that has nothing to show after a paid step has no business paying for the next.
+
+## 2026-12-25: Life events across the vault (Find → Events)
+Asked for on 2026-12-10 and never built: the owner wanted to search events across people and see "what they were in in the
+yearly rows for the destiny rhythms". 1,207 dated events were already stored and used only one person at a time. Built the
+free engine first and ran it on the live vault's names and dates before drawing anything: 1,672 events, 396 people. The first
+count looked like a finding (arrests: 8 Saturn 45 times) until it was set beside chance (47): people born in a 9 year are in a
+9 period all their life, and long periods hold more years. So every count is shown beside what chance alone gives for those
+same people. One mockup picture, two options, real numbers; the owner picked B in one letter. Died is the date of death, never
+the word "died" ("his mentor died" was counted as a death in the first test). Lesson: a count across the vault without its
+yardstick is a claim the app cannot back; measure on the real data before the mockup, so the picture shows true numbers.

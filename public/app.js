@@ -2682,6 +2682,14 @@
     // Life events (owner 2026-12-04, "what destiny rhythm was he in, what was the situation in the yearly rows"): a tap goes
     // straight to the destiny period and the year rows of that moment, the row marked Event; the day's drawn charts are one tap.
     const events = (opts.events || []).filter((ev) => ev.year && ev.year >= birthYear);
+    // The event to open at. One the record does not list (the day of death, from Find -> Events) joins the list; a
+    // researched day the list lacks (the death known to the day) is taken over.
+    let openAt = null;
+    if (opts.event && opts.event.year >= birthYear) {
+      openAt = events.find((x) => x.what === opts.event.what && x.year === opts.event.year);
+      if (!openAt) { openAt = { year: opts.event.year, what: opts.event.what, date: opts.event.date }; events.push(openAt); }
+      else if (opts.event.date && (!openAt.date || openAt.date.length < opts.event.date.length)) openAt.date = opts.event.date;
+    }
     let evPick = null;
     const $periods = h('div', { class: 'periods' }), $yearTitle = h('div', { class: 'wlabel' }), $yearNote = h('p', { class: 'muted small ynote' }), $year = h('div', {});
     const $evBanner = h('div', { class: 'evbanner hidden' });
@@ -2763,7 +2771,7 @@
     trackOverlay($pop, close); document.body.append($pop); document.body.classList.add('noscroll'); window.addEventListener('keydown', keys);
     drawEvents(); drawPeriods(); drawYear();
     // Opened from a life event elsewhere (the chart sheet's About card): go straight to it.
-    if (opts.event) { const ev = events.find((x) => x.what === opts.event.what && x.year === opts.event.year); if (ev) setTimeout(() => pickEvent(ev), 50); }
+    if (openAt) setTimeout(() => pickEvent(openAt), 50);
   }
 
   // ---------- status ----------
@@ -2872,7 +2880,7 @@
   if (toolsUi) Object.assign(USAGE_LABELS, toolsUi.USAGE_LABELS);
   // Reading a chart (facts, AI reading, questions) and the AI settings live in reading.js.
   // Find (public/find.js, owner 2026-12-21): the title and two tabs over Look Up and Ask, and the Answer screen.
-  const findUi = window.Find ? window.Find.install({ routes, h, fill, api, toast, count, go, swap, render, drawnChart, holdButton, sizeControl, research: () => researchUi }) : null;
+  const findUi = window.Find ? window.Find.install({ routes, h, fill, api, toast, count, go, swap, render, drawnChart, holdButton, sizeControl, research: () => researchUi, openEvent: (img, e) => yearRowsFor(img, e) }) : null;
   if (findUi) Object.assign(USAGE_LABELS, findUi.USAGE_LABELS);
   const findTop = findUi ? findUi.top : null;
   const readingUi = window.Reading ? window.Reading.install({ routes, h, fill, api, toast, count, go, render, pageTop, sizeControl, holdButton, drawnChart, findTop }) : null;

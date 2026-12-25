@@ -61,6 +61,11 @@ test('the search: a kind, words, or both; counts beside what chance alone gives'
   assert.ok(f.patterns.periods.every((p) => p.chance > 0 && p.chance < 2), 'by chance: a share of the same two events, never more than them');
   assert.ok(f.patterns.periods.every((p) => p.planet));
   assert.equal(f.patterns.human.length, 1); assert.equal(f.patterns.human[0].count, 1);
+  // One line of the patterns narrows the list only; the counts stay those of the whole search.
+  const five = searchEvents(db, { kind: 'founded', period: String(f.items[0].period.number) }, NOW);
+  assert.deepEqual([five.shown, five.total, five.items.map((e) => e.title), five.patterns.periods.length], [1, 2, ['Charlie Kirk'], f.patterns.periods.length]);
+  const byRow = searchEvents(db, { kind: 'founded', num: f.patterns.human[0].key }, NOW);
+  assert.deepEqual([byRow.shown, byRow.items[0].title], [1, 'Ann Maker']);
   assert.ok(f.patterns.human[0].chance > 0 && f.patterns.human[0].chance <= 1);
   assert.deepEqual(searchEvents(db, { q: 'fraud' }, NOW).items.map((e) => e.what), ['Arrested and charged with fraud']);
   assert.deepEqual(searchEvents(db, { q: 'kirk married' }, NOW).items.map((e) => e.when), ['May 8, 2021'], 'the name counts as words too');
