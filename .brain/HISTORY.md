@@ -1426,3 +1426,16 @@ count looked like a finding (arrests: 8 Saturn 45 times) until it was set beside
 same people. One mockup picture, two options, real numbers; the owner picked B in one letter. Died is the date of death, never
 the word "died" ("his mentor died" was counted as a death in the first test). Lesson: a count across the vault without its
 yardstick is a claim the app cannot back; measure on the real data before the mockup, so the picture shows true numbers.
+
+## 2026-12-25: A person's own events, and the missing days
+Owner, to "Add an Event by hand / Find Life Events on the web for one person / Fill the year-only dates": "Do it." The
+researched events live in the people seed, which the app rewrites from the repo at startup, so an event the owner adds had
+to live elsewhere: table `person_events`, joined to the researched list by the name under the picture. The web find is ONE
+paid search for one person and keeps an event only with the page the search itself returned; a family member is refused.
+The days: eight free researchers read only the Wikipedia sentences that name each event's year (`wiki-lines.mjs`), 369
+people, 918 events without a day. Most could not be dated: the event is vague ("rose to fame") or the person has no article;
+`add-dates.mjs` then refused anything that was not the seed's exact event or that moved a month the seed already held.
+The researchers also reported stored years and months that look wrong (JiDion, Johnny Somali, Daniel Larson, Erika Kirk,
+Andrew Callaghan, Logan Paul): nothing was changed on their word; the list is in this day's chat. The buttons waited for
+the owner's pick of `.brain/mockups/life-events-add-sheet.png`. Lesson: "900 events have no day" did not mean 900 days were
+findable; say the likely yield before the work, not after.

@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Add an Event / Find Life Events on the Web: Mockup</title>
+<!-- Owner 2026-12-25 "Do it." (Add an Event by hand; Find Life Events on the web for one person). The top of the Year
+     Rows popup. ?v=a|b|form|picked &look=glass|blueprint. a = two buttons under the list. b = one + in the card's corner
+     that opens a sheet with the two choices. form = the Add an Event sheet (same for both). picked = a web-found event tapped.
+     The person is real (Adam22: ONE researched event, no date); the two "Web" events are what his Wikipedia article states. -->
+<link rel="stylesheet" href="../../public/app.css">
+<style>
+body { margin: 0; color: var(--text); font: 16px/1.45 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+.m-phone { position: relative; max-width: 390px; margin: 0 auto; padding: 8px 12px 0; min-height: 100vh; box-sizing: border-box; overflow: hidden; }
+.m-top { display: flex; align-items: center; gap: 10px; padding: 4px 0 8px; }
+.m-back { width: 44px; height: 44px; border-radius: 12px; background: var(--panel2); display: flex; align-items: center; justify-content: center; font-size: 22px; }
+.m-top h1 { margin: 0; font-size: 22px; flex: 1; } .m-top span { color: var(--muted); font-size: 13px; }
+.m-src { grid-column: 2; font-style: normal; font-size: 11.5px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; opacity: .7; }
+.m-two { display: grid; grid-template-columns: 1fr; gap: 8px; padding: 10px 6px 4px; }
+.m-two .btn { min-height: 48px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0; font-weight: 700; padding: 6px 10px; }
+.m-two small { display: block; font-weight: 500; opacity: .75; font-size: 12.5px; }
+.m-head { position: relative; } .m-plus { position: absolute; right: 2px; top: -4px; width: 40px; height: 40px; border-radius: 12px; background: var(--accent); color: var(--accent-text); font-size: 24px; font-weight: 700; display: flex; align-items: center; justify-content: center; }
+.m-dim { position: absolute; inset: 0; background: rgba(0,0,0,.6); display: flex; align-items: flex-end; }
+.m-dim .sheet { border-radius: 20px 20px 0 0; }
+.m-dim .sheet .btn { display: flex; flex-direction: column; align-items: flex-start; justify-content: center; gap: 0; }
+.m-dim small { opacity: .75; font-size: 13px; font-weight: 500; }
+.m-f label { display: block; font-size: 13px; color: var(--muted); margin: 10px 2px 4px; }
+.m-in { min-height: 48px; border-radius: 12px; background: var(--panel2); display: flex; align-items: center; padding: 0 14px; font-size: 16px; }
+.m-in.ph { color: var(--muted); }
+.m-three { display: grid; grid-template-columns: 1.2fr 1.4fr 1fr; gap: 8px; }
+.m-hint { font-size: 13px; color: var(--muted); margin: 8px 2px 0; }
+.m-stub { opacity: .55; }
+</style>
+</head>
+<body>
+<div class="m-phone" id="app"></div>
+<script>
+const Q = new URLSearchParams(location.search), v = Q.get('v') || 'a', look = Q.get('look') || 'glass';
+document.documentElement.dataset.style = look; document.documentElement.dataset.theme = 'dark';
+const row = (when, what, per, src, on) => `<button class="evrowbtn ${on ? 'on' : ''}"><b>${when}</b><span>${what}</span><i class="evper">${per}</i>${src ? `<i class="m-src">${src}</i>` : ''}</button>`;
+const rows = (on) => row('2015', 'No Jumper took off on YouTube with interviews of rising rappers', '1 Sun')
+  + row('May 18, 2023', 'Married Lena Nersesian in Tuscany', '2 Moon', 'Found on the web')
+  + row('Jun 1, 2023', 'Rolling Stone published accusations by several women', '2 Moon', 'Found on the web', on)
+  + row('Aug 2024', 'Moved the studio to a new building', '2 Moon', 'Added by you');
+const head = `<div class="m-top"><div class="m-back">‹</div><h1>Adam Grandmaison</h1><span>24 Nov 1983</span></div>`;
+const note = `<p class="muted small" style="margin:6px 2px 0">Tap one: the destiny period and the year rows below go to that moment.</p>`;
+const stub = `<div class="wcard m-stub"><div class="wlabel">Destiny Periods</div><div style="height:120px"></div></div>`;
+const buttons = `<div class="m-two"><button class="btn">+ Add an Event</button><button class="btn">Find More on the Web<small>About 2 cents · each one with its page</small></button></div>`;
+const form = `<div class="m-dim"><div class="sheet m-f"><h3>Add an Event</h3>
+  <label>What happened</label><div class="m-in">Moved the studio to a new building</div>
+  <label>When</label><div class="m-three"><div class="m-in">2024</div><div class="m-in">August</div><div class="m-in ph">Day</div></div>
+  <p class="m-hint">Only the year is needed. With the day, the event gets its year row.</p>
+  <button class="btn btn-primary" style="justify-content:center">Save</button><button class="btn" style="justify-content:center">Cancel</button></div></div>`;
+const menu = `<div class="m-dim"><div class="sheet"><h3>Life Events</h3>
+  <button class="btn"><b>+ Add an Event</b><small>Type what happened and when</small></button>
+  <button class="btn"><b>Find More on the Web</b><small>About 2 cents · each one with its page</small></button>
+  <button class="btn" style="align-items:center">Close</button></div></div>`;
+const picked = `<div class="evbanner"><div class="evb-what">Rolling Stone published accusations by several women</div>
+  <div class="evb-when">June 1, 2023 · age 39 · 2 Moon period</div><div class="muted small">The year row of that day is marked Event.</div>
+  <div class="muted small" style="margin-top:6px">Found on the web: <u>en.wikipedia.org</u></div>
+  <button class="btn evb-btn">Charts of June 1, 2023 ›</button><button class="btn evb-btn btn-danger">Hold to Remove</button><button class="linkbtn">Clear</button></div>`;
+const A = `<div class="wcard"><div class="wlabel">Life Events</div><div class="evlist">${rows(v === 'picked')}</div>${note}${buttons}</div>`;
+const B = `<div class="wcard"><div class="m-head"><div class="wlabel">Life Events</div><div class="m-plus">+</div></div><div class="evlist">${rows()}</div>${note}</div>`;
+document.getElementById('app').innerHTML = head + (v === 'b' ? B + stub + menu : v === 'form' ? A + stub + form : v === 'picked' ? A + picked + stub : A + stub);
+</script>
+</body>
+</html>

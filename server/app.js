@@ -40,6 +40,7 @@ import { askAboutCombo } from './combo-ask.js';
 import { wordsFor, wordInfo } from './words.js';
 import { personFor, peopleKinds, parseWho, peopleToCheck, suggestKinds } from './people.js';
 import { searchEvents } from './events.js';
+import { eventsFor, addEvent, removeEvent, findEvents } from './person-events.js';
 import { photoFor, photoFile } from './photos.js';
 import { addLookupPhotos } from './lookup-photos.js';
 import { addWebPhotos } from './web-photos.js';
@@ -212,7 +213,38 @@ export function createApp(db, { log = console.log } = {}) {
     const img = getImage(db, Number(req.params.id));
     if (!img) return res.status(404).json({ error: 'No such chart.' });
     const p = personFor(db, img.id);
+    if (p) p.events = eventsFor(db, img.title).events; // the researched ones, the owner's own and the web's, as one list
     res.json({ person: p && p.kind === 'person' ? { ...p, photo: photoFor(p.title) || linkedPhoto(db, paths.photos, p.title) } : p });
+  });
+  // A person's life events (server/person-events.js): the one list; add one by hand; find more on the web (ONE paid
+  // search, public figures only); remove one the owner or the web added. The researched ones are never changed.
+  const eventsOf = (img) => ({ title: img.title || '', ...eventsFor(db, img.title) });
+  app.get('/api/images/:id/events', (req, res) => {
+    const img = getImage(db, Number(req.params.id));
+    if (!img) return res.status(404).json({ error: 'No such chart.' });
+    res.json(eventsOf(img));
+  });
+  app.post('/api/images/:id/events', express.json({ limit: '4kb' }), (req, res, next) => {
+    try {
+      const img = getImage(db, Number(req.params.id));
+      if (!img) return res.status(404).json({ error: 'No such chart.' });
+      const r = addEvent(db, img.title, req.body || {});
+      if (!r.existing) log(`life event added by owner for "${img.title}" (#${r.id})`);
+      res.json({ added: !r.existing, id: r.id, ...eventsOf(img) });
+    } catch (err) { if (err instanceof AiError) return res.status(400).json({ error: err.message }); next(err); }
+  });
+  app.post('/api/images/:id/events/find', async (req, res, next) => {
+    try {
+      const img = getImage(db, Number(req.params.id));
+      if (!img) return res.status(404).json({ error: 'No such chart.' });
+      res.json({ title: img.title || '', ...(await findEvents(db, img.title, { log })), spend: spendState() });
+    } catch (err) { if (err instanceof AiError) return res.status(400).json({ error: err.message }); next(err); }
+  });
+  app.delete('/api/person-events/:id', (req, res) => {
+    const row = removeEvent(db, Number(req.params.id));
+    if (!row) return res.status(404).json({ error: 'That event is already gone.' });
+    log(`life event removed by owner: "${row.what}" (${row.date || row.year}, ${row.source}) of "${row.key}"`);
+    res.json({ removed: true });
   });
   // The picture on a chart (server/chart-photo.js): the seed's, else the one Look Up found and Save to Vault kept, else
   // searched for once, free. Always 200: no picture is an answer, never an error on the chart sheet.

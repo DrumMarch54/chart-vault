@@ -30,5 +30,21 @@ Files: `server/events.js` (`allEvents`, `searchEvents`, `EVENT_KINDS`), `GET /ap
 - Measured on the live vault 2026-12-25: 1,672 events, 396 people, 772 known to the day; 336 ms for everything, kept in memory
   until a person or a chart changes.
 
-## Not built yet (owner 2026-12-10: "Yeah all of it sounds good")
-Add an Event by hand; Find Life Events on the web for one person (about 1 to 3 cents each); filling the year-only dates.
+## A person's own events (owner 2026-12-25 "Do it."; `server/person-events.js`, table `person_events`)
+- Three places, ONE list (`mergeEvents`): the researched record, the owner's own (Add an Event), the web's (Find Life Events
+  on the Web). The person is the name under the picture, so every chart of theirs shows them; Find → Events counts them too
+  (someone with no researched record, a family member, is a person there by that name).
+- The researched events are never reworded or removed. A row with the same year and words as one only gives it its day.
+- Add an Event: what happened + the year (month and day may stay empty). A day that is not real is refused in plain words.
+- Find Life Events on the Web: ONE paid search for ONE person through `callModel` (the cheap model, 2 searches at most,
+  about 2 cents, refused at the cap). Kept ONLY with a date to the month or the day AND a page the search itself returned;
+  no page, no event. Only for a person the vault has a researched record for (a public figure): never a family member.
+- The owner's own and the web's can be removed (hold); the log says what was removed.
+- `GET/POST /api/images/:id/events`, `POST /api/images/:id/events/find`, `DELETE /api/person-events/:id`; `test/person-events.test.js`.
+- The buttons are NOT on a screen yet: the owner picks A or B of `.brain/mockups/life-events-add-sheet.png` first.
+
+## Filling the missing days (free, by a session; `tools/people/wiki-lines.mjs`, `add-dates.mjs`)
+BRIEF.md's third pass again, cheaper: `wiki-lines.mjs "<name>" <years>` prints only the sentences of the person's Wikipedia
+article that name those years; a researcher answers with the date and the words that state it; `add-dates.mjs` keeps an answer
+only when the seed holds that exact event, the date is real, inside the event's year, says more than the seed and agrees with a
+month the seed already has; then `merge.mjs`. Most events without a day are vague ("rose to fame") or not on Wikipedia.

@@ -247,6 +247,23 @@ export const MIGRATIONS = [
       checked_at TEXT NOT NULL DEFAULT (strftime('%Y-%m-%dT%H:%M:%fZ','now'))
     );
   `),
+  // 18: life events the owner added by hand or the web search found for one person (owner 2026-12-25, server/person-events.js).
+  //     `key` = the name under the picture, lower-cased (people.key). The researched events stay in the person's record;
+  //     a row here with the same year and words as one of those only gives it its day. `url` = the page a web find states it on.
+  (db) => db.exec(`
+    CREATE TABLE IF NOT EXISTS person_events (
+      id INTEGER PRIMARY KEY,
+      key TEXT NOT NULL,
+      year INTEGER NOT NULL,
+      date TEXT,
+      what TEXT NOT NULL,
+      source TEXT NOT NULL,
+      url TEXT,
+      build TEXT,
+      created_at TEXT NOT NULL DEFAULT (strftime('%Y-%m-%dT%H:%M:%fZ','now'))
+    );
+    CREATE INDEX IF NOT EXISTS idx_person_events_key ON person_events(key);
+  `),
 ];
 
 export function migrate(db) {

@@ -14,6 +14,7 @@
 //   land on a row with this number. A person born in a 9 year is in a 9 period all their life: without the yardstick
 //   that would read as a finding.
 import { Numeroscope } from './positions.js';
+import { mergeEvents, ownEventsByKey } from './person-events.js';
 
 const MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
 const STUDY = /^\S+\s+\d+$/; // "MrBeast 16": one name studied with a number, never the birth name
@@ -52,24 +53,34 @@ function mainChart(charts) {
 // Every event of every person who has a chart, each with what the person was in. Kept until a person or a chart changes.
 let kept = null;
 export function allEvents(db, { now = new Date() } = {}) {
-  const sig = JSON.stringify(db.prepare("SELECT (SELECT count(*) || ':' || coalesce(max(updated_at), '') FROM people) p, (SELECT count(*) || ':' || coalesce(max(updated_at), '') FROM chart_inputs) c, (SELECT count(*) FROM images WHERE kind = 'chart') i").get()) + now.getUTCFullYear();
+  const sig = JSON.stringify(db.prepare("SELECT (SELECT count(*) || ':' || coalesce(max(updated_at), '') FROM people) p, (SELECT count(*) || ':' || coalesce(max(updated_at), '') FROM chart_inputs) c, (SELECT count(*) FROM images WHERE kind = 'chart') i, (SELECT count(*) || ':' || coalesce(max(id), 0) FROM person_events) e").get()) + now.getUTCFullYear();
   if (kept && kept.sig === sig && kept.db === db) return kept.list;
   const charts = db.prepare(`SELECT pc.person_id, i.id AS image_id, ci.day, ci.month, ci.year, ci.name FROM person_charts pc
     JOIN images i ON i.id = pc.image_id JOIN chart_inputs ci ON ci.image_id = i.id`).all();
   const byPerson = new Map();
   for (const c of charts) { if (!byPerson.has(c.person_id)) byPerson.set(c.person_id, []); byPerson.get(c.person_id).push(c); }
   const list = [];
-  for (const row of db.prepare('SELECT id, record FROM people').all()) {
-    const main = mainChart(byPerson.get(row.id) || []);
+  // The owner's own and the web's events (server/person-events.js) join the researched ones; someone with only those
+  // (no researched record) is a person here too, by the name under the picture.
+  const extra = ownEventsByKey(db);
+  const people = db.prepare('SELECT id, key, record FROM people').all().map((row) => { let rec = null; try { rec = JSON.parse(row.record); } catch { /* skipped */ } return { id: row.id, key: row.key, rec, charts: byPerson.get(row.id) || [] }; });
+  const known = new Set(people.map((p) => p.key));
+  for (const key of extra.keys()) {
+    if (known.has(key)) continue;
+    const cs = db.prepare("SELECT i.id AS image_id, i.title, ci.day, ci.month, ci.year, ci.name FROM images i JOIN chart_inputs ci ON ci.image_id = i.id WHERE i.kind = 'chart' AND lower(trim(i.title)) = ?").all(key);
+    if (cs.length) people.push({ id: `k:${key}`, key, rec: { kind: 'person', title: cs[0].title, events: [] }, charts: cs });
+  }
+  for (const row of people) {
+    const main = mainChart(row.charts);
     if (!main) continue;
-    let rec; try { rec = JSON.parse(row.record); } catch { continue; }
-    if (rec.kind !== 'person') continue;
+    const rec = row.rec;
+    if (!rec || rec.kind !== 'person') continue;
     const input = { day: main.day, month: main.month, year: main.year, name: main.name, augment: true }, by = Number(main.year);
     const died = parts(rec.died), last = died.y || now.getUTCFullYear();
     // The person's life so far, year by year: the share of it spent in each period number (the yardstick).
     const life = new Map(), span = Math.max(1, last - by + 1);
     for (const p of Numeroscope.periodsThrough(by, last)) add(life, p.number, (Math.min(p.end, last) - p.start + 1) / span);
-    const events = (rec.events || []).map((e) => ({ what: e.what, t: parts(e.date, e.year), died: false }));
+    const events = mergeEvents(rec.events, extra.get(row.key)).map((e) => ({ what: e.what, t: parts(e.date, e.year), died: false }));
     // The death: the event dated to it becomes the death; none such, one is added from the record.
     if (died.y) {
       const same = events.find((e) => e.t.y === died.y && (!e.t.m || e.t.m === died.m) && (!e.t.d || e.t.d === died.d) && /\b(died|dies|death|killed|assassinated|murdered|shot dead|suicide|executed)\b/i.test(e.what));

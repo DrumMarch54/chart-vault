@@ -1,0 +1,970 @@
+[
+ {
+  "title": "Dave Chappelle",
+  "kind": "person",
+  "events": [
+   {
+    "year": 2019,
+    "date": "2019-10-27",
+    "what": "Receives the Mark Twain Prize for American Humor"
+   }
+  ],
+  "sources": [
+   "https://en.wikipedia.org/wiki/Dave_Chappelle"
+  ]
+ },
+ {
+  "title": "Lil Pump",
+  "kind": "person",
+  "events": [
+   {
+    "year": 2017,
+    "date": "2017-11-08",
+    "what": "\"Gucci Gang\" reached number 3 on the Billboard Hot 100; debut album released"
+   },
+   {
+    "year": 2018,
+    "date": "2018-02-15",
+    "what": "Arrested three times: for firing a gun in his Los Angeles home, for driving without a license in Miami, and for disorderly conduct at Miami airport"
+   }
+  ],
+  "sources": [
+   "https://en.wikipedia.org/wiki/Lil_Pump"
+  ]
+ },
+ {
+  "title": "Shia LaBeouf",
+  "kind": "person",
+  "events": [
+   {
+    "year": 2020,
+    "date": "2020-12-11",
+    "what": "Sued by FKA Twigs, who accused him of abuse"
+   },
+   {
+    "year": 2020,
+    "date": "2020-12-11",
+    "what": "Sued by FKA Twigs, who accused him of abuse; the suit was settled in July 2025"
+   }
+  ],
+  "sources": []
+ },
+ {
+  "title": "Cardi B",
+  "kind": "person",
+  "events": [
+   {
+    "year": 2017,
+    "date": "2017-09-25",
+    "what": "\"Bodak Yellow\" reached number one in the US"
+   },
+   {
+    "year": 2022,
+    "date": "2022-09-15",
+    "what": "Pleaded guilty to two misdemeanors over a 2018 strip club fight"
+   }
+  ],
+  "sources": [
+   "https://en.wikipedia.org/wiki/Cardi_B"
+  ]
+ },
+ {
+  "title": "Kanye West",
+  "kind": "person",
+  "events": [
+   {
+    "year": 2026,
+    "date": "2026-01",
+    "what": "Apologized in a Wall Street Journal ad in January; barred from entering the UK in April, which cancelled Wireless Festival, and several European shows were cancelled"
+   }
+  ],
+  "sources": [
+   "https://en.wikipedia.org/wiki/Kanye_West"
+  ]
+ },
+ {
+  "title": "Ariana Grande",
+  "kind": "person",
+  "events": [
+   {
+    "year": 2026,
+    "date": "2026-06",
+    "what": "The Eternal Sunshine Tour, her first tour in years, and her eighth album Petal"
+   }
+  ],
+  "sources": [
+   "https://en.wikipedia.org/wiki/Ariana_Grande"
+  ]
+ },
+ {
+  "title": "Cam Higby",
+  "kind": "person",
+  "events": [
+   {
+    "year": 2026,
+    "date": "2026-10-28",
+    "what": "Charged with felony unlawful voting and identity theft alongside James O'Keefe"
+   }
+  ],
+  "sources": []
+ },
+ {
+  "title": "Handsome Truth",
+  "kind": "person",
+  "events": [
+   {
+    "year": 2022,
+    "date": "2022-09-04",
+    "what": "Arrested in Poland after displaying antisemitic signs outside Auschwitz"
+   },
+   {
+    "year": 2022,
+    "date": "2022-09-04",
+    "what": "Arrested in Poland under hate speech laws after a protest outside Auschwitz"
+   }
+  ],
+  "sources": []
+ },
+ {
+  "title": "Steve-O",
+  "kind": "person",
+  "events": [
+   {
+    "year": 2008,
+    "date": "2008-03-09",
+    "what": "Friends stage an intervention; he enters rehab and gets sober"
+   }
+  ],
+  "sources": [
+   "https://en.wikipedia.org/wiki/Steve-O"
+  ]
+ },
+ {
+  "title": "Eminem",
+  "kind": "person",
+  "events": [
+   {
+    "year": 2001,
+    "date": "2001-04-10",
+    "what": "Sentenced to probation on weapons charges"
+   }
+  ],
+  "sources": []
+ },
+ {
+  "title": "Sacha Baron Cohen",
+  "kind": "person",
+  "events": [
+   {
+    "year": 2006,
+    "date": "2006-11-02",
+    "what": "Borat became a worldwide hit; Golden Globe for Best Actor"
+   }
+  ],
+  "sources": [
+   "https://en.wikipedia.org/wiki/Sacha_Baron_Cohen"
+  ]
+ },
+ {
+  "title": "Alex Jones",
+  "kind": "person",
+  "events": [
+   {
+    "year": 2025,
+    "date": "2025-10-14",
+    "what": "US Supreme Court refused his appeal of the $1.4 billion Sandy Hook judgment; a Texas judge put Infowars' assets under a receiver to be sold"
+   }
+  ],
+  "sources": [
+   "https://en.wikipedia.org/wiki/Alex_Jones"
+  ]
+ },
+ {
+  "title": "Mac Miller",
+  "kind": "person",
+  "events": [
+   {
+    "year": 2022,
+    "date": "2022-04-18",
+    "what": "Two men who supplied the fentanyl-laced pills were sentenced to about 11 and 17.5 years in federal prison"
+   }
+  ],
+  "sources": [
+   "https://en.wikipedia.org/wiki/Mac_Miller"
+  ]
+ },
+ {
+  "title": "Jack Doherty",
+  "kind": "person",
+  "events": [
+   {
+    "year": 2025,
+    "date": "2025-11-15",
+    "what": "Arrested in Miami Beach; charged with drug possession and resisting arrest"
+   }
+  ],
+  "sources": []
+ },
+ {
+  "title": "Odell Beckham Jr. (OBJ)",
+  "kind": "person",
+  "events": [
+   {
+    "year": 2019,
+    "date": "2019-03-13",
+    "what": "Traded to the Cleveland Browns"
+   }
+  ],
+  "sources": [
+   "https://en.wikipedia.org/wiki/Odell_Beckham_Jr."
+  ]
+ },
+ {
+  "title": "James O'Keefe",
+  "kind": "person",
+  "events": [
+   {
+    "year": 2010,
+    "date": "2010-06",
+    "what": "Founded Project Veritas"
+   },
+   {
+    "year": 2010,
+    "date": "2010-01-25",
+    "what": "Arrested at Senator Mary Landrieu's office; pleaded guilty to a misdemeanor"
+   },
+   {
+    "year": 2023,
+    "date": "2023-05-31",
+    "what": "Sued by Project Veritas for breach of contract"
+   },
+   {
+    "year": 2023,
+    "date": "2023-02-20",
+    "what": "Removed from Project Veritas; founded O'Keefe Media Group"
+   },
+   {
+    "year": 2023,
+    "date": "2023-02-20",
+    "what": "Removed by the Project Veritas board, which cited financial malfeasance; launched O'Keefe Media Group"
+   }
+  ],
+  "sources": [
+   "https://en.wikipedia.org/wiki/James_O'Keefe"
+  ]
+ },
+ {
+  "title": "Jon Minadeo",
+  "kind": "person",
+  "events": [
+   {
+    "year": 2022,
+    "date": "2022-09-04",
+    "what": "Arrested in Poland after an antisemitic demonstration outside Auschwitz"
+   },
+   {
+    "year": 2023,
+    "date": "2023-06-26",
+    "what": "Arrested in Bibb County, Georgia, at a demonstration outside a synagogue"
+   }
+  ],
+  "sources": [
+   "https://en.wikipedia.org/wiki/Jon_Minadeo_II"
+  ]
+ },
+ {
+  "title": "Tony Hinchcliffe",
+  "kind": "person",
+  "events": [
+   {
+    "year": 2013,
+    "date": "2013-06-03",
+    "what": "Started the Kill Tony podcast"
+   }
+  ],
+  "sources": [
+   "https://en.wikipedia.org/wiki/Kill_Tony"
+  ]
+ },
+ {
+  "title": "SteveWillDoIt",
+  "kind": "person",
+  "events": [
+   {
+    "year": 2022,
+    "date": "2022-08-01",
+    "what": "YouTube channel permanently banned for Community Guidelines violations"
+   }
+  ],
+  "sources": []
+ },
+ {
+  "title": "Jonathan Kirk",
+  "kind": "person",
+  "events": [
+   {
+    "year": 2018,
+    "date": "2018-11-05",
+    "what": "Fatally shot a man in a Walmart in Huntersville, North Carolina; said it was self-defense; convicted only of a misdemeanor weapon charge"
+   }
+  ],
+  "sources": []
+ },
+ {
+  "title": "Blueface",
+  "kind": "person",
+  "events": [
+   {
+    "year": 2022,
+    "date": "2022-11-15",
+    "what": "Arrested in Las Vegas on an attempted murder charge over a shooting"
+   },
+   {
+    "year": 2024,
+    "date": "2024-01-12",
+    "what": "Jailed for a probation violation in a separate assault case and sentenced to four years in prison"
+   },
+   {
+    "year": 2024,
+    "date": "2024-01-12",
+    "what": "Jailed for violating probation in a 2021 assault case and sentenced to four years in prison"
+   }
+  ],
+  "sources": [
+   "https://en.wikipedia.org/wiki/Blueface"
+  ]
+ },
+ {
+  "title": "Britney Spears",
+  "kind": "person",
+  "events": [
+   {
+    "year": 2007,
+    "date": "2007-09-21",
+    "what": "Charged with misdemeanor hit-and-run and driving without a valid license"
+   }
+  ],
+  "sources": [
+   "https://en.wikipedia.org/wiki/Britney_Spears"
+  ]
+ },
+ {
+  "title": "NBA YoungBoy",
+  "kind": "person",
+  "events": [
+   {
+    "year": 2024,
+    "date": "2024-12-10",
+    "what": "Sentenced to 23 months in federal prison in a gun case"
+   }
+  ],
+  "sources": [
+   "https://en.wikipedia.org/wiki/YoungBoy_Never_Broke_Again"
+  ]
+ },
+ {
+  "title": "Barack Obama",
+  "kind": "person",
+  "events": [
+   {
+    "year": 2004,
+    "date": "2004-07",
+    "what": "Gave the Democratic convention keynote and was elected US senator from Illinois"
+   },
+   {
+    "year": 2011,
+    "date": "2011-05-01",
+    "what": "Ordered the raid that killed Osama bin Laden"
+   }
+  ],
+  "sources": [
+   "https://en.wikipedia.org/wiki/Barack_Obama"
+  ]
+ },
+ {
+  "title": "Elon Musk",
+  "kind": "person",
+  "events": [
+   {
+    "year": 2025,
+    "date": "2025-01",
+    "what": "Led the Department of Government Efficiency in the Trump administration, then left"
+   }
+  ],
+  "sources": [
+   "https://en.wikipedia.org/wiki/Elon_Musk"
+  ]
+ },
+ {
+  "title": "Michael Hristov",
+  "kind": "person",
+  "events": [
+   {
+    "year": 2026,
+    "date": "2026-05-14",
+    "what": "Shot dead by Louisville police SWAT during a standoff"
+   }
+  ],
+  "sources": [
+   "https://en.wikipedia.org/wiki/Michael_Hristov"
+  ]
+ },
+ {
+  "title": "Gucci Mane",
+  "kind": "person",
+  "events": [
+   {
+    "year": 2009,
+    "date": "2009-12-08",
+    "what": "Album The State vs. Radric Davis released while he was back in jail"
+   },
+   {
+    "year": 2026,
+    "date": "2026-01-10",
+    "what": "Robbed at gunpoint at a Dallas studio in January, prosecutors say; rapper Pooh Shiesty and others were charged with kidnapping and robbery"
+   }
+  ],
+  "sources": [
+   "https://en.wikipedia.org/wiki/Gucci_Mane"
+  ]
+ },
+ {
+  "title": "Candace Owens",
+  "kind": "person",
+  "events": [
+   {
+    "year": 2021,
+    "date": "2021-03-19",
+    "what": "Joined The Daily Wire with her own show"
+   }
+  ],
+  "sources": [
+   "https://en.wikipedia.org/wiki/Candace_Owens"
+  ]
+ },
+ {
+  "title": "Kevin Gates",
+  "kind": "person",
+  "events": [
+   {
+    "year": 2017,
+    "date": "2017-04-26",
+    "what": "Sentenced to 30 months in prison in Illinois on a weapons charge"
+   }
+  ],
+  "sources": [
+   "https://en.wikipedia.org/wiki/Kevin_Gates"
+  ]
+ },
+ {
+  "title": "Tupac Shakur",
+  "kind": "person",
+  "events": [
+   {
+    "year": 2023,
+    "date": "2023-09-29",
+    "what": "Duane \"Keffe D\" Davis charged with his murder"
+   }
+  ],
+  "sources": [
+   "https://en.wikipedia.org/wiki/Tupac_Shakur"
+  ]
+ },
+ {
+  "title": "Robin DiAngelo",
+  "kind": "person",
+  "events": [
+   {
+    "year": 2018,
+    "date": "2018-06",
+    "what": "Published White Fragility"
+   }
+  ],
+  "sources": [
+   "https://en.wikipedia.org/wiki/Robin_DiAngelo"
+  ]
+ },
+ {
+  "title": "Future",
+  "kind": "person",
+  "events": [
+   {
+    "year": 2026,
+    "date": "2026-07-10",
+    "what": "Released The Real Me, his tenth studio album; performed at the FIFA World Cup opening ceremony"
+   }
+  ],
+  "sources": [
+   "https://en.wikipedia.org/wiki/Future_(rapper)"
+  ]
+ },
+ {
+  "title": "James Holmes",
+  "kind": "person",
+  "events": [
+   {
+    "year": 2017,
+    "date": "2017-09",
+    "what": "Moved out of Colorado to a federal prison in Pennsylvania"
+   }
+  ],
+  "sources": []
+ },
+ {
+  "title": "Tucker Carlson",
+  "kind": "person",
+  "events": [
+   {
+    "year": 2010,
+    "date": "2010-01-11",
+    "what": "Co-founded the news site The Daily Caller"
+   }
+  ],
+  "sources": [
+   "https://en.wikipedia.org/wiki/Tucker_Carlson"
+  ]
+ },
+ {
+  "title": "Wes Watson",
+  "kind": "person",
+  "events": [
+   {
+    "year": 2026,
+    "date": "2026-03-17",
+    "what": "Arrested in Broward County in March in a dating violence case; bond revoked"
+   }
+  ],
+  "sources": []
+ },
+ {
+  "title": "Nikocado Avocado",
+  "kind": "person",
+  "events": [
+   {
+    "year": 2024,
+    "date": "2024-09-06",
+    "what": "Revealed he had secretly lost about 250 pounds while posting old videos, calling it a two-year social experiment"
+   }
+  ],
+  "sources": [
+   "https://en.wikipedia.org/wiki/Nikocado_Avocado"
+  ]
+ },
+ {
+  "title": "Tectone",
+  "kind": "person",
+  "events": [
+   {
+    "year": 2024,
+    "date": "2024-11-01",
+    "what": "Left the streamer organization OTK after about three years"
+   }
+  ],
+  "sources": [
+   "https://en.wikipedia.org/wiki/One_True_King"
+  ]
+ },
+ {
+  "title": "Kurt Cobain",
+  "kind": "person",
+  "events": [
+   {
+    "year": 1994,
+    "date": "1994-04-05",
+    "what": "Died by suicide at his Seattle home"
+   }
+  ],
+  "sources": [
+   "https://en.wikipedia.org/wiki/Kurt_Cobain"
+  ]
+ },
+ {
+  "title": "Kid Rock",
+  "kind": "person",
+  "events": [
+   {
+    "year": 2006,
+    "date": "2006-07",
+    "what": "Married and separated from actress Pamela Anderson within months"
+   },
+   {
+    "year": 2007,
+    "date": "2007-10-21",
+    "what": "Arrested after a fight at a Waffle House in Georgia; pleaded no contest to misdemeanor battery"
+   },
+   {
+    "year": 2026,
+    "date": "2026-01-28",
+    "what": "Testified at a US Senate hearing against Live Nation and Ticketmaster and launched the Freedom 250 tour"
+   }
+  ],
+  "sources": [
+   "https://en.wikipedia.org/wiki/Kid_Rock"
+  ]
+ },
+ {
+  "title": "Whistlin Diesel",
+  "kind": "person",
+  "events": [
+   {
+    "year": 2025,
+    "date": "2025-11-12",
+    "what": "Arrested in Tennessee and charged with tax evasion over the purchase of a Ferrari"
+   },
+   {
+    "year": 2025,
+    "date": "2025-11-05",
+    "what": "Indicted and arrested in Williamson County, Tennessee, on a felony charge of evading state tax on a Ferrari registered in Montana; pleads innocent"
+   }
+  ],
+  "sources": [
+   "https://en.wikipedia.org/wiki/WhistlinDiesel"
+  ]
+ },
+ {
+  "title": "Charles Manson",
+  "kind": "person",
+  "events": [
+   {
+    "year": 1969,
+    "date": "1969-08-09",
+    "what": "His followers committed the Tate-LaBianca murders; he was arrested"
+   },
+   {
+    "year": 1972,
+    "date": "1972-02-18",
+    "what": "Sentence became life in prison when California voided the death penalty"
+   }
+  ],
+  "sources": [
+   "https://en.wikipedia.org/wiki/Charles_Manson"
+  ]
+ },
+ {
+  "title": "MrBeast",
+  "kind": "person",
+  "events": [
+   {
+    "year": 2012,
+    "date": "2012-02",
+    "what": "Started posting on YouTube"
+   }
+  ],
+  "sources": [
+   "https://en.wikipedia.org/wiki/MrBeast"
+  ]
+ },
+ {
+  "title": "6ix9ine",
+  "kind": "person",
+  "events": [
+   {
+    "year": 2019,
+    "date": "2019-02-01",
+    "what": "Pleaded guilty, testified against Nine Trey gang members, sentenced to two years"
+   }
+  ],
+  "sources": [
+   "https://en.wikipedia.org/wiki/6ix9ine"
+  ]
+ },
+ {
+  "title": "Rod Wave",
+  "kind": "person",
+  "events": [
+   {
+    "year": 2024,
+    "date": "2024-04-03",
+    "what": "Arrested in Florida on a gun charge; the case was later dropped"
+   }
+  ],
+  "sources": [
+   "https://en.wikipedia.org/wiki/Rod_Wave"
+  ]
+ },
+ {
+  "title": "Chrisean Rock",
+  "kind": "person",
+  "events": [
+   {
+    "year": 2024,
+    "date": "2024-06-10",
+    "what": "Arrested and jailed over an Oklahoma drug case"
+   }
+  ],
+  "sources": [
+   "https://en.wikipedia.org/wiki/Chrisean_Rock"
+  ]
+ },
+ {
+  "title": "Louis Theroux",
+  "kind": "person",
+  "events": [
+   {
+    "year": 2026,
+    "date": "2026-03-11",
+    "what": "Louis Theroux: Inside the Manosphere, his first feature-length Netflix documentary"
+   }
+  ],
+  "sources": [
+   "https://en.wikipedia.org/wiki/Louis_Theroux"
+  ]
+ },
+ {
+  "title": "Nick Rochefort",
+  "kind": "person",
+  "events": [
+   {
+    "year": 2016,
+    "date": "2016-08-05",
+    "what": "Adult Swim aired Million Dollar Extreme Presents: World Peace, cancelled after one season"
+   }
+  ],
+  "sources": [
+   "https://en.wikipedia.org/wiki/Million_Dollar_Extreme"
+  ]
+ },
+ {
+  "title": "Bob Marley",
+  "kind": "person",
+  "events": [
+   {
+    "year": 1994,
+    "date": "1994-03",
+    "what": "Inducted into the Rock and Roll Hall of Fame"
+   }
+  ],
+  "sources": [
+   "https://en.wikipedia.org/wiki/Bob_Marley"
+  ]
+ },
+ {
+  "title": "Justin Trudeau",
+  "kind": "person",
+  "events": [
+   {
+    "year": 2019,
+    "date": "2019-02-08",
+    "what": "SNC-Lavalin affair and old blackface photos; re-elected with a minority"
+   }
+  ],
+  "sources": [
+   "https://en.wikipedia.org/wiki/Justin_Trudeau"
+  ]
+ },
+ {
+  "title": "Wiz Khalifa",
+  "kind": "person",
+  "events": [
+   {
+    "year": 2024,
+    "date": "2024-07-14",
+    "what": "Detained and charged in Romania after smoking cannabis on stage at a festival"
+   },
+   {
+    "year": 2024,
+    "date": "2024-07-14",
+    "what": "Detained in Romania after smoking cannabis on stage at a festival"
+   }
+  ],
+  "sources": [
+   "https://en.wikipedia.org/wiki/Wiz_Khalifa"
+  ]
+ },
+ {
+  "title": "Nick Crompton",
+  "kind": "person",
+  "events": [
+   {
+    "year": 2017,
+    "date": "2017-05-30",
+    "what": "Appeared in Jake Paul's It's Everyday Bro; his \"England is my city\" verse became a meme"
+   }
+  ],
+  "sources": [
+   "https://en.wikipedia.org/wiki/It%27s_Everyday_Bro"
+  ]
+ },
+ {
+  "title": "Peter Thiel",
+  "kind": "person",
+  "events": [
+   {
+    "year": 2016,
+    "date": "2016-05",
+    "what": "Revealed as the funder of Hulk Hogan's lawsuit against Gawker; spoke at the Republican National Convention"
+   }
+  ],
+  "sources": [
+   "https://en.wikipedia.org/wiki/Peter_Thiel"
+  ]
+ },
+ {
+  "title": "Adin Ross",
+  "kind": "person",
+  "events": [
+   {
+    "year": 2025,
+    "date": "2025-03-29",
+    "what": "Twitch lifted his ban"
+   }
+  ],
+  "sources": [
+   "https://en.wikipedia.org/wiki/Adin_Ross"
+  ]
+ },
+ {
+  "title": "David Icke",
+  "kind": "person",
+  "events": [
+   {
+    "year": 2020,
+    "date": "2020-05-01",
+    "what": "Removed from YouTube and Facebook over Covid-19 misinformation"
+   }
+  ],
+  "sources": [
+   "https://en.wikipedia.org/wiki/David_Icke"
+  ]
+ },
+ {
+  "title": "Kodak Black",
+  "kind": "person",
+  "events": [
+   {
+    "year": 2019,
+    "date": "2019-11-13",
+    "what": "Sentenced to 46 months in federal prison for false statements on gun purchase forms"
+   }
+  ],
+  "sources": []
+ },
+ {
+  "title": "Tania Fernandes Anderson",
+  "kind": "person",
+  "events": [
+   {
+    "year": 2025,
+    "date": "2025-05-05",
+    "what": "Pleaded guilty, resigned from the council and was sentenced to one month in prison"
+   }
+  ],
+  "sources": []
+ },
+ {
+  "title": "Kamala Harris",
+  "kind": "person",
+  "events": [
+   {
+    "year": 2024,
+    "date": "2024-07",
+    "what": "Became the Democratic nominee after Biden withdrew and lost to Donald Trump"
+   },
+   {
+    "year": 2025,
+    "date": "2025-01-20",
+    "what": "Left office and published the memoir 107 Days"
+   }
+  ],
+  "sources": [
+   "https://en.wikipedia.org/wiki/Kamala_Harris"
+  ]
+ },
+ {
+  "title": "Dr Phil",
+  "kind": "person",
+  "events": [
+   {
+    "year": 1998,
+    "date": "1998-04",
+    "what": "Began regular appearances on The Oprah Winfrey Show"
+   }
+  ],
+  "sources": [
+   "https://en.wikipedia.org/wiki/Phil_McGraw"
+  ]
+ },
+ {
+  "title": "Joe Exotic",
+  "kind": "person",
+  "events": [
+   {
+    "year": 2019,
+    "date": "2019-04-02",
+    "what": "Convicted of murder-for-hire and wildlife violations"
+   }
+  ],
+  "sources": []
+ },
+ {
+  "title": "Jake Lang",
+  "kind": "person",
+  "events": [
+   {
+    "year": 2026,
+    "date": "2026-02-05",
+    "what": "Charged with damaging an anti-ICE sculpture in Minnesota; pleaded not guilty"
+   }
+  ],
+  "sources": []
+ },
+ {
+  "title": "Greta Thunberg",
+  "kind": "person",
+  "events": [
+   {
+    "year": 2019,
+    "date": "2019-09-23",
+    "what": "\"How dare you\" speech at the United Nations; named Time Person of the Year"
+   },
+   {
+    "year": 2025,
+    "date": "2025-06-09",
+    "what": "Detained and deported by Israel after sailing with aid flotillas toward Gaza"
+   }
+  ],
+  "sources": []
+ },
+ {
+  "title": "Ted Bundy",
+  "kind": "person",
+  "events": [
+   {
+    "year": 1974,
+    "date": "1974-02-01",
+    "what": "His known murders began in Washington state"
+   }
+  ],
+  "sources": [
+   "https://en.wikipedia.org/wiki/Ted_Bundy"
+  ]
+ },
+ {
+  "title": "Mike Lindell",
+  "kind": "person",
+  "events": [
+   {
+    "year": 2025,
+    "date": "2025-12-11",
+    "what": "Announced a run for governor of Minnesota"
+   }
+  ],
+  "sources": [
+   "https://en.wikipedia.org/wiki/Mike_Lindell"
+  ]
+ },
+ {
+  "title": "Shawn Grate",
+  "kind": "person",
+  "events": [
+   {
+    "year": 2019,
+    "date": "2019-03-01",
+    "what": "Received life sentences for three more murders"
+   }
+  ],
+  "sources": [
+   "https://en.wikipedia.org/wiki/Shawn_Grate"
+  ]
+ }
+]
