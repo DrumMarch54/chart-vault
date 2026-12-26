@@ -48,7 +48,9 @@ test('a follow-up carries the earlier questions and answers, the last six, cut a
 test('refusals say why: no question, too long, numbers the app does not know', () => {
   assert.throws(() => comboAskRequest(KEY, '  '), /Type a question first/);
   assert.throws(() => comboAskRequest(KEY, 'x'.repeat(501)), /under 500/);
-  assert.throws(() => comboAskRequest('name.first=18', 'why?'), /two to six numbers/);
+  // one number alone is read too (owner 2026-12-26): it is asked about like any reading; a spot the app does not know is refused
+  assert.match(comboAskRequest('name.first=18', 'why?').user, /ONE number in ONE position[\s\S]*THE QUESTION\nwhy\?/);
+  assert.throws(() => comboAskRequest('name.nope=18', 'why?'), /one to six numbers/);
 });
 
 test('one paid call through the one door, booked under its own area', async () => {

@@ -1,5 +1,6 @@
-// Numbers picked by hand on a drawn chart (server/picks.js, owner 2026-12-04): any spots, two to six, read together.
-// Two = the same cards as With Its Neighbors; three or more = a set card. The model here is FAKE: nothing is spent.
+// Numbers picked by hand on a drawn chart (server/picks.js, owner 2026-12-04): any spots, one to six, read together.
+// One = a short reading of that number in its spot (owner 2026-12-26); two = the same cards as With Its Neighbors;
+// three or more = a set card. The model here is FAKE: nothing is spent.
 import { test, after } from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
@@ -12,9 +13,10 @@ process.env.BACKUP_DIR = path.join(tmp, 'backups');
 process.env.WEB_TOKEN = 'test-password';
 const { useGeminiFetch, setAiSettings, spendState } = await import('../server/ai.js');
 const { keyOf, validPickKey, openPicks, chartDiamonds, MAX_PICKS } = await import('../server/picks.js');
-const { writeCard, cardRequest, setRequest, cardEstimate, cardsWriting, writeOrWait, cardJob } = await import('../server/combo-write.js');
+const { writeCard, cardRequest, setRequest, cardEstimate, cardsWriting, writeOrWait, cardJob, oneRequest, oneSystem, section, ONE_SECTIONS, isOne } = await import('../server/combo-write.js');
+const { comboContext } = await import('../server/combo-ask.js');
 const { validKey, noteOff } = await import('../server/combo-notes.js');
-const { appSets, appCards, earlierCards } = await import('../server/combo-store.js');
+const { appSets, appCards, appOnes, earlierCards } = await import('../server/combo-store.js');
 const { pairCourse } = await import('../server/pair-course.js');
 const { styleLines } = await import('../server/combo-write.js');
 
@@ -25,18 +27,20 @@ setAiSettings({ key: 'sk-ant-test-0000000000000000', kie_key: 'kie-test-key-0000
 
 const DAY = { chart: 'essence', position: 'day', sum: 8 }, FIRST = { chart: 'name', position: 'first', sum: 18 }, PUBLIC = { chart: 'name', position: 'upperLeft', sum: 17 };
 
-test('a key is the picked spots and numbers, sorted, whatever the order picked; two to six; only spots the app knows', () => {
+test('a key is the picked spots and numbers, sorted, whatever the order picked; one to six; only spots the app knows', () => {
   assert.equal(keyOf([PUBLIC, DAY, FIRST]), 'essence.day=8|name.first=18|name.upperLeft=17');
   assert.equal(keyOf([DAY, FIRST, PUBLIC]), keyOf([PUBLIC, FIRST, DAY]));
-  assert.equal(keyOf([DAY]), null, 'one number is not a combination');
-  assert.equal(keyOf([DAY, DAY]), null, 'the same pick twice is one');
+  assert.equal(keyOf([DAY]), 'essence.day=8', 'one number alone is read too (owner 2026-12-26)');
+  assert.equal(keyOf([DAY, DAY]), 'essence.day=8', 'the same pick twice is one');
+  assert.equal(keyOf([]), null);
   assert.equal(keyOf([DAY, { chart: 'name', position: 'nope', sum: 3 }]), null);
   assert.equal(keyOf([DAY, { ...FIRST, sum: 123 }]), null);
   assert.equal(keyOf(Array.from({ length: MAX_PICKS + 1 }, (_, i) => ({ ...DAY, sum: i + 1 }))), null, 'six at most');
   assert.ok(validPickKey('essence.day=8|name.first=18|name.upperLeft=17'));
   assert.ok(!validPickKey('name.first=18|essence.day=8'), 'not sorted');
   assert.ok(validKey('essence.day=8|name.first=18|name.upperLeft=17'), 'This Is Off takes a set key');
-  assert.ok(!validKey('essence.day=8'));
+  assert.ok(validKey('essence.day=8') && validPickKey('essence.day=8'), 'This Is Off takes one number\'s reading');
+  assert.ok(!validKey('essence.day=') && !validKey('essence.day=8|') && !validPickKey('essence.nope=8'));
 });
 
 test('two numbers picked by hand open the SAME card the number screen shows; far apart is said to the model', () => {
@@ -81,6 +85,75 @@ test('three numbers: one set card, written once, kept, booked as Combination Car
   assert.equal(after2.usd, 0); assert.equal(after2.paid.spots[0].text, '17/8'); assert.equal(after2.paid.spots[0].short, 'Public Aura');
   assert.equal(spendState().by[0].area, 'Combination Cards');
   assert.ok(noteOff(key, 'a set', 'too long'), 'This Is Off is kept for a set');
+});
+
+// ONE number alone (owner 2026-12-26: "you could just press one number ... and have you interpret that position ...
+// straight to the point, common sense reasoning of what that particular archetype means in that particular context ...
+// anywhere from like just a sentence long to a few sentences long").
+test('one picked number: a short reading of that number in that spot, its own small request, written once, kept apart', async () => {
+  const PUB16 = { chart: 'name', position: 'upperLeft', sum: 16 };
+  const key = keyOf([PUB16]);
+  assert.equal(key, 'name.upperLeft=16'); assert.ok(isOne(key) && !isOne('essence.day=8|name.first=18'));
+  // what the AI reads: the spot, the balance verdict, the course's points for the number there, the number in general
+  const { user } = oneRequest(key);
+  assert.match(user, /^THE NUMBER: Name Chart .*16\/7\. ONE number in ONE position/);
+  assert.match(user, /what this spot is: /, 'what the position is for the person');
+  assert.match(user, /call 16\/7 UNBALANCED/, 'the course\'s balance lists for the spot');
+  assert.match(user, /The number in general: /);
+  assert.doesNotMatch(user, /THE PAIR|PICKED THESE BY HAND/);
+  // a spot with no short points gets the closest course passages or says there are none; never an empty request
+  assert.match(oneRequest('name.lowerRight=23').user, /the course has no short points for this number in this spot/);
+  // the system prompt: how to reason and write it, what every position is, how the owner reads, the playbook's parts
+  const sys = oneSystem();
+  assert.match(sys, /One to four sentences/); assert.match(sys, /WHAT EACH POSITION MEANS/); assert.match(sys, /HOW THE OWNER READS A CHART/);
+  assert.match(sys, /Do NOT put the number in brackets/);
+  const playbook = fs.readFileSync(new URL('../.brain/numerology/combinations.md', import.meta.url), 'utf8');
+  for (const hd of ONE_SECTIONS) { const part = section(playbook, hd); assert.ok(part.length > 400 && sys.includes(part), `the playbook still has "## ${hd}" and the request carries it`); }
+  assert.doesNotMatch(section(playbook, 'Position grammar'), /\n## /, 'one section, not the rest of the file');
+  assert.ok(sys.length < 40_000, `the one-number prompt stays small (${sys.length} characters)`);
+
+  const before = openPicks([PUB16]);
+  assert.equal(before.one, true); assert.equal(before.title, '16/7'); assert.equal(before.sides[0].short, 'Public Aura');
+  assert.equal(before.paid, null); assert.equal(before.chat, null); assert.equal(before.course, null);
+  assert.equal(before.effort, 'medium', 'a sentence or two starts on Medium thinking, whatever Settings says');
+  assert.ok(before.usd > 0 && before.usd < cardEstimate('essence.day=8|name.first=18') / 2, `far cheaper than a pair card (${before.usd})`);
+  assert.ok(before.usdBy.low < before.usdBy.high);
+
+  const one = { phrase: 'Nervous in Public', reading: 'Toward strangers they come across as guarded and a little   tense. People sense something is being held back.' };
+  useGeminiFetch(async (url, body) => { requests.push(body); return { status: 200, json: { choices: [{ finish_reason: 'stop', message: { content: JSON.stringify(one) } }], usage: { prompt_tokens: 6000, completion_tokens: 80, total_tokens: 9000 } } }; });
+  const n = requests.length;
+  const card = await writeCard(key, { label: 'Public Aura 16/7' });
+  const p = requests.at(-1);
+  assert.equal(requests.length, n + 1);
+  assert.equal(p.reasoning_effort, 'medium'); assert.equal(p.messages[0].content, sys);
+  assert.deepEqual(p.response_format.json_schema.schema.required, ['phrase', 'reading']);
+  assert.equal(card.one, true); assert.deepEqual(card.phrases, ['Nervous in Public']);
+  assert.deepEqual(card.reading, ['Toward strangers they come across as guarded and a little tense. People sense something is being held back.']);
+  assert.equal(card.spot, 'name.upperLeft'); assert.equal(card.sum, 16); assert.equal(card.by, 'app'); assert.ok(card.usd > 0);
+  await writeCard(key);
+  assert.equal(requests.length, n + 1, 'the second tap is free, on any chart with 16/7 as the public aura');
+  assert.equal(appOnes()[key].reading.length, 1); assert.equal(appCards()[key], undefined); assert.equal(appSets()[key], undefined);
+  assert.equal(spendState().by.find((a) => a.area === 'One Number in Its Spot').calls, 1, 'its own line in Spent This Month on What');
+
+  // written again with a voice and the owner's line: the new one shows, the one before is kept (paid work is never lost)
+  const again = await writeCard(key, { again: true, voice: 'blunt', note: 'focus on  money', effort: 'low' });
+  const q = requests.at(-1);
+  assert.equal(q.reasoning_effort, 'low'); assert.match(q.messages[1].content, /VOICE FOR THIS READING: BLUNT/); assert.match(q.messages[1].content, /THE OWNER ADDS FOR THIS READING.*focus on money/);
+  assert.equal(again.voice, 'blunt'); assert.equal(again.note, 'focus on money');
+  const after2 = openPicks([PUB16]);
+  assert.equal(after2.usd, 0); assert.equal(after2.versions.length, 2); assert.equal(after2.versions[1].voice, undefined);
+  assert.equal(after2.paid.side.short, 'Public Aura'); assert.equal(after2.paid.side.text, '16/7');
+  assert.ok(after2.again.medium > 0, 'writing it again says its price');
+  assert.equal(earlierCards(key).length, 1);
+  // Ask About This Reading reads what the writer read, and the reading on the screen
+  const ctx = comboContext(key);
+  assert.match(ctx.text, /ONE number in ONE position/); assert.match(ctx.text, /THE READING ON THE SCREEN\n[\s\S]*guarded and a little tense/);
+  assert.ok(noteOff(key, 'Public Aura 16/7', 'too soft'), 'This Is Off is kept for one number');
+  // an empty answer is an error, never a blank card
+  useGeminiFetch(async () => ({ status: 200, json: { choices: [{ finish_reason: 'stop', message: { content: JSON.stringify({ phrase: 'X', reading: '  ' }) } }], usage: { prompt_tokens: 6000, completion_tokens: 10, total_tokens: 7000 } } }));
+  await assert.rejects(writeCard('essence.day=8'), /empty reading/);
+  assert.equal(appOnes()['essence.day=8'], undefined);
+  useGeminiFetch(async (url, body) => { requests.push(body); return { status: 200, json: { choices: [{ finish_reason: 'stop', message: { content: JSON.stringify(answer) } }], usage: { prompt_tokens: 23000, completion_tokens: 600, total_tokens: 32000 } } }; });
 });
 
 test('the chart\'s diamonds (the tray offers the one two picked numbers make): every diamond with the two numbers that make it', () => {

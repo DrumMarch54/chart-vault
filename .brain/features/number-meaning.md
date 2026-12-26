@@ -88,6 +88,20 @@
   a dropped request asks again, never an error. Only the server's own answer ends it. `api()` never shows "Failed to fetch". Interpret: two numbers = the SAME cards as With Its Neighbors (same key, same stores);
   three or more = a set card (`setRequest` / `writeCard` in combo-write.js, Fable medium, data/combo-sets.json), price on the
   button first, written once per spots + numbers. "Never two far apart" is what the app OFFERS; a hand pick is read anyway.
+- ONE PICKED NUMBER IS READ ALONE (owner 2026-12-26: "you could just press one number ... and have you interpret that
+  position. Like it just needs to be a straight to the point, common sense reasoning of what that particular archetype means
+  in that particular context ... you have to take into account what the position means, you have to know how to interpret a
+  chart ... anywhere from like just a sentence long to a few sentences long"). The tray's button with one pick is "Interpret
+  This Number" (was a dead "Tap Another Number"); the screen is the picked-numbers screen (design A) with one card: a 2 to 4
+  word phrase and ONE to FOUR sentences, nothing else. `writeOne` / `oneSystem` / `oneRequest` in server/combo-write.js:
+  its own small prompt (positions.md, interpretation.md, the playbook's Position grammar, the owner's lines, corrections and
+  v1.1 wording; `ONE_SECTIONS`, held by test/picks.test.js), then the spot, the balance verdict, the course's points for the
+  number there, the number in general. Written once per spot + number, never the person: data/combo-ones.json; spend area
+  "One Number in Its Spot". Starts on MEDIUM thinking whatever Settings says (`ONE_EFFORT`; about 9 cents at Google's price
+  before the tap), "Write It Again" = Voice, Thinking level, a line of your own; never a length or a layout. NO number in
+  brackets in a one-number reading (Claude's choice: one number has nothing to tell apart; the header says it). Rows under
+  it: Write It Again, What the Course Says (= the number's own page, opened over the reading), Ask About This Reading.
+  Chat-ungraded: the owner has not graded a one-number reading yet; corrections (This Is Off) go to combinations.md, dated.
 - ASK ABOUT THIS READING (owner 2026-12-05: "after it spits out the reading on that screen I would like to be able to ask
   questions"): a question box under the picked numbers' reading (`askPanel` in meaning.js, the same box as Ask About This).
   Follow-ups: every question sends the earlier questions and answers in that box (last six), so "and in love?" works.

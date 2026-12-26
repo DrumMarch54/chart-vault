@@ -11,7 +11,7 @@ const file = () => path.join(config.dataDir, 'combo-cards-app-v11.json');
 // the one before is kept under `earlier` in the same file, newest first, never shown and never lost (it was paid for).
 const whole = (f) => { try { const j = JSON.parse(fs.readFileSync(f, 'utf8')); return { cards: j.cards || {}, earlier: j.earlier || {} }; } catch { return { cards: {}, earlier: {} }; } };
 const put = (o, key, card) => { if (o.cards[key]) o.earlier[key] = [o.cards[key], ...(o.earlier[key] || [])]; o.cards[key] = card; return o; };
-export const earlierCards = (key) => [...(whole(file()).earlier[key] || []), ...(whole(setFile()).earlier[key] || [])];
+export const earlierCards = (key) => [...(whole(file()).earlier[key] || []), ...(whole(setFile()).earlier[key] || []), ...(whole(oneFile()).earlier[key] || [])];
 export function appCards() { return whole(file()).cards; }
 export function saveAppCard(key, card) {
   const { cards, earlier } = put(whole(file()), key, card);
@@ -31,4 +31,16 @@ export function saveAppSet(key, card) {
   const tmp = setFile() + '.tmp';
   fs.writeFileSync(tmp, JSON.stringify({ earlier, about: 'Cards for three or more numbers picked by hand on a chart (server/combo-write.js writeCard, paid, one per set).', cards }, null, 1));
   fs.renameSync(tmp, setFile());
+}
+
+// ONE number in its spot, read alone (server/combo-write.js `writeOne`, owner 2026-12-26: "just press one number ... and
+// have you interpret that position"). One short paid reading per spot + number, never the person: data/combo-ones.json.
+const oneFile = () => path.join(config.dataDir, 'combo-ones.json');
+export function appOnes() { return whole(oneFile()).cards; }
+export function saveAppOne(key, card) {
+  const { cards, earlier } = put(whole(oneFile()), key, card);
+  fs.mkdirSync(config.dataDir, { recursive: true });
+  const tmp = oneFile() + '.tmp';
+  fs.writeFileSync(tmp, JSON.stringify({ earlier, about: 'Short readings of ONE number in its spot, picked by hand on a chart (server/combo-write.js writeOne, paid, one per spot and number).', cards }, null, 1));
+  fs.renameSync(tmp, oneFile());
 }

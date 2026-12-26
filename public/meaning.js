@@ -225,8 +225,9 @@
       qa: (list) => h('div', { class: 'nc-qa' }, ...list.map((t) => { const m = /^\s*Q:\s*(.*?)\s*A:\s*([\s\S]*)$/.exec(t); return m ? h('div', { class: 'nc-qai' }, h('b', {}, ...withNums(m[1])), h('p', {}, ...withNums(m[2]))) : h('p', {}, ...withNums(t)); })),
     };
     const PILL = { paragraphs: 'Paragraphs', bullets: 'Bullets', bits: 'Pithy', dodont: 'Do and Don\'t', balance: 'Balance', qa: 'Q and A', day: 'A Day' };
-    const pillOf = (c) => [c.mode === 'brainstorm' ? 'Brainstorm' : null, HOW[c.length || 'medium'], PILL[c.layout || 'paragraphs'], c.voice ? HOW[c.voice] : null].filter(Boolean).join(' · ');
-    const howMade = (c) => [c.mode === 'brainstorm' ? 'Brainstorm' : null, HOW[c.length || 'medium'], HOW[c.layout || 'paragraphs'], c.voice ? `${HOW[c.voice]} Voice` : null, c.effort ? `${HOW[c.effort] || 'Medium'} Thinking` : null].filter(Boolean);
+    // one number read alone (owner 2026-12-26) has no length or layout: it is always a sentence to a few
+    const pillOf = (c) => (c.one ? [HOW[c.voice || 'plain'], c.note ? 'Your Line' : null, c.effort ? `${HOW[c.effort] || 'Medium'} Thinking` : null].filter(Boolean).join(' · ') : null) || [c.mode === 'brainstorm' ? 'Brainstorm' : null, HOW[c.length || 'medium'], PILL[c.layout || 'paragraphs'], c.voice ? HOW[c.voice] : null].filter(Boolean).join(' · ');
+    const howMade = (c) => (c.one ? ['One Number', `${HOW[c.voice || 'plain']} Voice`, c.effort ? `${HOW[c.effort] || 'Medium'} Thinking` : null].filter(Boolean) : null) || [c.mode === 'brainstorm' ? 'Brainstorm' : null, HOW[c.length || 'medium'], HOW[c.layout || 'paragraphs'], c.voice ? `${HOW[c.voice]} Voice` : null, c.effort ? `${HOW[c.effort] || 'Medium'} Thinking` : null].filter(Boolean);
     const ncPart = (title, ...body) => h('div', { class: 'nc-part' }, h('div', { class: 'nc-pl' }, title), ...body.filter(Boolean));
     // Writing a paid card (owner 2026-12-07: "Failed to fetch" after leaving the app while it wrote). The tap only STARTS
     // the job on the server and comes straight back; the screen then asks how it is going every 3 s, and at once when
@@ -282,9 +283,10 @@
       const sec = (title, ...body) => h('div', { class: 'nc-sec' }, h('div', { class: 'nc-pl' }, title), ...body.filter(Boolean));
       const how = c.by === 'app' ? [howMade(c).join(' · '), [c.model, c.written ? dateShort(c.written) : '', c.usd ? cents(c.usd) : ''].filter(Boolean).join(' · ')] : [];
       return h('div', { class: 'nc-card' },
-        h('div', { class: 'nc-top' }, h('h2', { class: 'nc-title' }, c.phrases[0]),
+        h('div', { class: 'nc-top' }, c.phrases[0] ? h('h2', { class: 'nc-title' }, c.phrases[0]) : null,
           c.phrases.length > 1 ? h('div', { class: 'nc-alts' }, ...c.phrases.slice(1).map((p) => h('span', {}, p))) : null, tag),
-        reading ? sec('The Reading', reading) : null,
+        // one number's reading is the whole card: no label over it
+        reading ? (c.one ? h('div', { class: 'nc-sec' }, reading) : sec('The Reading', reading)) : null,
         !reading && c.position ? sec('By Position', h('p', { class: 'nc-p' }, ...withNums(c.position))) : null,
         !reading && c.reasoning && c.reasoning.length ? sec('My Reasoning', points(c.reasoning)) : null,
         c.best || c.worst ? h('div', { class: 'nc-bw' },
@@ -394,7 +396,9 @@
         .catch((err) => subScreen(String(num), 'Look Up a Number', '', h('p', { class: 'err' }, err.message)));
     }
     function open({ chart, position, sum, pair, rel, n, at, inputs }) {
-      if (document.querySelector('.mpop')) return; // one at a time
+      // one number page at a time; it may open over a screen of its own (the reading of one picked number: its
+      // "What the Course Says" row, public/picks.js)
+      if (document.querySelector('.mpop:not(.nsub)')) return;
       const $band = h('div', { class: 'ns-band' }, h('span', { class: 'ns-num' }, String(sum)), h('div', { class: 'ns-t' }, h('h1', { class: 'mtitle' }, '…')));
       const $body = h('div', { class: 'ns-body' }, h('p', { class: 'muted' }, 'Reading the course…'));
       const $ask = h('button', { type: 'button', class: 'btn btn-primary btn-block ns-askbtn', disabled: true }, 'Ask About This · About 2 to 3 Cents');

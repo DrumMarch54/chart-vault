@@ -1449,3 +1449,18 @@ whole family and only caught a wrong two-part number, never a plain 7 where the 
 was needed: each line is sorted when shown, by the numbers it names, with the Main Combo Guide's own version sorting
 (`familyVersions`) for the exact pair in other places. Lesson: a fix waiting on a pick must be re-asked with the owner's
 own example, not a label; "Combination card showing the wrong pair's words" told them nothing.
+
+## 2026-12-26 One picked number is read alone ("interpret that position")
+Owner: "you know how we have this thing in the chart where you can press and hold and select multiple things? Or you could
+just press one number or whatever? Well, I want to be able to do that and have you interpret that position. Like it just
+needs to be a straight to the point, common sense reasoning of what that particular archetype means in that particular
+context ... anywhere from like just a sentence long to a few sentences long." Before, one picked number did nothing: the
+tray's button was greyed out ("Tap Another Number") until a second was picked; two to six already had paid readings with a
+Tiny length. Built without a design round (an extension of the picked-numbers screen, design A): "Interpret This Number",
+a short paid reading (phrase + one to four sentences) kept per spot + number in data/combo-ones.json, Write It Again with a
+voice and a line of the owner's own, What the Course Says = the number's own page (the number page may now open over a
+sub screen: the "one at a time" guard skips `.nsub`), Ask About This Reading. Claude's choices, not the owner's: Medium
+thinking to start (faster and cheaper than the Settings level for two sentences), no number in brackets, a headline phrase.
+Fixed on the way: "Write Another Version" on a reading opened again said "about 0¢" (the price list was only sent before
+the first write; `again` in openPicks). Not verified from the chat: a real AI answer (tests and the screen walk used a fake
+model; nothing was spent). The first real readings are the owner's to grade.

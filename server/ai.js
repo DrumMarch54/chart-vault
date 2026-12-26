@@ -50,7 +50,7 @@ export const GEMINI_ROUTES = [
 // "somewhere where I can go into the settings of the app and see how much I've spent on what").
 const READER_AREA = 'Social Media Reader';
 export const AREAS = [
-  [/^combo card/, 'Combination Cards'], [/^reading /, 'Chart Readings'], [/^question /, 'Questions About a Chart'],
+  [/^one number /, 'One Number in Its Spot'], [/^combo card/, 'Combination Cards'], [/^reading /, 'Chart Readings'], [/^question /, 'Questions About a Chart'],
   [/^ask turn/, 'Ask: My Vault'], [/^spot question/, 'Ask About This (Number Screen)'], [/^combo question/, 'Ask About This Reading (Picked Numbers)'], [/^lookup /, 'Look Up Someone'],
   [/^research /, 'Ask: Internet'], [/^(instagram|social) /, READER_AREA],
 ];

@@ -412,22 +412,23 @@ export function createApp(db, { log = console.log } = {}) {
     res.json({ ok: true, note: row });
   });
   // Numbers picked by hand on a drawn chart (server/picks.js, owner 2026-12-04): press and hold a number, tap more,
-  // Interpret. Any spots, two to six. Opening is free (the card when one is written, else the price); writing is paid.
+  // Interpret. Any spots, one to six (one alone = a short reading of that number in its spot, owner 2026-12-26).
+  // Opening is free (the card when one is written, else the price); writing is paid.
   app.get('/api/picks/diamonds', (req, res) => res.json({ diamonds: chartDiamonds(inputsOf(req.query)) }));
   app.post('/api/picks/open', express.json({ limit: '8kb' }), (req, res) => {
     const r = openPicks((req.body || {}).picks);
-    if (!r) return res.status(400).json({ error: 'Pick two to six numbers the app knows.' });
+    if (!r) return res.status(400).json({ error: 'Pick one to six numbers the app knows.' });
     res.json(r);
   });
   app.post('/api/picks/write', express.json({ limit: '8kb' }), async (req, res, next) => {
     const b = req.body || {}, key = String(b.key || '');
-    if (!validPickKey(key)) return res.status(400).json({ error: 'Pick two to six numbers the app knows.' });
+    if (!validPickKey(key)) return res.status(400).json({ error: 'Pick one to six numbers the app knows.' });
     try { sendJob(res, await writeOrWait(key, { label: String(b.label || '').slice(0, 200), effort: EFFORTS.includes(b.effort) ? b.effort : '', length: b.length, layout: b.layout, voice: b.voice, mode: b.mode, note: b.note, again: b.again === true }, 1500), labeledCard); }
     catch (err) { if (err instanceof AiError) return res.status(400).json({ error: err.message }); next(err); }
   });
   app.get('/api/picks/write', (req, res) => {
     const key = String(req.query.key || '');
-    if (!validPickKey(key)) return res.status(400).json({ error: 'Pick two to six numbers the app knows.' });
+    if (!validPickKey(key)) return res.status(400).json({ error: 'Pick one to six numbers the app knows.' });
     sendJob(res, cardJob(key), labeledCard);
   });
   // Ask About This Reading (server/combo-ask.js, owner 2026-12-05): a question under picked numbers' reading, with the

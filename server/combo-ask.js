@@ -5,7 +5,7 @@
 // questions and answers on this screen, so "and in love?" means this reading. Paid, through the one door
 // (server/ai.js callGemini, kind 'text'); never called by a test. Not stored: the screen keeps the talk while it is open.
 import { callGemini, estimate, AiError } from './ai.js';
-import { cardRequest, setRequest, writtenFor, sideName, parseKey } from './combo-write.js';
+import { cardRequest, setRequest, oneRequest, writtenFor, sideName, parseKey } from './combo-write.js';
 import { chatCardFor } from './neighbors.js';
 import { validPickKey } from './picks.js';
 
@@ -13,7 +13,7 @@ const MAX_QUESTION = 500;
 const MAX_TURNS = 6; // earlier questions sent along; older ones drop off
 const MAX_ANSWER = 2500; // each earlier answer, cut
 
-const SYSTEM = `You answer the owner's questions about ONE combination reading: numbers picked together on a Chaldean five-chart numeroscope, as taught in the course whose material is given. The owner is a trained numerologist reading on a phone and may ask follow-up questions; earlier questions and answers on this screen are given.
+const SYSTEM = `You answer the owner's questions about ONE reading: numbers picked together (or one number picked alone, in its spot) on a Chaldean five-chart numeroscope, as taught in the course whose material is given. The owner is a trained numerologist reading on a phone and may ask follow-up questions; earlier questions and answers on this screen are given.
 - Stand on the material given: the course's points for each number in its spot, the course's words on the numbers together, and the reading card(s) already written. Every meaning you state must come from them or be reasoned from them; put the number(s) in brackets after each claim, like (13/4, 8). Say when the material does not cover what is asked.
 - Keep the course's distinctions: a compound is not its digit (12/3 is not 3), a spot is not another spot. Never say "circle": a center's two numbers are "in the center". Write "they" for the person.
 - Numbers are written like the course: 15/6, one-digit numbers plain. American English. Plain words, short paragraphs or a few bullets. No preamble, no disclaimer, no repeating the question.
@@ -37,7 +37,8 @@ export function cardText(card) {
 export function comboContext(key) {
   if (!validPickKey(key)) return null;
   const sides = parseKey(key);
-  const { user } = sides.length > 2 ? setRequest(key) : cardRequest(key);
+  // one number alone (owner 2026-12-26): what its short reading's writer read
+  const { user } = sides.length === 1 ? oneRequest(key) : sides.length > 2 ? setRequest(key) : cardRequest(key);
   const cards = [[writtenFor(key), 'THE READING ON THE SCREEN'], [sides.length === 2 ? chatCardFor(key) : null, 'THE CARD WRITTEN BEFORE (also on the screen)']]
     .filter(([c]) => c).map(([c, t]) => `${t}\n${cardText(c)}`);
   return { text: [user, '', ...(cards.length ? cards : ['NO READING IS WRITTEN YET for these numbers: answer from the course material above.'])].join('\n\n'),
@@ -54,7 +55,7 @@ export function comboAskRequest(key, question, history) {
   if (!q) throw new AiError('Type a question first.');
   if (q.length > MAX_QUESTION) throw new AiError(`Keep the question under ${MAX_QUESTION} characters.`);
   const ctx = comboContext(key);
-  if (!ctx) throw new AiError('Pick two to six numbers the app knows.');
+  if (!ctx) throw new AiError('Pick one to six numbers the app knows.');
   const past = historyOf(history);
   const user = [ctx.text, ...(past.length ? ['EARLIER ON THIS SCREEN', ...past.map((t) => `Q: ${t.q}\nA: ${t.a}`)] : []), `THE QUESTION\n${q}`].join('\n\n');
   return { user, label: ctx.label };

@@ -11,13 +11,14 @@
 // v1.1 (owner 2026-11-30): the card is written in the plain-talk style, THE READING in place of By Position and My
 // Reasoning (combinations.md "v1.1"); it can be written beside a card a chat wrote, so both can be compared.
 import fs from 'node:fs';
-import { callGemini, estimate, AiError } from './ai.js';
-import { bitsFor, guideFor, shortLabel } from './meaning.js';
+import { callGemini, estimate, AiError, EFFORTS } from './ai.js';
+import { bitsFor, guideFor, shortLabel, meaningFor } from './meaning.js';
+import { judge } from './facts.js';
 import { chartLabel } from './positions.js';
 import { spotWhat } from './spot-what.js';
 import { knowledgeIndex } from './knowledge.js';
 import { validKey } from './combo-notes.js';
-import { appCards, saveAppCard, appSets, saveAppSet } from './combo-store.js';
+import { appCards, saveAppCard, appSets, saveAppSet, appOnes, saveAppOne } from './combo-store.js';
 import { PAIRS } from './neighbors.js';
 import { MADE_BY, DIAMOND_PARTS } from './connections.js';
 
@@ -198,8 +199,104 @@ export function styleLines(opts) {
   return out.length ? ['', ...out].join('\n') : '';
 }
 
+// --- ONE number in its spot, read alone (owner 2026-12-26) ---
+// "you could just press one number ... and have you interpret that position. Like it just needs to be a straight to the
+// point, common sense reasoning of what that particular archetype means in that particular context. So you have to take
+// into account what the position means, you have to know how to interpret a chart ... use your reasoning to fit it into
+// context and to just put it into words ... anywhere from like just a sentence long to a few sentences long."
+// Its own short system prompt (what every position is, how the owner reads a chart, the playbook's parts on positions
+// and on wording), not the pair cards' big one. Written once per spot + number, never the person: data/combo-ones.json.
+// Thinking starts on Medium whatever Settings says (a sentence or two should not take a minute and a half); the
+// "Write It Again" form on the screen can raise it.
+export const ONE_EFFORT = 'medium';
+export const ONE_SECTIONS = ['Position grammar', 'The owner\'s own lines', 'The owner\'s corrections', 'v1.1: how a reading is WORDED'];
+// one "## heading" section of a rules file, up to the next "## "; '' when the heading is gone (test/picks.test.js holds each)
+export function section(md, heading) {
+  const i = `\n${md}`.indexOf(`\n## ${heading}`);
+  if (i < 0) return '';
+  const j = md.indexOf('\n## ', i + 3);
+  return md.slice(i, j < 0 ? undefined : j).trim();
+}
+let ONE_SYSTEM = null;
+export function oneSystem() {
+  if (ONE_SYSTEM) return ONE_SYSTEM;
+  const playbook = read('.brain/numerology/combinations.md');
+  ONE_SYSTEM = [
+    'You write ONE short reading for a numerology app (Chaldean numerology, the Numerologist PRO course, the five-chart numeroscope): what ONE number means in ONE position of a person\'s chart. The owner is a trained numerologist reading on a phone. Their words for what they want: "straight to the point", "common sense reasoning of what that particular archetype means in that particular context", "anywhere from just a sentence long to a few sentences long".',
+    [
+      'HOW TO REASON (silently; only the reading is returned):',
+      '1. What the position is for the person: the area of life it governs and how it works in the chart. A first link (day, month, year, a name, the life expression) is who they are there. An aura is what they do, the behavior that shows. A diamond is the structure behind it, the why. A center is what comes out. A sub vibration only tints the main one. Take this from the material given, never from a guess.',
+      '2. What the number\'s archetype is: its nature, in balance and out of balance.',
+      '3. Put the archetype INTO that area of life: what does a person with this number do, feel or meet there, in real life? When the course\'s own points for this exact spot are given, stand on them and say them in plain words. When they are not, reason it from the number in general, fitted to the spot. Never describe the number in general and leave the spot out; never describe the spot and leave the number out.',
+      '4. Weigh it. When the course calls the number unbalanced or hard in this spot, say the hard part first and plainly. When it is balanced, say what it gives. Add the other side only when it changes what the person does.',
+    ].join('\n'),
+    [
+      'HOW TO WRITE IT:',
+      '- One to four sentences, 12 to 70 words in all. One sentence when one says it. Never a list, never a label, no preamble, no closing remark.',
+      '- Plain talk that a stranger understands on one read: concrete things a person does, feels or meets. No idioms, no loose phrases, no stacked hedges ("may potentially tend to").',
+      '- Fold the position into the wording ("By personality they ...", "Toward strangers they come across as ...", "With a partner and family they ...", "Inside, they ...", "From their family they carry ..."). Never explain the position as a lesson ("The day vibration is ..."): the owner knows what every position is. Never say which position is stronger or that a sub vibration is secondary: show it in the wording ("a quieter wish to ...").',
+      '- "They" for the person. The day is the personality, never "the core" (the core is the life path). Never the word "circle": a center is "the center". A compound is not its digit: 12/3 is not 3.',
+      '- Do NOT put the number in brackets after a claim, and do not open with the number or its archetype name: the screen\'s header already says the number and the spot. This overrides "every claim carries its number in brackets" in the playbook parts below, which were written for two numbers.',
+      '- Every claim must come from the material given or be reasoned from it. No other system (no astrology, no tarot), no advice, no flattery.',
+      '- American English.',
+    ].join('\n'),
+    '"phrase": two to four words, Title Case, that hold the reading (like "Nervous Celebrity" or "Wants to Win, Feels Too Small"). "reading": the one to four sentences, as one string. Return JSON only, in the schema given.',
+    '=== WHAT EACH POSITION MEANS (.brain/numerology/positions.md) ===', read('.brain/numerology/positions.md'),
+    '=== HOW THE OWNER READS A CHART (.brain/numerology/interpretation.md) ===', read('.brain/numerology/interpretation.md'),
+    '=== FROM THE PLAYBOOK (.brain/numerology/combinations.md). It was written for TWO numbers read together; here there is ONE. Everything it says about what a position is, about wording, and every owner correction on wording holds; what it says about a card\'s parts, about brackets and about a second number does not apply. ===',
+    ...ONE_SECTIONS.map((hd) => section(playbook, hd)),
+  ].join('\n\n');
+  return ONE_SYSTEM;
+}
+const ONE_SCHEMA = { type: 'object', additionalProperties: false, required: ['phrase', 'reading'], properties: { phrase: { type: 'string' }, reading: { type: 'string' } } };
+const ONE_VOICE = {
+  lofty: 'VOICE FOR THIS READING: LOFTY. Elevated and soulful, the language of purpose and the soul\'s lesson; an image is welcome. Each sentence must still make sense on one read. This overrides the plain-talk rule for this reading only.',
+  blunt: 'VOICE FOR THIS READING: BLUNT. Straight and unsoftened, short sentences, the hard part first, no cushioning words. Still fair: what is good is said as plainly as what is hard.',
+};
+const VERDICT = { unbalanced: 'UNBALANCED (hard) in this kind of spot', semi: 'SEMI-BALANCED (a compromise) in this kind of spot', balanced: 'BALANCED in this kind of spot' };
+export function oneRequest(key) {
+  const [x] = parseKey(key);
+  const lines = [`THE NUMBER: ${sideName(x)}. ONE number in ONE position, read alone.`];
+  const verdict = x.spot === MADE ? null : judge(x.chart, x.position, x.sum);
+  if (VERDICT[verdict]) lines.push(`THE COURSE'S BALANCE LISTS call ${fmt(x.sum)} ${VERDICT[verdict]}.`);
+  lines.push('', 'THE NUMBER IN ITS SPOT (what the spot is, the course\'s short points for this number here, then the number in general):', numberIn(x));
+  // no short points for this spot: the closest passages the course has, each saying how close it is
+  if (x.spot !== MADE && !bitsFor(`${x.chart}.${x.position}:${x.sum}`)) {
+    const m = meaningFor({ chart: x.chart, position: x.position, sum: x.sum });
+    const near = ((m && m.passages) || []).slice(0, 3).map((c) => `[${c.fit === 'exact' ? 'written for this exact spot' : 'written for a SIMILAR spot, not this one'}: ${c.title || c.source} > ${String(c.heading || '').split(' > ').pop()}] ${String(c.text || '').replace(/\*\*/g, '').replace(/\s+/g, ' ').slice(0, 900)}`);
+    if (near.length) lines.push('', 'THE CLOSEST COURSE PASSAGES:', ...near);
+  }
+  return { x, user: lines.join('\n') };
+}
+// HOW a one-number reading is written this one time: the voice and a line of the owner's own. No length or layout:
+// it is always one to four sentences.
+export function oneStyle({ voice = '', note = '' } = {}) {
+  const s = styleOf({ voice, note });
+  return { voice: s.voice, note: s.note, lines: [...(ONE_VOICE[s.voice] ? [ONE_VOICE[s.voice]] : []), ...(s.note ? [`THE OWNER ADDS FOR THIS READING (follow it where it does not break a rule above; the length stays one to four sentences): ${s.note}`] : [])] };
+}
+async function writeOne(key, opts = {}) {
+  const { label = '' } = opts;
+  const level = EFFORTS.includes(opts.effort) ? opts.effort : ONE_EFFORT;
+  const { x, user } = oneRequest(key);
+  const style = oneStyle(opts);
+  const { text, finish, usd, seconds, model, via, effort } = await callGemini('card', { system: oneSystem(), user: [user, ...(style.lines.length ? ['', ...style.lines] : [])].join('\n'), schema: ONE_SCHEMA },
+    { estimateUsd: cardEstimate(key, level), what: `one number ${label || key}`, effort: level });
+  if (finish === 'content_filter') throw new AiError('The AI declined to write this reading.');
+  let j;
+  try { j = JSON.parse(text.replace(/^```(?:json)?\s*|\s*```$/g, '')); } catch { throw new AiError(`The AI's answer could not be read (it was charged $${usd.toFixed(2)}). Try again.`); }
+  const reading = String(j.reading || '').replace(/\s+/g, ' ').trim();
+  if (!reading) throw new AiError(`The AI sent back an empty reading (it was charged $${usd.toFixed(2)}). Try again.`);
+  const card = { one: true, spot: x.spot, sum: x.sum, phrases: [String(j.phrase || '').replace(/\s+/g, ' ').trim()].filter(Boolean), reading: [reading],
+    v: '1', by: 'app', model: model.label, via, effort, usd, seconds, written: new Date().toISOString().slice(0, 10), ...(style.voice !== 'plain' ? { voice: style.voice } : {}), ...(style.note ? { note: style.note } : {}) };
+  saveAppOne(key, card);
+  return card;
+}
+
 const isSet = (key) => key.split('|').length > 2;
+export const isOne = (key) => !key.includes('|');
 export function cardEstimate(key, effort = '') {
+  // one number: a short system prompt and one or two sentences back; Medium thinking unless another level is picked
+  if (isOne(key)) return Math.round(estimate('card', { inputChars: oneSystem().length * 1.1 + oneRequest(key).user.length, outputTokens: 250, effort: EFFORTS.includes(effort) ? effort : ONE_EFFORT }) * 100) / 100;
   const set = isSet(key);
   const { user } = set ? setRequest(key) : cardRequest(key);
   // measured 2026-12-05 on high: about 23k tokens in, 7-10k out (thinking included); priced at Google's rate, the dearer route
@@ -208,13 +305,13 @@ export function cardEstimate(key, effort = '') {
 
 let WRITING = 0; // cards being written now: the deploy waits (a restart mid-call throws the paid work away)
 export const cardsWriting = () => WRITING;
-export const writtenFor = (key) => (isSet(key) ? appSets()[key] : appCards()[key]) || null;
+export const writtenFor = (key) => (isOne(key) ? appOnes()[key] : isSet(key) ? appSets()[key] : appCards()[key]) || null;
 export async function writeCard(key, opts = {}) {
   if (!validKey(key)) throw new AiError('That pair is not one the app knows.');
   // `again` (owner 2026-12-07): written another way on purpose; the card before is kept in the store, never lost
   if (writtenFor(key) && !opts.again) return writtenFor(key);
   WRITING++;
-  try { return await (isSet(key) ? writeSet(key, opts) : write(key, opts)); } finally { WRITING--; }
+  try { return await (isOne(key) ? writeOne(key, opts) : isSet(key) ? writeSet(key, opts) : write(key, opts)); } finally { WRITING--; }
 }
 // A card takes 30 s to 5 min (KIE down → Google after it). Cloudflare cuts any request at 100 s and the phone then shows
 // "Failed to fetch" while the card is still being written and paid for (owner 2026-12-07). So the writing is a JOB the
