@@ -1464,3 +1464,11 @@ thinking to start (faster and cheaper than the Settings level for two sentences)
 Fixed on the way: "Write Another Version" on a reading opened again said "about 0¢" (the price list was only sent before
 the first write; `again` in openPicks). Not verified from the chat: a real AI answer (tests and the screen walk used a fake
 model; nothing was spent). The first real readings are the owner's to grade.
+
+## 2026-12-27 A word from anywhere on the phone into the Quick Chart
+Owner: "wherever I'm at on my phone, if I press and hold and copy a word, I could click through or click on to a button or
+whatever that jumps into my chart app and it pulls it into a quick chart". Built with what an installed web app can do on
+Android: an entry in the phone's Share list, and an icon shortcut that reads the clipboard. A button of our own in the
+Copy / Share bar itself needs a real Android app; not built. The phone picks up a changed manifest on its own schedule (a
+day or more); removing and re-adding the app to the Home Screen does it at once. Not verified from the chat: the Samsung's
+own Share list and its clipboard question (tested in desktop Chromium at phone size).

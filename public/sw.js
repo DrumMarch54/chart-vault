@@ -26,8 +26,11 @@ self.addEventListener('fetch', (e) => {
     e.respondWith(caches.match(e.request).then((hit) => hit || network(e.request)));
     return;
   }
-  if (e.request.mode === 'navigate' && url.pathname === '/' && !url.search) {
-    const fresh = network(e.request);
+  // A word shared or copied into the app (manifest share_target, "Chart What I Copied") is read by the page itself:
+  // the same cached page answers, and the word is never sent to the server nor kept in the cache.
+  const handedOver = /^\?(shared|shared_title|shared_url|paste)=/.test(url.search);
+  if (e.request.mode === 'navigate' && url.pathname === '/' && (!url.search || handedOver)) {
+    const fresh = network(handedOver ? '/' : e.request);
     e.waitUntil(fresh.catch(() => {}));
     e.respondWith(caches.match('/').then((hit) => hit || fresh).catch(() => fresh));
     return;

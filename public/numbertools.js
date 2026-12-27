@@ -374,5 +374,16 @@
     return hits;
   }
 
-  root.NumberTools = { val, littleDiamond, bigDiamond, numbersContaining, placesIn, placeOf, LEVELS, PLACES, PLACE_WORDS, dayEnergy, comingDays, rateDate, RATING_WORDS, CODES, CODE_WORDS, POSITION_WORDS, codeKind, PRICE_VIBES, PRICE_RANGES, VERDICT_WORDS, priceCheck, priceFind, pyramidRatio, plutoUndertone, karmic, nameOf, PURPOSES, COMPANY_FIT, findDates, ROW_COMBOS, COMBO_BY_KEY, rowHits, SELF_WORDS, COL_WORDS };
+  // The words of a share from another app, ready for the name box: a browser wraps the highlighted word in quote marks
+  // and adds the page's address. A page shared with nothing highlighted gives its title. Spelling is never changed.
+  function sharedWord(text, title) {
+    const tidy = (s) => String(s || '').replace(/\b(?:https?:\/\/|www\.)\S+/gi, ' ').replace(/\s+/g, ' ').trim()
+      .replace(/^[\s"“”„«»‘’'`([{<,.;:!?–—-]+/, '').replace(/[\s"“”„«»‘’'`)\]}>,.;:!?–—-]+$/, '');
+    const all = tidy(text) || tidy(title);
+    if (all.length <= 80) return { name: all, cut: false };
+    const at = all.lastIndexOf(' ', 80);
+    return { name: all.slice(0, at > 0 ? at : 80), cut: true };
+  }
+
+  root.NumberTools = { sharedWord, val, littleDiamond, bigDiamond, numbersContaining, placesIn, placeOf, LEVELS, PLACES, PLACE_WORDS, dayEnergy, comingDays, rateDate, RATING_WORDS, CODES, CODE_WORDS, POSITION_WORDS, codeKind, PRICE_VIBES, PRICE_RANGES, VERDICT_WORDS, priceCheck, priceFind, pyramidRatio, plutoUndertone, karmic, nameOf, PURPOSES, COMPANY_FIT, findDates, ROW_COMBOS, COMBO_BY_KEY, rowHits, SELF_WORDS, COL_WORDS };
 })(typeof globalThis !== 'undefined' ? globalThis : this);

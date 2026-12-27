@@ -52,7 +52,7 @@
     'screen.home': 'Home Screen', 'screen.chart': 'Chart Viewer', 'screen.settings': 'Settings', 'settings.search': 'Settings: search', 'settings.look': 'Settings: change the look', 'screen.quick': 'Quick Chart',
     'screen.tags': 'All Tags', 'screen.upload': 'Upload Screenshots', 'screen.import': 'Import Tags', 'screen.status': 'Status and Backup',
     'viewer.add_tag': 'Add a tag to a chart', 'quick.save': 'Save a quick chart', 'quick.full_screen': 'Quick Chart full screen',
-    'quick.year_rows': 'Year Rows and Day Vibrations', 'rows.on_date': 'Year Rows: pick a date', 'rows.life_event': 'Year Rows: a life event tapped', 'rows.event_add': 'Year Rows: Add an Event', 'rows.event_find': 'Year Rows: Find More on the Web', 'rows.event_remove': 'Year Rows: an added event removed', 'rows.day_charts': 'Year Rows: charts of a date opened', 'rows.day_open': 'Year Rows: Day Vibrations opened', 'rows.meaning': 'Year Rows: tap a number for its meaning', 'quick.show_parts': 'Show and Hide Parts', 'quick.augment': 'Augmentation On or Off', 'quick.clear': 'Quick Chart: Clear', 'quick.clear_undo': 'Quick Chart: Undo a Clear', 'status.backup': 'Back Up Now', 'status.logout': 'Log Out',
+    'quick.year_rows': 'Year Rows and Day Vibrations', 'rows.on_date': 'Year Rows: pick a date', 'rows.life_event': 'Year Rows: a life event tapped', 'rows.event_add': 'Year Rows: Add an Event', 'rows.event_find': 'Year Rows: Find More on the Web', 'rows.event_remove': 'Year Rows: an added event removed', 'rows.day_charts': 'Year Rows: charts of a date opened', 'rows.day_open': 'Year Rows: Day Vibrations opened', 'rows.meaning': 'Year Rows: tap a number for its meaning', 'quick.show_parts': 'Show and Hide Parts', 'quick.augment': 'Augmentation On or Off', 'quick.clear': 'Quick Chart: Clear', 'quick.shared': 'Quick Chart: a word shared from another app', 'quick.copied': 'Quick Chart: Chart What I Copied', 'quick.clear_undo': 'Quick Chart: Undo a Clear', 'status.backup': 'Back Up Now', 'status.logout': 'Log Out',
     'screen.position': 'Search by Position', 'home.quick': 'Home → Quick Chart', 'home.recent_all': 'Home → Recently Opened: Show All', 'app.back_to_start': 'Back to the home screen after a while away', 'home.position': 'Home → Search by Position', 'viewer.fix_inputs': 'Fix a chart\'s name or date', 'status.recompute': 'Recompute chart numbers',
     'viewer.show_screenshot': 'See the original screenshot', 'viewer.show_drawn': 'Back to the drawn chart', 'viewer.name_tap': 'Tap a name on a chart', 'viewer.year_rows': 'Year Rows from a chart',
     'position.add_more': 'Tap + Another number', 'reading.show_number': 'Most Often → ring a number on the chart', 'viewer.whole_pyramid': 'Whole Name Pyramid from a chart', 'viewer.share': 'Share Picture from a chart', 'quick.share': 'Share Picture from the Quick Chart', 'quick.whole_pyramid': 'Whole Name Pyramid from the Quick Chart',
@@ -2919,7 +2919,12 @@
     setTimeout(once, 1000); // a history shorter than it says: land where we are
     history.go(-depth);
   }
-  document.addEventListener('visibilitychange', () => { if (document.hidden) seen(); else if (awayTooLong()) backToStart(); else seen(); });
+  document.addEventListener('visibilitychange', () => { if (document.hidden) seen(); else if (awayTooLong()) {
+    // A word shared from another app, or the icon's own menu, opens its screen a moment after the app shows: that
+    // screen wins over going home (owner 2026-12-27).
+    const was = location.href;
+    setTimeout(() => { if (location.href === was) backToStart(); else seen(); }, 300);
+  } else seen(); });
   window.addEventListener('pagehide', seen);
 
   // ---------- number tools (public/tools.js) ----------
@@ -2967,6 +2972,35 @@
   picksUi = window.Picks && meaningUi ? window.Picks.install({ h, sv, api, count, toast, comboCard: meaningUi.comboCard, subScreen: meaningUi.subScreen, askPanel: meaningUi.askPanel, wordsBody: meaningUi.wordsBody, openDoc: meaningUi.openDoc, cardWrite: meaningUi.cardWrite, howMade: meaningUi.howMade, pillOf: meaningUi.pillOf, openNumber: meaningUi.open, numberOf: meaningUi.fromEl }) : null;
   if (picksUi) Object.assign(USAGE_LABELS, picksUi.USAGE_LABELS);
 
+  // ---------- a word handed over by the phone (owner 2026-12-27) ----------
+  // Highlight a word in any app, Share, Chart Vault (manifest share_target: /?shared=...), or copy it and press and
+  // hold the app icon, "Chart What I Copied" (/?paste=1). It lands in the Quick Chart's name box, the date empty.
+  const handed = new URLSearchParams(location.search);
+  const isShare = ['shared', 'shared_title', 'shared_url'].some((k) => handed.has(k)), isPaste = handed.has('paste');
+  const chartWord = (text, title) => {
+    const w = NumberTools.sharedWord(text, title);
+    if (!w.name) return false;
+    try { localStorage.setItem('quickDraft', JSON.stringify({ day: '', month: '', year: '', name: w.name, person: null })); } catch {}
+    if (w.cut) toast('That was long: only the first words were charted.', true);
+    return true;
+  };
+  let shareFailed = false;
+  if (isShare || isPaste) {
+    history.replaceState(history.state, '', '/#/quick');
+    if (isShare) shareFailed = !chartWord(handed.get('shared'), handed.get('shared_title'));
+  }
+  async function pasteCopied() {
+    count('quick.copied');
+    try {
+      // The phone only lets a page that is in front read the clipboard; a page just opened may not be yet.
+      if (!document.hasFocus()) await new Promise((res) => { window.addEventListener('focus', res, { once: true }); setTimeout(res, 1500); });
+      const text = await navigator.clipboard.readText();
+      if (location.hash !== '#/quick') return;
+      if (!chartWord(text)) { toast('Nothing to chart: no words were copied.', true); return; }
+      route();
+    } catch { toast('The phone did not let the app read what you copied. Press and hold the name box and tap Paste.', true); }
+  }
+
   // ---------- start ----------
   if ('serviceWorker' in navigator) navigator.serviceWorker.register('/sw.js?v=' + (window.APP_VERSION || '0'), { updateViaCache: 'none' }).catch(() => {});
   (async () => {
@@ -2975,7 +3009,9 @@
       if (!me.loggedIn) return showLogin();
       const wasAway = awayTooLong();
       route(); checkVersion();
-      if (wasAway) backToStart();
+      if (isShare) { count('quick.shared'); if (shareFailed) toast('Nothing to chart: no words came with that share.', true); }
+      else if (isPaste) pasteCopied();
+      else if (wasAway) backToStart();
     } catch { render(h('div', { class: 'screen center' }, h('p', { class: 'err' }, 'Cannot reach the server. Check your connection and reload.'))); }
   })();
 })();

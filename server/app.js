@@ -113,6 +113,8 @@ export function createApp(db, { log = console.log } = {}) {
   });
   // public/CLAUDE.md holds notes for Claude sessions, not for the web.
   app.use((req, res, next) => (/\.md$/i.test(req.path) ? res.status(404).json({ error: 'Not found.' }) : next()));
+  // The manifest has no commit in its address: the phone must see a new one (its icon menu, its Share entry).
+  app.get('/manifest.webmanifest', (req, res) => { res.setHeader('Cache-Control', 'no-cache'); res.type('application/manifest+json').send(fs.readFileSync(path.join(pub, 'manifest.webmanifest'), 'utf8')); });
   app.use(express.static(pub, { index: false, maxAge: '365d', immutable: true }));
 
   // The only API answer without the password: used by the deploy script (busy =

@@ -62,5 +62,9 @@
   anything is typed. Never a pop-up bar (owner: it covered the boxes).
 - The Quick Chart keeps what was typed on the device (`quickDraft`) and brings it back on the next visit;
   "My Chart" overwrites it.
+- From anywhere on the phone (owner 2026-12-27): highlight a word, Share, Chart Vault (manifest `share_target`, `/?shared=`),
+  or copy it, press and hold the app icon, "Chart What I Copied" (`/?paste=1`). The word fills the name, the date is empty.
+  `NumberTools.sharedWord` takes off a browser's quote marks and page address, never changes spelling. The word is not sent
+  to the server (sw.js answers from the cache). A word handed over wins over "coming back after a while goes home".
 - Open in Quick Chart (owner 2026-11-25): chart sheet "Quick Chart" button and viewer ⋮ hand the chart's name and date
   over through `quickDraft` (as Look Up and Research do); the vault's chart is never changed.
