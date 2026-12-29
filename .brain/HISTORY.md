@@ -1480,3 +1480,12 @@ chip) and said to build it, so no mockup round. Closing the connection could not
 that answer is paid for and kept. So each send has a name and Stop is its own request. Cost of a cut-off AI call: the service
 publishes no rule for it (looked up that day), so the app counts the estimate and says "about". Checked: the real AI library
 against a local server cuts the connection at once and does not try again. Not checked: a live, paid search being stopped.
+
+## 2026-12-29 The Look Up chart: edit the name in place, full screen, tap a number
+Owner: "I should be able to edit what's on the name line right there in the screen when I look someone up ... I don't want to have to
+click into a quick chart tool", then "I'm not able to like go full screen with it and click the positions". The name could already be
+typed there, but behind Fix by Hand, two rows and a screen below the chart: a control nobody can see next to what it changes does not
+exist. The chart on the card was a dead drawing: no tap did anything. Two layouts shown, A picked (a box above the chart). Found by
+looking at the pictures, not by the tests: the look rules turned the corner arrows and the full screen × pale on the chart's white, so
+anything that sits ON a chart goes in KEEP (tools/make-look-colors.mjs) or sets its own dark color. Not verified from the chat: a real
+Samsung keyboard (tested by shrinking the screen to what a keyboard leaves).
