@@ -78,9 +78,17 @@
   relevant information"; mockup `.brain/mockups/lookup-result.html`): ONE card (the best match): who, chart, then one row each for
   the name, the date, Sources and Notes, Already in Your Vault; a tap opens the choices in a sheet. No yellow boxes and no
   explaining paragraphs on the card or under the search bar: doubts, notes and pages live behind Sources and Notes, whose row
-  says it in 3 words ("Check before saving"); Maybe / Same name is a pill. Typing boxes sit behind Fix by Hand (open by
+  says it in 3 words ("Check before saving"); Maybe / Same name is a pill. The date's typing boxes sit behind Fix the Date (open by
   themselves when only the year is missing). A married woman's names stay open on the card. Every other result is one row under
   it ("Goes With It" / "Also Found"); a tap brings it up. One box under all: Ask, or Search Again with a detail.
+- The name is edited right above the chart (owner 2026-12-29: "I should be able to edit what's on the name line right there ... I don't
+  want to have to click into a quick chart tool"; design A of `.brain/mockups/lookup-name-edit-sheet.png`): a box, "Name on the Chart",
+  the chart redrawn with every letter; while the phone's keyboard is up the box sits at the top and the chart shrinks to fit above the
+  keyboard (`room`). "Put Back" returns the name found, "2 Names Found" opens the names (a married woman's stay open under the chart).
+  Save to Vault saves what is typed, under the same person. The date boxes open right under the Born row.
+- The chart here is a live one (owner 2026-12-29: "go full screen with it and click the positions to like read about what the positions
+  mean"): the same taps as the Quick Chart (`chartTap` in app.js: tap = outline, tap again = its page, hold = pick numbers, a name = its
+  own charts), and the arrows in its corner open it full screen with zoom (`fullChart`; ×, swipe down or Back closes it).
 - One-word names (owner 2026-12-22, any kind): "Ozempic 0" and "Ozempic 14" (the day's octave), two buttons above the chart.
 - Products (owner 2026-12-22, Ozempic had come back as its maker): `kind: product`, the product FIRST, its maker after it as a
   business with `related: "Its maker"`. Main date = first sold / released (the course's product numeroscopes use the release

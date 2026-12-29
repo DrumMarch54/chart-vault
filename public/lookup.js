@@ -16,10 +16,11 @@
     'lookup.one_word': 'Look Up: with 0 or with the day', 'lookup.sources': 'Look Up: Sources and Notes', 'lookup.vault': 'Look Up: Already in Your Vault',
     'lookup.also': 'Look Up: open another result', 'lookup.fresh': 'Look Up: Search Again on a saved answer',
     'lookup.social': 'Look Up: Search Social Media for birthday posts', 'lookup.proof': 'Look Up: See the Proof', 'lookup.year_back': 'Look Up: Check one more year',
+    'lookup.name_typed': 'Look Up: type a name on the chart', 'lookup.put_back': 'Look Up: Put Back the name found', 'lookup.full_screen': 'Look Up: chart full screen', 'lookup.meaning': 'Look Up: tap a number for its meaning',
   };
 
   function install(A) {
-    const { routes, h, fill, api, toast, count, go, render, pageTop, drawnChart, chartPng, holdButton, findTop, overlay, overlayGone } = A;
+    const { routes, h, fill, api, toast, count, go, render, pageTop, drawnChart, chartPng, chartTaps, fullChart, dropPicks, holdButton, findTop, overlay, overlayGone } = A;
     const whenOf = (iso) => { const d = new Date(iso); return isNaN(d) ? '' : d.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' }) + ', ' + d.toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit' }); };
     const money = (usd) => { const c = Math.round(usd * 100); return usd < 0.005 ? 'under a cent' : c === 1 ? '1 cent' : usd < 1 ? `${c} cents` : `$${usd.toFixed(2)}`; };
     const postJson = (url, body) => api(url, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(body) });
@@ -89,7 +90,8 @@
 
     // One result (layout A of .brain/mockups/lookup-result.html, owner 2026-12-22: "massive blobs of text ... less cluttered,
     // but you also need to be showing all of the relevant information"): who, the chart, then ONE row each for the name,
-    // the date and the sources and notes; a tap opens the choices. The typing boxes sit behind Fix by Hand.
+    // the date and the sources and notes; a tap opens the choices. The name is a box right above the chart (owner 2026-12-29,
+    // "edit what's on the name line right there"); the date's typing boxes sit behind Fix the Date.
     function personCard(p, r) {
       const words = KIND[p.kind] || KIND.person, person = !KIND[p.kind] || p.kind === 'person', biz = p.kind === 'business';
       const dates = p.dates || [], changes = p.name_changes || [];
@@ -103,11 +105,12 @@
       const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(full), md = /^(\d{2})-(\d{2})$/.exec(bday);
       const box = (ph, value) => h('input', { type: 'text', inputmode: 'numeric', placeholder: ph, 'aria-label': ph, autocomplete: 'off', value, maxlength: ph === 'year' ? 4 : 2 });
       const $day = box('day', m ? String(+m[3]) : md ? String(+md[2]) : ''), $month = box('month', m ? String(+m[2]) : md ? String(+md[1]) : ''), $year = box('year', m ? m[1] : '');
-      const $name = h('input', { type: 'text', placeholder: words.name, 'aria-label': words.name, autocomplete: 'off', autocapitalize: 'words', spellcheck: 'false' });
+      const $name = h('input', { type: 'text', placeholder: 'Type a name', 'aria-label': 'Name on the chart', autocomplete: 'off', autocapitalize: 'words', spellcheck: 'false', enterkeyhint: 'done' });
       const $chart = h('div', { class: 'nscope-box' }), $chips = h('div', { class: 'lk-chips' }), $names = h('div', { class: 'stack lk-names' });
       let svg = null, pick = names[0] || null, withDay = false; // pick = the name chosen (null = typed by hand)
+      let found = null; // the last name chosen and how it was written in the box: what Put Back returns to
       const inp = () => ({ day: $day.value, month: $month.value, year: $year.value, name: $name.value });
-      const put = () => { if (!pick) return; const w = pick.chart; $name.value = oneWord(w) ? `${w} ${withDay && octave($day.value) ? octave($day.value) : 0}` : w; };
+      const put = () => { if (!pick) return; const w = pick.chart; $name.value = oneWord(w) ? `${w} ${withDay && octave($day.value) ? octave($day.value) : 0}` : w; found = { pick, text: $name.value }; };
       const boxesAre = (d) => { const [y, mo, dd] = d.no_year ? [null, ...d.date.split('-')] : d.date.split('-'); return (!y || y === $year.value.trim()) && (!mo || +mo === +$month.value) && (!dd || +dd === +$day.value); };
       const chosen = () => { const f = dates.filter((d) => !d.partial && boxesAre(d)); return f.length ? f : dates.filter((d) => d.partial && boxesAre(d)); };
       const dateText = () => {
@@ -124,29 +127,61 @@
         if (dd) $day.value = String(+dd); if (mo) $month.value = String(+mo); if (y) $year.value = y;
         put(); fresh(); draw();
       };
-      const nameRow = factRow(() => openSheet('Which Name?', (close) => names.map((n) => optRow(n === pick, n.chart, nameSub(n), () => { close(); setName(n); }))));
+      const icon = (d) => { const el = h('span', { class: 'lk-ic', 'aria-hidden': 'true' }); el.innerHTML = `<svg viewBox="0 0 24 24">${d}</svg>`; return el; };
+      const link = (onclick) => h('button', { type: 'button', class: 'linkbtn', onmousedown: (e) => e.preventDefault(), onclick });
+      const $nameL = h('span', { class: 'lk-l' });
+      const $back = link(() => { count('lookup.put_back'); pick = found.pick; put(); fresh(); draw(); });
+      const $which = link(() => openSheet('Which Name?', (close) => names.map((n) => optRow(n === pick, n.chart, nameSub(n), () => { close(); setName(n); }))));
+      // The pencil puts the cursor in the box; while typing it is a × that empties it. mousedown is stopped so the keyboard stays.
+      const $edit = h('button', { type: 'button', class: 'lk-edit', 'aria-label': 'Edit the name', onmousedown: (e) => e.preventDefault(), onclick: () => {
+        if (document.activeElement !== $name) { $name.focus(); $name.setSelectionRange($name.value.length, $name.value.length); return; }
+        $name.value = ''; typed();
+      } }, icon('<path d="M4 20l1-4L16 5l3 3L8 19z"/><path d="M14 7l3 3"/>'), icon('<path d="M6 6l12 12M18 6L6 18"/>'));
+      const $nameBox = h('div', { class: 'lk-name' }, h('div', { class: 'lk-nametop' }, $nameL, $back, $which), h('div', { class: 'lk-namein' }, $name, $edit));
+      const $full = h('button', { type: 'button', class: 'lk-full', 'aria-label': 'Full screen', title: 'Full screen', onclick: () => { count('lookup.full_screen'); fullChart(inp(), 'lookup'); } }, icon('<path d="M14 4h6v6M20 4l-7 7M10 20H4v-6M4 20l7-7"/>'));
+      chartTaps($chart, () => ({ svg, inp: inp() }), 'lookup');
       const dateRow = factRow(() => { if (!dates.length) return fix(true); openSheet('Which Date?', (close) => { const on = chosen(); return dates.map((d) => optRow(on.includes(d), longDate(d.date) || partialDate(d.date),
         [d.what, d.partial ? (d.no_year ? 'fills in the day and month' : 'fills in only this part') : '', site(d)].filter(Boolean).join(' · '), () => { close(); setDate(d); })); }); });
       const draw = () => {
-        svg = drawnChart(inp()); fill($chart, svg);
+        dropPicks(svg); svg = drawnChart(inp()); fill($chart, svg);
         const day = octave($day.value);
         const chip = (label, on, run) => h('button', { type: 'button', class: `chip${on ? ' active' : ''}`, 'aria-pressed': String(on), onclick: run }, label);
         const one = pick && oneWord(pick.chart);
         $chips.classList.toggle('hidden', !one);
         fill($chips, ...(one ? [chip(`${pick.chart} 0`, !withDay || !day, () => { count('lookup.one_word'); withDay = false; put(); fresh(); draw(); }),
           day ? chip(`${pick.chart} ${day}`, withDay, () => { count('lookup.one_word'); withDay = true; put(); fresh(); draw(); }) : null] : []));
-        const charts = names.reduce((a, n) => a + (oneWord(n.chart) && day ? 2 : 1), 0);
-        nameRow.set(pick ? pick.what || words.name : 'Typed by hand', $name.value || 'Not found', charts > 1 ? `${charts} charts` : '');
+        $nameL.textContent = pick && !changes.length ? `Name on the Chart · ${(pick.what || words.name).replace(/ \(.*/, '')}` : pick ? 'Name on the Chart' : 'Name';
+        $back.classList.toggle('hidden', !!pick || !found); if (found) $back.textContent = `Put Back “${found.text}”`;
+        $which.classList.toggle('hidden', names.length < 2 || !!changes.length); $which.textContent = pick ? `${names.length} Names Found` : `${names.length} Names`;
         const on = chosen();
         dateRow.set(person ? 'Born' : on.length ? on[0].what || words.date : dates.length ? 'Typed by hand' : words.date, dateText(), dates.length > 1 ? `${dates.length} dates` : '');
         // Her names stay in sight (owner 2026-12-19): birth name, married names, the name she goes by, one line each.
         if (changes.length) fill($names, ...names.map((n) => { const c = changes.find((x) => plain(x.name) === plain(n.chart));
           return optRow(n === pick, n.chart, c ? c.what : n.what, () => setName(n)); }), p.name_story ? h('div', { class: 'muted small' }, p.name_story) : null);
       };
-      const $fields = h('div', { class: 'stack hidden' }, h('div', { class: 'row lookup-fields' }, $day, $month, $year), h('div', { class: 'row lookup-fields' }, $name));
-      const $fix = h('button', { type: 'button', class: 'btn', onclick: () => fix($fields.classList.contains('hidden')) }, 'Fix by Hand');
-      const fix = (open) => { $fields.classList.toggle('hidden', !open); $fix.textContent = open ? 'Hide the Boxes' : 'Fix by Hand'; if (open) (!$day.value ? $day : !$year.value ? $year : $name).focus({ preventScroll: true }); };
-      $name.addEventListener('input', () => { pick = null; fresh(); draw(); });
+      const $fields = h('div', { class: 'stack hidden' }, h('div', { class: 'row lookup-fields' }, $day, $month, $year));
+      const $fix = h('button', { type: 'button', class: 'btn', onclick: () => fix($fields.classList.contains('hidden')) }, 'Fix the Date');
+      const fix = (open) => { $fields.classList.toggle('hidden', !open); $fix.textContent = open ? 'Hide the Boxes' : 'Fix the Date'; if (open) { (!$day.value || $year.value ? $day : $year).focus({ preventScroll: true }); $fields.scrollIntoView({ block: 'center', behavior: 'smooth' }); } };
+      let counted = false;
+      const typed = () => {
+        if (!counted) { counted = true; count('lookup.name_typed'); }
+        pick = found && $name.value === found.text ? found.pick : null; fresh(); draw();
+      };
+      $name.addEventListener('input', typed);
+      $name.addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); $name.blur(); } });
+      // While the phone's keyboard is up, the name box goes to the top and the chart shrinks into what is left above the
+      // keyboard, so it is seen changing letter by letter. No keyboard (a laptop, or it was closed): nothing moves.
+      const vv = window.visualViewport;
+      const room = () => {
+        const up = document.activeElement === $name && vv && vv.scale < 1.05 && matchMedia('(pointer: coarse)').matches && vv.height < screen.height * 0.72;
+        $chart.classList.toggle('lk-typing', !!up);
+        if (!up) return;
+        $chart.style.setProperty('--lk-h', `${Math.max(180, Math.floor(vv.height - ($chart.getBoundingClientRect().top - $nameBox.getBoundingClientRect().top) - 28))}px`);
+        $nameBox.scrollIntoView({ block: 'start' });
+      };
+      $name.addEventListener('focus', () => { $edit.classList.add('x'); $edit.setAttribute('aria-label', 'Clear the name'); if (vv) vv.addEventListener('resize', room); room(); });
+      // The chart grows back a moment later, so a tap on a button under it still lands on that button.
+      $name.addEventListener('blur', () => { $edit.classList.remove('x'); $edit.setAttribute('aria-label', 'Edit the name'); setTimeout(() => { if (document.activeElement === $name) return; if (vv) vv.removeEventListener('resize', room); room(); }, 350); });
       $day.addEventListener('input', put);
       for (const el of [$day, $month, $year]) el.addEventListener('input', () => { fresh(); draw(); });
       const $save = h('button', { type: 'button', class: 'btn-primary btn-block' }, 'Save to Vault');
@@ -262,7 +297,7 @@
       return h('div', { class: 'card lookup-card' },
         h('div', { class: 'lookup-head' }, $thumb, h('div', { class: 'lookup-headtext' }, h('h2', { class: 'lookup-who' }, p.known_as || p.birth_name), p.who ? h('div', { class: 'lk-who' }, p.who) : null),
           maybe || other ? h('span', { class: 'lk-pill' }, maybe ? 'Maybe' : 'Same name') : null),
-        $big, $chips, $chart, changes.length ? $names : nameRow.el, dateRow.el, $ig, infoRow.el, vaultRow ? vaultRow.el : null, $fields, $save, h('div', { class: 'lk-two' }, $quick, $fix));
+        $big, $nameBox, $chips, h('div', { class: 'lk-chart' }, $chart, $full), changes.length ? $names : null, dateRow.el, $fields, $ig, infoRow.el, vaultRow ? vaultRow.el : null, $save, h('div', { class: 'lk-two' }, $quick, $fix));
     }
 
     routes.lookup = function lookupView(_, query) {

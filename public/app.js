@@ -910,7 +910,6 @@
     };
     // A tap on a name on the drawn chart's name line opens that name's own charts (pyramid, name chart,
     // vocation, personality), like on the Quick Chart. Any other tap hides or shows the top bar.
-    const dayOf = (inp) => (inp ? Numeroscope.numeroscope({ day: inp.day ?? '', month: inp.month ?? '', year: inp.year ?? '', name: inp.name || '' }).essence.day : null);
     const zoomOn = {
       left: () => goTo(ctx.next), right: () => goTo(ctx.prev), up: openSheet,
       down: () => (sheetOpen ? closeSheet() : back()),
@@ -2142,6 +2141,37 @@
     t.parentNode.append(sv('rect', { x: b.x - pad, y: b.y - pad * 0.6, width: b.width + pad * 2, height: b.height + pad * 1.2, rx: (b.height + pad * 1.2) / 2, class: 'n-sel' }));
     svg.dataset.sel = key;
   }
+  // One tap on a drawn chart that is not in the viewer (the Quick Chart, a Look Up result, its full screen): picking
+  // numbers comes first; else a number is outlined, then its page opens; a name opens its own charts.
+  function chartTap(target, svg, day, area) {
+    if (!target || !target.closest) return;
+    const p = target.closest('[data-pos]');
+    if (p && picksUi && picksUi.tap(p)) return;
+    if (picksUi && picksUi.active()) return;
+    if (p && meaningUi) { pickNumber(p, () => { count(`${area}.meaning`); meaningUi.open(meaningUi.fromEl(p)); }); return; }
+    if (clearPick(svg)) return;
+    const t = target.closest('[data-word]'); if (t) openWord(t.getAttribute('data-word'), day);
+  }
+  // A chart that is not saved yet, on the whole screen (Look Up, owner 2026-12-29: "go full screen with it and click the
+  // positions"): pinch or double tap to zoom, tap and hold work as in the viewer; ×, a swipe down or Back closes it.
+  function fullChart(inp, area) {
+    const svg = drawnChart(inp); svg.classList.add('vimg', 'drawn');
+    const $stage = h('div', { class: 'vstage' }, svg);
+    const close = () => { if (picksUi) picksUi.clear(); ro.disconnect(); z.destroy(); $ov.remove(); untrackOverlay($ov); document.body.classList.remove('fullscreen'); window.removeEventListener('keydown', keys); };
+    const keys = (e) => { if (e.key === 'Escape' && overlays.length && overlays[overlays.length - 1].el === $ov) close(); };
+    const $ov = h('div', { class: 'nsfull nszoom' }, $stage, h('button', { type: 'button', class: 'cbtn nsfull-x', 'aria-label': 'Leave full screen', onclick: close }, '×'));
+    trackOverlay($ov, close); document.body.append($ov); document.body.classList.add('fullscreen'); window.addEventListener('keydown', keys);
+    trimDrawn(svg);
+    const fit = () => { const v = svg.getAttribute('viewBox').split(' ').map(Number), w = Math.min($stage.clientWidth, $stage.clientHeight * v[2] / v[3]); svg.style.width = `${w}px`; svg.style.height = `${w * v[3] / v[2]}px`; };
+    const ro = new ResizeObserver(fit); ro.observe($stage); fit(); // before zoomable's own, which measures the fitted size
+    const tap = (target) => chartTap(target, svg, dayOf(inp), area);
+    const z = zoomable($stage, svg, { tap, tapZoomed: tap, down: close, hold: (target) => { const p = target.closest && target.closest('[data-pos]'); if (!p || !picksUi) return false; picksUi.hold(p); } });
+  }
+  // The same taps on a chart drawn inside a screen; get() = what is drawn now.
+  function chartTaps($box, get, area) {
+    if (picksUi) picksUi.watch($box);
+    $box.addEventListener('click', (e) => { const { svg, inp } = get(); chartTap(e.target, svg, dayOf(inp), area); });
+  }
   // Where a position search matched (owner 2026-12-02), ringed big enough to catch the eye on a small thumbnail while
   // scrolling: a gold ring round each number the search found; a dashed ring round the two numbers that MAKE a
   // diamond it found (diamonds are not drawn). spots come from the server ([{ pos, n, at, made }]). No getBBox: the
@@ -2192,6 +2222,7 @@
     catch (err) { toast(err.message || 'The screenshot could not be shared.', true); }
   }
   // Cut the blank above and below the drawing once it is on the page (same width), so zooming centers on the chart.
+  const dayOf = (inp) => (inp ? Numeroscope.numeroscope({ day: inp.day ?? '', month: inp.month ?? '', year: inp.year ?? '', name: inp.name || '' }).essence.day : null);
   const trimDrawn = (svg) => { if (!svg.isConnected) return; const b = svg.getBBox(); if (!b.height) return; const y0 = Math.max(20, Math.floor(b.y - 20)), y1 = Math.min(1290, Math.ceil(b.y + b.height + 20)); svg.setAttribute('viewBox', `${371 - 425} ${y0} 850 ${y1 - y0}`); };
   const inputsById = new Map();
   // One word's own charts (Module 12): the numeroscope with every letter as a name, its vowel
@@ -2341,14 +2372,7 @@
       svg = numeroscopeSvg(data); fill($chart, svg); applyShow(svg, show);
     };
     if (picksUi) picksUi.watch($chart); // press and hold a number: pick numbers to read together
-    $chart.addEventListener('click', (e) => {
-      const p = e.target.closest && e.target.closest('[data-pos]');
-      if (p && picksUi && picksUi.tap(p)) return;
-      if (picksUi && picksUi.active()) return;
-      if (p && meaningUi) { pickNumber(p, () => { count('quick.meaning'); meaningUi.open(meaningUi.fromEl(p)); }); return; }
-      if (clearPick(svg)) return;
-      const t = e.target.closest && e.target.closest('[data-word]'); if (t) openWord(t.getAttribute('data-word'), data && data.essence.day);
-    });
+    $chart.addEventListener('click', (e) => chartTap(e.target, svg, data && data.essence.day, 'quick'));
     for (const el of [$day, $month, $year, $name]) el.addEventListener('input', () => { saveDraft(); draw(); drawFor(); });
     // The ⋮ menu sits beside the name field, never on the chart: Full screen and Save to Vault. Taps outside close it.
     const $full = h('button', { type: 'button', class: 'cmenu-item' }, 'Full screen');
@@ -2958,7 +2982,7 @@
   if (archUi) Object.assign(USAGE_LABELS, archUi.USAGE_LABELS);
   // What a number means where it sits (public/meaning.js): a tap on a number of a drawn chart.
   // Look Up Someone (say a name, the web finds the birth name and date, the chart is drawn): lookup.js.
-  lookupUi = window.Lookup ? window.Lookup.install({ routes, h, fill, api, toast, count, go, render, pageTop, drawnChart, chartPng, holdButton, findTop, overlay: trackOverlay, overlayGone: untrackOverlay }) : null;
+  lookupUi = window.Lookup ? window.Lookup.install({ routes, h, fill, api, toast, count, go, render, pageTop, drawnChart, chartPng, chartTaps, fullChart, dropPicks: (svg) => { if (picksUi && svg && svg.querySelector('.n-pick')) picksUi.clear(); }, holdButton, findTop, overlay: trackOverlay, overlayGone: untrackOverlay }) : null;
   if (lookupUi) Object.assign(USAGE_LABELS, lookupUi.USAGE_LABELS);
   // Research a Group (a category searched on the web, the charts drawn, what the group shares): research.js.
   const researchUi = window.Research ? window.Research.install({ routes, h, fill, api, toast, count, go, swap, render, pageTop, drawnChart, chartPng, holdButton, sizeControl, groupFinds, fmtN, findTop }) : null;

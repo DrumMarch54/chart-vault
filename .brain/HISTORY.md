@@ -1472,3 +1472,12 @@ Android: an entry in the phone's Share list, and an icon shortcut that reads the
 Copy / Share bar itself needs a real Android app; not built. The phone picks up a changed manifest on its own schedule (a
 day or more); removing and re-adding the app to the Home Screen does it at once. Not verified from the chat: the Samsung's
 own Share list and its clipboard question (tested in desktop Chromium at phone size).
+
+## 2026-12-29 The Look Up chart: edit the name in place, full screen, tap a number
+Owner: "I should be able to edit what's on the name line right there in the screen when I look someone up ... I don't want to have to
+click into a quick chart tool", then "I'm not able to like go full screen with it and click the positions". The name could already be
+typed there, but behind Fix by Hand, two rows and a screen below the chart: a control nobody can see next to what it changes does not
+exist. The chart on the card was a dead drawing: no tap did anything. Two layouts shown, A picked (a box above the chart). Found by
+looking at the pictures, not by the tests: the look rules turned the corner arrows and the full screen × pale on the chart's white, so
+anything that sits ON a chart goes in KEEP (tools/make-look-colors.mjs) or sets its own dark color. Not verified from the chat: a real
+Samsung keyboard (tested by shrinking the screen to what a keyboard leaves).

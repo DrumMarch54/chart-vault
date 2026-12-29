@@ -1294,6 +1294,25 @@ html[data-style="glass"] .nc-card { --nc-num: #d4c4ff; }
 .lk-dot { flex: none; width: 18px; height: 18px; border-radius: 50%; border: 2px solid var(--muted); }
 .lk-opt.on .lk-dot { border-color: var(--accent); background: radial-gradient(circle, var(--accent) 0 45%, transparent 50%); }
 .lk-names { gap: 8px; }
+/* The name on the chart, a box right above it (owner's design A, 2026-12-29); the chart's full screen button in its corner. */
+.lk-name { display: flex; flex-direction: column; gap: 4px; scroll-margin-top: 8px; }
+.lk-nametop { display: flex; align-items: center; gap: 14px; min-height: 36px; }
+.lk-nametop .lk-l { flex: 1 0 auto; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.lk-nametop .linkbtn { flex: none; width: auto; min-height: 36px; padding: 0; color: var(--text); font-size: 14px; font-weight: 700; white-space: nowrap; }
+.lk-nametop .linkbtn:first-of-type { display: block; flex: 0 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+.lk-nametop .linkbtn.hidden { display: none; }
+.lk-namein { position: relative; }
+.lk-namein input { width: 100%; min-height: 52px; padding: 0 52px 0 14px; border-radius: 12px; border: 2px solid var(--line, var(--panel2)); font-size: 18px; font-weight: 700; text-overflow: ellipsis; }
+.lookup-card .lk-name .lk-namein input:focus { border-color: var(--accent); outline: none; }
+.lk-edit { position: absolute; top: 4px; right: 4px; width: 44px; min-width: 44px; height: 44px; min-height: 44px; padding: 0; display: flex; align-items: center; justify-content: center; background: none; color: var(--muted); }
+.lk-edit .lk-ic + .lk-ic, .lk-edit.x .lk-ic { display: none; }
+.lk-edit.x .lk-ic + .lk-ic { display: flex; }
+.lk-ic { display: flex; } .lk-ic svg { width: 21px; height: 21px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.lk-chart { position: relative; }
+.lk-full { position: absolute; top: 2px; right: 2px; width: 44px; min-width: 44px; height: 44px; min-height: 44px; padding: 0; display: flex; align-items: center; justify-content: center; background: none; color: #5f6880; }
+.nscope-box.lk-typing .nscope { max-height: var(--lk-h); }
+.nszoom .nsfull-x { width: 44px; height: 44px; min-height: 44px; background: #eef0f4; color: #3a3f52; }
+.nszoom .vstage { touch-action: none; } body.picking .nszoom .vstage { bottom: var(--pk-h, 0px); }
 .lk-proof { display: flex; align-items: center; gap: 10px; padding: 10px 12px; border-radius: 12px; background: var(--panel2); }
 .lk-sure { flex: none; padding: 5px 10px; border-radius: 12px; background: var(--warn-bg); color: var(--text); font-size: 13px; font-weight: 800; white-space: nowrap; }
 .lk-sure.ok { background: var(--ok-solid); color: var(--solid-text); }
