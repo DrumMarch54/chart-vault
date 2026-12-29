@@ -139,7 +139,7 @@ Touching a feature, its files or its screen: read its file first. Unsure which: 
 - `reading-and-ask.md`: facts.js, knowledge/, AI Reading, the vault half of Ask (server/reading.js, server/ask.js, public/reading.js)
 - `find.md`: the Find tile: tabs Look Up / Ask, the Answer screen, a number in the question added up by the app, saved answers never re-paid (public/find.js, server/questions.js, server/rules.js)
 - `life-events.md`: Find → Events: life events across the vault, each with its destiny period and year row, Patterns beside chance (server/events.js)
-- `look-up.md`: Look Up Someone, businesses, same-name people, Past Searches (server/lookup.js, public/lookup.js)
+- `look-up.md`: Look Up Someone, businesses, same-name people, Past Searches, Stop (server/lookup.js, public/lookup.js)
 - `research-a-group.md`: the internet half of Ask (was Research a Group): rounds, themes, Wikidata, yardstick, Solid/Lean, combinations, people facts, photos, Kinds of People (server/research.js, insight.js, baseline.js, people.js, photos.js)
 - `archetypes.md`: Archetype lines and the Archetype Words tool (server/archetypes.js, archetype-words.js)
 - `number-meaning.md`: Tap-a-number page: layout, psyche reports, neighbors + combination cards, Write It, hand picks, spend by kind, sub diamond, course words ranking, Ask About This (server/meaning.js, public/meaning.js, combo-*.js, picks.js)

@@ -6,7 +6,7 @@
 // button: nothing is saved until the owner taps it. Free first: a name already in the vault is shown
 // without spending. Every call goes through server/ai.js (the one paid door): the cap, the spend and the
 // record. A source is only shown when it came back from the search itself (never a made-up link).
-import { callModel, AiError, estimate, WEB_SEARCH_USD } from './ai.js';
+import { callModel, AiError, AiStopped, estimate, WEB_SEARCH_USD } from './ai.js';
 import { listImages } from './queries.js';
 
 const MAX_QUERY = 200;
@@ -187,8 +187,9 @@ export async function lookupPerson(db, query) {
         max_tokens: 8000, output_config: { effort: first ? 'high' : 'medium' }, system: `${SYSTEM}\nToday is ${new Date().toISOString().slice(0, 10)}.`,
         tools: [{ type: 'web_search_20250305', name: 'web_search', max_uses: first ? DIG_SEARCHES : MAX_SEARCHES }, { type: 'web_fetch_20250910', name: 'web_fetch', max_uses: PAGES, max_content_tokens: PAGE_TOKENS }, ANSWER_TOOL],
         messages,
-      }, { estimateUsd: calls === 1 || first ? est : 0, what: `lookup "${q.slice(0, 40)}" call ${calls}` });
+      }, { estimateUsd: calls === 1 || first ? est : 0, stopUsd: est, what: `lookup "${q.slice(0, 40)}" call ${calls}` });
     } catch (err) {
+      if (err instanceof AiStopped) { err.usd += usd; throw err; } // Stop means stop, a half answer included
       if (first) break; // the second dig failed (or the cap said no): the first answer still stands
       throw err;
     }
@@ -378,7 +379,7 @@ export async function askLookup(db, id, question) {
     const res = await callModel('lookup', {
       max_tokens: 2000, output_config: { effort: 'medium' }, system: ASK_SYSTEM,
       tools: [{ type: 'web_search_20250305', name: 'web_search', max_uses: ASK_SEARCHES }, { type: 'web_fetch_20250910', name: 'web_fetch', max_uses: 3, max_content_tokens: PAGE_TOKENS }], messages,
-    }, { estimateUsd: calls === 1 ? est : 0, what: `lookup question "${q.slice(0, 40)}" call ${calls}` });
+    }, { estimateUsd: calls === 1 ? est : 0, stopUsd: est, what: `lookup question "${q.slice(0, 40)}" call ${calls}` });
     usd += res.usd; seconds += res.seconds;
     const msg = res.message;
     searches += msg.usage?.server_tool_use?.web_search_requests || 0;
@@ -407,9 +408,10 @@ export function deleteLookup(db, id) { return db.prepare('DELETE FROM lookups WH
 const RECENT = [];
 export function rememberLookup(entry) { RECENT.push({ at: new Date().toISOString(), ...entry }); if (RECENT.length > 20) RECENT.shift(); }
 export function lookupReport(db) {
+  const bad = (e) => (e.stopped ? 'STOPPED by the owner' : `FAILED ${e.error}`);
   const kept = db ? db.prepare('SELECT count(*) n, max(created_at) last FROM lookups').get() : null;
   const lines = [`LOOK UP SOMEONE: last ${RECENT.length} this process${kept ? ` · ${kept.n} past searches kept (Past Searches on the Look Up screen)${kept.last ? `, newest ${kept.last}` : ''}` : ''}`];
-  for (const e of RECENT.slice().reverse()) if (e.question) lines.push(`  ${e.at} "${e.query}" QUESTION "${e.question}" → ${e.error ? `FAILED ${e.error}` : `${e.answer.slice(0, 160)} · ${e.searches} searches · $${e.usd}`}`); else lines.push(`  ${e.at} "${e.query}" → ${e.error ? `FAILED ${e.error}` : `${e.people.map((p) => `${KINDS.includes(p.kind) ? `[${p.kind}] ` : ''}${p.related ? `(${p.related}) ` : ''}${p.known_as || '?'} = ${p.birth_name || '(no birth name)'} ${p.birth_date || '(no date)'}${p.sure ? '' : ' UNSURE'}${p.match && p.match !== 'fits' ? ` · ${p.match === 'same_name' ? 'OTHER PERSON, same name' : 'maybe'}${p.match_why ? ` (${p.match_why})` : ''}` : ''}${p.register ? ` · register: ${p.register}` : ''}${p.name_story ? ` · NAMES: ${p.name_story}` : ''}${(p.names || []).length > 1 ? ` · names: ${p.names.map((n) => `${n.chart} (${n.what}${n.ending ? `, ${n.with ? 'with' : 'without'} ${n.ending}` : ''})`).join(', ')}` : ''}${p.ig ? ` · instagram @${p.ig}` : ''}${(p.dates || []).length > 1 ? ` · dates: ${p.dates.map((d) => `${d.date} (${d.what}${d.no_year ? ', no year' : d.partial ? ', not a full date' : ''})`).join(', ')}` : ''}`).join('; ') || 'nobody'}${e.note ? ` · note: ${e.note}` : ''} · ${e.searches} searches${e.pages ? `, ${e.pages} pages opened` : ''} · $${e.usd}`}`);
+  for (const e of RECENT.slice().reverse()) if (e.question) lines.push(`  ${e.at} "${e.query}" QUESTION "${e.question}" → ${e.error || e.stopped ? bad(e) : `${e.answer.slice(0, 160)} · ${e.searches} searches · $${e.usd}`}`); else lines.push(`  ${e.at} "${e.query}" → ${e.error || e.stopped ? bad(e) : `${e.people.map((p) => `${KINDS.includes(p.kind) ? `[${p.kind}] ` : ''}${p.related ? `(${p.related}) ` : ''}${p.known_as || '?'} = ${p.birth_name || '(no birth name)'} ${p.birth_date || '(no date)'}${p.sure ? '' : ' UNSURE'}${p.match && p.match !== 'fits' ? ` · ${p.match === 'same_name' ? 'OTHER PERSON, same name' : 'maybe'}${p.match_why ? ` (${p.match_why})` : ''}` : ''}${p.register ? ` · register: ${p.register}` : ''}${p.name_story ? ` · NAMES: ${p.name_story}` : ''}${(p.names || []).length > 1 ? ` · names: ${p.names.map((n) => `${n.chart} (${n.what}${n.ending ? `, ${n.with ? 'with' : 'without'} ${n.ending}` : ''})`).join(', ')}` : ''}${p.ig ? ` · instagram @${p.ig}` : ''}${(p.dates || []).length > 1 ? ` · dates: ${p.dates.map((d) => `${d.date} (${d.what}${d.no_year ? ', no year' : d.partial ? ', not a full date' : ''})`).join(', ')}` : ''}`).join('; ') || 'nobody'}${e.note ? ` · note: ${e.note}` : ''} · ${e.searches} searches${e.pages ? `, ${e.pages} pages opened` : ''} · $${e.usd}`}`);
   if (!RECENT.length) lines.push('  none');
   return lines;
 }

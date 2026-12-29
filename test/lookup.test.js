@@ -574,3 +574,78 @@ test('social: the account is found, Instagram and X are read, Facebook only with
   assert.equal(none.person.birth_date, '1994-06-02');
   useReaderFetch(null);
 });
+
+// Stop (owner 2026-12-29). A fake call that waits until it is stopped, like the real one.
+test('Stop: the search in flight is let go, no other call starts, nothing is kept, the estimate is counted', async () => {
+  const { useClientFactory: use, spendState } = await import('../server/ai.js');
+  let calls = 0, hearing;
+  const started = new Promise((r) => { hearing = r; });
+  use(() => ({ messages: { create: (params, { signal }) => new Promise((_, rej) => { calls++; signal.addEventListener('abort', () => rej(new Error('Request was aborted.'))); hearing(); }) } }));
+  const kept = db.prepare('SELECT count(*) n FROM lookups').get().n, spent = spendState().spent;
+  const search = post('/api/lookup', { query: 'somebody typed wrong', web: true, run: 'run-1' });
+  await started;
+  assert.deepEqual((await post('/api/lookup/stop', { run: 'another' })).body, { stopping: false }); // only its own search
+  assert.deepEqual((await post('/api/lookup/stop', { run: 'run-1' })).body, { stopping: true });
+  const r = await search;
+  assert.equal(r.status, 200);
+  assert.equal(r.body.stopped, true);
+  assert.ok(r.body.usd > 0);
+  assert.equal(calls, 1);
+  assert.equal(db.prepare('SELECT count(*) n FROM lookups').get().n, kept);
+  assert.ok(Math.abs(spendState().spent - spent - r.body.usd) < 0.001);
+  // a Stop that overtook its own search: the search never starts and costs nothing
+  await post('/api/lookup/stop', { run: 'run-2' });
+  assert.deepEqual((await post('/api/lookup', { query: 'too late', web: true, run: 'run-2' })).body, { stopped: true, usd: 0 });
+  assert.equal(calls, 1);
+  const snap = await (await fetch(base + '/api/debug/snapshot', { headers: { cookie } })).text();
+  assert.match(snap, /"somebody typed wrong" → STOPPED by the owner/);
+});
+
+test('Stop during the second dig stops too: the half answer is not passed off as the result', async () => {
+  const { useClientFactory: use } = await import('../server/ai.js');
+  let calls = 0, hearing;
+  const second = new Promise((r) => { hearing = r; });
+  use(() => ({ messages: { create: (params, { signal }) => { calls++;
+    if (calls === 1) return Promise.resolve({ stop_reason: 'tool_use', usage: { input_tokens: 100000, output_tokens: 10 }, content: [...searched([URL1]), answer([{ ...fifty, birth_date: '' }])] });
+    return new Promise((_, rej) => { signal.addEventListener('abort', () => rej(new Error('Request was aborted.'))); hearing(); }); } } }));
+  const search = post('/api/lookup', { query: 'half found', web: true, run: 'run-3' });
+  await second;
+  await post('/api/lookup/stop', { run: 'run-3' });
+  const r = await search;
+  assert.equal(r.body.stopped, true);
+  assert.equal(r.body.people, undefined);
+  assert.equal(calls, 2);
+});
+
+test('Stop on a question and on the social media search; the reader run under way is still booked at its real cost', async () => {
+  const { useClientFactory: use, useReaderFetch, spendState, recentCalls } = await import('../server/ai.js');
+  const id = db.prepare('SELECT max(id) id FROM lookups').get().id;
+  const asks = () => (JSON.parse(db.prepare('SELECT result FROM lookups WHERE id = ?').get(id).result).asks || []).length;
+  const had = asks();
+  let hearing, started = new Promise((r) => { hearing = r; });
+  use(() => ({ messages: { create: (params, { signal }) => new Promise((_, rej) => { signal.addEventListener('abort', () => rej(new Error('Request was aborted.'))); hearing(); }) } }));
+  const q = post(`/api/lookups/${id}/ask`, { question: 'is that right?', run: 'run-4' });
+  await started;
+  await post('/api/lookup/stop', { run: 'run-4' });
+  assert.deepEqual((await q).body, { stopped: true });
+  assert.equal(asks(), had);
+
+  // social media
+  setAiSettings({ apify_key: 'apify_api_FAKEFAKEFAKEFAKE1234', reader_cap: 5 });
+  const readers = []; let finish;
+  started = new Promise((r) => { hearing = r; });
+  useReaderFetch((actor) => { readers.push(actor); hearing(); return new Promise((r) => { finish = () => r({ status: 200, json: [{ username: 'x' }] }); }); });
+  const person = db.prepare('INSERT INTO lookups (query, result, names, usd) VALUES (?, ?, ?, 0)').run('small friend', JSON.stringify({ query: 'small friend', people: [{ kind: 'person', known_as: 'Small Friend', birth_name: '', names: [], dates: [] }] }), 'Small Friend').lastInsertRowid;
+  assert.equal((await post(`/api/lookups/${person}/social`, { person: 0, run: 'run-5' })).body.run, 'run-5');
+  await started;
+  assert.equal((await post('/api/lookup/stop', { run: 'run-5' })).body.stopping, true);
+  let how;
+  for (let i = 0; i < 100; i++) { how = await (await fetch(`${base}/api/lookups/${person}/social?person=0`, { headers: { cookie } })).json(); if (!how.running) break; await new Promise((r) => setTimeout(r, 10)); }
+  assert.deepEqual(how, { running: false, stopped: true });
+  assert.equal(readers.length, 1); // nothing new was started
+  const spent = spendState().spent;
+  finish(); await new Promise((r) => setTimeout(r, 20));
+  assert.ok(spendState().spent > spent);
+  assert.equal(recentCalls(1)[0].ok, true);
+  assert.equal(JSON.parse(db.prepare('SELECT result FROM lookups WHERE id = ?').get(person).result).people[0].social, undefined);
+});

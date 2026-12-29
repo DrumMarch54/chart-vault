@@ -139,7 +139,11 @@ useGeminiFetch(async (url, body) => {
   return { status: 200, json: { choices: [{ finish_reason: 'stop', message: { content: JSON.stringify(card) } }], usage: { prompt_tokens: 23000, completion_tokens: 600, total_tokens: 32000 } } };
 });
 const FAKE_READING = '## Nexus\nThe 19/1 day vibration with the 6/6 life path makes a 16/7 nexus: the Heavenly Prince carrying the Awakening Soul [Chart Notes].\n\n## Big Picture\nEnthusiastic (19/1) magnetism (15/6) in the outer diamond, read with the 36/9 pillar: a charismatic group leader [Main Combo Guide].\n\n## Pain Points\n- 16/7 in the mind center: fear and overthinking shut the communication down [Name Numeroscope Guide].\n- 12/3 in the love aura: misunderstandings at home [Name Chart Auras].\n\n## One Sentence\nA radiant leader whose mind must learn to trust what it already knows.';
-useClientFactory(() => ({ messages: { create: async (params) => {
+// SLOW=<seconds> makes every fake answer take that long, so Stop on a Look Up can be tapped; a stop is heard like the real one.
+const SLOW = Number(process.env.SLOW) || 0;
+const slowly = (signal) => new Promise((res, rej) => { setTimeout(res, SLOW * 1000); if (signal) signal.addEventListener('abort', () => rej(new Error('Request was aborted.')), { once: true }); });
+useClientFactory(() => ({ messages: { create: async (params, { signal } = {}) => {
+  if (SLOW) await slowly(signal);
   // Find More on the Web (Year Rows -> Life Events): two dated events with their page, and one with a made-up page that the app must drop.
   if (params.tools && params.tools.some((t) => t.name === 'give_events')) { const url = 'https://en.wikipedia.org/wiki/Example_Person'; await new Promise((r) => setTimeout(r, 1500)); return { content: [
     { type: 'web_search_tool_result', tool_use_id: 'e1', content: [{ type: 'web_search_result', url, title: 'Example Person - Wikipedia' }] },

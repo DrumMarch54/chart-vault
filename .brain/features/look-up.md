@@ -54,6 +54,14 @@
   Already in your vault / Nobody found); a tap on the title folds it. The box empties at once and keeps the cursor; Search is
   never locked. A line under the box counts the searches still running. "Search the Web Anyway" re-runs in its own card;
   "Not right? Tell it more" starts a new card.
+- Stop (owner 2026-12-29, "when I send it off, I should be able to stop it ... a button to stop it on the search tag or chip"): a
+  Stop pill (turning ring + square) on everything sent off here: the search's own chip, a question ("Looking into it…"), the social
+  media search. The phone names each one (`run`), `POST /api/lookup/stop` names it back; `stoppable` in ai.js carries the stop
+  to every paid call inside, and no new one starts. A dropped connection NEVER stops anything (its answer is paid for and kept).
+  Stopped = nothing kept, not even a half answer; the chip says about what was used, and Stop turns into Search Again. A stopped
+  question goes back in its box. The AI service does not say what a cut-off call cost, so the call's estimate is counted; a social
+  media reader run already started finishes in the background and its real cost is booked. Try it: `SLOW=6 node tools/dev-app.mjs`.
+  Not built: Stop on the Ask tab's internet searches (server/research.js).
 - Ask a Question (owner 2026-12-13, "something somewhere where I could actually ask a question ... about the date ... type it in
   the text box and then it goes and searches the web"; design B picked: `.brain/mockups/lookup-ask.html`): ONE box under the
   whole search (after the cards, above "Not right? Tell it more"), only on a web search that was kept (has an id). `askLookup` in

@@ -16,6 +16,7 @@
     'lookup.one_word': 'Look Up: with 0 or with the day', 'lookup.sources': 'Look Up: Sources and Notes', 'lookup.vault': 'Look Up: Already in Your Vault',
     'lookup.also': 'Look Up: open another result', 'lookup.fresh': 'Look Up: Search Again on a saved answer',
     'lookup.social': 'Look Up: Search Social Media for birthday posts', 'lookup.proof': 'Look Up: See the Proof', 'lookup.year_back': 'Look Up: Check one more year',
+    'lookup.stop': 'Look Up: Stop',
   };
 
   function install(A) {
@@ -23,6 +24,22 @@
     const whenOf = (iso) => { const d = new Date(iso); return isNaN(d) ? '' : d.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' }) + ', ' + d.toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit' }); };
     const money = (usd) => { const c = Math.round(usd * 100); return usd < 0.005 ? 'under a cent' : c === 1 ? '1 cent' : usd < 1 ? `${c} cents` : `$${usd.toFixed(2)}`; };
     const postJson = (url, body) => api(url, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(body) });
+    // Stop (owner 2026-12-29): everything sent off from here carries a name (`run`), and its Stop button hands that name
+    // back. The server's answer to the thing itself says how it ended; this only asks. `late` = it had just finished.
+    const runId = () => `${Date.now().toString(36)}${Math.random().toString(36).slice(2, 10)}`;
+    function stopButton(what, run, { asked, late } = {}) {
+      const $t = h('span', {}, 'Stop');
+      const $b = h('button', { type: 'button', class: 'lk-stop', 'aria-label': `Stop: ${what}`,
+        onmousedown: (e) => e.preventDefault(), // the cursor stays in the box: the next name can be typed on
+        onclick: async () => {
+          count('lookup.stop');
+          $b.disabled = true; $t.textContent = 'Stopping…';
+          if (asked) asked(true);
+          try { const r = await postJson('/api/lookup/stop', { run: run() }); if (!r.stopping && late) late(); }
+          catch (err) { $b.disabled = false; $t.textContent = 'Stop'; if (asked) asked(false); toast(err.message, true); }
+        } }, h('span', { class: 'lk-ring', 'aria-hidden': 'true' }), $t);
+      return $b;
+    }
     const MON = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
     const partialDate = (s) => { const md = /^(\d{2})-(\d{2})$/.exec(s || ''); if (md) return `${MON[+md[1] - 1]} ${+md[2]} (year not found)`; const m = /^(\d{4})(?:-(\d{2}))?$/.exec(s || ''); return m ? (m[2] ? `${MON[+m[2] - 1]} ${m[1]}` : m[1]) : ''; };
     const longDate = (iso) => { const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(iso || ''); return m ? `${MON[+m[2] - 1]} ${+m[3]}, ${m[1]}` : ''; };
@@ -233,17 +250,22 @@
           chk ? h('div', { class: 'lk-l' }, readText) : null, chk && chk.failed ? h('div', { class: 'err small' }, chk.failed.join(' ')) : null);
         const label = shown ? `Check ${back} Too · Up to 60¢` : chk ? 'Search Social Media Again' : 'Search Social Media for Birthday Posts';
         const $run = h('button', { type: 'button', class: 'btn btn-block', onclick: () => run(shown ? 'back' : '') }, label);
-        const fail = (text) => { $run.disabled = false; $run.textContent = label; $say.className = 'err small'; $say.textContent = text; };
+        let hunt = '';
+        const $busy = h('div', { class: 'lk-busy hidden' });
+        const working = (text) => { $run.classList.toggle('hidden', !!text); $busy.classList.toggle('hidden', !text); fill($busy, ...(text ? [h('span', { class: 'lk-t' }, h('b', {}, text), h('span', { class: 'lk-l' }, '1 to 3 min')), stopButton(text, () => hunt)] : [])); };
+        const fail = (text) => { working(''); $say.className = 'err small'; $say.textContent = text; };
         const run = async (mode) => {
           count(mode === 'back' ? 'lookup.year_back' : 'lookup.social');
-          $run.disabled = true; $run.textContent = mode === 'back' ? `Checking ${back}… 1 to 3 min` : 'Searching social media… 1 to 3 min';
+          hunt = runId();
+          working(mode === 'back' ? `Checking ${back}…` : 'Searching social media…');
           const url = `/api/lookups/${r.id}/social`;
-          try { await postJson(url, { person: idx, handle: $h ? $h.value.trim() : '', back: mode === 'back' }); } catch (err) { if (!err.network) return fail(`Did not work: ${err.message}`); }
+          try { const st = await postJson(url, { person: idx, handle: $h ? $h.value.trim() : '', back: mode === 'back', run: hunt }); if (st.run) hunt = st.run; } catch (err) { if (!err.network) return fail(`Did not work: ${err.message}`); }
           for (let i = 0; i < 75 && $run.isConnected; i++) {
             await new Promise((res) => setTimeout(res, 4000));
             let out = null;
             try { out = await api(`${url}?person=${idx}`); } catch (err) { if (!err.network) return fail(`Did not work: ${err.message}`); }
             if (!out || out.running) continue;
+            if (out.stopped) { working(''); toast('Stopped'); return; }
             if (out.error) return fail(`Did not work: ${out.error}`);
             Object.assign(p, out.person);
             if (out.warning) toast(out.warning.text);
@@ -254,7 +276,7 @@
           }
           if ($run.isConnected) fail('Still running. Open this search again from Past Searches in a minute.');
         };
-        $ig = h('div', { class: 'stack lk-ig' }, $say, $h ? h('div', { class: 'row lookup-fields' }, $h) : null, $run);
+        $ig = h('div', { class: 'stack lk-ig' }, $say, $h ? h('div', { class: 'row lookup-fields' }, $h) : null, $run, $busy);
         if (r.autoIg === p) { r.autoIg = null; setTimeout(() => run(), 0); }
       }
       put(); draw();
@@ -291,10 +313,11 @@
           if (!q) { toast('Type a question first.', true); $in.focus(); return; }
           count('lookup.ask');
           $in.value = '';
-          const $q = h('div', { class: 'lookup-q' }, q), $wait = h('div', { class: 'lookup-a muted' }, 'Looking into it… 5 to 30 s');
+          const $q = h('div', { class: 'lookup-q' }, q), run = runId(), $wait = h('div', { class: 'lookup-a lk-wait muted' }, h('span', {}, 'Looking into it… 5 to 30 s'), stopButton(q, () => run));
           $list.append($q, $wait);
           try {
-            const a = await postJson(`/api/lookups/${r.id}/ask`, { question: q });
+            const a = await postJson(`/api/lookups/${r.id}/ask`, { question: q, run });
+            if (a.stopped) { $q.remove(); $wait.remove(); if (!$in.value) $in.value = q; toast('Stopped'); return; } // the words go back in the box
             $q.remove(); $wait.replaceWith(...bubble(a));
             r.asks = [...(r.asks || []), a];
             if (a.warning) toast(a.warning.text);
@@ -348,18 +371,29 @@
           const fold = !$body.classList.contains('hidden');
           $body.classList.toggle('hidden', fold); $arrow.textContent = fold ? '⌄' : '⌃'; $head.setAttribute('aria-expanded', String(!fold));
         } }, h('span', { class: 'lookup-run-q' }, h('b', {}, `“${q}”`), $status), $arrow);
-        const el = h('div', { class: 'lookup-run stack' }, $head, $body);
-        return { el, $body, done: (text) => { $status.textContent = text; $head.classList.add('done'); $arrow.classList.remove('hidden'); }, busy: (text) => { $status.textContent = text; $head.classList.remove('done'); $arrow.classList.add('hidden'); $body.classList.remove('hidden'); } };
+        const $top = h('div', { class: 'lookup-run-top' }, $head);
+        const el = h('div', { class: 'lookup-run stack' }, $top, $body);
+        let $stop = null;
+        const noStop = () => { if ($stop) $stop.remove(); $stop = null; $top.classList.remove('busy'); };
+        const card = { el, $body, stopped: false, lost: false, // lost = the connection dropped, the answer is being fetched from Past Searches
+          // Stop sits on the card while it searches; `run` is what the server knows the search by.
+          stoppable: (run) => { noStop(); card.stopped = card.lost = false; $top.classList.add('busy');
+            $stop = stopButton(q, () => run, { asked: (on) => { card.stopped = on; }, late: () => { if (!$stop || card.lost) return; card.stopped = false; noStop(); $top.classList.add('busy'); $status.textContent = 'It just finished. Opening it…'; } }); $top.append($stop); },
+          // Stopped: the same chip, Stop's place taken by Search Again.
+          halted: (text, again) => { noStop(); $top.classList.add('busy'); $status.textContent = text; $stop = h('button', { type: 'button', class: 'lk-stop lk-again', onclick: again }, 'Search Again'); $top.append($stop); },
+          done: (text) => { noStop(); $status.textContent = text; $head.classList.add('done'); $arrow.classList.remove('hidden'); }, busy: (text) => { $status.textContent = text; $head.classList.remove('done'); $arrow.classList.add('hidden'); $body.classList.remove('hidden'); } };
+        return card;
       };
       const same = (a, b) => String(a).replace(/\s+/g, ' ').trim().toLowerCase() === String(b).replace(/\s+/g, ' ').trim().toLowerCase();
       const recover = async (q, t0, card, old) => { // old = the kept answer being searched again, never the new one
-        card.busy('Lost the connection. Getting the answer…');
+        card.lost = true; card.busy('Lost the connection. Getting the answer…');
         for (let i = 0; i < 30 && card.el.isConnected; i++) {
           try {
             const { items } = await api('/api/lookups');
             const hit = items.find((it) => same(it.query, q) && new Date(it.created_at).getTime() > t0 - 120000 && it.id !== old);
             if (hit) return await api(`/api/lookups/${hit.id}`);
           } catch { /* still no signal: ask again */ }
+          if (card.stopped) return null;
           await new Promise((res) => setTimeout(res, 4000));
         }
         return null;
@@ -376,12 +410,15 @@
           if (text == null) { $q.value = ''; $q.focus(); }
         }
         card.busy(web ? 'Searching the web… 10 to 60 s' : 'Vault, then the web… 10 to 60 s');
-        const t0 = Date.now();
+        const t0 = Date.now(), run = runId();
+        card.stoppable(run);
+        const stoppedCard = (usd) => card.halted(usd == null ? 'Stopped' : usd ? `Stopped. About ${money(usd)} used.` : 'Stopped. Nothing spent.', () => send(web, false, q, card, again));
         fill(card.$body);
         tally(1);
         try {
-          const r = await postJson('/api/lookup', { query: q, web, fresh: !!again });
-          if (r.vault) {
+          const r = await postJson('/api/lookup', { query: q, web, fresh: !!again, run });
+          if (r.stopped) stoppedCard(r.usd);
+          else if (r.vault) {
             card.done(`Already in your vault: ${r.vault.length}`);
             fill(card.$body, h('div', { class: 'card stack' }, h('div', { class: 'grid' }, ...r.vault.map(cell)),
               h('button', { type: 'button', class: 'btn btn-block', onclick: () => send(true, false, q, card) }, 'Search the Web Anyway (about 3 to 20 cents)')));
@@ -395,6 +432,7 @@
           // kept the answer in Past Searches. Fetch it from there, never make the owner pay for the same search again.
           const kept = err.network ? await recover(q, t0, card, again) : null;
           if (kept) { const found = kept.people.filter((p) => p.match !== 'same_name' && !p.related).map((p) => p.known_as || p.birth_name).filter(Boolean); card.done(found.length ? `Found: ${found.join(', ')}` : 'Nobody found'); showResult(kept, card.$body); }
+          else if (card.stopped && err.network) stoppedCard();
           else { card.done('Did not work'); fill(card.$body, h('p', { class: 'err' }, err.network ? `${err.message} If the search finished, it is under Past Searches.` : err.message)); }
         }
         tally(-1);

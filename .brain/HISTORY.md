@@ -1472,3 +1472,11 @@ Android: an entry in the phone's Share list, and an icon shortcut that reads the
 Copy / Share bar itself needs a real Android app; not built. The phone picks up a changed manifest on its own schedule (a
 day or more); removing and re-adding the app to the Home Screen does it at once. Not verified from the chat: the Samsung's
 own Share list and its clipboard question (tested in desktop Chromium at phone size).
+
+## 2026-12-29 Stop on a Look Up
+Owner: "I need to be able to stop a search in the lookup feature ... a button to stop it on the search tag or chip ... Make it
+look nice, implement it properly, visually, and aesthetically, and sensibly, and tastefully." The owner named the place (the
+chip) and said to build it, so no mockup round. Closing the connection could not be the stop: a locked phone drops it too, and
+that answer is paid for and kept. So each send has a name and Stop is its own request. Cost of a cut-off AI call: the service
+publishes no rule for it (looked up that day), so the app counts the estimate and says "about". Checked: the real AI library
+against a local server cuts the connection at once and does not try again. Not checked: a live, paid search being stopped.

@@ -19,7 +19,7 @@ import { linesFor, phrasesFor } from './archetypes.js';
 import { catalog, positionCounts, parseNumber, parseCondition, parseFixed, getInputs, setInputs, clearInputs, valuesFor, recomputeAll, inputStats, tagCheck, InputError } from './positions.js';
 import { COMMIT } from './build.js';
 import { paths } from './config.js';
-import { aiSettings, setAiSettings, spendState, pendingWarning, markWarningSeen, AiError, spendLog, EFFORTS, onPaidDone } from './ai.js';
+import { aiSettings, setAiSettings, spendState, pendingWarning, markWarningSeen, AiError, AiStopped, stoppable, spendLog, EFFORTS, onPaidDone } from './ai.js';
 import { pushState, addSub, removeSub, notify } from './push.js';
 import { readingFor, writeReading, answerQuestion, deleteReadings, readingEstimate, readingChoices } from './reading.js';
 import { startAsk, getAsk, listAsks, deleteAsk, recoverAsks, asksRunning, askLevels } from './ask.js';
@@ -738,6 +738,23 @@ export function createApp(db, { log = console.log } = {}) {
     if (!r.web_photos_checked) { await addWebPhotos(paths.photos, r.people); r.web_photos_checked = true; }
     if (kept && before !== `${r.photos_checked}|${r.web_photos_checked}`) keepLookupResult(db, r.id, r);
   }
+  // Stop (owner 2026-12-29): the phone names each thing it sends off (`run`) and Stop names it back. A dropped connection
+  // never stops anything: that answer is paid for and kept in Past Searches.
+  const runs = new Map(), stopEarly = new Set(); // stopEarly: a Stop that overtook its own search on a slow connection
+  const stoppableRun = async (run, job) => {
+    const id = String(run || '').slice(0, 60);
+    if (!id) return job();
+    const c = new AbortController();
+    if (stopEarly.delete(id)) c.abort();
+    runs.set(id, c);
+    try { return await stoppable(c.signal, job); } finally { runs.delete(id); }
+  };
+  app.post('/api/lookup/stop', express.json({ limit: '1kb' }), (req, res) => {
+    const id = String((req.body || {}).run || '').slice(0, 60), c = runs.get(id);
+    if (c) c.abort();
+    else if (id) { stopEarly.add(id); if (stopEarly.size > 50) stopEarly.delete(stopEarly.values().next().value); }
+    res.json({ stopping: !!c }); // false = it had just finished (or has not arrived yet)
+  });
   app.post('/api/lookup', express.json({ limit: '4kb' }), async (req, res, next) => {
     const body = req.body || {};
     try {
@@ -749,7 +766,7 @@ export function createApp(db, { log = console.log } = {}) {
       const saved = body.fresh ? null : savedLookup(db, body.query);
       if (saved) await pictures(saved, true);
       if (saved) return res.json({ ...saved, saved: true, spend: spendState() });
-      const r = await lookupPerson(db, body.query);
+      const r = await stoppableRun(body.run, () => lookupPerson(db, body.query));
       // A picture of each one found (server/lookup-photos.js, free); kept with the search so a past one shows it too.
       await pictures(r, false);
       rememberLookup({ query: r.query, people: r.people, note: r.note, searches: r.searches, pages: r.pages, usd: r.usd });
@@ -757,6 +774,7 @@ export function createApp(db, { log = console.log } = {}) {
       log(`lookup #${id}: ${r.people.length} people, ${r.searches} searches, ${r.pages || 0} pages, ${r.calls} calls, $${r.usd}`);
       res.json({ ...r, id, reader: aiSettings().reader_set, spend: spendState(), warning: pendingWarning() });
     } catch (err) {
+      if (err instanceof AiStopped) { log(`lookup stopped by the owner, about $${err.usd}`); rememberLookup({ query: String(body.query || '').slice(0, 200), stopped: true }); return res.json({ stopped: true, usd: err.usd }); }
       if (err instanceof AiError) { rememberLookup({ query: String(body.query || '').slice(0, 200), error: err.message }); return res.status(400).json({ error: err.message }); }
       next(err);
     }
@@ -775,39 +793,42 @@ export function createApp(db, { log = console.log } = {}) {
   app.post('/api/lookups/:id/ask', express.json({ limit: '4kb' }), async (req, res, next) => {
     const question = String((req.body || {}).question || '');
     try {
-      const a = await askLookup(db, Number(req.params.id), question);
+      const a = await stoppableRun((req.body || {}).run, () => askLookup(db, Number(req.params.id), question));
       log(`lookup #${req.params.id} question: ${a.searches} searches, $${a.usd}`);
       res.json({ ...a, spend: spendState(), warning: pendingWarning() });
     } catch (err) {
+      if (err instanceof AiStopped) { log(`lookup #${req.params.id} question stopped by the owner`); rememberLookup({ query: `#${req.params.id}`, question: question.slice(0, 200), stopped: true }); return res.json({ stopped: true }); }
       if (err instanceof AiError) { rememberLookup({ query: `#${req.params.id}`, question: question.slice(0, 200), error: err.message }); return res.status(400).json({ error: err.message }); }
       next(err);
     }
   });
   // Birthday posts on social media for one person of a kept search (owner 2026-12-24, server/social.js): paid, kept with the
   // search. It can take two minutes, longer than a phone holds a connection: the POST only starts it, the GET says how it went.
-  const hunts = new Map(); // "id:person" -> { running } | { error }
+  const hunts = new Map(); // "id:person" -> { running, run } | { error } | { stopped }
   app.post('/api/lookups/:id/social', express.json({ limit: '4kb' }), (req, res) => {
     const b = req.body || {}, id = Number(req.params.id), idx = Number(b.person) || 0, key = `${id}:${idx}`;
-    if (hunts.get(key)?.running) return res.status(202).json({ running: true });
-    hunts.set(key, { running: true });
+    if (hunts.get(key)?.running) return res.status(202).json({ running: true, run: hunts.get(key).run });
+    hunts.set(key, { running: true, run: b.run });
     const said1 = (c) => { const k = c.back[c.back.length - 1], s = c.sure; return `${k.year}: ${k.posts} posts${k.reached ? '' : ' (did not reach that day)'}, ${k.comments} comments, X ${k.x}, ${k.found} wishes kept → ${c.date}, day ${s.day.level}, year ${s.year.level || 'not known'}, $${k.usd}${c.failed ? ` · FAILED: ${c.failed.join(' | ')}` : ''}`; };
-    (b.back ? birthdayYearBack(db, id, idx) : birthdayHunt(db, id, idx, String(b.handle || ''))).then(({ check: c }) => {
+    stoppableRun(b.run, () => (b.back ? birthdayYearBack(db, id, idx) : birthdayHunt(db, id, idx, String(b.handle || '')))).then(({ check: c }) => {
       hunts.delete(key);
       if (b.back) { log(`lookup #${id} social, a year back: ${said1(c)}`); rememberLookup({ query: `#${id}`, question: 'Social media, a year back', answer: said1(c), searches: 0, usd: c.back[c.back.length - 1].usd }); return; }
       const read = `Instagram ${c.handle ? `@${c.handle}${c.found ? ' (found)' : ''} ${c.read.instagram} posts, ${c.read.tagged} tagged` : `no account${c.account ? ` (${c.account})` : ''}`}, X ${c.read.x}${c.read.facebook === null ? '' : `, Facebook ${c.read.facebook}`}`;
       log(`lookup #${id} social: ${read}, ${c.lines} birthday lines, ${c.date || 'no date'}, $${c.usd}${c.failed ? ` · FAILED: ${c.failed.join(' | ')}` : ''}`);
       rememberLookup({ query: `#${id}`, question: 'Social media birthday posts', answer: `${read}, ${c.lines} birthday lines → ${c.date ? `${c.date} on ${c.site} (${c.what})` : 'no date'}${c.note ? ` · ${c.note}` : ''}${c.failed ? ` · FAILED: ${c.failed.join(' | ')}` : ''}`, searches: 0, usd: c.usd });
     }, (err) => {
+      if (err instanceof AiStopped) { hunts.set(key, { stopped: true }); log(`lookup #${id} social stopped by the owner`); rememberLookup({ query: `#${id}`, question: 'Social media birthday posts', stopped: true }); return; }
       const said = err instanceof AiError ? err.message : 'Something went wrong on the server.';
       hunts.set(key, { error: said });
       log(`lookup #${id} social FAILED: ${err instanceof AiError ? said : err && err.stack ? err.stack : err}`);
       rememberLookup({ query: `#${id}`, question: 'Social media birthday posts', error: said });
     });
-    res.status(202).json({ running: true });
+    res.status(202).json({ running: true, run: b.run });
   });
   app.get('/api/lookups/:id/social', (req, res) => {
     const id = Number(req.params.id), idx = Number(req.query.person) || 0, h = hunts.get(`${id}:${idx}`) || {};
     if (h.running) return res.json({ running: true });
+    if (h.stopped) { hunts.delete(`${id}:${idx}`); return res.json({ running: false, stopped: true }); }
     if (h.error) { hunts.delete(`${id}:${idx}`); return res.json({ running: false, error: h.error }); }
     const r = pastLookup(db, id);
     if (!r || !r.people[idx]) return res.status(404).json({ error: 'That past search is gone.' });

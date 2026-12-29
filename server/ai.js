@@ -8,6 +8,7 @@
 //     (near = 80 % of the cap or more, over = at the cap). No silent dollar.
 // Prices (USD per million tokens, Anthropic list prices 2026-10): the model and the price travel together
 // so a wrong price is one line to fix.
+import { AsyncLocalStorage } from 'node:async_hooks';
 import fs from 'node:fs';
 import path from 'node:path';
 import { config } from './config.js';
@@ -211,6 +212,15 @@ export function redact(text) {
 
 export class AiError extends Error {}
 
+// --- Stop (owner 2026-12-29: "when I send it off, I should be able to stop it") ---
+// `stoppable(signal, job)`: every paid call made inside `job`, however deep, hears the signal. The call in flight is let
+// go at once and no new one starts. Not an AiError on purpose: code that carries on after a failed call must not carry
+// on after a stop. `usd` = what is counted for it. Only a tap on Stop stops a job, never a dropped connection.
+export class AiStopped extends Error { constructor(usd = 0) { super('Stopped by the owner'); this.usd = usd; } }
+const stopStore = new AsyncLocalStorage();
+export const stoppable = (signal, job) => stopStore.run(signal, job);
+const stopped = () => !!stopStore.getStore()?.aborted;
+
 // --- "the AI is done" (owner 2026-12-07: a notification on the phone when a paid call finishes) ---
 // Every paid call passes through `working`. When the last one in flight ends and nothing new starts for QUIET ms (the
 // rounds of one job follow each other), the listener hears once: { area, ok, seconds } for the whole stretch. Only a
@@ -223,15 +233,16 @@ async function working(what, run) {
   if (!stretch) stretch = { t0: Date.now(), ok: true, area: areaOf(what) };
   inFlight++;
   try { return await run(); }
-  catch (err) { stretch.ok = false; throw err; }
+  catch (err) { if (!stopped()) stretch.ok = false; throw err; }
   finally {
+    if (!stopped()) stretch.told = true; // a stretch of nothing but stopped calls is no news
     stretch.area = areaOf(what);
     if (--inFlight === 0) {
       const done = stretch, end = Date.now();
       quietTimer = setTimeout(() => {
         stretch = null;
         const seconds = Math.round((end - done.t0) / 1000);
-        if (doneListener && seconds >= SLOW) { try { doneListener({ area: done.area, ok: done.ok, seconds }); } catch { /* a notification never breaks a call */ } }
+        if (doneListener && done.told && seconds >= SLOW) { try { doneListener({ area: done.area, ok: done.ok, seconds }); } catch { /* a notification never breaks a call */ } }
       }, QUIET);
       if (quietTimer.unref) quietTimer.unref();
     }
@@ -250,7 +261,8 @@ async function client(key) {
 // One model call: checks the cap, times it, records it, adds the dollars. `params` is a Messages API
 // request without the model. Returns { message, usd, seconds }. Throws AiError (a screen-ready sentence).
 export const callModel = (kind, params, opts = {}) => working(opts.what, () => callModelNow(kind, params, opts));
-async function callModelNow(kind, params, { estimateUsd = 0, what = '' } = {}) {
+async function callModelNow(kind, params, { estimateUsd = 0, stopUsd = estimateUsd, what = '' } = {}) {
+  if (stopped()) throw new AiStopped();
   const m = MODELS[kind] || MODELS.reading;
   const gate = canSpend(estimateUsd);
   if (!gate.ok) throw new AiError(gate.reason);
@@ -259,7 +271,7 @@ async function callModelNow(kind, params, { estimateUsd = 0, what = '' } = {}) {
   const entry = { at: new Date().toISOString(), model: m.id, what, ok: false, status: null, seconds: 0, usd: 0, tokens: null, error: '' };
   try {
     const c = await client(key);
-    const message = await c.messages.create({ model: m.id, ...params });
+    const message = await c.messages.create({ model: m.id, ...params }, { signal: stopStore.getStore() });
     const usd = costOf(message.usage, m);
     entry.ok = true; entry.status = 200; entry.usd = usd; entry.seconds = round((Date.now() - t0) / 1000);
     entry.tokens = { input: message.usage?.input_tokens || 0, output: message.usage?.output_tokens || 0, cache_read: message.usage?.cache_read_input_tokens || 0, cache_write: message.usage?.cache_creation_input_tokens || 0 };
@@ -271,6 +283,14 @@ async function callModelNow(kind, params, { estimateUsd = 0, what = '' } = {}) {
     return { message, usd, seconds: entry.seconds, state, model: m };
   } catch (err) {
     entry.seconds = round((Date.now() - t0) / 1000);
+    // Let go mid-call: the AI service never says what it charged, so the whole estimate is counted, never
+    // nothing: the monthly cap has to hold.
+    if (stopped()) {
+      entry.stopped = true; entry.usd = round(stopUsd);
+      record(entry);
+      addSpend(entry.usd, { what: `${what} (stopped, estimated)`, model: m.label, seconds: entry.seconds });
+      throw new AiStopped(entry.usd);
+    }
     entry.status = err && err.status ? err.status : null;
     entry.error = redact(err && err.message ? err.message : String(err)).slice(0, 500);
     record(entry);
@@ -305,7 +325,14 @@ async function postJson(url, body, key, ms = 300_000) {
 // Tests and the dev app hand in a fake: (actor, input, key) => ({ status, json }).
 let readerFetch = null;
 export function useReaderFetch(fn) { readerFetch = fn; }
-export const callReader = (actor, input, opts = {}) => working(opts.what, () => callReaderNow(actor, input, opts));
+// Stopped: nobody waits for it any more, but a run already started is billed for its rows, so it ends by itself in the
+// background and its real cost is booked.
+export const callReader = (actor, input, opts = {}) => {
+  const signal = stopStore.getStore();
+  if (stopped()) return Promise.reject(new AiStopped());
+  const run = working(opts.what, () => callReaderNow(actor, input, opts));
+  return signal ? new Promise((res, rej) => { run.then(res, rej); signal.addEventListener('abort', () => rej(new AiStopped()), { once: true }); }) : run;
+};
 async function callReaderNow(actor, input, { what = '', maxUsd = 0.1, perItem = 0.0027, start = 0, timeout = 60 } = {}) {
   const gate = canRead(maxUsd);
   if (!gate.ok) throw new AiError(gate.reason);
@@ -409,7 +436,7 @@ export function aiReport() {
     `spend ${s.month}: $${s.spent.toFixed(4)} of cap $${s.cap.toFixed(2)} (${s.calls} calls, level ${s.level})`];
   const calls = recentCalls(20);
   lines.push(`LAST ${calls.length} AI CALLS`);
-  for (const c of calls) lines.push(`  ${c.at} ${c.model} ${c.what} ${c.ok ? 'ok' : 'FAILED'} status ${c.status ?? '-'} ${c.seconds}s $${c.usd.toFixed(4)}${c.tokens ? ` in ${c.tokens.input} out ${c.tokens.output} cache ${c.tokens.cache_read}/${c.tokens.cache_write}` : ''}${c.searches ? ` web searches ${c.searches}` : ''}${c.error ? ` error: ${c.error}` : ''}`);
+  for (const c of calls) lines.push(`  ${c.at} ${c.model} ${c.what} ${c.ok ? 'ok' : c.stopped ? 'STOPPED (cost estimated)' : 'FAILED'} status ${c.status ?? '-'} ${c.seconds}s $${c.usd.toFixed(4)}${c.tokens ? ` in ${c.tokens.input} out ${c.tokens.output} cache ${c.tokens.cache_read}/${c.tokens.cache_write}` : ''}${c.searches ? ` web searches ${c.searches}` : ''}${c.error ? ` error: ${c.error}` : ''}`);
   if (!calls.length) lines.push('  none this process');
   return lines.map(redact);
 }

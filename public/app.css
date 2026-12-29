@@ -1526,6 +1526,18 @@ html[data-style="glass"] .nc-card { --nc-num: #d4c4ff; }
 .lookup-run { gap: 10px; }
 .lookup-run + .lookup-run { border-top: 1px solid var(--line, rgba(128,128,128,.25)); padding-top: 14px; }
 .lookup-run-head { display: flex; align-items: center; gap: 10px; width: 100%; min-height: 52px; padding: 8px 14px; border-radius: 14px; background: var(--panel2); color: var(--text); text-align: left; justify-content: flex-start; font-weight: 400; }
+/* Stop (owner 2026-12-29): on the search's own chip while it searches. A ring that turns = still working, a square = stop. */
+.lookup-run-top { display: flex; align-items: center; min-width: 0; }
+.lookup-run-top.busy { background: var(--panel2); border-radius: 14px; padding-right: 8px; }
+.lookup-run-top.busy .lookup-run-head { flex: 1; min-width: 0; background: none; padding-right: 10px; }
+.lk-stop { flex: none; min-height: 44px; padding: 0 14px 0 11px; gap: 8px; border-radius: 999px; background: var(--panel); color: var(--text); font-size: 14.5px; font-weight: 700; white-space: nowrap; }
+.lk-stop.lk-again { padding: 0 14px; }
+.lk-ring { position: relative; flex: none; width: 20px; height: 20px; }
+.lk-ring::before { content: ''; position: absolute; inset: 0; border-radius: 50%; border: 2px solid color-mix(in srgb, currentColor 25%, transparent); border-top-color: currentColor; animation: askspin .9s linear infinite; }
+.lk-ring::after { content: ''; position: absolute; inset: 6.5px; border-radius: 1.5px; background: currentColor; }
+.lk-busy { display: flex; align-items: center; justify-content: space-between; gap: 10px; min-height: 60px; padding: 8px 8px 8px 12px; border-radius: 12px; background: var(--panel2); }
+.lookup-a.lk-wait { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 8px 8px 8px 12px; }
+@media (prefers-reduced-motion: reduce) { .lk-ring::before { animation: none; } }
 .lookup-run-q { display: flex; flex-direction: column; gap: 2px; min-width: 0; flex: 1; }
 .lookup-run-q b { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 16px; }
 .lookup-run-status { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
