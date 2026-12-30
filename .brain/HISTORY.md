@@ -1489,3 +1489,9 @@ exist. The chart on the card was a dead drawing: no tap did anything. Two layout
 looking at the pictures, not by the tests: the look rules turned the corner arrows and the full screen × pale on the chart's white, so
 anything that sits ON a chart goes in KEEP (tools/make-look-colors.mjs) or sets its own dark color. Not verified from the chat: a real
 Samsung keyboard (tested by shrinking the screen to what a keyboard leaves).
+
+## 2026-12-30 "4 Names Found" off the edge, the whole Look Up page sliding sideways
+Owner's screenshot (Walmart): the line above the name box held a label that was not allowed to shrink ("Registered name until the change to
+Walmart Inc. effective 2018-02-01") beside a link that was not either. The page became wider than the phone and pop-ups went with it.
+Every sample in the dev app had short names, so no picture showed it. Walmart's four real names are now a sample, checked at 320, 360,
+390 and 1280 wide. A row that holds words from a search: exactly one part may shrink (`flex: 1 1 0; min-width: 0`), and it is the words.

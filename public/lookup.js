@@ -135,7 +135,8 @@
         return d && mo && y ? `${mo} ${d}, ${y}` : d && mo ? `${mo} ${d} (year not found)` : mo && y ? `${mo} ${y} (day not found)` : y ? `${y} (day not found)` : 'Not found';
       };
       const site = (it) => (it.from ? it.from.site : '');
-      const nameSub = (n) => [n.what, n.ending ? (n.with ? `with “${n.ending}”, as registered` : `without “${n.ending}”, the course leaves it out`) : '',
+      const plainDates = (t) => String(t || '').replace(/\b\d{4}-\d{2}-\d{2}\b/g, (d) => longDate(d) || d); // "2018-02-01" inside a sentence
+      const nameSub = (n) => [plainDates(n.what), n.ending ? (n.with ? `with “${n.ending}”, as registered` : `without “${n.ending}”, the course leaves it out`) : '',
         n.long ? 'over 34 letters: the course uses the shorter name' : '', oneWord(n.chart) ? 'one word: with 0 and with the day' : '', site(n)].filter(Boolean).join(' · ');
       const setName = (n) => { count('lookup.pick_name'); pick = n; withDay = false; put(); fresh(); draw(); };
       const setDate = (d) => {
@@ -146,15 +147,19 @@
       };
       const icon = (d) => { const el = h('span', { class: 'lk-ic', 'aria-hidden': 'true' }); el.innerHTML = `<svg viewBox="0 0 24 24">${d}</svg>`; return el; };
       const link = (onclick) => h('button', { type: 'button', class: 'linkbtn', onmousedown: (e) => e.preventDefault(), onclick });
-      const $nameL = h('span', { class: 'lk-l' });
       const $back = link(() => { count('lookup.put_back'); pick = found.pick; put(); fresh(); draw(); });
-      const $which = link(() => openSheet('Which Name?', (close) => names.map((n) => optRow(n === pick, n.chart, nameSub(n), () => { close(); setName(n); }))));
+      // What the name is and how many were found: the bottom of the name box, one tap target the width of the box (owner
+      // 2026-12-30: a long line here pushed "4 Names Found" off the screen). The keyboard goes away first: it covers the sheet.
+      const $whatL = h('span', { class: 'lk-l' }), $whatN = h('span', { class: 'lk-n' });
+      const $what = h('button', { type: 'button', class: 'lk-namewhat', onclick: () => { $name.blur(); openSheet('Which Name?', (close) => names.map((n) => optRow(n === pick, n.chart, nameSub(n), () => { close(); setName(n); }))); } },
+        $whatL, $whatN, h('span', { class: 'lk-go', 'aria-hidden': 'true' }, '›'));
+      const $foot = h('div', { class: 'lk-namefoot' }, $back, $what);
       // The pencil puts the cursor in the box; while typing it is a × that empties it. mousedown is stopped so the keyboard stays.
       const $edit = h('button', { type: 'button', class: 'lk-edit', 'aria-label': 'Edit the name', onmousedown: (e) => e.preventDefault(), onclick: () => {
         if (document.activeElement !== $name) { $name.focus(); $name.setSelectionRange($name.value.length, $name.value.length); return; }
         $name.value = ''; typed();
       } }, icon('<path d="M4 20l1-4L16 5l3 3L8 19z"/><path d="M14 7l3 3"/>'), icon('<path d="M6 6l12 12M18 6L6 18"/>'));
-      const $nameBox = h('div', { class: 'lk-name' }, h('div', { class: 'lk-nametop' }, $nameL, $back, $which), h('div', { class: 'lk-namein' }, $name, $edit));
+      const $nameBox = h('div', { class: 'lk-name' }, h('span', { class: 'lk-l' }, 'Name on the Chart'), h('div', { class: 'lk-namebox' }, h('div', { class: 'lk-namein' }, $name, $edit), $foot));
       const $full = h('button', { type: 'button', class: 'lk-full', 'aria-label': 'Full screen', title: 'Full screen', onclick: () => { count('lookup.full_screen'); fullChart(inp(), 'lookup'); } }, icon('<path d="M14 4h6v6M20 4l-7 7M10 20H4v-6M4 20l7-7"/>'));
       chartTaps($chart, () => ({ svg, inp: inp() }), 'lookup');
       const dateRow = factRow(() => { if (!dates.length) return fix(true); openSheet('Which Date?', (close) => { const on = chosen(); return dates.map((d) => optRow(on.includes(d), longDate(d.date) || partialDate(d.date),
@@ -167,9 +172,12 @@
         $chips.classList.toggle('hidden', !one);
         fill($chips, ...(one ? [chip(`${pick.chart} 0`, !withDay || !day, () => { count('lookup.one_word'); withDay = false; put(); fresh(); draw(); }),
           day ? chip(`${pick.chart} ${day}`, withDay, () => { count('lookup.one_word'); withDay = true; put(); fresh(); draw(); }) : null] : []));
-        $nameL.textContent = pick && !changes.length ? `Name on the Chart · ${(pick.what || words.name).replace(/ \(.*/, '')}` : pick ? 'Name on the Chart' : 'Name';
-        $back.classList.toggle('hidden', !!pick || !found); if (found) $back.textContent = `Put Back “${found.text}”`;
-        $which.classList.toggle('hidden', names.length < 2 || !!changes.length); $which.textContent = pick ? `${names.length} Names Found` : `${names.length} Names`;
+        // Found by the search: what this name is. Typed by hand: Put Back takes that place. A married woman's names are listed under the chart.
+        const back = !pick && !!found, several = names.length > 1 && !changes.length, what = pick && !changes.length ? plainDates((pick.what || words.name).replace(/ \(.*/, '')) : '';
+        $back.classList.toggle('hidden', !back); if (back) $back.textContent = `Put Back “${found.text}”`;
+        $whatL.textContent = what; $whatN.textContent = several ? `${names.length} names` : '';
+        $what.disabled = !several; $what.classList.toggle('hidden', !what && !several);
+        $foot.classList.toggle('hidden', !back && !what && !several);
         const on = chosen();
         dateRow.set(person ? 'Born' : on.length ? on[0].what || words.date : dates.length ? 'Typed by hand' : words.date, dateText(), dates.length > 1 ? `${dates.length} dates` : '');
         // Her names stay in sight (owner 2026-12-19): birth name, married names, the name she goes by, one line each.

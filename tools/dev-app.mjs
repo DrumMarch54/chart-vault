@@ -52,6 +52,15 @@ setMyChart({ name: 'Josh Provencio', day: 21, month: 10, year: 1985 });
   storeLookup(db, { query: 'Small Creator', note: '', usd: 0, seconds: 0, calls: 0, searches: 0, people: [{
     kind: 'person', match: 'fits', match_why: '', known_as: 'Small Creator', birth_name: '', birth_date: '', who: 'TikTok creator', sure: false, note: 'Only the day and month are given.', register: '',
     sources: [{ ...f, title: 'Small Creator' }], name_story: '', name_changes: [], names: [], dates: [{ date: '03-31', what: 'Birthday, year not given', partial: true, no_year: true, from: f }, { date: '1992', what: 'Year worked out from his age in a fan video', partial: true }], vault: [] }] }, 'dev');
+  // A company with four long-worded names (owner 2026-12-30: "4 Names Found" was pushed off the screen and the page slid sideways).
+  const sec = { url: 'https://www.sec.gov/', site: 'sec.gov' }, wm = { url: 'https://stock.walmart.com/', site: 'stock.walmart.com' };
+  const was = 'Registered name until the change to Walmart Inc. effective 2018-02-01';
+  storeLookup(db, { v: 2, query: 'Walmart', note: '', usd: 0, seconds: 0, calls: 0, searches: 0, people: [{
+    kind: 'business', match: 'fits', match_why: '', known_as: 'Walmart', birth_name: 'Wal-Mart Stores, Inc.', birth_date: '1969-10-31',
+    who: 'American retail chain of discount stores and supercenters, headquartered in Bentonville, Arkansas', sure: false, note: '', register: 'Delaware', sources: [{ ...sec, title: 'Company filings' }], name_story: '', name_changes: [],
+    names: [{ name: 'Wal-Mart Stores, Inc.', chart: 'Wal-Mart Stores', what: was, ending: 'Inc.', from: wm }, { name: 'Wal-Mart Stores, Inc.', chart: 'Wal-Mart Stores, Inc.', what: was, ending: 'Inc.', with: true, from: wm },
+      { name: 'Walmart Inc.', chart: 'Walmart', what: 'Registered name', ending: 'Inc.', from: sec }, { name: 'Walmart Inc.', chart: 'Walmart Inc.', what: 'Registered name', ending: 'Inc.', with: true, from: sec }],
+    dates: [{ date: '1969-10-31', what: 'Incorporated', from: sec }, { date: '1962-07-02', what: 'First store opened', from: wm }], vault: [] }] }, 'dev');
   // A product and its maker (owner 2026-12-22). Example dates, not looked up.
   const o = (site) => ({ url: `https://www.${site}/`, site });
   storeLookup(db, { v: 2, query: 'Ozempic', note: '', usd: 0.08, seconds: 20, calls: 1, searches: 5, pages: 1, people: [

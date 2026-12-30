@@ -92,7 +92,10 @@
 - The name is edited right above the chart (owner 2026-12-29: "I should be able to edit what's on the name line right there ... I don't
   want to have to click into a quick chart tool"; design A of `.brain/mockups/lookup-name-edit-sheet.png`): a box, "Name on the Chart",
   the chart redrawn with every letter; while the phone's keyboard is up the box sits at the top and the chart shrinks to fit above the
-  keyboard (`room`). "Put Back" returns the name found, "2 Names Found" opens the names (a married woman's stay open under the chart).
+  keyboard (`room`). The foot of that box (owner 2026-12-30, "make it
+  incorporate it in the most intuitive and intelligent way") says what the name is and "4 names ›", the whole foot one tap to pick another;
+  typed by hand, "Put Back" takes its left side (a married woman's names stay open under the chart). The words there may shrink, the
+  count never: a long line had pushed it off the screen and the whole page slid sideways. Dev sample: Walmart in Past Searches.
   Save to Vault saves what is typed, under the same person. The date boxes open right under the Born row.
 - The chart here is a live one (owner 2026-12-29: "go full screen with it and click the positions to like read about what the positions
   mean"): the same taps as the Quick Chart (`chartTap` in app.js: tap = outline, tap again = its page, hold = pick numbers, a name = its

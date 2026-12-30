@@ -1296,14 +1296,21 @@ html[data-style="glass"] .nc-card { --nc-num: #d4c4ff; }
 .lk-names { gap: 8px; }
 /* The name on the chart, a box right above it (owner's design A, 2026-12-29); the chart's full screen button in its corner. */
 .lk-name { display: flex; flex-direction: column; gap: 4px; scroll-margin-top: 8px; }
-.lk-nametop { display: flex; align-items: center; gap: 14px; min-height: 36px; }
-.lk-nametop .lk-l { flex: 1 0 auto; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.lk-nametop .linkbtn { flex: none; width: auto; min-height: 36px; padding: 0; color: var(--text); font-size: 14px; font-weight: 700; white-space: nowrap; }
-.lk-nametop .linkbtn:first-of-type { display: block; flex: 0 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; }
-.lk-nametop .linkbtn.hidden { display: none; }
+.lk-namebox { border: 2px solid var(--line, var(--panel2)); border-radius: 12px; background: var(--panel2); overflow: hidden; }
+.lk-namebox:has(input:focus) { border-color: var(--accent); }
 .lk-namein { position: relative; }
-.lk-namein input { width: 100%; min-height: 52px; padding: 0 52px 0 14px; border-radius: 12px; border: 2px solid var(--line, var(--panel2)); font-size: 18px; font-weight: 700; text-overflow: ellipsis; }
-.lookup-card .lk-name .lk-namein input:focus { border-color: var(--accent); outline: none; }
+.lookup-card .lk-namein input { width: 100%; min-height: 52px; padding: 0 52px 0 12px; border: 0; border-radius: 0; font-size: 18px; font-weight: 700; text-overflow: ellipsis; }
+.lookup-card .lk-namein input:focus { outline: none; }
+/* The foot of the name box. Only its left part (the words, or Put Back) may shrink; the count never leaves the box. */
+.lk-namefoot { display: flex; align-items: stretch; }
+.lk-namefoot button { min-width: 0; min-height: 46px; padding: 6px 12px; border-radius: 0; background: none; color: var(--text); font-weight: 400; text-align: left; }
+.lk-namefoot .linkbtn { display: block; flex: 1 1 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 15px; font-weight: 700; }
+.lk-namefoot .lk-namewhat { display: flex; flex: 1 1 0; align-items: center; justify-content: flex-start; gap: 10px; opacity: 1; }
+.lk-namefoot .linkbtn:not(.hidden) + .lk-namewhat { flex: none; }
+.lk-namefoot .hidden, .lk-namefoot.hidden { display: none; }
+.lk-namewhat .lk-l { flex: 1 1 0; min-width: 0; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; overflow-wrap: anywhere; }
+.lk-namefoot .lk-namewhat:disabled { min-height: 34px; }
+.lk-namewhat .lk-l:empty, .lk-namewhat:disabled .lk-n, .lk-namewhat:disabled .lk-go { display: none; }
 .lk-edit { position: absolute; top: 4px; right: 4px; width: 44px; min-width: 44px; height: 44px; min-height: 44px; padding: 0; display: flex; align-items: center; justify-content: center; background: none; color: var(--muted); }
 .lk-edit .lk-ic + .lk-ic, .lk-edit.x .lk-ic { display: none; }
 .lk-edit.x .lk-ic + .lk-ic { display: flex; }
